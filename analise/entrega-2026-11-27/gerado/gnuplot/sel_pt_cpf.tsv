@@ -1,0 +1,3 @@
+Acesso	LRU	MRU
+Heap: varredura	319.669	319.141
+Heap + hash secundário	1.992	1.997

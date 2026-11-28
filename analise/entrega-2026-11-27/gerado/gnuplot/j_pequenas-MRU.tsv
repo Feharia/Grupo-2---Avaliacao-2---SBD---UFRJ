@@ -1,0 +1,7 @@
+Célula	BNL	Sort-Merge	Partition-Hash
+A	19.0	57.0	19
+B	21	46	21
+C B+	25.0	27	25
+C Hash	28.0	66	28
+D	21	46.0	21
+E	19	57.0	19

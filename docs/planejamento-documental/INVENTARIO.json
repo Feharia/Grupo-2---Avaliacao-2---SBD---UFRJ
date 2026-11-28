@@ -1,0 +1,538 @@
+{
+  "status": "proposal_for_human_review",
+  "date": "2026-11-28",
+  "deadline_confirmed": "2026-11-29",
+  "presentation_confirmed": "2026-12-09",
+  "people": 6,
+  "frozen_program": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "integrated_records": "ef8a4e780f3982231a7a7b68d0cfdb74aedb5737",
+  "package_manifest_checked": 52,
+  "package_manifest_errors": 0,
+  "zip_extracted_differences": 0,
+  "references": [
+    {
+      "path": "referencias/29119-3_2021-2003_redline.pdf",
+      "bytes": 12553360,
+      "sha256": "cc5fa5a0408bc0afeed83315d1a49ca5b0d65ea62a7da95d7419504d9b70389e"
+    },
+    {
+      "path": "referencias/Documenting Software Architectures: Views and Beyond.pdf",
+      "bytes": 8663507,
+      "sha256": "3ae04bb84bd31937e66784519487f2316ec3af213df32a076148e483d1c51a00"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-audience.md",
+      "bytes": 12018,
+      "sha256": "71faa0ffb8e7943052f22461eaa764ceb18cdc3c7578d750ef6915cb36752b69"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-clear.md",
+      "bytes": 8108,
+      "sha256": "d87f08e41cfdf7645d6a432c9efc3134b6c498a86ccc1fe49c719bd5e7925d95"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-documents.md",
+      "bytes": 7715,
+      "sha256": "7b06d5c5c946936582793274974fe92025f309a6c4ffbbfed5d4555dee4c5bee"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-paragraphs.md",
+      "bytes": 8488,
+      "sha256": "2301cfc628e53741fab51c63ade5b3d3272be0cfb0a40e2983531701ffeee0ec"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-short.md",
+      "bytes": 13393,
+      "sha256": "f538c6fd2decf069e2e2afa42c766038f60ced8e0e6dd16ddd23cb9850d15836"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-tables.md",
+      "bytes": 10858,
+      "sha256": "32d7cc640c81fec7f9ec8e9c1cd88effce581d22d379ee2904a5e79b36f1d7f7"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-voice.md",
+      "bytes": 10411,
+      "sha256": "35905c16fac55c7dec516e5ba3dcd4ac2f9aadaa6c33c2500a5c358432dd9249"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one-words.md",
+      "bytes": 10150,
+      "sha256": "dad057c639f5379678bfa38b6a5367470ad35a8156bb1bcf68a5020c624969c1"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-one.md",
+      "bytes": 4162,
+      "sha256": "a411b08107b80a0f26005e93b4ada345e6dc59e5e5eb142a22dd7b6547c0cad2"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-two-editing.md",
+      "bytes": 8669,
+      "sha256": "e17ae2def1687842bb004d57ffc677985bb5ba0d2753bae4b6ba32c2a8cbe04e"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-two-illustrations.md",
+      "bytes": 14178,
+      "sha256": "f537aa612cf0d5ab8cfd0150eae872e4ee91aab6a0e53493c8c907156f522add"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-two-large.md",
+      "bytes": 15531,
+      "sha256": "bff1bc2bb6c822b6e54888cf43f4585740393ea2c657918c8cdb9c5cebe01862"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-two-llms.md",
+      "bytes": 17187,
+      "sha256": "e170a6c3507dcaca852d22207b0f69cdfb3c78db15657580362fbe9148cf0732"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/google/google-two.md",
+      "bytes": 3955,
+      "sha256": "00ced33d3a8f5899e0da805393ffb9bc370eff3e74b29adf8300ce6f937910c3"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/mit-diagrama-resultados.png",
+      "bytes": 161628,
+      "sha256": "bebf90fdcd9c54d9264449287dc2bf8b015b8a29081e54049538feadd0fa5e0e"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/mit-paper-results.md",
+      "bytes": 13599,
+      "sha256": "2503c9657ee77c2777130bb8e1bf3079a34b8d1d463ed2b48aa7193209234387"
+    },
+    {
+      "path": "referencias/referencias_cbd/01_redacao/referencias_online.md",
+      "bytes": 1867,
+      "sha256": "db43b5b334742d42e5f387f59128a3d2362c18576a7dd6ceb147afc3d0ae2769"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/arc42-template-EN-withhelp-markdown.zip",
+      "bytes": 817858,
+      "sha256": "5351c59514a4a85055befed7287564bf1a9ccba92aa81a0899fff8c1c1e13e79"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/arc42-template.md",
+      "bytes": 37026,
+      "sha256": "70e755e10390f9b9fcabebdea752f1117667af02daa03bfb821f48e6acf7267c"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/images/01_2_iso-25010-topics-EN-2023.drawio.png",
+      "bytes": 320499,
+      "sha256": "eeb56cd40998f4dc336215f9b49a5c9040e877edc25659637ca5d88cc84c6ecf"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/images/05_building_blocks-EN.png",
+      "bytes": 281231,
+      "sha256": "109022a84f337d9ffc558a68228747f095401d11d4ec7b3820d0c241cbe5b46d"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/images/08-concepts-EN.drawio.png",
+      "bytes": 206360,
+      "sha256": "7bddc1aa75efb193c7346c3cc13e6ce075c90da0ea817aaa14d146b5b531131c"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/images/10_stimulus.png",
+      "bytes": 54380,
+      "sha256": "07d5d4de91c3930c3576b74c2303bab3d62dec48f7c5fae7bd64219be498aa54"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/images/arc42-logo.png",
+      "bytes": 22762,
+      "sha256": "624709b5f5b414609dda9f75c05cea870b0f4f4cf81a60df1ac7db9bf3c2bb2e"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/images/arc42-logo.svg",
+      "bytes": 3518,
+      "sha256": "f33fa787feb58de8f46b6addba6643e1d4e08c6ed7c06939399884c6f1deb5e2"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/nasa-sad.html",
+      "bytes": 94894,
+      "sha256": "f71438e4fc7a7162b59837a5496610c6c90c330c4acfd8bcbca4f0d7469b2a35"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/postgresql/LICENSE.md",
+      "bytes": 2074,
+      "sha256": "f31033cd7410bdf6f6ab7c84522e9babe2fa15ea983721b648dfce8b05fd2786"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/postgresql/pg-internals.md",
+      "bytes": 21135,
+      "sha256": "87984827431b30472712639ed73dee1aacfe24805bc9838acbaf10dcb4c57433"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/postgresql/pg-overview.md",
+      "bytes": 5070,
+      "sha256": "9265bb5b5a82d33558ed61fbb4c2bab5c6f75a02f92fb45f0884858e770722f1"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/postgresql/pg-path.md",
+      "bytes": 5861,
+      "sha256": "b03edc56b275b9f2e4406f2c81055bae5e8574d233a81a362fd0830c03477aa5"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/postgresql/pg-storage.md",
+      "bytes": 4551,
+      "sha256": "3ce88a16e78199d19f79eb27058545da41add5902d989ee0830ac7a079a6fdf3"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/referencias_online.md",
+      "bytes": 2346,
+      "sha256": "001f14afd1de351cf01259003b8232483d8df8d246d060642b524032ac695866"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/sqlite-arch.md",
+      "bytes": 12233,
+      "sha256": "d3d43004f7d638c179076563cf477b443b41153328cca243f2968e99baa90885"
+    },
+    {
+      "path": "referencias/referencias_cbd/02_arquitetura/sqlite-diagrama.svg",
+      "bytes": 6291,
+      "sha256": "1544a3788eb5ed1c9347e7a10034e9f460bc22d1407371fd91bba0cc06201659"
+    },
+    {
+      "path": "referencias/referencias_cbd/03_testes/nasa-str.html",
+      "bytes": 25756,
+      "sha256": "7e0ca8112a77d7acf255ec7a99c05fb6c296b77d88eff04e0fab5d44ddfec1f9"
+    },
+    {
+      "path": "referencias/referencias_cbd/03_testes/nasa-swe065.html",
+      "bytes": 20416,
+      "sha256": "a946e13b841abcd35812cf404e2cf23570f69413c4d2a185f6ec1ef9986586d0"
+    },
+    {
+      "path": "referencias/referencias_cbd/03_testes/nasa-swe104.html",
+      "bytes": 59917,
+      "sha256": "10377bf23eb3b31733538509c2902f0dbf091dfe202083757c8dfc0b684c9c0c"
+    },
+    {
+      "path": "referencias/referencias_cbd/03_testes/referencias_online.md",
+      "bytes": 647,
+      "sha256": "32ab74d1a922cffc0c192638a9218bee87c4d00c1894b91509936b5b37a8f76e"
+    },
+    {
+      "path": "referencias/referencias_cbd/03_testes/sqlite-test.md",
+      "bytes": 51531,
+      "sha256": "05f6479b144c0928b01103d2058790b5d60f735797f28c227864fc3c4ec84e96"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/Raasveldt-et-al-Fair-Benchmarking-2018.pdf",
+      "bytes": 487934,
+      "sha256": "61bcd5efe39428c445e61da5cd413c37b55072c230ff34a071a4a01b3c6eae49"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/Shapiro-Join-Processing-1986.pdf",
+      "bytes": 1407446,
+      "sha256": "3e281121578f897c4339490b79bf75dfa603490be84adb6c7c5074b5bbe3c318"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/TPC-H-v3.0.1.pdf",
+      "bytes": 1773926,
+      "sha256": "9274d6ee5cbb2071bbb8a2cf71716e212db01c237e3d6fd2b2e9e9014a1fa3b3"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/indice.md",
+      "bytes": 959,
+      "sha256": "129c07e1e8199bad0948de518937c2b2ff622e01f7adfeec83234b6c6249b619"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/nist-doe-blocks.html",
+      "bytes": 17731,
+      "sha256": "90e30a9cd32b49e2fdadf482d1c4bafbcf7f4860f3b86e44632d6fc27392c9c1"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/nist-doe-design.html",
+      "bytes": 5952,
+      "sha256": "18400e757e60d74c4cbd417a65f7364306d42e27003746b907ada8d85463ec4d"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/nist-doe-intro.html",
+      "bytes": 7817,
+      "sha256": "4779da5e0854bd50383e8e3fe32aafb061dee8c72f92b10332c14f3d6418709f"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/nist-doe-random.html",
+      "bytes": 8231,
+      "sha256": "2bba7c4eaf5d766875bcfb57f9336565653271293185b6419dcd6659edd0e14b"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/nist-eda-location.html",
+      "bytes": 14613,
+      "sha256": "468460b1c6fd8f47e30e0db75f044d9f5296844b867cf6e38c18b438106f1a44"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/nist/nist-eda-spread.html",
+      "bytes": 15318,
+      "sha256": "8a31b15df9df2c039ea97f8f64af408208c9cd4598d83f36714297040d153951"
+    },
+    {
+      "path": "referencias/referencias_cbd/04_avaliacao/referencias_online.md",
+      "bytes": 1576,
+      "sha256": "c8e469806ae799daa3ae6d7c008bd3ffb3ba6325eeb864a861cc750b3cd270f7"
+    },
+    {
+      "path": "referencias/referencias_cbd/05_referencias_do_projeto/enunciado.md",
+      "bytes": 616,
+      "sha256": "92c5198ee91583504777c8b632d2358b786a792393af1e941cccd9dcf7b4e7e1"
+    },
+    {
+      "path": "referencias/referencias_cbd/README.md",
+      "bytes": 9954,
+      "sha256": "9fb0c12c2fdca6f9fad591c47570948993747955d85c48aceeb2d6c9baa0e2da"
+    },
+    {
+      "path": "referencias/referencias_cbd/SHA256SUMS",
+      "bytes": 5379,
+      "sha256": "3020a4d3e3cc91577ec56984a2dc0cecb8a44f4835c73cbf4deaa92b9934a962"
+    },
+    {
+      "path": "referencias/referencias_cbd.zip",
+      "bytes": 5135028,
+      "sha256": "38b59b59659b6f2250212fea4f12442d5082b6b5705eb12a32554543bf4ca215"
+    },
+    {
+      "path": "referencias/skill_creation_prompts.md",
+      "bytes": 17407,
+      "sha256": "0cc12a9fc478b9a2da8a32ba5c922de5c1df9d1c78193dfbe6bf1d5992237b30"
+    }
+  ],
+  "skills": [
+    {
+      "name": "scientific-writing",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/scientific-writing/SKILL.md",
+      "sha256": "511a2096bebecd8cf0f8212b9d262d37154ae1ba566eb385d93ac968682edbd1",
+      "lines": 381,
+      "declared_install_source": {
+        "source": "K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "sourceType": "github",
+        "skillPath": "skills/scientific-writing/SKILL.md",
+        "computedHash": "2b98539c10a4a176bf98659a8437c0b6d195e8c18be79f19bbe4cd8395efd064"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "scientific-visualization",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/scientific-visualization/SKILL.md",
+      "sha256": "8cbde7cdc10d959cf72cfd08335cc8ce996247eee6ebdb900eb64a4cb0ff34a3",
+      "lines": 307,
+      "declared_install_source": {
+        "source": "K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "sourceType": "github",
+        "skillPath": "skills/scientific-visualization/SKILL.md",
+        "computedHash": "a9ea119baafe77128193200a93acf35f56ce8c52038253a4bcef4f0da41e7e70"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "experimental-design",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/experimental-design/SKILL.md",
+      "sha256": "db2de0f3d29b7729776a91e923c9c83801298f5ad8e88fe44570045fbefcc248",
+      "lines": 286,
+      "declared_install_source": {
+        "source": "K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "sourceType": "github",
+        "skillPath": "skills/experimental-design/SKILL.md",
+        "computedHash": "6d55e9719ccbd50d642e1d49f6fe1683e9edaa31b88d1078a8ce36da1dfe71f9"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "statistical-analysis",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/statistical-analysis/SKILL.md",
+      "sha256": "e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997",
+      "lines": 453,
+      "declared_install_source": {
+        "source": "K-Dense-AI/scientific-agent-skills",
+        "commit": "c21d13b3cc2894680229ba9959a53281acb9200e",
+        "sourceType": "github",
+        "skillPath": "skills/statistical-analysis/SKILL.md",
+        "computedHash": "7428d347cfe2f52324cba1aaf30031fc480d47a65dfb932879ec25ca5c7eac7f"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "uml-and-software-architecture-visualization",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/uml-and-software-architecture-visualization/SKILL.md",
+      "sha256": "66c7aa61b25c2e68835f8a7eda725a2a232ba25c0631702a5668879aa760460e",
+      "lines": 132,
+      "declared_install_source": {
+        "source": "openai/plugins",
+        "ref": "main",
+        "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+        "sourceType": "github",
+        "skillPath": "plugins/build-web-data-visualization/skills/uml-and-software-architecture-visualization/SKILL.md",
+        "computedHash": "9fcb0402d6ca6125304492f23498a9218db1aa57941655ec2a6f39cfbd2f0ff6"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "pdf",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/pdf/SKILL.md",
+      "sha256": "d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2",
+      "lines": 67,
+      "declared_install_source": {
+        "source": "openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "sourceType": "github",
+        "skillPath": "skills/.curated/pdf/SKILL.md",
+        "computedHash": "e6c5704d48364f983709592c62c418bbf3889649c191f941bd2a699076325929"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "skill-creator",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/skill-creator/SKILL.md",
+      "sha256": "a17383bfb1448637ac1f757ad891ddb9676fa30b0eff620200f0e1cbc0cc0d50",
+      "lines": 368,
+      "declared_install_source": {
+        "source": "openai/skills",
+        "ref": "main",
+        "commit": "49f948faa9258a0c61caceaf225e179651397431",
+        "sourceType": "github",
+        "skillPath": "skills/.system/skill-creator/SKILL.md",
+        "computedHash": "a617b59ca9bc4cf6e15744b6fe4896f1408eac4c1c2d072cc066f720148b59e0"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    },
+    {
+      "name": "evaluate-skill",
+      "path": "Grupo-2---Avaliacao-2---SBD---UFRJ/.agents/skills/evaluate-skill/SKILL.md",
+      "sha256": "92697228260f93c79967607822b0d998f68ce742de9440df51426fb71f2d4d64",
+      "lines": 54,
+      "declared_install_source": {
+        "source": "openai/plugins",
+        "ref": "main",
+        "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+        "sourceType": "github",
+        "skillPath": "plugins/plugin-eval/skills/evaluate-skill/SKILL.md",
+        "computedHash": "d2decdff113211b9d64cff5b5ce8bccee6c655418f6ee4358bfe37c8b99d84e4"
+      },
+      "review_scope": "SKILL.md and directly checked dependency paths; no execution/benchmark"
+    }
+  ],
+  "limitations": [
+    "Views and Beyond:93page excerpt, not full book",
+    "ISO29119:274page redline; quote base edition carefully",
+    "ISO42010 full text unavailable",
+    "Hellerstein/Graefe PDF links did not yield text in web attempts",
+    "plugin-eval not found in PATH",
+    "UML adjacent layout/foundation resources not installed",
+    "External skill CLIs not executed; no efficacy or token benchmark"
+  ],
+  "skills_created": false,
+  "new_reports_or_figures_created": false,
+  "implementation_changed": false,
+  "latex_infrastructure_assessment": {
+    "date": "2026-11-28",
+    "status": "proposal_only",
+    "distribution": "TeX Live 2023/Debian",
+    "koma_script_local_version": "3.41 (2023/07/07; scrreprt.cls)",
+    "commands": {
+      "lualatex": {
+        "path": "/usr/bin/lualatex",
+        "version_header": [
+          "This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)",
+          "Development id: 7581"
+        ]
+      },
+      "latexmk": {
+        "path": "/usr/bin/latexmk",
+        "version_header": [
+          "Latexmk, John Collins, 31 Jan. 2024. Version 4.83"
+        ]
+      },
+      "biber": {
+        "path": "/usr/bin/biber",
+        "version_header": [
+          "biber version: 2.19"
+        ]
+      },
+      "pdftoppm": {
+        "path": "/usr/bin/pdftoppm"
+      },
+      "pdfinfo": {
+        "path": "/usr/bin/pdfinfo"
+      },
+      "pdftotext": {
+        "path": "/usr/bin/pdftotext"
+      },
+      "pdffonts": {
+        "path": "/usr/bin/pdffonts"
+      }
+    },
+    "package_files": {
+      "scrreprt.cls": "/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrreprt.cls",
+      "scrlayer-scrpage.sty": "/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty",
+      "geometry.sty": "/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty",
+      "babel.sty": "/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty",
+      "brazilian.ldf": "/usr/share/texlive/texmf-dist/tex/generic/babel-portuges/brazilian.ldf",
+      "fontspec.sty": "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty",
+      "microtype.sty": "/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty",
+      "booktabs.sty": "/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty",
+      "longtable.sty": "/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty",
+      "tabularx.sty": "/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty",
+      "siunitx.sty": "/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty",
+      "graphicx.sty": "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty",
+      "amsmath.sty": "/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty",
+      "algorithm.sty": "/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty",
+      "algpseudocode.sty": "/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty",
+      "listings.sty": "/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty",
+      "hyperref.sty": "/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty",
+      "cleveref.sty": "/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty",
+      "biblatex.sty": "/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty",
+      "csquotes.sty": "/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty",
+      "xurl.sty": "/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty",
+      "lmroman10-regular.otf": "/usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf",
+      "lmmono10-regular.otf": "/usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf"
+    },
+    "proposed_engine": "LuaLaTeX",
+    "proposed_class": "scrreprt",
+    "proposed_bibliography": "biblatex / Biber, numeric, citation order",
+    "compile_test_performed": false,
+    "style_or_example_created": false,
+    "tools_installed_or_updated": false,
+    "primary_pages_consulted": [
+      "https://ctan.org/pkg/koma-script",
+      "https://ctan.org/pkg/latexmk",
+      "https://ctan.org/pkg/biblatex"
+    ]
+  },
+  "workflow_clarification": {
+    "date": "2026-11-28",
+    "source": "explicit user clarification",
+    "production_and_integration": "AI production, potentially split across A/B/C; this agent selected B",
+    "group_role": "Six members divide final review of complete documents; they are not assigned production tasks",
+    "intermediate_group_review_required": false,
+    "strategy_status": "proposal_for_human_review",
+    "checkpoint": "docs/planejamento-documental/RETOMADA.md"
+  },
+  "parallel_ai_production": {
+    "date": "2026-11-28",
+    "other_ai_participation": "possible, not confirmed",
+    "selected_track": "B — Experimentação",
+    "scope": [
+      "dados e metodologia",
+      "custos, tabelas e gráficos",
+      "análise e recomendações"
+    ],
+    "deliverable": "Complete reviewed experimental content for inclusion in the technical report, with traceable artifacts",
+    "integration_with_A": "Shared definitions and technical report integration",
+    "integration_with_C": "Experimental/test evidence relevant to AI cases",
+    "other_tracks_assigned": false,
+    "subagents_spawned": false
+  },
+  "github_coordination": {
+    "project_url": "https://github.com/users/Feharia/projects/2",
+    "branch": "docs/coordenacao-relatorios",
+    "worktree": "coordenacao-documental",
+    "entrypoint": "docs/coordenacao-documental/README.md",
+    "tasks": 16,
+    "publication_status": "pending_remote_execution",
+    "publisher_tests": 11,
+    "api_tests": "in-memory only; Git push test uses local real repositories"
+  }
+}

@@ -1,0 +1,19 @@
+Célula/algoritmo	Leituras	Escritas
+A/BNL	70141.0	0.0
+A/Sort-Merge	7032.0	4691.0
+A/Partition-Hash	4708.0	2367.0
+B/BNL	102652.0	0.0
+B/Sort-Merge	6048.0	3399.0
+B/Partition-Hash	5014.0	2367.0
+C B+/BNL	147292.0	0.0
+C B+/Sort-Merge	3395.0	0.0
+C B+/Partition-Hash	5758.0	2367.0
+C Hash/BNL	147840.0	0.0
+C Hash/Sort-Merge	8211.0	4691.0
+C Hash/Partition-Hash	4180.0	660.0
+D/BNL	102652.0	0.0
+D/Sort-Merge	6048.0	3399.0
+D/Partition-Hash	5014.0	2367.0
+E/BNL	70141.0	0.0
+E/Sort-Merge	7032.0	4691.0
+E/Partition-Hash	4708.0	2367.0

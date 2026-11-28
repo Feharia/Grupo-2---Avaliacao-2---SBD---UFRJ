@@ -1,5 +1,9 @@
 # Grupo-2---Avaliacao-2---SBD---UFRJ
 
+**Produção documental por três IAs:** leia o
+[contexto e os guias das frentes A/B/C](docs/coordenacao-documental/README.md).
+O acompanhamento será feito no [Project #2](https://github.com/users/Feharia/projects/2).
+
 **Programa congelado:** tag `entrega-programa-2026-11-27`, commit
 `d95acc612b7885e6d35839f15c227c1cd527fca0`. A [versão de entrega](docs/ENTREGA_PROGRAMA.md)
 identifica o código aceito e a [rodada oficial de 27/11](evidencias/CONGELAMENTO/README.md),

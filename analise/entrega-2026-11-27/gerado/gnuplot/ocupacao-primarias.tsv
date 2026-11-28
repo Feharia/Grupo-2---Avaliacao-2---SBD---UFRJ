@@ -1,0 +1,11 @@
+Estrutura/fase	Usados	Livres reservados
+heap_sem_indices/antes	647	2
+heap_sem_indices/depois	679	2
+bt_dre/antes	958	12
+bt_dre/depois	1021	5
+bt_curso/antes	958	12
+bt_curso/depois	961	9
+h_dre/antes	897	0
+h_dre/depois	935	2
+h_curso/antes	792	1
+h_curso/depois	828	5

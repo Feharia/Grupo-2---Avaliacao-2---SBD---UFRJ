@@ -1,0 +1,101 @@
+test_closed_project_is_rejected_before_push (__main__.PublicationTests.test_closed_project_is_rejected_before_push) ... FAIL
+test_duplicate_remote_identifier_aborts_before_push (__main__.PublicationTests.test_duplicate_remote_identifier_aborts_before_push) ... FAIL
+test_existing_issue_body_and_progress_are_preserved (__main__.PublicationTests.test_existing_issue_body_and_progress_are_preserved) ... FAIL
+test_invalid_dependency_and_cycle_are_rejected (__main__.PublicationTests.test_invalid_dependency_and_cycle_are_rejected) ... FAIL
+test_missing_project_association_cannot_report_success (__main__.PublicationTests.test_missing_project_association_cannot_report_success) ... FAIL
+test_partial_failure_can_resume_without_duplicates (__main__.PublicationTests.test_partial_failure_can_resume_without_duplicates) ... FAIL
+test_repeat_publish_has_one_issue_and_item_per_task (__main__.PublicationTests.test_repeat_publish_has_one_issue_and_item_per_task) ... FAIL
+test_wrong_project_is_rejected_before_any_mutation (__main__.PublicationTests.test_wrong_project_is_rejected_before_any_mutation) ... FAIL
+
+======================================================================
+FAIL: test_closed_project_is_rejected_before_push (__main__.PublicationTests.test_closed_project_is_rejected_before_push)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 105, in test_closed_project_is_rejected_before_push
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_duplicate_remote_identifier_aborts_before_push (__main__.PublicationTests.test_duplicate_remote_identifier_aborts_before_push)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 151, in test_duplicate_remote_identifier_aborts_before_push
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_existing_issue_body_and_progress_are_preserved (__main__.PublicationTests.test_existing_issue_body_and_progress_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 139, in test_existing_issue_body_and_progress_are_preserved
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_invalid_dependency_and_cycle_are_rejected (__main__.PublicationTests.test_invalid_dependency_and_cycle_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 88, in test_invalid_dependency_and_cycle_are_rejected
+    m = self.module()
+        ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_missing_project_association_cannot_report_success (__main__.PublicationTests.test_missing_project_association_cannot_report_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 160, in test_missing_project_association_cannot_report_success
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_partial_failure_can_resume_without_duplicates (__main__.PublicationTests.test_partial_failure_can_resume_without_duplicates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 128, in test_partial_failure_can_resume_without_duplicates
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_repeat_publish_has_one_issue_and_item_per_task (__main__.PublicationTests.test_repeat_publish_has_one_issue_and_item_per_task)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 113, in test_repeat_publish_has_one_issue_and_item_per_task
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+======================================================================
+FAIL: test_wrong_project_is_rejected_before_any_mutation (__main__.PublicationTests.test_wrong_project_is_rejected_before_any_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 96, in test_wrong_project_is_rejected_before_any_mutation
+    m, service = self.module(), MemoryGitHub()
+                 ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/coordenacao-documental/scripts/testar_publicacao_documental.py", line 81, in module
+    self.assertTrue(MODULE.is_file(), 'publicador ainda não implementado')
+AssertionError: False is not true : publicador ainda não implementado
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+FAILED (failures=8)

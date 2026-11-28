@@ -1653,3 +1653,135 @@ contadores apresentou 3 requests, 2 hits, 1 miss, 1 leitura e 1 escrita no flush
 - Revisão independente via requesting-code-review: sem achados acionáveis;
   contagens, links, tag, checkout e ausência de mudanças na implementação
   conferidos. Linhas vazias finais dos artefatos brutos foram preservadas.
+
+### Análise experimental e gráficos da rodada congelada — 28/11/2026
+
+- Passo 1 autorizado: análise e gráficos, sem novos experimentos do motor.
+  Criada branch local `analise/resultados-entrega`, baseada em ef8a4e7,
+  em worktree separado `analise-experimental-entrega`. Tag d95acc6, fontes
+  e evidências oficiais preservadas; sem commit, push, PR ou merge.
+- Gerados 12 gráficos em PDF/SVG/PNG, caderno PDF de 12 páginas, 16 CSVs
+  de análise/referência e texto com resultados, recomendações e limites em
+  `analise/entrega-2026-11-27/`. Ferramentas: Python padrão + GNUplot 6.0;
+  nenhuma instalação de dependência ou nova rodada da bancada.
+- Alteração metodológica da análise: parear LRU/MRU pelas mesmas repetições
+  (297 pares, 84 situações, todos com linhas/checksum iguais), pois a parada
+  adaptativa produz quantidades distintas de lotes. DRE/Heap: delta mediano
+  pareado -455 por lote, -0,1393% com denominador mediana LRU, em contraste
+  com cerca de -1,10% obtidos nas medianas históricas independentes. As
+  tabelas históricas não foram alteradas. A comparação dos caminhos pontuais
+  usa três lotes comuns a todos os caminhos/políticas por operação.
+- Explicados os maiores desvios do modelo e limites de inferência: cadeia
+  média global no clustering sobre Hash versus leituras por valor selecionado;
+  reparticionamento adaptativo versus termo de árvore completa no Hash Join;
+  compensação entre erros de índices/dados no custo de CR alto. Não houve
+  calibração das fórmulas nem classificação automática como defeito funcional.
+- Verificação independente por SQL: 168 medianas e 84 deltas/percentuais;
+  reprodução dos 16 CSVs em segunda geração; fontes, links e arquivos de
+  gráficos conferidos. Rejeitadas saída existente e entrada com flush não zero.
+  Revisão metodológica independente via requesting-code-review sem achados.
+
+### Produção interrompida e âncoras documentais avaliadas — 28/11/2026
+
+- O usuário interrompeu a produção e solicitou somente estratégia integrada
+  para avaliação. Análise e 12 figuras anteriores preservadas como rascunho;
+  não foram alteradas, promovidas a finais nem regeneradas nesta etapa.
+- Inventariados o pacote de referências (52 arquivos com hashes válidos e
+  extração idêntica ao ZIP), dois PDFs avulsos e prompts de criação de skills.
+  Views and Beyond é recorte de 93 páginas, não livro integral; 29119-3 é
+  redline de 2021 com 274 páginas. Acesso integral à 42010 não disponível;
+  as fontes por link são distinguidas das consultadas efetivamente.
+- Usuário indicou as oito skills instaladas no checkout principal, que
+  mantém HEAD antigo4091762. Lidos os SKILL.md e identificados processos
+  de periódicos/biomedicina, inferência/DOE e dependências não pertinentes
+  por padrão. plugin-eval ausente no PATH; referências auxiliares de UML
+  ausentes. Nenhum pipeline externo de skill ou benchmark de eficácia rodou.
+- Confirmados pelo usuário entrega29/11, apresentação09/12 e seis integrantes
+  dedicados. Proposta A–G em `docs/planejamento-documental/PROPOSTA.md`,
+  com inventário de proveniência em `INVENTARIO.json`. Inclui matriz de
+  fontes, delimitação das skills, estrutura dos relatórios, vistas relevantes,
+  divisão humana, revisão cruzada, aceite e marcos relativos ao horário do AVA.
+- Recomendação em avaliação: LaTeX A4/uma coluna, requisitos e evidências
+  como âncoras; criação inicial limitada a dois adaptadores após aprovação;
+  perfis/templates para as demais responsabilidades. Roteiro e amostra devem
+  ser revistos antes da redação definitiva. Nenhuma nova skill foi criada.
+- Revisão independente de coerência da estratégia solicitou explicitar
+  marcos/limite do piloto e alcance de aprovação; ajustes incorporados.
+- Código, dados oficiais, gerador anterior e tag preservados. Somente
+  planejamento e este registro foram acrescentados, sem commit/push/PR.
+
+### Complemento editorial LaTeX proposto — 28/11/2026
+
+- O usuário acrescentou diretrizes para avaliar `scrreprt` e um pacote
+  compartilhado pequeno. Incorporadas à seção H da proposta documental;
+  a escolha article/report da seção D foi refinada, sem criação de classe,
+  estilo, amostra ou relatórios definitivos nesta etapa.
+- Conferidos localmente TeX Live 2023, KOMA-Script 3.41, LuaHBTeX 1.17.0,
+  latexmk 4.83, Biber 2.19, Latin Modern e pacotes relevantes. A presença
+  foi verificada, mas a combinação ainda não foi compilada. Não se instalou
+  nem atualizou ferramenta. Consultadas as páginas primárias no CTAN.
+- Proposta: LuaLaTeX/latexmk/biblatex-Biber, pasta `relatorios/` com conteúdos
+  independentes, recursos comuns e saídas isoladas. Preservar gráficos/dados
+  em seus locais canônicos; não acoplar a compilação documental à bancada.
+- Definidos amostra representativa, critérios de aceite, revisão visual e
+  integração ao piloto já previsto, sem criar nova fase longa ou skill.
+  Implementação, tag e evidências experimentais não foram alteradas.
+
+### Retomada de contexto e correção da divisão de trabalho — 28/11/2026
+
+- O usuário pediu um registro durável antes da compactação. Criado
+  `docs/planejamento-documental/RETOMADA.md` com estado de autorização,
+  worktrees/revisões, fontes canônicas, resultados já existentes, propostas
+  editoriais e próximos passos; conferir novamente o estado ao retomar.
+- Esclarecimento explícito do usuário: os seis integrantes dividirão a
+  revisão final de relatórios e documentos já completos. A proposta anterior
+  atribuiu indevidamente frentes de produção ao grupo. Corrigidas as seções
+  E/G/H: o Codex produz e integra; R1–R6 são frentes de revisão final. A amostra
+  editorial e o roteiro passam por validação interna, sem exigir uma rodada
+  intermediária do grupo. Os apontamentos humanos serão incorporados pelo Codex.
+- A estratégia permanece em avaliação nesta etapa de registro. Seu alcance
+  proposto, quando aprovado, inclui produção completa sem novas aprovações
+  rotineiras; aprovação final do conjunto e postagem continuam humanas.
+  Nenhum relatório, estilo ou nova figura foi produzido neste registro.
+
+### Escolha de frente para possível produção paralela entre IAs — 28/11/2026
+
+- O usuário informou que outras IAs poderão seguir os demais caminhos da
+  imagem e pediu escolher um deles. Este agente escolheu B — Experimentação,
+  aproveitando os dados, scripts e análise já preservados. A/C ainda não
+  têm responsáveis confirmados; não foram criados subagentes.
+- Escopo registrado na seção I de PROPOSTA.md e em RETOMADA.md: metodologia,
+  modelos de custo, tabelas/gráficos, análise e recomendações, em conteúdo
+  completo para inclusão no relatório técnico. Encontros: contratos e
+  integração com A; evidências para os casos de IA de C. Infraestrutura comum
+  exige coordenação para evitar edições concorrentes. R1–R6 permanecem as
+  frentes de revisão humana final, não de produção.
+
+### Contexto portátil e preparação do Project para três IAs — 28/11/2026
+
+- O usuário solicitou comunicação pelo repositório GitHub e materialização
+  do processo no Project ativo, confirmado como Feharia/2. Criado worktree
+  `coordenacao-documental`, branch `docs/coordenacao-relatorios` baseada em
+  ef8a4e7, preservando os outros worktrees e o programa congelado.
+- Preparados entrada portátil, contrato comum, guias A/B/C, orientação de
+  referências/skills e catálogo de 16 tarefas com entregas, dependências e
+  aceite. A/B compõem o técnico; C produz o de IA; seis integrantes revisam
+  somente o conjunto completo. Bibliografia/estilo/integração têm tomada
+  explícita para evitar edições concorrentes. Nenhuma frente A/C foi
+  atribuída a agente não confirmado. Análise anterior incluída no pacote como rascunho.
+- Índice/hashes orientam compartilhamento separado das referências. Normas
+  e livros não foram copiados ao Git; guias distinguem material parcial,
+  fontes por link, skills presentes/ausentes e recortes por tarefa.
+- Publicador via gh preparado para enviar somente a branch documental e
+  reutilizar/criar issues no Project #2, preservando corpos e progresso.
+  Antes da implementação, oito testes falharam por ausência do publicador;
+  depois passaram. Revisão independente via requesting-code-review encontrou
+  três defeitos adicionais: conflito de IDs na mesma issue, sobrescrita da
+  primeira fotografia na retomada e push.followTags enviando tags extras.
+  Acrescentadas regressões e preservadas falhas/sucessos. Suíte final: 11 OK;
+  teste de push usa repositórios Git locais reais e --no-follow-tags. Os
+  testes da API usam serviço em memória; não são validação remota.
+- API GitHub inacessível: preparo local não significa Project atualizado.
+  Plugin GitHub encontrado sem conexão confirmada; preparado script para o
+  terminal do usuário executar e registrar a publicação real. Nenhum merge
+  na main, alteração de tag ou nova rodada do motor foi feita.
