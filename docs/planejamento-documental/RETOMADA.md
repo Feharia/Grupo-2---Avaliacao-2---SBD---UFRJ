@@ -7,6 +7,12 @@ permanece atual.
 
 ## Última orientação e autorização
 
+- **Publicação parcial confirmada pelo usuário:** a branch documental no SHA
+  22ca90b foi enviada ao GitHub, DOC-00 virou issue #23 e DOC-01 #24. Depois,
+  houve conflito ao adicionar conteúdo já incluído no Project. Publicador
+  corrigido para reler/reutilizar itens e preservar progresso; 14 testes
+  locais aprovados. Repetir `bash /tmp/publicar-coordenacao-documental.sh`.
+  As 16 associações ainda aguardam confirmação real; não apagar/recriar issues.
 - **Tarefa atual de coordenação:** o usuário autorizou usar o repositório
   GitHub para transmitir contexto e materializar as três frentes no Project
   ativo, cuja URL confirmou: `https://github.com/users/Feharia/projects/2`.

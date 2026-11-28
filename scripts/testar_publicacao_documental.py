@@ -68,7 +68,7 @@ class MemoryGitHub:
     def add_item(self, url):
         for item in self.item_data:
             if item['content']['url'] == url:
-                return copy.deepcopy(item)
+                raise RuntimeError('GraphQL: Content already exists in this project (addProjectV2ItemById)')
         item = {'id': f'ITEM{len(self.item_data)}', 'content': {'url': url}}
         self.item_data.append(item)
         return copy.deepcopy(item)
@@ -200,6 +200,52 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(git(base, '--git-dir', str(destination), 'tag'), '')
             self.assertEqual(git(base, '--git-dir', str(destination), 'rev-parse',
                                  'refs/heads/docs/coordenacao-relatorios'), sha)
+
+    def test_automatic_project_inclusion_preserves_progress_and_finishes(self):
+        m = self.module()
+        class AutoAddGitHub(MemoryGitHub):
+            def create_issue(self, title, body):
+                issue = super().create_issue(title, body)
+                super().add_item(issue['url'])
+                self.item_data[-1]['status'] = 'In Progress'
+                return issue
+        service = AutoAddGitHub()
+        with tempfile.TemporaryDirectory() as folder:
+            try:
+                result = m.publish(SPEC, service, Path(folder))
+            except RuntimeError as error:
+                self.fail(f'Inclusão automática interrompeu a publicação: {error}')
+        self.assertEqual(len(service.issue_data), 16)
+        self.assertEqual(len(service.item_data), 16)
+        self.assertEqual(len(result['tasks']), 16)
+        self.assertTrue(all(item['status'] == 'In Progress' for item in service.item_data))
+
+    def test_item_created_during_add_conflict_is_reused(self):
+        m = self.module()
+        class ConcurrentAddGitHub(MemoryGitHub):
+            def add_item(self, url):
+                super().add_item(url)
+                self.item_data[-1]['status'] = 'In Progress'
+                raise RuntimeError('GraphQL: Content already exists in this project (addProjectV2ItemById)')
+        service = ConcurrentAddGitHub()
+        with tempfile.TemporaryDirectory() as folder:
+            try:
+                m.publish(SPEC, service, Path(folder))
+            except RuntimeError as error:
+                self.fail(f'Item incluído em paralelo não foi recuperado: {error}')
+        self.assertEqual(len(service.issue_data), 16)
+        self.assertEqual(len(service.item_data), 16)
+        self.assertTrue(all(item['status'] == 'In Progress' for item in service.item_data))
+
+    def test_unrelated_add_error_is_not_hidden_by_recovery(self):
+        m = self.module()
+        class DeniedGitHub(MemoryGitHub):
+            def add_item(self, url):
+                raise RuntimeError('GraphQL: Resource not accessible')
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(RuntimeError, 'Resource not accessible'):
+                m.publish(SPEC, DeniedGitHub(), Path(folder))
+            self.assertFalse((Path(folder) / 'publicacao.json').exists())
 
     def test_missing_project_association_cannot_report_success(self):
         m, service = self.module(), MemoryGitHub()

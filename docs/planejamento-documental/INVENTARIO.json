@@ -531,8 +531,14 @@
     "worktree": "coordenacao-documental",
     "entrypoint": "docs/coordenacao-documental/README.md",
     "tasks": 16,
-    "publication_status": "pending_remote_execution",
-    "publisher_tests": 11,
-    "api_tests": "in-memory only; Git push test uses local real repositories"
+    "publication_status": "partially_published_resumption_required",
+    "publisher_tests": 14,
+    "api_tests": "in-memory only; Git push test uses local real repositories",
+    "published_sha": "22ca90b41ee428e115664eed49059a6c97f1478f",
+    "confirmed_tasks": {
+      "DOC-00": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/23",
+      "DOC-01": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/24"
+    },
+    "resume_script": "/tmp/publicar-coordenacao-documental.sh"
   }
 }

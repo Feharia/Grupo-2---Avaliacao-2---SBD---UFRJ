@@ -157,7 +157,20 @@ def publish(spec, api, evidence, requested_status=None):
             issue = api.create_issue(f'[{task["id"]}] {task["title"]}', issue_body(task, spec, resolved))
         item = by_url.get(issue['url'])
         if not item:
-            item = api.add_item(issue['url'])
+            # A issue pode ter entrado no Project depois da leitura inicial.
+            item = next((i for i in api.get_items()
+                         if i.get('content', {}).get('url') == issue['url']), None)
+            if not item:
+                try:
+                    item = api.add_item(issue['url'])
+                except RuntimeError as error:
+                    if 'Content already exists in this project' not in str(error):
+                        raise
+                    # Outra inclusão pode ocorrer entre a consulta e a mutação.
+                    item = next((i for i in api.get_items()
+                                 if i.get('content', {}).get('url') == issue['url']), None)
+                    if not item:
+                        raise
             by_url[issue['url']] = item
         api.set_option(project['id'], item['id'], front['id'], options[task['front']])
         if not item.get('status') and issue['state'].upper() == 'OPEN':

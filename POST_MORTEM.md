@@ -1785,3 +1785,21 @@ contadores apresentou 3 requests, 2 hits, 1 miss, 1 leitura e 1 escrita no flush
   Plugin GitHub encontrado sem conexão confirmada; preparado script para o
   terminal do usuário executar e registrar a publicação real. Nenhum merge
   na main, alteração de tag ou nova rodada do motor foi feita.
+
+### Publicação parcial e tratamento de inclusão externa no Project — 28/11/2026
+
+- Usuário executou o script: branch documental 22ca90b enviada, issues #23
+  (DOC-00) e #24 (DOC-01) registradas. Depois a API recusou item-add porque
+  o conteúdo já estava no Project. Publicação ainda não concluída.
+- Causa no publicador: cache de itens consultado apenas no início; inclusões
+  externas após criação da issue não eram consideradas. O serviço simulado
+  também aceitava duplicata, divergindo da resposta real. Não foi conferido
+  qual workflow/agente realizou a inclusão externa.
+- Corrigida a simulação e acrescentadas três regressões: inclusão após create,
+  conflito entre consulta/add e erro distinto. Antes: 14 testes com duas
+  falhas reproduzindo a mensagem; depois: 14 OK. Publicador relê os itens e
+  reaproveita por URL, recupera apenas conflito conhecido e preserva status.
+  Não remove/recria issues nem oculta erros distintos. Evidências em
+  evidencias/COORDENACAO_DOCUMENTAL/2026-11-28-inclusao-externa/.
+- Retomada será pelo mesmo script Bash; a validação real das 16 associações
+  continua pendente. Programa congelado, main e tag preservados.

@@ -99,5 +99,7 @@ Prompt de entrada a ser acompanhado da autorização do usuário:
 sem rede. A publicação autorizada usa `--publish`, envia a branch documental,
 reutiliza/cria as issues pelo identificador e as inclui no Project #2.
 Não cria outro Project, não remove itens e preserva o progresso existente.
+Se uma issue já tiver sido incluída por automação ou outro agente, o
+publicador relê o quadro e reaproveita o item, inclusive durante a execução.
 Se faltar permissão de Projects no gh, o responsável pode executar
 `gh auth refresh -s project` e retomar a publicação. Não compartilhar tokens.
