@@ -1,0 +1,165 @@
+\chapter{Modelos de custo e parâmetros efetivos}
+\label{b:modelos}
+
+Os modelos estimam transferências de blocos na fronteira da
+Seção~\ref{b:fronteiras}. A implementação congelada é a fonte das expressões
+exatamente utilizadas~\cite{b-codigo}; a literatura orienta a interpretação
+das passagens de ordenação, particionamento e junção~\cite{b-shapiro,b-graefe}.
+Não equiparamos automaticamente a execução a uma fórmula idealizada que
+ignore ocupação, diretórios, arquivos temporários ou ordenação disponível.
+As estimativas foram mantidas, inclusive quando divergem da observação.
+
+\section{Notação e hipóteses}
+\label{b:notacao}
+Denotamos as entradas por R e S. \(b_X\) é a quantidade de blocos de dados
+da estatística primária: páginas do Heap, folhas da B+ ou buckets mais
+overflow do Hash. Não é o total reservado de todos os arquivos da estrutura,
+nem enumera cada acesso a nós internos. \(n_X\) é seu número de registros.
+\(d_X\) aproxima os blocos de uma cópia densa em arquivo temporário:
+\begin{equation}
+d_X=\left\lceil\frac{n_X}{\mathrm{bfr}_{X,\mathrm{médio}}}\right\rceil.
+\label{b:eq-denso}
+\end{equation}
+O código usa a blocagem média real quando disponível e a nominal como
+alternativa. Para registros variáveis, o máximo declarado não é a ocupação
+média observada. Para uma B+ carregada com fill solicitado 0,7, \(b_X\) pode
+ser maior que \(d_X\): a leitura da entrada e a escrita densa são grandezas
+diferentes. Cabeçalhos, divisões finais de páginas, cache e distribuição de
+chaves também impedem tomar uma expressão agregada como uma sequência
+exata de acessos.
+
+Os parâmetros de cada combinação estão em \path{parametros.csv}, incluindo
+chunk, diretório, runs, fan-in, passes, partições, níveis e pré-particionamento.
+\path{configuracoes.csv} identifica as entradas e campos efetivos. O número
+de níveis internos do índice é \(h=\max(0,H-1)\), sendo H sua altura. A cadeia
+média Hash \(\bar c\) vem de suas estatísticas; para conferir o valor sem
+perder precisão no texto exportado, usamos
+\((\text{buckets}+\text{overflow})/\text{buckets}\).
+
+\section{Block Nested Loop}
+\label{b:modelo-bnl}
+O plano reserva C páginas para o chunk externo e \(f_D\) molduras para
+seu diretório de RecordViews. No ABI registrado, cada view ocupa 24 bytes,
+de modo que o diretório comporta \(E=\lfloor f_D\,4096/24\rfloor\) entradas.
+A estimativa é
+\begin{equation}
+Q=\max\left(\left\lceil\frac{b_R}{C}\right\rceil,
+                 \left\lceil\frac{n_R}{E}\right\rceil\right),\qquad
+\widehat T_{BNL}=b_R+Qb_S.
+\label{b:eq-bnl}
+\end{equation}
+O segundo termo em Q importa quando o diretório limita uma rodada antes
+de todas as páginas externas previstas serem consumidas. O modelo soma
+uma leitura externa e Q passagens completas pela interna; não modela a
+reutilização que pode ocorrer entre essas passagens.
+
+Na junção grande em Heap, o plano usa \(C=16\), e não \(M-2=30\).
+Com \(b_R=646\), \(b_S=1695\), \(n_R=20000\) e \(f_D=3\), o termo de páginas
+produz 41 rodadas e o de registros, 40. Assim,
+\begin{equation}
+\widehat T_{BNL}=646+41\cdot1695=\num{70141}.
+\label{b:eq-bnl-exemplo}
+\end{equation}
+Substituir C por 30 descreveria outra configuração e esconderia a cobrança
+de estruturas auxiliares no orçamento. A diferença entre a aproximação de
+passagens completas e as páginas efetivamente retidas é relevante na
+comparação entre políticas.
+
+\section{Sort-Merge}
+\label{b:modelo-sm}
+Para cada lado X, \(p_X\) é o número de passes intermediários de intercalação
+registrado pelo plano. Se a entrada precisa ser ordenada, o modelo inclui
+ler a organização original, escrever runs densas, ler/escrever cada passe
+e ler a entrada ordenada na junção:
+\begin{equation}
+\widehat T_X=
+\begin{cases}
+b_X+2(p_X+1)d_X, & \text{se há ordenação},\\
+b_X, & \text{se a ordem já está disponível}.
+\end{cases}
+\qquad
+\widehat T_{SM}=\widehat T_R+\widehat T_S.
+\label{b:eq-sm}
+\end{equation}
+A lista de runs consome molduras e reduz os valores disponíveis para geração
+e fan-in; por isso os passes são os do plano efetivo, e não uma função de M
+que ignore descritores. As páginas de grupo para duplicatas também afetam
+a intercalação final. O sink não materializa a relação resultante em disco;
+acrescentar esse custo ao estimado, sem equivalente medido, mudaria a fronteira.
+
+A ordenação prévia de uma B+ pode evitar temporários. A literatura distingue
+essas condições de entrada ao comparar ordenação e hashing~\cite{b-graefe}.
+Uma B+ secundária disponível, contudo, não garante que o caminho do executor
+esteja ordenado: a comparação precisa usar \path{caminhos.csv} e os
+indicadores \texttt{ordena\_ext}/\texttt{ordena\_int} do plano.
+
+\section{Partition-Hash}
+\label{b:modelo-hash}
+Com uma partição, a estimativa é \(b_R+b_S\). Caso contrário, sejam
+\(L\geq1\) os níveis planejados, P as partições iniciais e
+\(u_X\in\{0,1\}\) o indicador de reaproveitamento de pré-particionamento
+na entrada X. A implementação calcula
+\begin{align}
+N_H&=P(M-1)^{L-1},\\
+\widehat T_{PH}&=b_R+b_S+
+2\big[(L-u_R)d_R+(L-u_S)d_S\big]+4N_H.
+\label{b:eq-hash}
+\end{align}
+Ler e regravar partições explica o termo proporcional a d; \(4N_H\) é o
+termo de cabeçalhos adotado pelo modelo para as duas entradas. As relações
+entre memória, partição e múltiplas passagens são centrais na análise de
+junções Hash~\cite{b-shapiro}; a expressão acima descreve este protótipo,
+não todos os algoritmos estudados na literatura.
+
+Há uma diferença deliberadamente visível entre aproximação e execução:
+\(N_H\) representa uma árvore completa com fator \(M-1\), enquanto o executor
+ajusta a quantidade de subpartições ao tamanho de cada partição e pode
+acionar um tratamento alternativo para grupos indivisíveis. Portanto,
+reparticionamentos contados nas fases não equivalem a níveis de profundidade.
+A ordem build/probe e a compatibilidade com a organização primária também
+precisam ser observadas; não se presume reaproveitamento das duas entradas.
+
+\section{Seleções}
+\label{b:modelo-selecoes}
+Sejam B o tamanho do lote, s as linhas esperadas por consulta, n a
+cardinalidade da tabela e \(f=\min(1,s/n)\). Para igualdade UNIQUE, o valor
+por chave é obtido dividindo o total esperado pelo lote; faixas são consultas
+individuais. A Tabela~\ref{b:tab-modelos-selecao} resume o modelo.
+
+\begin{table}[htbp]
+\centering
+\caption{Expressões de transferências usadas nas seleções. O termo h conta níveis internos; \(\bar c\) é a cadeia média.}
+\label{b:tab-modelos-selecao}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Caminho & Igualdade UNIQUE, lote B & Faixa, uma consulta \\
+\midrule
+Heap scan & \(Bb/2\) & \(b\) \\
+B+ primária & \(B(h+1)\) & \(h+\max(1,\lceil fb\rceil)\) \\
+Hash primário & \(B\bar c\) & Não aplicável \\
+Hash secundário & \(B(\bar c+1)\) & Não aplicável \\
+B+ secundária dispersa & Não usada neste perfil & \(h+1+s\) \\
+Clustering sobre B+ & Não usada neste perfil & \(h+\max(1,\lceil fb\rceil)\) \\
+Clustering sobre Hash & Não usada neste perfil & \(h+\max(1,\lceil fV\rceil)\bar c\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Na última linha, V é a quantidade de valores distintos indexados. A fórmula
+aproxima o custo de uma faixa por quantidade de valores vezes cadeia média
+global. Isso não mede a distribuição condicional das cadeias dos valores
+selecionados. A B+ secundária dispersa aproxima um acesso a dados por RID,
+sem modelar detalhadamente reutilização, posting lists ou todas as páginas
+de índice. O scan UNIQUE assume parada média na metade do arquivo.
+São hipóteses verificáveis, não garantias para cada predicado.
+
+Para comparar previsão e observação, usamos
+\begin{equation}
+e=100\frac{\widehat T-\widetilde T}{\widetilde T},
+\label{b:eq-erro}
+\end{equation}
+em que \(\widetilde T\) é a mediana medida na mesma combinação. Valores
+negativos indicam subestimação. O cálculo mantém a fronteira e a unidade:
+lotes pontuais inteiros são comparados a estimativas de lotes; uma conversão
+por chave é aplicada a ambos os lados, quando utilizada. Os maiores desvios
+e suas limitações explicativas são discutidos na Seção~\ref{b:desvios}.

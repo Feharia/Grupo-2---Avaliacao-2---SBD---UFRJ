@@ -1803,3 +1803,59 @@ contadores apresentou 3 requests, 2 hits, 1 miss, 1 leitura e 1 escrita no flush
   evidencias/COORDENACAO_DOCUMENTAL/2026-11-28-inclusao-externa/.
 - Retomada será pelo mesmo script Bash; a validação real das 16 associações
   continua pendente. Programa congelado, main e tag preservados.
+
+
+### Coordenação publicada e produção da Frente B — 28/11/2026
+
+- O usuário confirmou a publicação da coordenação no SHA 7f9f2b2: 16 tarefas
+  verificadas no Project Feharia/2, issues #23–38. Isso concluiu a retomada
+  antes registrada como parcial; main/tag não foram alteradas pela publicação.
+- Por autorização do usuário, criada a branch docs/frente-b, worktree
+  frente-b-experimentacao, a partir desse contexto. Execução interrompida
+  quando solicitada por quota e retomada após autorização explícita. A/C
+  permanecem frentes independentes; os seis integrantes revisam os documentos
+  completos, sem divisão da produção textual entre eles.
+- Produzidos quatro capítulos experimentais e apêndice, nove referências
+  propostas e oito gráficos vetoriais, a partir da rodada oficial d95acc6.
+  Documentados fronteiras de contagem, M incluindo índices, coortes distintas,
+  convergência, custos efetivos e limitações. Não houve edição do motor,
+  nova rodada, alteração dos brutos, main ou tag de entrega.
+- Cinco testes dos novos scripts falharam antes da criação do gerador e
+  passaram depois. Teste adicional revelou perda de meia unidade na mediana
+  323072,5 pela serialização padrão :g; corrigida a precisão do artefato.
+  Suíte final: seis OK. É um defeito do gerador documental novo, não do motor.
+  Logs anteriores/posteriores preservados; não se alega baseline bruta de IA
+  mais ampla do que o material realmente disponível.
+- Conferência SQL independente confirmou 168 medianas, 84 deltas/percentuais
+  e 297 pares. Todas as 168 expressões foram reavaliadas: diferença máxima
+  de 0,04645 bloco, compatível com arredondamento exportado. Essa equivalência
+  valida a descrição do estimador; não sua exatidão preditiva ou a correção
+  dos algoritmos. Comparação estimado/medido manteve erros e hipóteses visíveis.
+- Revisão de IA independente apontou omissão de expulsões sujas/gravações
+  forçadas exigidas no quadro completo, conferência insuficiente de ocupações
+  no gate e necessidade de reavaliar os modelos na execução do verificador.
+  Ajustes incorporados e reconferidos: 168 linhas de custo e de buffer,
+  31 ocupações com seis valores, 168 modelos e 69 hashes de derivados.
+  Ocupação de B+ primária é conjunto de arquivos de folhas/nós, não um único
+  arquivo do SO. O revisor não encontrou impedimento restante à integração.
+- Segunda geração reproduziu 29 arquivos de dados/tabelas byte a byte.
+  Prévia isolada de B compilada em LuaLaTeX/Biber: 34 páginas, referências
+  resolvidas e zero Overfull; imagens renderizadas inspecionadas. Ela não é
+  o relatório técnico completo. Estilo/main comuns preservados para A/DOC-I1.
+- Usadas scientific-writing, scientific-visualization e pdf para conteúdo e
+  inspeção; requesting-code-review para revisão separada. A referência da
+  biblioteca de skills foi verificada e reconhecida, sem alegação de eficácia.
+  Não foram redistribuídos livros/normas nem alegada conformidade formal.
+- Entrega e rastreabilidade em docs/frente-b/, evidências em
+  evidencias/FRENTE-B/2026-11-28/. Integração A+B e revisão humana permanecem
+  pendentes. API GitHub sem conexão na consulta desta execução; preparado
+  publicador restrito à branch B, PR documental e checkpoints #28–30 no
+  Project. Preparo local não comprova execução remota ou CI aprovado.
+
+- Revisão estática do publicador B encontrou duas condições adicionais:
+  origin pode ter pushurl diferente da URL de fetch; um PR existente entre
+  as branches pode já não ser draft. Três regressões reproduziram a aceitação
+  indevida (outro destino, múltiplos destinos e PR pronto). Agora o script
+  exige destino único autorizado e recusa reutilizar PR pronto. Cinco testes
+  finais passaram, usando API/subprocessos simulados e sem rede. Isso não
+  comprova autenticação, publicação ou atualização real do Project.

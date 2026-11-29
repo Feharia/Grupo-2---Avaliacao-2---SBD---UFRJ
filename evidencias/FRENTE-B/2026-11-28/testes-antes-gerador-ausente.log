@@ -1,0 +1,65 @@
+test_bnl_accounts_for_page_chunks_and_directory_capacity (__main__.ModelDocumentationTests.test_bnl_accounts_for_page_chunks_and_directory_capacity) ... FAIL
+test_existing_output_is_never_overwritten (__main__.ModelDocumentationTests.test_existing_output_is_never_overwritten) ... FAIL
+test_hash_model_counts_levels_headers_and_reused_partition (__main__.ModelDocumentationTests.test_hash_model_counts_levels_headers_and_reused_partition) ... FAIL
+test_selection_units_and_clustering_hash_model (__main__.ModelDocumentationTests.test_selection_units_and_clustering_hash_model) ... FAIL
+test_sort_cost_distinguishes_organized_and_dense_blocks (__main__.ModelDocumentationTests.test_sort_cost_distinguishes_organized_and_dense_blocks) ... FAIL
+
+======================================================================
+FAIL: test_bnl_accounts_for_page_chunks_and_directory_capacity (__main__.ModelDocumentationTests.test_bnl_accounts_for_page_chunks_and_directory_capacity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 19, in test_bnl_accounts_for_page_chunks_and_directory_capacity
+    m=self.module()
+      ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 13, in module
+    self.assertTrue(source.exists(), 'gerador da Frente B ainda não implementado')
+AssertionError: False is not true : gerador da Frente B ainda não implementado
+
+======================================================================
+FAIL: test_existing_output_is_never_overwritten (__main__.ModelDocumentationTests.test_existing_output_is_never_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 48, in test_existing_output_is_never_overwritten
+    m=self.module()
+      ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 13, in module
+    self.assertTrue(source.exists(), 'gerador da Frente B ainda não implementado')
+AssertionError: False is not true : gerador da Frente B ainda não implementado
+
+======================================================================
+FAIL: test_hash_model_counts_levels_headers_and_reused_partition (__main__.ModelDocumentationTests.test_hash_model_counts_levels_headers_and_reused_partition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 32, in test_hash_model_counts_levels_headers_and_reused_partition
+    m=self.module()
+      ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 13, in module
+    self.assertTrue(source.exists(), 'gerador da Frente B ainda não implementado')
+AssertionError: False is not true : gerador da Frente B ainda não implementado
+
+======================================================================
+FAIL: test_selection_units_and_clustering_hash_model (__main__.ModelDocumentationTests.test_selection_units_and_clustering_hash_model)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 41, in test_selection_units_and_clustering_hash_model
+    m=self.module()
+      ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 13, in module
+    self.assertTrue(source.exists(), 'gerador da Frente B ainda não implementado')
+AssertionError: False is not true : gerador da Frente B ainda não implementado
+
+======================================================================
+FAIL: test_sort_cost_distinguishes_organized_and_dense_blocks (__main__.ModelDocumentationTests.test_sort_cost_distinguishes_organized_and_dense_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 25, in test_sort_cost_distinguishes_organized_and_dense_blocks
+    m=self.module()
+      ^^^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 13, in module
+    self.assertTrue(source.exists(), 'gerador da Frente B ainda não implementado')
+AssertionError: False is not true : gerador da Frente B ainda não implementado
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=5)

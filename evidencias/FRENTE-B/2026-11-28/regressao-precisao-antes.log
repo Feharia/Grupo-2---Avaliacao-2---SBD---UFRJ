@@ -1,0 +1,19 @@
+test_bnl_accounts_for_page_chunks_and_directory_capacity (__main__.ModelDocumentationTests.test_bnl_accounts_for_page_chunks_and_directory_capacity) ... ok
+test_existing_output_is_never_overwritten (__main__.ModelDocumentationTests.test_existing_output_is_never_overwritten) ... ok
+test_hash_model_counts_levels_headers_and_reused_partition (__main__.ModelDocumentationTests.test_hash_model_counts_levels_headers_and_reused_partition) ... ok
+test_selection_units_and_clustering_hash_model (__main__.ModelDocumentationTests.test_selection_units_and_clustering_hash_model) ... ok
+test_serialized_table_preserves_half_block_median (__main__.ModelDocumentationTests.test_serialized_table_preserves_half_block_median) ... FAIL
+test_sort_cost_distinguishes_organized_and_dense_blocks (__main__.ModelDocumentationTests.test_sort_cost_distinguishes_organized_and_dense_blocks) ... ok
+
+======================================================================
+FAIL: test_serialized_table_preserves_half_block_median (__main__.ModelDocumentationTests.test_serialized_table_preserves_half_block_median)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_frente_b.py", line 51, in test_serialized_table_preserves_half_block_median
+    self.assertEqual(decoded,323072.5)
+AssertionError: 323072.0 != 323072.5
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.045s
+
+FAILED (failures=1)

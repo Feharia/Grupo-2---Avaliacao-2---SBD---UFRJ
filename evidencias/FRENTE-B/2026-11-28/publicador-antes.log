@@ -1,0 +1,34 @@
+test_authorized_single_push_destination_is_accepted (__main__.PublicationBoundaryTests.test_authorized_single_push_destination_is_accepted) ... ok
+test_different_push_destination_is_rejected (__main__.PublicationBoundaryTests.test_different_push_destination_is_rejected) ... FAIL
+test_existing_draft_pr_is_reused_for_exact_three_tasks (__main__.PublicationBoundaryTests.test_existing_draft_pr_is_reused_for_exact_three_tasks) ... ok
+test_existing_ready_pr_is_rejected_before_comments_or_status_updates (__main__.PublicationBoundaryTests.test_existing_ready_pr_is_rejected_before_comments_or_status_updates) ... FAIL
+test_multiple_push_destinations_are_rejected (__main__.PublicationBoundaryTests.test_multiple_push_destinations_are_rejected) ... FAIL
+
+======================================================================
+FAIL: test_different_push_destination_is_rejected (__main__.PublicationBoundaryTests.test_different_push_destination_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_publicacao_frente_b.py", line 50, in test_different_push_destination_is_rejected
+    with self.assertRaisesRegex(ValueError, 'destino|push'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_existing_ready_pr_is_rejected_before_comments_or_status_updates (__main__.PublicationBoundaryTests.test_existing_ready_pr_is_rejected_before_comments_or_status_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_publicacao_frente_b.py", line 71, in test_existing_ready_pr_is_rejected_before_comments_or_status_updates
+    with self.assertRaisesRegex(ValueError, 'draft|rascunho'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_multiple_push_destinations_are_rejected (__main__.PublicationBoundaryTests.test_multiple_push_destinations_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-b-experimentacao/scripts/testar_publicacao_frente_b.py", line 55, in test_multiple_push_destinations_are_rejected
+    with self.assertRaisesRegex(ValueError, 'destino|push'):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+FAILED (failures=3)

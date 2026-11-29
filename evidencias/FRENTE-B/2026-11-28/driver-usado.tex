@@ -1,0 +1,40 @@
+\documentclass[paper=a4,fontsize=11pt,oneside,open=any]{scrreprt}
+\usepackage[brazil]{babel}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[margin=25mm,includeheadfoot]{geometry}
+\usepackage{microtype,amsmath,booktabs,longtable,tabularx,graphicx,siunitx,xurl,csquotes}
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=4}
+\usepackage{scrlayer-scrpage}
+\clearpairofpagestyles\ihead{Frente B: avaliação experimental}\ohead{COS480/UFRJ}\cfoot{\pagemark}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{compartilhado/propostas-b.bib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{/tmp/cbd-frente-b-reproducao-final/figuras/}}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{25mm}
+{\Large Construção de Banco de Dados — COS480/UFRJ\par}\vspace{12mm}
+{\huge Avaliação experimental\par}\vspace{6mm}
+{\Large Parte da Frente B para integração\par}\vspace{15mm}
+{\large Programa congelado: entrega-programa-2026-11-27\par}\vspace{8mm}
+{\small\texttt{d95acc612b7885e6d35839f15c227c1cd527fca0}\par}\vfill
+\begin{minipage}{.85\linewidth}
+Esta prévia verifica os fragmentos experimentais, suas tabelas e figuras.
+O relatório técnico completo será integrado com a Frente A, incluindo sua
+folha de rosto com todos os integrantes/DREs. A numeração desta prévia é
+local. Revisão humana final pendente.
+\end{minipage}\vfill
+28 de novembro de 2026
+\end{titlepage}
+\tableofcontents
+\input{/tmp/cbd-frente-b-validacao-reproduzida/b-metodologia.tex}
+\input{/tmp/cbd-frente-b-validacao-reproduzida/b-modelos.tex}
+\input{/tmp/cbd-frente-b-validacao-reproduzida/b-resultados.tex}
+\input{/tmp/cbd-frente-b-validacao-reproduzida/b-conclusoes.tex}
+\appendix
+\input{/tmp/cbd-frente-b-validacao-reproduzida/b-apendice.tex}
+\printbibliography
+\end{document}
