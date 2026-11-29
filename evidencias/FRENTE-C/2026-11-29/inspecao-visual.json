@@ -1,0 +1,22 @@
+{
+  "tecnico": {
+    "pages": 52,
+    "pixel_identical_to_prior_inspection": true
+  },
+  "exemplo": {
+    "pages": 8,
+    "pixel_identical_to_prior_inspection": true
+  },
+  "ia": {
+    "final_pages_inspected": 19,
+    "method": "todas em folhas de contato; capa, tabelas, fontes, listings e índice conferidos"
+  },
+  "slides": {
+    "final_pages": 17,
+    "initial_pages_inspected": 17,
+    "changed_pages_reinspected": [
+      10
+    ]
+  },
+  "human_review": "pending"
+}

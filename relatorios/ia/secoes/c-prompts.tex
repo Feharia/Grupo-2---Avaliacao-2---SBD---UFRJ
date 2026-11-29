@@ -1,0 +1,36 @@
+\chapter{Prompts preservados e limites do log}\label{c:prompts}
+
+Os oito textos abaixo foram extraídos da transcrição de
+\texttt{PROMPTS.md} (E01), em sua ordem. O documento registra como anexos
+iniciais o enunciado, o handoff arquitetural e a revisão de interfaces de
+06/11. O terceiro prompt menciona ainda um diagrama da versão anterior.
+Os anexos orientavam a geração; não são respostas de IA. A transcrição
+não equivale a uma exportação integral autenticada da sessão.
+
+\input{../docs/frente-c/gerado/prompts.tex}
+
+\section{Direção humana na revisão posterior}
+
+Na conversa posterior com Codex, o usuário exigiu testes antes da correção:
+\begin{quote}
+Começaremos fazendo um teste que acusa o problema CBD-001. Utilize a ferramenta
+\$cpp-testing para produzir os testes relacionados ao problema. Identifique
+se os testes serão unitários ou de integração.
+\end{quote}
+Questionou depois a construção do esperado:
+\begin{quote}
+Uma coisa que eu esqueci de perguntar: você por acaso utilizou a implementação
+para construir os testes? Isso é importante de saber, dado que testes devem
+ser produzidos com base na especificação, não da implementação
+\end{quote}
+E estabeleceu a preservação do processo:
+\begin{quote}
+Sempre registre o que for relevante ao POST\_MORTEM.md.
+\end{quote}
+
+Estes são recortes literais selecionados da conversa fornecida ao Codex,
+registrados em 29/11/2026 em
+\path{docs/frente-c/PROMPTS_COMPLEMENTARES.md}. Não afirmamos que constituam
+um log completo nem atribuímos metadados de sessão ausentes. O efeito do
+questionamento sobre os oráculos pode ser conferido em E02/E22 e nas
+evidências normativas preservadas, não apenas na narrativa desta seleção.

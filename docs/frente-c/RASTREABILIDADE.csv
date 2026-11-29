@@ -1,0 +1,13 @@
+requisito,conteudo,labels,fontes,limite
+7.2.3a,Prompts históricos e recortes posteriores,c:prompts,E01;PROMPTS_COMPLEMENTARES.md,"Transcrição disponível, não exportação integral"
+7.2.3a;7.2.3d(b),Código antes das correções,c:limite-bruto;c:bplus;c:paginas,Git b61;f817771;2f0148c,Primeira resposta literal inicial ausente; lacuna explícita
+7.1;7.2.3b,B+ mínima e verificador,c:bplus;c:oraculos,E02;E03;E04;E05;E22,Contrato mínimo autorizado; não percentual atribuído ao PDF
+7.1;7.2.3b,Página e prefetch,c:paginas,E08;E09;E23,"Dois defeitos funcionais, patches mínimos"
+7.1;7.2.3c,Planejamento sort-merge,c:sort,E10;E11;E24,Máximo observado conservador; não toda distribuição
+7.1;7.2.3c,Diretório e pressão de M,c:bnl,E12;E13;E14;E25,Heap observado não é RSS; controle declarado
+6.1;7.2.3b,Ocupação e CLI falhando,c:manutencao,E15;E16;E17;E18;E26,Multiconjunto de manutenção já passava
+7.2.3c;7.2.3d(d),Estresse com antes/depois,c:estresse;c:desempenho,E03;E04;E06;E07;E28,2500 exploratórios não são oráculo normativo
+6.1;7.2.3d(c),Trade-offs e memória,c:memoria-io;c:desempenho,E07;E19;E27,Não redução universal de E/S/tempo
+7.2.3d,Post-mortem crítico,c:critica;c:limites,POST_MORTEM.md;E01–E28,Sem autoria inferida por squash
+7.2.1,Código/scripts/resultados,c:indice-evidencias,Git;tag;E20,Snapshots e artefatos preservados
+7.3,Capas e postagem,c:indice-evidencias,integrantes.json;CHECKLIST_POSTAGEM.md,Aprovação/postagem são humanas

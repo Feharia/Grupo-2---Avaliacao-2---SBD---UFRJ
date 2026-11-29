@@ -7,8 +7,10 @@ A responsabilidade de integrar o técnico é assumida separadamente em DOC-I1.
 Checkpoint de produção: A, DOC-01 e DOC-I1 foram assumidas juntas na branch
 `docs/frente-a`, baseada na entrega B `83cfb5b`. O técnico integrado, a
 infraestrutura e as evidências estão em [docs/frente-a/](../frente-a/README.md).
-Consulte esse checkpoint antes de iniciar trabalho nos mesmos arquivos;
-publicação e status remoto ainda dependem de confirmação real no Project.
+Consulte esse checkpoint antes de iniciar trabalho nos mesmos arquivos.
+Publicação confirmada pelo usuário no PR #40, sobre B, e cinco tarefas Done
+no Project. O usuário confirmou os seis checks do novo PR aprovados.
+Revisão humana pendente; o PDF ainda está na branch documental, sem merge.
 
 ## Entrada seletiva
 

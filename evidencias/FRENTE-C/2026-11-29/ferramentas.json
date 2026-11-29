@@ -1,0 +1,8 @@
+{
+  "python3 --version": "Python 3.11.14",
+  "lualatex --version": "This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)\nDevelopment id: 7581\n\nExecute  'luahbtex --credits'  for credits and version details.\n\nThere is NO warranty. Redistribution of this software is covered by\nthe terms of the GNU General Public License, version 2 or (at your option)\nany later version. For more information about these matters, see the file\nnamed COPYING and the LuaTeX source.\n\nLuaTeX is Copyright 2022 Taco Hoekwater and the LuaT",
+  "latexmk -v": "Latexmk, John Collins, 31 Jan. 2024. Version 4.83",
+  "biber --version": "biber version: 2.19",
+  "gnuplot --version": "gnuplot 6.0 patchlevel 0",
+  "pdfinfo -v": "pdfinfo version 24.02.0\nCopyright 2005-2024 The Poppler Developers - http://poppler.freedesktop.org\nCopyright 1996-2011, 2022 Glyph & Cog, LLC"
+}

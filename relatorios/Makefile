@@ -10,8 +10,8 @@ SVGS := $(DOTS:.dot=.svg)
 PNGS := $(DOTS:.dot=.png)
 BIBS := $(sort $(wildcard compartilhado/propostas-*.bib))
 
-.PHONY: all tecnico exemplo ia figuras verificar
-all: tecnico exemplo
+.PHONY: all tecnico exemplo ia slides capa figuras verificar verificar-todos
+all: tecnico ia slides exemplo capa
 
 figuras: $(PDFS) $(SVGS) $(PNGS)
 tecnico/figuras/%.pdf: tecnico/figuras/%.dot
@@ -37,5 +37,17 @@ ia: compartilhado/referencias.bib
 	mkdir -p $(BUILD_DIR)/ia $(TEXMFCACHE)
 	$(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=$(BUILD_DIR)/ia ia/main.tex
 
+slides:
+	mkdir -p $(BUILD_DIR)/slides $(TEXMFCACHE)
+	$(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=$(BUILD_DIR)/slides slides/main.tex
+
+capa: tecnico
+	mkdir -p $(BUILD_DIR)/capa
+	pdfseparate -f 1 -l 1 $(BUILD_DIR)/tecnico/main.pdf $(BUILD_DIR)/capa/folha-%d.pdf
+	mv $(BUILD_DIR)/capa/folha-1.pdf $(BUILD_DIR)/capa/main.pdf
+
 verificar: tecnico exemplo
 	$(PYTHON) -B ../scripts/verificar_relatorio_tecnico.py --build-dir $(BUILD_DIR)
+
+verificar-todos: all
+	$(PYTHON) -B ../scripts/verificar_entrega_documental.py --build-dir $(BUILD_DIR)

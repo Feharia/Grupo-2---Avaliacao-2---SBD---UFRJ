@@ -1,0 +1,101 @@
+\chapter{Bateria de testes e efeitos observados}\label{c:testes}
+
+\section{Camadas de validação}\label{c:bateria}
+
+O substituto \texttt{mini\_test.hpp} é um harness local feito para o projeto,
+não uma implementação completa do GoogleTest. Ele permitiu executar casos
+no build direto. O CMake local permite esse substituto; o CI usa CMake com
+GoogleTest real obrigatório, evitando anunciar
+suporte a filtros/XML/sanitizers por mera compatibilidade de macros. Um
+\emph{teste} no resumo do CTest pode representar um executável com dezenas
+de casos; por isso distinguimos casos C++ de registros de execução do CTest.
+
+\begin{table}[htbp]\centering\small
+\caption{Propósito de cada família; as quantidades não são métricas de cobertura.}\label{c:familias}
+\begin{tabularx}{\linewidth}{@{}p{32mm}XX@{}}\toprule
+Família & O que verifica & Limite \\\midrule
+Unitários & Formato de página, estimadores e convergência com entradas pequenas. & Não demonstram a composição entre camadas.\\
+Integração & B+, buffers, arquivos, cursores, índices e manutenção com dados conhecidos. & Invariantes internas não substituem oráculos independentes.\\
+Estresse dirigido & Crescimento da árvore, registros variáveis, fronteiras, muitas distribuições e pressão de memória. & Não é uma campanha de longa duração ou todos os tamanhos possíveis.\\
+Memória instrumentada & Bytes vivos/pico nas chamadas observadas; retenção de molduras. & Não mede RSS, nem comprova ausência de vazamentos.\\
+Referência relacional & Contagens/checksums; tuplas completas em perfis reduzidos. & Não prova ocupação ou orçamento de memória.\\
+CI e ferramentas & Build, suítes, smoke, metadados e pareamento da comparação. & Checks verdes não aprovam o texto nem todos os requisitos.\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Estresse com evidência preservada}\label{c:estresse}
+
+No CBD-001, a revisão normativa usa cargas adjacentes a transições de páginas
+e internos e 15\,811 registros para exigir três níveis: em dois níveis a
+fixture comporta no máximo $31\times510=15\,810$. Aumentar arbitrariamente
+o número de linhas não substitui atingir a fronteira que se pretende testar.
+Dados variáveis também exercitam uma ocupação em bytes que contagem de
+registros sozinha não detecta. O caso negativo de 20 registros de custo
+100 bytes tem 2000 bytes, abaixo do mínimo de 2036, embora a quantidade
+de registros seja maior que 16 (E22).
+
+Antes dessa revisão, um oráculo exploratório percorreu 2500 casos:
+1045 repartições válidas e 1455 impossíveis, todos aceitos/rejeitados
+corretamente na versão corrigida (E06). Esse resultado pertence à revisão
+exploratória anterior, não transforma seu algoritmo de atingibilidade em
+oráculo normativo independente. O leitor deve distinguir a evidência de
+estresse do fundamento do contrato.
+
+Os experimentos CBD-001 ainda carregaram 20\,000 registros e executaram
+lotes de mil buscas, com duas rodadas de confirmação, dez repetições
+pareadas por cenário e ordem alternada. São sete cenários por rodada,
+totalizando 280 execuções do driver, não 280 bases independentes. Na pressão
+de memória do BNL, registros densos/variáveis e $M=3,7,32$ verificaram limites
+que o caso confortável de $M=32$ não revelava. O exercício não se resume
+à escala integral da base acadêmica.
+
+\section{Comparação quantitativa do CBD-001}\label{c:desempenho}
+
+O protocolo preservado (E28) compara a biblioteca anterior e a corrigida em
+Release, com mesmo driver, entradas, 4 KiB e LRU. A carga inclui
+\texttt{bulk\_load} e flush; inicialização dos arquivos fica fora. O pool
+é invalidado antes de pontos e scan, mas o page cache do SO não é esvaziado.
+Os tempos de scan incluem a validação comum do conteúdo. A baseline é
+estruturalmente inválida, mesmo quando retorna as mesmas tuplas.
+
+\begin{table}[htbp]\centering\small
+\caption{Exemplos da segunda confirmação CBD-001, medianas históricas (E07).}\label{c:desempenho-tabela}
+\begin{tabularx}{\linewidth}{@{}p{44mm}rrX@{}}\toprule
+Cenário/fase & Antes & Depois & Interpretação \\\midrule
+22 fixos, escritas da carga & 5 & 2 & Uma folha raiz válida em vez de duas folhas.\\
+22 fixos, leituras do scan & 2 & 1 & Menos folhas visitadas.\\
+32 fixos, carga (\si{\micro\second}) & 20,56 & 34,96 & Redistribuição tem custo; cinco escritas nos dois lados.\\
+7518 fixos, mil pontos (\si{\micro\second}) & 4251,41 & 5861,18 & Menos níveis não garantiram menor tempo.\\
+64 variáveis, carga (\si{\micro\second}) & 34,20 & 67,08 & A repartição passou a cumprir ocupação.\\
+\bottomrule\end{tabularx}\end{table}
+
+O lote de pontos de 7518 registros aumentou em tempo nas duas rodadas
+(28,9\% e 37,9\%), apesar de leituras de 1051 para 1049 e altura de três
+para dois. A raiz mais larga e a busca linear em separadores são uma hipótese
+de explicação, não um resultado de profiling. Não houve otimização adicional
+para ocultar esse efeito. Algumas séries curtas ultrapassaram CV de 5\%;
+pequenas diferenças de tempo não sustentam alegação de significância ou
+convergência. As contagens e a forma das árvores foram determinísticas
+nesses cenários.
+
+Assim, a evidência de que a refatoração supera a versão ingênua é localizada:
+passa os contratos antes violados, rejeita casos impossíveis e elimina trabalho
+evitável em cenários específicos. Não significa que toda consulta ficou mais
+rápida ou que todo custo foi reduzido. A comparação oficial entre configurações
+do programa congelado está no técnico, com outra finalidade e outro conjunto
+de medições.
+
+\section{Aceitação do programa congelado}\label{c:aceitacao}
+
+O catálogo consultado na entrega registra 114 casos C++ (103 principais e
+11 de memória) e 69 Python. As fontes e os XMLs históricos foram confrontados
+pela Frente A; não se somam esses casos aos de versões anteriores como se
+fossem testes distintos executados na mesma revisão. ASan/UBSan passaram
+nas etapas documentadas e no CI; LeakSanitizer permaneceu desativado e sem
+validação. Não foi produzida medida de cobertura percentual de código.
+
+E20 registra 697 medições em 168 combinações, 108 células obrigatórias
+executadas e 12 não aplicáveis, sem ausentes ou inviáveis. Na integral, SQLite
+conferiu contagem/checksum sem ausências ou divergências; as tuplas completas
+foram conferidas nos perfis reduzidos. Os 168 grupos convergiram em E/S;
+sete não convergiram em tempo. A concordância de checksums nessas consultas
+não prova igualdade de todas as respostas possíveis.

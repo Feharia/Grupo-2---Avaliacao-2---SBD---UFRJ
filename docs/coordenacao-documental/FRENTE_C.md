@@ -4,6 +4,12 @@ Leia README e contrato comum. Seu resultado é um relatório de IA completo,
 com fontes LaTeX e evidências rastreáveis. Não é necessário esperar o texto
 arquitetural ou experimental, mas fatos compartilhados devem ser conferidos.
 
+Checkpoint em 29/11/2026: o usuário autorizou o Codex assumir também C,
+concluir a produção, conferência conjunta e slides; os colegas ficam com
+a revisão. Entrega local em [docs/frente-c/](../frente-c/README.md), branch
+`docs/frente-c`, sobre A. [Pacote completo](../revisao-final/README.md).
+Nenhuma publicação remota ou revisão humana deve ser inferida deste preparo.
+
 ## Entrada seletiva
 
 1. Enunciado §§7.1–7.3, POST_MORTEM.md e

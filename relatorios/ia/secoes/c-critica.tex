@@ -1,0 +1,97 @@
+\chapter{Análise crítica e post-mortem}\label{c:critica}
+
+\section{O que a primeira geração não garantiu}\label{c:licoes}
+
+O protótipo preservado já tinha quatro camadas, algoritmos, testes e bancada.
+Ainda assim, uma suíte verde coexistia com ocupação B+ inválida e orçamento
+auxiliar insuficientemente explicitado. A capacidade de produzir as partes
+do programa não garantiu os contratos entre elas. Os defeitos mais importantes
+apareceram quando o caso foi escolhido pelo limite estrutural ou pelo recurso
+efetivo, e não pela mesma base pequena com que a geração havia sido validada.
+
+O caso da B+ mostrou que confiar no \texttt{verify} para testar o próprio
+\texttt{verify} mantém um ponto cego compartilhado. A revisão dos oráculos
+mudou o objeto de confiança: de resultados calculados pelo motor para
+propriedades derivadas do contrato e bytes conhecidos. O caso do prefetch
+mostrou outro tipo de falha: existência numérica de uma página e posse de
+alocação são propriedades diferentes. A correção foi pequena porque a
+reprodução isolou essa distinção antes de alterar o componente inteiro.
+
+A memória revelou uma diferença entre intenção e mecanismo: documentar
+que um vetor cabe em $M$ não impede o pool de reutilizar as mesmas molduras
+como cache. Foi necessário reter os recursos e medir alocações vivas. A
+estatística máxima observada no sort-merge, por sua vez, corrigiu a premissa
+de um plano sem mudar os dados para facilitar a aprovação. Esses casos
+reforçam que contrato, estimativa, execução e métrica precisam ser conferidos
+como partes distintas.
+
+\section{O próprio processo assistido precisou de revisão}\label{c:processo}
+
+Os registros contêm erros dos testes e da infraestrutura, além dos do motor.
+O primeiro oráculo CBD-001 incorporava conhecimento da implementação e foi
+revisto. Em testes de memória do colaborador, uma alocação não usada foi
+eliminada pelo compilador; exigir que aquela alocação fosse observada tornava
+o teste inadequado. Um limite absoluto também dependia da biblioteca padrão.
+Esses episódios estão narrados no \texttt{POST\_MORTEM}, mas não recebem
+aqui o mesmo nível de reconstrução de baseline que os seis casos centrais.
+
+No CI, a expressão \texttt{runner.temp} em um contexto de workflow inadequado
+impediu até iniciar os jobs. Em outra etapa, o driver de E/S do candidato
+acessava campos que ainda não existiam nos headers da referência. Corrigir
+o driver exigiu compatibilidade de compilação entre versões, sem preencher
+com zero as métricas indisponíveis. Mais tarde, o auxiliar da rodada oficial
+contou todas as linhas de convergência como medidas, ignorando oito grupos
+legitimamente não executados. A correção filtrou as chaves medidas e
+aproveitou os resultados existentes, sem repetir a bancada ou modificar o
+programa para satisfazer a asserção.
+
+A documentação também foi assistida e revisada. A geração de tabelas de B
+perdeu precisão numa mediana com meia unidade; um teste revelou a falha.
+O publicador de A inicialmente conferia somente fontes registradas pelo TeX;
+três regressões mostraram que mudanças em Bib/DOT/Makefile podiam passar
+sem um novo PDF. Foram acrescentados hashes desses insumos. Esses são
+defeitos dos auxiliares documentais novos, não do motor congelado, e não
+devem ser usados para inflar o número de defeitos corrigidos do SBD.
+
+\section{Decisões que preservaram a validade}\label{c:decisoes-validade}
+
+Mantiveram-se snapshots e evidências RED mesmo depois dos resultados GREEN.
+Uma falha em log antigo não é, portanto, falha atual; apagá-la destruiria a
+comparação que o professor pede. Patches corrigidos por uma segunda revisão
+não foram apresentados como se a primeira tentativa tivesse sido suficiente.
+Justificativas reconstruídas na documentação foram identificadas como tal,
+sem atribuição retroativa de decisões ao grupo.
+
+O orçamento $M$ foi preservado mesmo quando isso elevou leituras, e o programa
+foi congelado antes da produção textual. Não se ajustaram fórmulas apenas
+para coincidir com os resultados; diferenças de cache, arredondamento,
+ocupação e dispersão continuaram documentadas. Também permaneceu explícita
+a interpretação de \texttt{natural\_join}: campos PK/FK fornecidos e
+concatenação dos dois operandos, comparada com \texttt{JOIN ON} no SQLite,
+sem resolução automática do \texttt{NATURAL JOIN} SQL por nomes comuns.
+
+\section{Limitações e responsabilidade final}\label{c:limites}
+
+A principal lacuna histórica é a ausência da resposta literal inicial e
+de uma exportação integral de todas as conversas. A transcrição de prompts
+e o primeiro snapshot são úteis, mas não tornam a trajetória completamente
+observável. Autocorreções relatadas pelo gerador não são atribuídas a uma
+revisão humana posterior. Não há desenho experimental para medir a eficácia
+de Claude, Codex ou de cada skill, nem esforço humano em horas registrado
+de forma adequada para uma comparação de produtividade.
+
+Os resultados de estresse são finitos e dirigidos; os oráculos e a comparação
+SQLite têm escopo declarado. Sanitizers não demonstram ausência universal
+de erro, e LSan não sustenta uma afirmação de ausência de vazamentos. O
+programa é uma bancada acadêmica, sem transações, concorrência ou recuperação
+de um catálogo completo em outro processo. Não se extrapola a avaliação para
+uso de produção.
+
+O material está completo para revisão: código e logs localizáveis, casos
+críticos no corpo, prompts transcritos, fragmentos anteriores e posteriores,
+testes de estresse e efeitos favoráveis e desfavoráveis. A aprovação para
+entrega depende dos integrantes abrirem as evidências, compreenderem as
+decisões e corrigirem o que a revisão encontrar. A conclusão sustentada é
+que o controle de qualidade precisou de contratos explícitos, testes capazes
+de reprovar e comparação entre versões; a geração automática, isoladamente,
+não forneceu essas garantias.

@@ -1,0 +1,72 @@
+{
+  "pr": 40,
+  "source": "Saída de gh pr checks enviada pelo usuário nesta conversa; sem consulta adicional à API.",
+  "command": "gh pr checks 40 --repo Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ --watch",
+  "published_delivery_commit": "44e40a9bf3a62385663ad4930a1325444a1a08d5",
+  "headSha_in_checks_output": null,
+  "counts": {
+    "successful": 6,
+    "cancelled": 0,
+    "failing": 0,
+    "skipped": 0,
+    "pending": 0
+  },
+  "checks": [
+    {
+      "event": "push",
+      "name": "Correção/gate-correcao",
+      "elapsed": "3s",
+      "runId": 46217673257,
+      "jobId": 141206150771,
+      "conclusion": "success",
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/actions/runs/46217673257/job/141206150771"
+    },
+    {
+      "event": "pull_request",
+      "name": "Correção/gate-correcao",
+      "elapsed": "3s",
+      "runId": 46217680853,
+      "jobId": 141206126202,
+      "conclusion": "success",
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/actions/runs/46217680853/job/141206126202"
+    },
+    {
+      "event": "push",
+      "name": "Correção/verificar (normal)",
+      "elapsed": "2m44s",
+      "runId": 46217673257,
+      "jobId": 141205326698,
+      "conclusion": "success",
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/actions/runs/46217673257/job/141205326698"
+    },
+    {
+      "event": "pull_request",
+      "name": "Correção/verificar (normal)",
+      "elapsed": "2m12s",
+      "runId": 46217680853,
+      "jobId": 141205349928,
+      "conclusion": "success",
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/actions/runs/46217680853/job/141205349928"
+    },
+    {
+      "event": "push",
+      "name": "Correção/verificar (sanitizers)",
+      "elapsed": "3m43s",
+      "runId": 46217673257,
+      "jobId": 141205327016,
+      "conclusion": "success",
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/actions/runs/46217673257/job/141205327016"
+    },
+    {
+      "event": "pull_request",
+      "name": "Correção/verificar (sanitizers)",
+      "elapsed": "3m30s",
+      "runId": 46217680853,
+      "jobId": 141205350046,
+      "conclusion": "success",
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/actions/runs/46217680853/job/141205350046"
+    }
+  ],
+  "human_review": "pending",
+  "merge_performed_by_this_record": false
+}

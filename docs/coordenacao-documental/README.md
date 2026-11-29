@@ -29,9 +29,14 @@ em RETOMADA.md contém caminhos de uma máquina: não os suponha válidos na sua
 O pacote de coordenação foi publicado. B foi entregue no PR #39, com CI
 confirmado pelo usuário; A foi assumida em seguida e seu técnico integrado
 está em [docs/frente-a/](../frente-a/README.md), na branch `docs/frente-a`.
-A disponibilidade desses arquivos depende da branch consultada. O estado
-remoto das tarefas deve ser confirmado no Project; preparo local não comprova
-publicação. C continua uma frente independente.
+A disponibilidade desses arquivos depende da branch consultada. A foi
+publicada no PR #40 sobre B, com cinco tarefas Done no Project confirmadas
+pelo usuário; os seis checks do CI do PR #40 foram confirmados depois como
+aprovados. Em 29/11 o usuário autorizou assumir também C, sem esperar
+conversas externas: [entrega C](../frente-c/README.md) e
+[conjunto completo para revisão](../revisao-final/README.md) em docs/frente-c.
+Os colegas assumem também sua parte da revisão. Publicação de C ainda depende
+de confirmação real; as evidências de A/B estão nos respectivos checkpoints.
 
 ## Fluxo
 
@@ -45,7 +50,7 @@ flowchart TD
     C --> I[Relatório de IA completo]
     T --> V[Verificação interna e slides]
     I --> V
-    V --> R[Revisão final pelos seis integrantes]
+    V --> R[Revisão final pelos colegas]
     R --> F[Correções pelas IAs e aprovação humana]
 ```
 
@@ -57,8 +62,9 @@ dela, sem descartar mudanças existentes. Nomes sugeridos: `docs/frente-a`,
 da tag, preservando a branch documental como local de produção. Confira
 HEAD/status e a existência de `PrototipoIA/Implementacao/`.
 
-Consulte o Project e leia as dependências. A e B foram assumidas pelo Codex
-desta conversa; confira a situação de C diretamente no quadro. Registre a tomada da tarefa
+Consulte o Project e leia as dependências. A, B e C foram assumidas pelo Codex
+desta conversa, em sequência autorizada; confira publicações no quadro.
+Registre a tomada da tarefa
 em comentário da issue (identidade da sessão/IA e branch), antes de editar.
 Se outra IA já a assumiu, coordene pela issue; não trabalhe silenciosamente
 nos mesmos arquivos. Atualize o Status existente do Project ao começar,
@@ -81,8 +87,9 @@ vão à issue DOC-00 e às tarefas afetadas, com decisão explícita.
 
 ## Revisão humana e entrada de outra IA
 
-As IAs produzem materiais completos e fazem validação interna. Os **seis
-integrantes dividem a revisão final**, não a redação. Não aguardar capítulos
+As IAs produzem materiais completos e fazem validação interna. Os **colegas
+dividem a revisão final**, incluindo a parte delegada pelo usuário, não a redação.
+Os seis eixos não exigem seis revisores diferentes. Não aguardar capítulos
 ou revisões intermediárias do grupo. A tarefa de revisão final recebe ambos
 os PDFs completos e o roteiro R1–R6; as IAs incorporam os apontamentos.
 
