@@ -1,0 +1,42 @@
+{
+  "first_build": {
+    "tecnico": {
+      "pages": 52,
+      "sha256": "2f0e7c239dc1e5dc78988b37e4793d0560deed9ecebff1576b2309591b04e7b9",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "80bfb92f5289f1952e19da9243ae0977e18b9cd79a8512b9e45c8be7a72889ef",
+      "embedded_fonts": true,
+      "layout_errors": []
+    }
+  },
+  "second_build": {
+    "tecnico": {
+      "pages": 52,
+      "sha256": "01684625b5cbcb9da418c19e94519d6ca618e91af314b51995936de2a3e9a829",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "47e0345add5ef50a7de7433627b6c1f2d1d3cb59d7f2f30ca9e4f1cbbbc3fbe2",
+      "embedded_fonts": true,
+      "layout_errors": []
+    }
+  },
+  "compiled_sources_identical": true,
+  "extracted_text_identical": true,
+  "inventory_reproduced_identically": true,
+  "human_review": "pending",
+  "submission_approved": false,
+  "reproduction_sources_identical": true,
+  "compiled_input_count": 29,
+  "additional_input_count": 19,
+  "text_sha256": {
+    "tecnico": "16725ba9f79ea5eddf3c134cb8b7ec476afe0a61d6654d1dfd07d92e08be4e0f",
+    "exemplo": "ad4a4edefeff00c5e6738e30f5190ff015bbb942eaae644faa1516554a559f69"
+  }
+}

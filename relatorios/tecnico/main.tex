@@ -1,0 +1,30 @@
+\documentclass[paper=a4,fontsize=11pt,oneside,open=any]{scrreprt}
+\usepackage{compartilhado/cbd-report}
+\addbibresource{compartilhado/referencias.bib}
+\graphicspath{{tecnico/figuras/}{../analise/entrega-2026-11-27/final-b/figuras/}}
+\hypersetup{pdftitle={Bancada de indexação e processamento de consultas — Relatório técnico}}
+
+\title{Bancada de indexação e processamento de consultas}
+\subtitle{Relatório técnico — Avaliação 2}
+\subject{Universidade Federal do Rio de Janeiro\\ COS480 — Construção de Banco de Dados, 2026.2}
+\author{\normalsize\input{compartilhado/integrantes.tex}}
+\date{Rio de Janeiro, novembro de 2026}
+\publishers{\small Professor: Milton R. Ramirez\\
+Programa: \texttt{entrega-programa-2026-11-27}\\
+Versão para revisão final do grupo}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{tecnico/secoes/a-escopo.tex}
+\input{tecnico/secoes/a-dados-arquitetura.tex}
+\input{tecnico/secoes/a-decisoes-testes.tex}
+\input{tecnico/secoes/b-metodologia.tex}
+\input{tecnico/secoes/b-modelos.tex}
+\input{tecnico/secoes/b-resultados.tex}
+\input{tecnico/secoes/b-conclusoes.tex}
+\appendix
+\input{tecnico/secoes/a-apendice.tex}
+\input{tecnico/secoes/b-apendice.tex}
+\printbibliography[heading=bibintoc]
+\end{document}

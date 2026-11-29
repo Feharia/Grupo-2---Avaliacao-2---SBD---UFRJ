@@ -4,6 +4,12 @@ Leia README e contrato comum. Seu resultado é a parte arquitetural completa
 para o relatório técnico. B fornece a parte experimental; C redige o de IA.
 A responsabilidade de integrar o técnico é assumida separadamente em DOC-I1.
 
+Checkpoint de produção: A, DOC-01 e DOC-I1 foram assumidas juntas na branch
+`docs/frente-a`, baseada na entrega B `83cfb5b`. O técnico integrado, a
+infraestrutura e as evidências estão em [docs/frente-a/](../frente-a/README.md).
+Consulte esse checkpoint antes de iniciar trabalho nos mesmos arquivos;
+publicação e status remoto ainda dependem de confirmação real no Project.
+
 ## Entrada seletiva
 
 1. Enunciado; código da tag em `PrototipoIA/Implementacao/src/` e headers.

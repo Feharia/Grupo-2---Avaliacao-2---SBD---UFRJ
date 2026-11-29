@@ -1,0 +1,331 @@
+\chapter{Dados, arquitetura e estruturas de armazenamento}
+\label{a:arquitetura}
+
+\section{Dados e chaves da bancada}
+\label{a:dados}
+O gerador define seis tabelas lógicas e 36 campos. A
+Tabela~\ref{a:tab-dados} resume seus papéis; o dicionário completo, com
+tipos, comprimentos e indicadores, está na Tabela~\ref{a:tab-esquema-completo}.
+As variantes físicas copiam a mesma relação lógica, permitindo comparar
+Heaps, B+ e Hash sem mudar as tuplas de entrada. Os volumes da rodada
+oficial e a classificação por porte estão em~\ref{b:configuracao}.
+
+\begin{table}[htbp]
+\centering
+\caption{Esquema lógico usado na escala oficial. UNIQUE é um indicador do esquema; as referências são estabelecidas pelo gerador.}
+\label{a:tab-dados}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Tabela & Chaves e finalidade \\
+\midrule
+Curso & \texttt{codigo} UNIQUE; mestre de Disciplina e Aluno. \\
+Disciplina & \texttt{codigo} UNIQUE; \texttt{curso} referencia Curso. \\
+Turma & \texttt{numero} UNIQUE; referência à disciplina e professor para equijoin opcional. \\
+Aluno & \texttt{dre} e \texttt{cpf} UNIQUE; \texttt{curso} e \texttt{cr} para faixas; orientador anulável. \\
+Inscrição & \texttt{dre} e \texttt{turma} podem repetir. Não se declara chave composta. \\
+Detalhes & \texttt{cpf} UNIQUE; dois VarChar anuláveis exercitam tamanhos efetivos diferentes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+DRE, códigos, semestre e datas usam Int32; CPF usa Char(11), preservando
+zeros iniciais. CR e média são inteiros em centésimos, evitando comparação
+aproximada de ponto flutuante nos predicados. O CR é gerado como valor
+escalar; não é recalculado a partir das notas de Inscrição. Nascimento é representado por
+um inteiro no formato AAAAMMDD, sem introduzir um tipo de data no motor.
+O endereço de Aluno é achatado em logradouro, número, CEP e cidade.
+Listas de e-mails, telefones e pré-requisitos sugeridas no enunciado não
+foram acrescentadas: a base adotada não implementa campos multivalorados.
+
+O orientador pode ser NULL, assim como hobby e observação de Detalhes.
+O gerador produz esses estados de forma explícita; predicados de junção
+ignoram chaves NULL. Professores são identificadores usados nos campos
+de Turma e Aluno, sem uma tabela Professor. As referências entre tabelas
+decorrem dos valores gerados; o catálogo não implementa integridade
+referencial geral. A ausência de uma chave UNIQUE em Inscrição permite
+duplicatas e impede presumir uma combinação de colunas como chave.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.85\linewidth]{a-esquema.pdf}
+\caption{Relações estabelecidas na geração da base. As setas indicam a referência do detalhe ao mestre; não representam um subsistema de restrições FK no catálogo. A relação CPF entre Aluno e Detalhes é um para um na base gerada. Campos não mostrados estão no dicionário completo.}
+\label{a:fig-esquema}
+\end{figure}
+\FloatBarrier
+
+\section{Quatro camadas e interfaces}
+\label{a:camadas}
+
+
+A bancada, em \path{src/layer1/bench.cpp}, gera dados, declara variantes e
+consultas, escolhe algoritmos e políticas, solicita medições e escreve CSVs.
+Ela também escolhe os papéis das entradas: BNL e Hash começam pela menor
+organização por blocos; Sort-Merge privilegia uma interna UNIQUE quando
+apenas um lado tem essa propriedade. O monitor registra os papéis efetivos;
+o rótulo de uma variante não substitui essa informação.
+
+O mini monitor, em \path{src/layer2/}, oferece \texttt{join},
+\texttt{select\_points} e \texttt{select\_range}. Valida o caminho escolhido,
+prepara um \texttt{JoinPlan} ou \texttt{SelectPlan}, reserva as molduras,
+executa o algoritmo e retorna medição ou motivo de não execução. Planos
+e estimativas são expostos para teste; o custo teórico não escolhe qual
+algoritmo será executado.
+
+O \texttt{StorageManager}, em \path{src/layer3/}, é a fachada de acesso,
+carga e manutenção. Coordena organizações primárias, índices, catálogo,
+cursores, temporários e ScratchSpace. A camada 2 usa essa fachada e os
+handles; a obtenção das páginas é delegada ao buffer. Tipos de guarda
+aparecem nos handles C++ entregues pela camada 3, mas isso não dá ao
+algoritmo uma rota alternativa de leitura por arquivo do SO.
+
+Na camada 4, \texttt{BufferPool} controla molduras, fixação e substituição;
+\texttt{FileManager} administra arquivos, blocos e contagem de transferências.
+\path{posix_io.*} encapsula descritores e leituras/escritas completas.
+Campos e identificadores comuns ficam em \path{src/common/}. As quatro
+camadas são módulos do mesmo processo, sem comunicação por rede.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{a-camadas.pdf}
+\caption{Vista dos módulos de execução. Setas verticais indicam invocação da camada inferior; os tipos comuns transportam identificadores, esquemas, planos e contadores. O SQLite recebe os dados e a especificação da consulta pelo verificador externo, sem servir páginas ao motor.}
+\label{a:fig-camadas}
+\end{figure}
+\FloatBarrier
+
+\section{Blocos, cabeçalhos e registros}
+\label{a:formato}
+Uma página do buffer contém um bloco de \num{4096} bytes. O gerenciador
+estende arquivos em grupos de oito blocos; o bitmap marca quais posições
+estão em uso. O bloco zero é reservado ao descritor. Sua parte fixa tem
+24 bytes, contendo identificação \texttt{CBD1}, versão, tipo, tamanho de
+bloco, tamanho de extent e quantidade de blocos; o restante guarda o mapa
+de alocação. O bit persistido 1 significa ocupado, enquanto o espelho
+\texttt{free\_map} em memória usa true para livre.
+
+O descritor de um bloco limita a capacidade do bitmap a
+\((4096-24)\cdot8=\num{32576}\) posições. Esse limite é suficiente para
+os arquivos da bancada, mas não é um formato de crescimento ilimitado.
+Temporários reservam a posição zero sem gravar um descritor persistente e
+não são reabertos. A alocação reutiliza posições livres antes de estender
+o arquivo. Extensão lógica reservada não equivale a blocos efetivamente
+alocados no SSD.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{a-layout.pdf}
+\caption{Formato de uma SlottedPage e de um registro variável, sem escala. O diretório cresce desde o cabeçalho e os registros desde o fim do bloco. O bitmap de NULL e a tabela de términos dos VarChar pertencem ao registro; o bitmap de alocação pertence ao descritor do arquivo, não à página de dados.}
+\label{a:fig-layout}
+\end{figure}
+
+O \texttt{PageHeader} de páginas de dados/índice também tem 24 bytes,
+mas é outro formato: tipo, quantidade de slots, limites da região livre,
+próximo/anterior, campo auxiliar, registros vivos e nível. Cada slot
+ocupa quatro bytes, com offset e comprimento de 16 bits. Comprimento zero
+marca exclusão. Slots não são renumerados; a compactação muda os offsets
+dos payloads, preservando o número do slot.
+Na inserção, um slot removido é reaproveitado quando disponível. A página
+é compactada quando o espaço total recuperável basta, mas a região livre
+contígua ainda não comporta a inserção; substituição também compacta se
+precisa desse espaço. Não há compactação global de todas as páginas após
+cada remoção.
+
+O registro contém bitmap de NULL quando necessário, campos fixos, um
+término de 16 bits por VarChar e seus bytes. Para Int32, Int64 e offsets,
+o código usa cópia de bytes e o formato nativo little-endian; essa restrição
+é verificada em compilação. Char tem comprimento fixo e preenchimento com
+zeros; VarChar armazena apenas os bytes efetivos, respeitando o máximo.
+Não há transbordamento de um registro entre páginas. Comprimentos e
+offsets são conferidos antes de formar uma visão dos bytes.
+
+Com registro fixo de tamanho \(r\), a capacidade nominal de uma página é
+\begin{equation}
+\operatorname{bfr}(r)=\left\lfloor\frac{4096-24}{r+4}\right\rfloor.
+\label{a:eq-bfr}
+\end{equation}
+Aluno ocupa 127 bytes, incluindo o byte de nulidade: cabem 31 registros.
+Curso ocupa 122, Disciplina 52, Turma 24 e Inscrição 64 bytes. Detalhes
+tem máximo de 256 bytes, incluindo um byte de nulidade, CPF e quatro bytes
+de términos; seu tamanho médio depende da carga. Por isso a estatística
+de blocagem média é separada da capacidade pelo máximo declarado.
+
+Um \texttt{RID} tem oito bytes: bloco de 32 bits, slot de 16 e 16 bits
+reservados. Não inclui FileId, portanto deve ser interpretado no contexto
+da tabela. É estável diante da compactação de uma mesma página, mas pode
+mudar quando registros migram entre folhas ou quando a organização é
+reconstruída. O chamador não deve tratar um RID antigo como identificador
+lógico permanente após reorganização.
+
+\section{Organizações primárias e índices}
+\label{a:estruturas}
+\subsection{Heap}
+O Heap insere na última página e cria outra quando necessário. Mantém
+um mapa de espaço livre em bytes por página, mas não o usa para procurar
+qualquer página antiga durante a inserção. Excluir marca o slot e atualiza
+esse mapa, sem liberar a página. A própria inserção na página final pode
+reaproveitar seu espaço; a recuperação global de lacunas depende de
+\texttt{reorganize}. Uma varredura percorre as páginas na ordem física.
+
+\subsection{Árvore B+ primária}
+As folhas contêm registros completos, em um arquivo de dados; os nós
+internos ficam em outro arquivo, do tipo Index. Folhas são duplamente
+encadeadas. O motor reutiliza a mesma implementação B+ para os índices
+secundários, nos quais folhas e nós ficam em um arquivo Index.
+
+O nó interno guarda o primeiro filho no campo \texttt{aux} do cabeçalho,
+seguido dos pares chave/separador e filho. Com chave Int32, cabem
+\(\lfloor(4096-24)/(4+4)\rfloor=509\) chaves e 510 filhos; a capacidade
+é recalculada para outros comprimentos de chave. A separadora é a menor
+chave do filho à direita. Na primária NOT UNIQUE, registros com a mesma
+chave podem ocupar mais de uma folha, e a busca deve continuar pela cadeia.
+
+O contrato das folhas não raiz exige pelo menos metade da capacidade em
+registros fixos, arredondada para cima; para variáveis, exige metade dos
+bytes úteis, incluindo slots vivos. Nós internos não raiz exigem
+\(\lfloor K/2\rfloor\) chaves, para capacidade \(K\). A raiz tem exceção
+de ocupação. O bulk load recebe fluxo ordenado, usa meta de preenchimento
+0,7 e corrige caudas subocupadas. Para variáveis, pode reparticionar um
+sufixo de várias folhas; se registros indivisíveis impedirem uma partição
+válida, a carga é rejeitada. Inserções dividem páginas cheias; remoções
+tentam redistribuir antes da fusão e ajustam a raiz quando necessário.
+
+\subsection{Hash estático}
+O arquivo Hash fixa seu número de buckets na criação. Cada bucket
+primário começa em uma página; colisões e grupos maiores continuam por
+\texttt{next} em páginas de overflow. Busca percorre a cadeia e filtra
+a chave, sem presumir que todos os registros do bucket pertençam ao mesmo
+valor. Remover o último registro de uma página de overflow desliga e libera
+essa página; o bucket primário permanece.
+
+A função determinística \texttt{hash\_key} mistura inteiros de 64 bits;
+para strings, aplica FNV-1a antes da mistura multiplicativa e do xor final.
+O bucket é \(h(k,0)\bmod N_b\). Na carga primária, a quantidade é sugerida
+por uma capacidade nominal, alvo \(\alpha=0{,}8\), limite pelo número de
+valores distintos quando informado e escolha do próximo primo. A função
+é comum às organizações compatíveis; o Hash Join usa sementes próprias
+para reparticionamento e tabela em memória. Não existe crescimento por
+hashing extensível ou linear, nem garantia de ausência de skew.
+
+\subsection{Secundários e manutenção dos RIDs}
+Na matriz da bancada, campos UNIQUE sobre Heap usam índice Hash com pares chave/RID. Campos
+NOT UNIQUE usam B+ com uma entrada por chave: contador, até 64 RIDs inline
+e cadeia de páginas de posting para o restante. Não se repetem as chaves
+nas folhas dessa B+. No modo clustering, a entrada aponta apenas o primeiro
+RID de cada valor, e não uma posting list completa.
+
+Na configuração exigida e medida, clustering usa campo NOT UNIQUE no
+campo organizador de uma B+ ou Hash primária. A API verifica a organização
+e a coincidência do campo, mas também aceita o caso UNIQUE, exercitado
+em testes; NOT UNIQUE não é uma restrição geral dessa API.
+Sobre B+, o primeiro RID permite iniciar a
+cadeia de folhas. Sobre Hash, a busca parte do RID indicado, percorre a
+cadeia e filtra o valor: isso não torna globalmente contíguos os registros
+de uma chave em meio a colisões. Disponibilidade de índice e uso efetivo
+por um JOIN são propriedades distintas, discutidas em~\ref{b:juncoes}.
+
+O \texttt{StorageManager} mantém os secundários após insert/delete.
+Movimentos de registros na B+ acionam \texttt{set\_on\_move}/
+\texttt{on\_moved}; reorganização reconstrói a primária e os secundários.
+Essa coordenação pertence ao gerente de armazenamento, sem uma classe
+\texttt{IndexMaintainer} separada. Consistência dos RIDs deve ser conferida
+pelas buscas, e não inferida apenas da ordem ou da ocupação da árvore.
+
+\section{Buffer, ownership e memória de trabalho}
+\label{a:memoria}
+A configuração declarada contém 84 molduras: 32 de dados, 16 de índices,
+quatro de catálogo e 32 de trabalho. A arena dessas páginas soma 336 KiB;
+esse valor exclui descritores e demais alocações do processo. As áreas são
+fixas; uma \texttt{Reservation} retira molduras da área de trabalho e cria
+um subpool exclusivo com a política selecionada. Páginas de dados, índices,
+temporários e scratch usadas pela operação disputam esse orçamento.
+O significado de M e a configuração medida estão em~\ref{b:configuracao}.
+
+\texttt{PageGuard} é uma guarda móvel, não copiável: fixa a moldura e
+libera o pin no destrutor. \texttt{read()} entrega bytes constantes;
+\texttt{write()} marca a página persistente como suja. Só páginas sem pins
+podem ser vítimas. Nas políticas implementadas, a recência dos candidatos
+é atualizada quando o último pin é liberado: LRU escolhe o início da lista,
+MRU o fim. Ao fixar novamente a página, ela sai da lista de candidatos.
+
+Toss-immediate, quando habilitado e combinado com intenção sem reutilização,
+prioriza a página como próxima vítima. Prefetch, quando habilitado e indicado
+por acesso sequencial, antecipa páginas alocadas até o fim do extent.
+Ambos estão desativados na rodada oficial. Não há prioridade adicional
+dinâmica entre tipos: a separação de áreas protege suas capacidades.
+Gravação forçada descarrega páginas sujas; expulsão também as grava.
+\texttt{flush} é uma operação do buffer, sem promessa de durabilidade
+transacional ou de esvaziamento do cache de páginas do SO.
+
+\texttt{RecordView} não possui os bytes do registro. Um \texttt{BlockCursor}
+mantém seu guard; uma visão obtida por busca só vale até a próxima chamada
+do cursor. \texttt{PinnedRecord} reúne guard e visão; o esquema é mantido
+por ponteiro compartilhado constante nos handles. Destruir ou avançar o
+dono antes de usar a visão viola esse contrato. Para reter registros além
+desse prazo, o operador copia-os ao ScratchSpace ou mantém as páginas
+necessárias fixadas, cobrando-as na reserva.
+
+ScratchSpace armazena registros em páginas anônimas. Os bytes/capacidades
+dos seus vetores auxiliares são cobrados no mesmo limite, mesmo quando
+alocados no heap. BNL retém molduras equivalentes ao diretório de visões;
+Sort-Merge retém as equivalentes aos descritores de runs. Essa retenção
+impede usar simultaneamente o mesmo espaço como metadados e cache.
+Há controles de processo, esquemas e metadados de arquivos fora desse
+modelo; M não é um limite de toda a RAM nem uma medição de RSS.
+
+\section{Execução, catálogo e contadores}
+\label{a:execucao}
+
+
+BNL fixa um chunk de páginas externas, constrói um diretório de visões e
+varre a interna para cada rodada. Sort-Merge gera runs em scratch quando
+a entrada não fornece ordem utilizável, intercala-as e trata o grupo de
+duplicatas com orçamento próprio. Grupo indivisível que exceda o espaço
+disponível torna a operação inviável; não se aceita uma resposta truncada.
+Partition-Hash tenta construir a tabela da externa em scratch; quando
+necessário, usa partições temporárias e reparticionamento adaptativo.
+Grupos que não diminuem têm fallback em blocos, preservando os pares.
+O pré-particionamento só é reaproveitado quando compatível com o plano.
+
+Seleção por scan filtra na camada 2. Acesso primário usa o cursor da
+organização. Secundário não clustering produz RIDs e busca os registros;
+a ordenação opcional de RIDs exige scratch e não é a variante medida com
+M=2. Os modelos e as restrições de cada caminho são detalhados no
+Capítulo~\ref{b:modelos}.
+
+Os casos chamados \texttt{natural\_join} pela bancada representam as
+associações mestre--detalhe PK/FK escolhidas no enunciado. A API recebe os
+campos explicitamente; a saída concatena os dois operandos, incluindo as
+duas colunas do predicado. A referência SQLite usa \texttt{JOIN ON} com
+a mesma forma. Portanto, o programa compara a junção por essas chaves,
+sem implementar a identificação automática de todos os nomes comuns e a
+eliminação da coluna repetida de um \texttt{NATURAL JOIN} SQL literal.
+Essa convenção de saída deve ser distinguida da correção do predicado e
+da multiplicidade de pares.
+
+O catálogo mantém em memória esquemas, organização, índices, cardinalidade
+e estatísticas. Uma página de catálogo fica fixada e recebe um resumo
+textual; ela não serializa um catálogo completo para recuperação em outro
+processo. Estatísticas são atualizadas/invalidadas pela manutenção e
+consultadas pelo plano sem E/S adicional. O gerenciador de arquivos lê e
+grava seus descritores na camada 4; isso não é uma leitura de dados fora
+do buffer pelas camadas superiores.
+
+Cada transferência bem-sucedida é contada globalmente e por tipo de arquivo;
+arquivos persistentes têm também contadores individuais. Temporários são
+agregados por tipo/global para não manter um mapa que cresça com todas as
+runs já removidas. A classificação sequencial compara com a transferência imediatamente
+anterior global: exige o mesmo arquivo e o bloco sucessor, sem separar
+um histórico de leituras de outro de escritas. Intercalar outro arquivo
+rompe essa consecutividade; hits no buffer não são transferências.
+Os demais acessos transferidos são classificados como aleatórios. É uma
+classificação do traço de transferências, não observação do cabeçote de um
+disco. Requisições, acertos, faltas, expulsões sujas e gravações forçadas
+ficam no buffer. As fronteiras quantitativas estão em~\ref{b:fronteiras}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{a-execucao.pdf}
+\caption{Fluxo de uma operação indexada. O plano e o preparo precedem a janela medida; o executor obtém índices e dados pela reserva. O guard sustenta a visão até seu consumo. O flush posterior é verificação separada. O mesmo caminho de obtenção de páginas atende runs e partições dos JOINs.}
+\label{a:fig-execucao}
+\end{figure}

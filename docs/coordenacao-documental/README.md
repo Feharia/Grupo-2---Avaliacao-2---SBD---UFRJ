@@ -26,8 +26,12 @@ além de slides e registros exigidos pelo enunciado. Entrega confirmada para
 
 A proposta longa registra decisões e avaliação de fontes. O contexto local
 em RETOMADA.md contém caminhos de uma máquina: não os suponha válidos na sua.
-**O usuário ainda não iniciou a produção nesta etapa de coordenação.**
-As instruções de entrada abaixo servem para quando ele autorizar uma frente.
+O pacote de coordenação foi publicado. B foi entregue no PR #39, com CI
+confirmado pelo usuário; A foi assumida em seguida e seu técnico integrado
+está em [docs/frente-a/](../frente-a/README.md), na branch `docs/frente-a`.
+A disponibilidade desses arquivos depende da branch consultada. O estado
+remoto das tarefas deve ser confirmado no Project; preparo local não comprova
+publicação. C continua uma frente independente.
 
 ## Fluxo
 
@@ -53,8 +57,8 @@ dela, sem descartar mudanças existentes. Nomes sugeridos: `docs/frente-a`,
 da tag, preservando a branch documental como local de produção. Confira
 HEAD/status e a existência de `PrototipoIA/Implementacao/`.
 
-Consulte o Project e leia as dependências. B já foi escolhida pelo Codex desta
-conversa; A/C não têm responsáveis confirmados. Registre a tomada da tarefa
+Consulte o Project e leia as dependências. A e B foram assumidas pelo Codex
+desta conversa; confira a situação de C diretamente no quadro. Registre a tomada da tarefa
 em comentário da issue (identidade da sessão/IA e branch), antes de editar.
 Se outra IA já a assumiu, coordene pela issue; não trabalhe silenciosamente
 nos mesmos arquivos. Atualize o Status existente do Project ao começar,

@@ -1,0 +1,931 @@
+make: Entering directory '/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/relatorios'
+mkdir -p build/tecnico /home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/relatorios/build/tex-cache
+latexmk -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=build/tecnico tecnico/main.tex
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: applying rule 'lualatex'...
+Rule 'lualatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/tex-cache/luatex-cache/generic/names/luaotfload-lookup-cache.luc
+
+------------
+Run number 1 of rule 'lualatex'
+------------
+------------
+Running 'lualatex  -halt-on-error -interaction=nonstopmode -recorder -output-directory="build/tecnico"  "tecnico/main.tex"'
+------------
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian) 
+ restricted system commands enabled.
+(./tecnico/main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrreprt.cls
+Document Class: scrreprt 2023/07/07 v3.41 KOMA-Script document class (report)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrkbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrsize11pt.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/typearea.sty))
+(./compartilhado/cbd-report.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-portuges/brazil.ldf
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-pt.tex
+UTF-8 Portuguese hyphenation patterns
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-pt.tex))
+)) (/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "lmmonolt10-bold.otf" not found.
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-luatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrhack.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xpatch/xpatch.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def)
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/listings.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/float.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-unicode.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./build/tecnico/main.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-LatinModernRoman.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-brazil.trsl)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazil.lbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx))
+(./build/tecnico/main.bbl) (./build/tecnico/main.out) (./build/tecnico/main.out
+) (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(./compartilhado/integrantes.tex) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdf
+tex.map}] (./build/tecnico/main.toc [2]) (./tecnico/secoes/a-escopo.tex
+[3]
+chapter 1.
+) (./tecnico/secoes/a-dados-arquitetura.tex [4]
+chapter 2.
+[5] [6<./tecnico/figuras/a-esquema.pdf>] [7] [8<./tecnico/figuras/a-camadas.pdf
+>] [9<./tecnico/figuras/a-layout.pdf>] [10] [11] [12])
+(./tecnico/secoes/a-decisoes-testes.tex [13] [14<./tecnico/figuras/a-execucao.p
+df>]
+chapter 3.
+[15] [16] [17] [18]) (./tecnico/secoes/b-metodologia.tex [19]
+chapter 4.
+[20] [21] [22]) (./tecnico/secoes/b-modelos.tex [23]
+chapter 5.
+[24] [25]) (./tecnico/secoes/b-resultados.tex [26]
+chapter 6.
+[27] [28<../analise/entrega-2026-11-27/final-b/figuras/b-juncao-pp.pdf>]
+[29<../analise/entrega-2026-11-27/final-b/figuras/b-juncao-pg.pdf>] [30<../anal
+ise/entrega-2026-11-27/final-b/figuras/b-juncao-gg.pdf>] [31] [32<../analise/en
+trega-2026-11-27/final-b/figuras/b-pontuais.pdf>] [33<../analise/entrega-2026-1
+1-27/final-b/figuras/b-faixas.pdf>] [34<../analise/entrega-2026-11-27/final-b/f
+iguras/b-politicas.pdf>] [35<../analise/entrega-2026-11-27/final-b/figuras/b-mo
+delos.pdf>] [36]) (./tecnico/secoes/b-conclusoes.tex [37<../analise/entrega-202
+6-11-27/final-b/figuras/b-ocupacao.pdf>]
+chapter 7.
+
+Underfull \hbox (badness 1418) in paragraph at lines 29--29
+[]|\TU/LatinModernRoman(0)/m/n/10.95 Jun-ção so-bre Hash pri-má-rio
+[38]) (./tecnico/secoes/a-apendice.tex [39]
+chapter A.
+(../docs/frente-a/gerado/esquema.tex)) (./tecnico/secoes/b-apendice.tex
+[40]
+chapter B.
+(../analise/entrega-2026-11-27/final-b/tabelas/b-custos.tex [41] [42] [43]
+[44]) (../analise/entrega-2026-11-27/final-b/tabelas/b-buffer.tex [45] [46]
+[47] [48]) (../analise/entrega-2026-11-27/final-b/tabelas/b-ocupacao.tex
+[49])) [50]
+chapter without number
+[51] [52] (./build/tecnico/main.aux))
+(see the transcript file for additional information)
+ 978 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 5 glue, 4 kern, 1 penalty, 2 sub_mlis
+t, 1 margin_kern, 3 glyph, 83 attribute, 80 glue_spec, 43 attribute_list, 1 wri
+te, 9 pdf_action nodes
+   avail lists: 1:8,2:16329,3:852,4:223,5:494,6:196,7:34107,8:177,9:5170,10:30,
+11:1361,12:1
+</usr/share/texmf/fonts/opentype/public/lm/lmmono9-regular.otf></usr/share/texm
+f/fonts/opentype/public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentyp
+e/public/lm/lmroman6-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmr
+oman8-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.o
+tf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/
+texmf/fonts/opentype/public/lm/lmroman17-regular.otf></usr/share/texmf/fonts/op
+entype/public/lm/lmroman10-regular.otf></usr/share/texmf/fonts/opentype/public/
+lm/lmsans10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman12-bold.
+otf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy8.pfb>
+Output written on main.pdf (52 pages, 501140 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'build/tecnico/main.log'
+Latexmk: Examining 'build/tecnico/main.fls'
+Latexmk: Examining 'build/tecnico/main.log'
+Latexmk: Found input bbl file 'build/tecnico/main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Bibliography file(s) from .bcf file:
+  compartilhado/referencias.bib
+Latexmk: applying rule 'lualatex'...
+Rule 'lualatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/tex-cache/luatex-cache/generic/names/luaotfload-lookup-cache.luc
+
+------------
+Run number 2 of rule 'lualatex'
+------------
+------------
+Running 'lualatex  -halt-on-error -interaction=nonstopmode -recorder -output-directory="build/tecnico"  "tecnico/main.tex"'
+------------
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian) 
+ restricted system commands enabled.
+(./tecnico/main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrreprt.cls
+Document Class: scrreprt 2023/07/07 v3.41 KOMA-Script document class (report)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrkbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrsize11pt.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/typearea.sty))
+(./compartilhado/cbd-report.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-portuges/brazil.ldf
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-pt.tex
+UTF-8 Portuguese hyphenation patterns
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-pt.tex))
+)) (/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "lmmonolt10-bold.otf" not found.
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-luatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrhack.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xpatch/xpatch.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def)
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/listings.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/float.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-unicode.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./build/tecnico/main.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-LatinModernRoman.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-brazil.trsl)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazil.lbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx))
+(./build/tecnico/main.bbl) (./build/tecnico/main.out) (./build/tecnico/main.out
+) (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+(./compartilhado/integrantes.tex) [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdf
+tex.map}] (./build/tecnico/main.toc [2]) (./tecnico/secoes/a-escopo.tex
+[3]
+chapter 1.
+) (./tecnico/secoes/a-dados-arquitetura.tex [4]
+chapter 2.
+[5] [6<./tecnico/figuras/a-esquema.pdf>] [7] [8<./tecnico/figuras/a-camadas.pdf
+>] [9<./tecnico/figuras/a-layout.pdf>] [10] [11] [12])
+(./tecnico/secoes/a-decisoes-testes.tex [13] [14<./tecnico/figuras/a-execucao.p
+df>]
+chapter 3.
+[15] [16] [17] [18]) (./tecnico/secoes/b-metodologia.tex [19]
+chapter 4.
+[20] [21] [22]) (./tecnico/secoes/b-modelos.tex [23]
+chapter 5.
+[24] [25]) (./tecnico/secoes/b-resultados.tex [26]
+chapter 6.
+[27] [28<../analise/entrega-2026-11-27/final-b/figuras/b-juncao-pp.pdf>]
+[29<../analise/entrega-2026-11-27/final-b/figuras/b-juncao-pg.pdf>] [30<../anal
+ise/entrega-2026-11-27/final-b/figuras/b-juncao-gg.pdf>] [31] [32<../analise/en
+trega-2026-11-27/final-b/figuras/b-pontuais.pdf>] [33<../analise/entrega-2026-1
+1-27/final-b/figuras/b-faixas.pdf>] [34<../analise/entrega-2026-11-27/final-b/f
+iguras/b-politicas.pdf>] [35<../analise/entrega-2026-11-27/final-b/figuras/b-mo
+delos.pdf>] [36]) (./tecnico/secoes/b-conclusoes.tex [37<../analise/entrega-202
+6-11-27/final-b/figuras/b-ocupacao.pdf>]
+chapter 7.
+
+Underfull \hbox (badness 1418) in paragraph at lines 29--29
+[]|\TU/LatinModernRoman(0)/m/n/10.95 Jun-ção so-bre Hash pri-má-rio
+[38]) (./tecnico/secoes/a-apendice.tex [39]
+chapter A.
+(../docs/frente-a/gerado/esquema.tex)) (./tecnico/secoes/b-apendice.tex
+[40]
+chapter B.
+(../analise/entrega-2026-11-27/final-b/tabelas/b-custos.tex [41] [42] [43]
+[44]) (../analise/entrega-2026-11-27/final-b/tabelas/b-buffer.tex [45] [46]
+[47] [48]) (../analise/entrega-2026-11-27/final-b/tabelas/b-ocupacao.tex
+[49])) [50]
+chapter without number
+[51] [52] (./build/tecnico/main.aux))
+(see the transcript file for additional information)
+ 978 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 5 glue, 4 kern, 1 penalty, 2 sub_mlis
+t, 1 margin_kern, 3 glyph, 83 attribute, 80 glue_spec, 43 attribute_list, 1 wri
+te, 9 pdf_action nodes
+   avail lists: 1:8,2:16329,3:852,4:223,5:494,6:196,7:34107,8:177,9:5170,10:30,
+11:1361,12:1
+</usr/share/texmf/fonts/opentype/public/lm/lmmono9-regular.otf></usr/share/texm
+f/fonts/opentype/public/lm/lmroman9-regular.otf></usr/share/texmf/fonts/opentyp
+e/public/lm/lmroman6-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmr
+oman8-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.o
+tf></usr/share/texmf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/
+texmf/fonts/opentype/public/lm/lmroman17-regular.otf></usr/share/texmf/fonts/op
+entype/public/lm/lmroman10-regular.otf></usr/share/texmf/fonts/opentype/public/
+lm/lmsans10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman12-bold.
+otf></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmsy8.pfb>
+Output written on main.pdf (52 pages, 501140 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'build/tecnico/main.log'
+Latexmk: Examining 'build/tecnico/main.fls'
+Latexmk: Examining 'build/tecnico/main.log'
+Latexmk: Found input bbl file 'build/tecnico/main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Bibliography file(s) from .bcf file:
+  compartilhado/referencias.bib
+Latexmk: All targets (build/tecnico/main.pdf) are up-to-date
+
+mkdir -p build/exemplo /home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/relatorios/build/tex-cache
+latexmk -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=build/exemplo exemplo/main.tex
+Rc files read:
+  NONE
+Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
+Latexmk: applying rule 'lualatex'...
+Rule 'lualatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/tex-cache/luatex-cache/generic/names/luaotfload-lookup-cache.luc
+
+------------
+Run number 1 of rule 'lualatex'
+------------
+------------
+Running 'lualatex  -halt-on-error -interaction=nonstopmode -recorder -output-directory="build/exemplo"  "exemplo/main.tex"'
+------------
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian) 
+ restricted system commands enabled.
+(./exemplo/main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrreprt.cls
+Document Class: scrreprt 2023/07/07 v3.41 KOMA-Script document class (report)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrkbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrsize11pt.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/typearea.sty))
+(./compartilhado/cbd-report.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-portuges/brazil.ldf
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-pt.tex
+UTF-8 Portuguese hyphenation patterns
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-pt.tex))
+)) (/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "lmmonolt10-bold.otf" not found.
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-luatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrhack.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xpatch/xpatch.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def)
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/listings.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/float.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-unicode.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./build/exemplo/main.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-LatinModernRoman.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-brazil.trsl)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazil.lbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx))
+(./build/exemplo/main.bbl) (./build/exemplo/main.out) (./build/exemplo/main.out
+) (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg) [1{/var/lib/texm
+f/fonts/map/pdftex/updmap/pdftex.map}] (./build/exemplo/main.toc) [2]
+chapter 1.
+[3]
+chapter 2.
+[4<./tecnico/figuras/a-layout.pdf>] [5<../analise/entrega-2026-11-27/final-b/fi
+guras/b-juncao-gg.pdf>]
+chapter 3.
+[6] [7] [8] (./build/exemplo/main.aux))
+ 752 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 7 glue, 5 kern, 1 penalty, 1 margin_k
+ern, 4 glyph, 20 attribute, 78 glue_spec, 12 attribute_list, 1 write, 1 pdf_act
+ion nodes
+   avail lists: 1:4,2:1753,3:259,4:113,5:1020,6:97,7:7131,8:99,9:2184,10:22,11:
+817,12:1
+</usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
+mf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/openty
+pe/public/lm/lmmonolt10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmr
+oman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf
+></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/share/t
+exmf/fonts/opentype/public/lm/lmroman17-regular.otf></usr/share/texmf/fonts/ope
+ntype/public/lm/lmsans10-bold.otf></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmr10.pfb>
+Output written on main.pdf (8 pages, 114314 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'build/exemplo/main.log'
+Latexmk: Examining 'build/exemplo/main.fls'
+Latexmk: Examining 'build/exemplo/main.log'
+Latexmk: Found input bbl file 'build/exemplo/main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Bibliography file(s) from .bcf file:
+  compartilhado/referencias.bib
+Latexmk: applying rule 'lualatex'...
+Rule 'lualatex':  Reasons for rerun
+Changed files or newly in use/created:
+  build/tex-cache/luatex-cache/generic/names/luaotfload-lookup-cache.luc
+
+------------
+Run number 2 of rule 'lualatex'
+------------
+------------
+Running 'lualatex  -halt-on-error -interaction=nonstopmode -recorder -output-directory="build/exemplo"  "exemplo/main.tex"'
+------------
+This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian) 
+ restricted system commands enabled.
+(./exemplo/main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrreprt.cls
+Document Class: scrreprt 2023/07/07 v3.41 KOMA-Script document class (report)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrkbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrsize11pt.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/typearea.sty))
+(./compartilhado/cbd-report.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-portuges/brazil.ldf
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-pt.tex
+UTF-8 Portuguese hyphenation patterns
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-pt.tex))
+)) (/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+luaotfload | db : Reload initiated (formats: otf,ttf,ttc); reason: Font "lmmonolt10-bold.otf" not found.
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-luatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrhack.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xpatch/xpatch.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def)
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/listings.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/algorithms/algorithm.sty
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/float.hak)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algpseudocode.sty
+(/usr/share/texlive/texmf-dist/tex/latex/algorithmicx/algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-unicode.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(./build/exemplo/main.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-LatinModernRoman.cfg)
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-brazil.trsl)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazil.lbx
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/brazilian.lbx))
+(./build/exemplo/main.bbl) (./build/exemplo/main.out) (./build/exemplo/main.out
+) (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg) [1{/var/lib/texm
+f/fonts/map/pdftex/updmap/pdftex.map}] (./build/exemplo/main.toc) [2]
+chapter 1.
+[3]
+chapter 2.
+[4<./tecnico/figuras/a-layout.pdf>] [5<../analise/entrega-2026-11-27/final-b/fi
+guras/b-juncao-gg.pdf>]
+chapter 3.
+[6] [7] [8] (./build/exemplo/main.aux))
+ 752 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 7 glue, 5 kern, 1 penalty, 1 margin_k
+ern, 4 glyph, 20 attribute, 78 glue_spec, 12 attribute_list, 1 write, 1 pdf_act
+ion nodes
+   avail lists: 1:4,2:1753,3:259,4:113,5:1020,6:97,7:7131,8:99,9:2184,10:22,11:
+817,12:1
+</usr/share/texmf/fonts/opentype/public/lm/lmroman10-italic.otf></usr/share/tex
+mf/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/openty
+pe/public/lm/lmmonolt10-bold.otf></usr/share/texmf/fonts/opentype/public/lm/lmr
+oman9-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmroman10-bold.otf
+></usr/share/texmf/fonts/opentype/public/lm/lmroman10-regular.otf></usr/share/t
+exmf/fonts/opentype/public/lm/lmroman17-regular.otf></usr/share/texmf/fonts/ope
+ntype/public/lm/lmsans10-bold.otf></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmr10.pfb>
+Output written on main.pdf (8 pages, 114314 bytes).
+Transcript written on main.log.
+Latexmk: Getting log file 'build/exemplo/main.log'
+Latexmk: Examining 'build/exemplo/main.fls'
+Latexmk: Examining 'build/exemplo/main.log'
+Latexmk: Found input bbl file 'build/exemplo/main.bbl'
+Latexmk: Log file says output to 'main.pdf'
+Latexmk: Bibliography file(s) from .bcf file:
+  compartilhado/referencias.bib
+Latexmk: All targets (build/exemplo/main.pdf) are up-to-date
+
+python3 -B ../scripts/verificar_relatorio_tecnico.py --build-dir build
+{
+  "frozen_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "implementation_unchanged": true,
+  "schemas": 6,
+  "fields": 36,
+  "historical_cpp_cases": 114,
+  "historical_python_cases": 69,
+  "new_motor_execution": false,
+  "authors_identified": 6,
+  "internal_references_resolved": 40,
+  "bibliographic_keys": [
+    "a-enunciado",
+    "a-evidencias-testes",
+    "a-nasa-testes",
+    "a-sqlite-arquitetura",
+    "a-views",
+    "b-codigo",
+    "b-dados",
+    "b-fair",
+    "b-graefe",
+    "b-nist",
+    "b-shapiro",
+    "b-sigmod",
+    "b-skills",
+    "b-tpch"
+  ],
+  "figures": 12,
+  "diagram_min_font_pt": {
+    "a-camadas": 11.794270397051434,
+    "a-esquema": 11.58642054989028,
+    "a-execucao": 12.313392952577761,
+    "a-layout": 13.303937007874017
+  },
+  "pdfs": {
+    "tecnico": {
+      "pages": 52,
+      "sha256": "b76b0bf3fa11fc53a19327d6d13872afb5fcd75c849664c391e68e9a14f0f0e7",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "bd2e3a39589e109aa6baa5ceff9caf9bbc86660bfdde92a00b0f20dfaf6dab12",
+      "embedded_fonts": true,
+      "layout_errors": []
+    }
+  },
+  "compiled_source_sha256": {
+    "relatorios/tecnico/main.tex": "ad6329a91aca5e6d049f68ae7a06e1918dde72a816bf119aac15cfe3fc29ac2a",
+    "relatorios/compartilhado/cbd-report.sty": "540b95ff690e30de2dbb203b74203d1709fc2b9db67647de36229c4ad751813e",
+    "relatorios/compartilhado/integrantes.tex": "cb8826567a80aa688c95c08ffb6636badef87c84834474aa28e4fa91b66455b2",
+    "relatorios/tecnico/secoes/a-escopo.tex": "14c289d14acab853a70991616da2f6b4c94397d8e786187a2e37732f36b98651",
+    "relatorios/tecnico/secoes/a-dados-arquitetura.tex": "d72e3eea6fe8ad6e06d68a8ffc79cfb05cee06a58104cad7bb39b75058cd5c95",
+    "relatorios/tecnico/figuras/a-esquema.pdf": "a5228a2a94d94193529dee96c93bf93146946cc4ed6209fea782b5f23955eafa",
+    "relatorios/tecnico/figuras/a-camadas.pdf": "ebf872f9e53f8e155cc077aa98fbd440b37db51fefec42377e89efa8310e6f2b",
+    "relatorios/tecnico/figuras/a-layout.pdf": "046218176f13bc2d89514ab4c39cde4ac64afefb236b77b3e5cced3e8bbca708",
+    "relatorios/tecnico/figuras/a-execucao.pdf": "2a2b19e68a1276e12c4508e3a399f72ec3feaa128951ca2978d3a94dc27221d6",
+    "relatorios/tecnico/secoes/a-decisoes-testes.tex": "5f131529eda0ac624e2c0422ac279e2b974a64ae101c5e6b2608af8adf6cada4",
+    "relatorios/tecnico/secoes/b-metodologia.tex": "20d82dea76a9ec067fbb2a466ac726c92ebeb9a2977f1ac0c379f30b58c8b085",
+    "relatorios/tecnico/secoes/b-modelos.tex": "798f3b77945156a9c8dade18b16bc2ae7e9a72e18b76ddee0917e3c7793851de",
+    "relatorios/tecnico/secoes/b-resultados.tex": "221939d9c7b81d2ae3b226bcb5919c2e7443c2abcc3503e3df21f57a9812fc8c",
+    "analise/entrega-2026-11-27/final-b/figuras/b-juncao-pp.pdf": "fdc9f54ac516e9188bd762221b95693ea0d22bc2c818289f1952fa8319bf8be8",
+    "analise/entrega-2026-11-27/final-b/figuras/b-juncao-pg.pdf": "bb4e251906df567b9fb5573a0005ac5e684432afb2cd91a4d9c9613c7f40b6d6",
+    "analise/entrega-2026-11-27/final-b/figuras/b-juncao-gg.pdf": "92f27986dc1c1da1bbd497539029d5da7b1b019e8dec62d917f069dd4ec77472",
+    "analise/entrega-2026-11-27/final-b/figuras/b-pontuais.pdf": "43066349830eea66f6c61363e1ff6d2cc35dd64e31542e5ee63b57f21a82843e",
+    "analise/entrega-2026-11-27/final-b/figuras/b-faixas.pdf": "bc195f45134d88d22c5ec30a72e674d06031fa4a458c021ee3c464cda88619b1",
+    "analise/entrega-2026-11-27/final-b/figuras/b-politicas.pdf": "cce7f12b8f9204430a628424577db1d1422c3da4e4ab449a8a082799fbf33266",
+    "analise/entrega-2026-11-27/final-b/figuras/b-modelos.pdf": "01daee15c1d7cad19f759946c50eabc209e3552eaccbd6d055ceaec451ab7452",
+    "analise/entrega-2026-11-27/final-b/figuras/b-ocupacao.pdf": "35117fff175654d1942e7a191215994b89b77d775eb33cab0631026a1fb45aa5",
+    "relatorios/tecnico/secoes/b-conclusoes.tex": "318b2b8d02fb9ecba5c9ae9258a2b2dd66d97b727e9e3655f28e344c614b7aae",
+    "relatorios/tecnico/secoes/a-apendice.tex": "56b3a6009bb9141199cb6713b6656b50817455ae2e9e3ed619093b6420dd3896",
+    "docs/frente-a/gerado/esquema.tex": "bac2b22c8bea26bc66d90e09396740339e874d4145402d69e7ab550490296cb8",
+    "relatorios/tecnico/secoes/b-apendice.tex": "e709c1b28faa641cda52719700311d8c1490e8b02f25bb3ff6aea8a6f98cbdf8",
+    "analise/entrega-2026-11-27/final-b/tabelas/b-custos.tex": "11fffc63e27b2b89254da45763b784e833b6af14d37b6cf1a42ec838275dab29",
+    "analise/entrega-2026-11-27/final-b/tabelas/b-buffer.tex": "d2b98bdcd5504924ff8859481ec1f61f71e8fd1e69a3e633d6be50d20b354cf7",
+    "analise/entrega-2026-11-27/final-b/tabelas/b-ocupacao.tex": "2bd450b74e3e8fa5980d7ccd7ef18319094c14ff2130698e414e91d8debf8a0d",
+    "relatorios/exemplo/main.tex": "9a30dfc53d71d5bf3f6e4a2b6d3fd0f474bd478f8d12ceca1e6113077779af9e"
+  },
+  "reproduction_source_sha256": {
+    "relatorios/Makefile": "029fa759a72d61f958b009308cdad6f6fc18841f84a1831bf993fdd4d58470fd",
+    "relatorios/compartilhado/integrantes.json": "2158d979050fb0dc297b51afb72738b5202a3a05c1b20bd775d737035d3eab80",
+    "relatorios/compartilhado/propostas-a.bib": "275fa8124b1873d4c2ccec309007112cbb4444aa3bcc0c8c6613daa0d8c9ebf1",
+    "relatorios/compartilhado/propostas-b.bib": "9fe369491246408be448d5c0fa06383cc91b16ed7a9e6eba818ec006d47259d4",
+    "relatorios/compartilhado/referencias.bib": "604052f961710bed2e1d5c8c15d9bc94946ef61441508539b0363db18cd76898",
+    "relatorios/tecnico/figuras/a-camadas.dot": "55149ef62f1d261ce8c314d097735b27333392490d52da796ef9fef16b83cd32",
+    "relatorios/tecnico/figuras/a-camadas.png": "2bd1543fe1aecde102d425e145e7bffd7f380b52e99eb19cf158358a169db0d3",
+    "relatorios/tecnico/figuras/a-camadas.svg": "c9e1971d4adb021610f30eb83940c9509483ba635902aaf66c81705467ece749",
+    "relatorios/tecnico/figuras/a-esquema.dot": "68c5af967ea08a691c3302533f69e815010ce90a9b1f22f7bf2887ef2a174d62",
+    "relatorios/tecnico/figuras/a-esquema.png": "cb8a98c4bfe94adb939d2ca2787bc3a16d55d5a091da65a9345175b4b6aaeaa3",
+    "relatorios/tecnico/figuras/a-esquema.svg": "3d8ccd969c1bfadf80dc6931c5827befa0bcde6b1319995797f3ac5ae0ed3f10",
+    "relatorios/tecnico/figuras/a-execucao.dot": "d6aecaf8d258bddd4b2d983c9644fd08f7c9b223f090b456115897acb7f9e175",
+    "relatorios/tecnico/figuras/a-execucao.png": "5a0c516d6abc26fe9bac60af482837fedc0f5fea71d86203cc1cfad388f1bc8e",
+    "relatorios/tecnico/figuras/a-execucao.svg": "b6a078debbda672dc1e4a44d69dc100f91fbf67c6d94c8b80cb7a04e0ad9b162",
+    "relatorios/tecnico/figuras/a-layout.dot": "ff49a61cc778712d2435cccf81996ce8e8872775d959c88310f7ea3d1ffd698c",
+    "relatorios/tecnico/figuras/a-layout.png": "71e41d3263db630a4f02e2ab32f5ea3cf46c685acc830f436696d12b511c5c3a",
+    "relatorios/tecnico/figuras/a-layout.svg": "fd48ba7966d77f8597806c6b16c0cee1543fa12d020d480f065c5daace79c0e4",
+    "scripts/consolidar_bibliografia.py": "6cc9cbb9cff99f947cfd07fa46ed597c40a2085a558d6e44301cf1c1f39a9fc9",
+    "scripts/inventariar_frente_a.py": "1d6154433bc4cfac7dbdc737af117cf9f51509686029c32b14d3c96d134fee89"
+  },
+  "verification_script_sha256": "a4055922fdb251b5372aa57fa30a1ef506d37d90b8d7fc0ba388c1cb53fddb33",
+  "human_review": "pending",
+  "submission_approved": false
+}
+Evidências: /tmp/cbd-tecnico-verificacao-e70l4s0w
+make: Leaving directory '/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/relatorios'

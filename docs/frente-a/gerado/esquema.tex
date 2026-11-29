@@ -1,0 +1,53 @@
+\begingroup\small
+\begin{longtable}{@{}lllr@{}}
+\caption{Dicionário físico dos 36 campos. U: UNIQUE; N: anulável; traço: nenhum desses indicadores.}\label{a:tab-esquema-completo}\\
+\toprule Tabela & Campo & Tipo (bytes) & Indicadores \\
+\midrule\endfirsthead
+\toprule Tabela & Campo & Tipo (bytes) & Indicadores \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{Continua na próxima página.}\\\endfoot
+\bottomrule\endlastfoot
+curso & codigo & Int32 & U \\
+curso & nome & Char(40) & --- \\
+curso & escola & Char(30) & --- \\
+curso & carga\_horaria\_total & Int32 & --- \\
+curso & coordenador & Int32 & --- \\
+curso & email & Char(40) & --- \\
+\addlinespace
+disciplina & codigo & Int32 & U \\
+disciplina & curso & Int32 & --- \\
+disciplina & nome & Char(40) & --- \\
+disciplina & carga\_horaria & Int32 & --- \\
+\addlinespace
+turma & numero & Int32 & U \\
+turma & disciplina & Int32 & --- \\
+turma & semestre & Int32 & --- \\
+turma & sala & Char(8) & --- \\
+turma & professor & Int32 & --- \\
+\addlinespace
+aluno & dre & Int32 & U \\
+aluno & cpf & Char(11) & U \\
+aluno & nome & Char(40) & --- \\
+aluno & nascimento & Int32 & --- \\
+aluno & sexo & Char(1) & --- \\
+aluno & curso & Int32 & --- \\
+aluno & cr & Int32 & --- \\
+aluno & professor\_orientador & Int32 & N \\
+aluno & logradouro & Char(32) & --- \\
+aluno & numero & Int32 & --- \\
+aluno & cep & Char(8) & --- \\
+aluno & cidade & Char(10) & --- \\
+\addlinespace
+inscricao & dre & Int32 & --- \\
+inscricao & turma & Int32 & --- \\
+inscricao & frequencia & Int32 & --- \\
+inscricao & media & Int32 & --- \\
+inscricao & semestre & Int32 & --- \\
+inscricao & obs & Char(44) & --- \\
+\addlinespace
+detalhes & cpf & Char(11) & U \\
+detalhes & hobby & VarChar(40) & N \\
+detalhes & observacao & VarChar(200) & N \\
+\addlinespace
+\end{longtable}
+\endgroup

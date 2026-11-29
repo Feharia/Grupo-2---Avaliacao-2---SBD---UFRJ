@@ -1,0 +1,35 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{compartilhado/cbd-report}[2026/11/28 Estilo comum COS480]
+\pdfvariable minorversion=7
+
+\RequirePackage[brazil]{babel}
+\RequirePackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[BoldFont=lmmonolt10-bold.otf,BoldItalicFont=lmmonolt10-boldoblique.otf]
+\RequirePackage[margin=25mm,includeheadfoot]{geometry}
+\RequirePackage{microtype,amsmath,booktabs,longtable,tabularx,graphicx,placeins}
+\RequirePackage{scrhack}
+\RequirePackage{siunitx,xurl,csquotes,listings,algorithm,algpseudocode}
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=4}
+\lstset{language=C++,basicstyle=\ttfamily\small,columns=fullflexible,
+  keepspaces=true,breaklines=true,showstringspaces=false,captionpos=b,
+  frame=lines,numbers=none,tabsize=4}
+\floatname{algorithm}{Algoritmo}
+\numberwithin{algorithm}{chapter}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Saída:}}
+\RequirePackage{scrlayer-scrpage}
+\clearpairofpagestyles
+\ihead{\small COS480 — Construção de Banco de Dados}
+\ohead{\small UFRJ · Grupo 2}
+\cfoot{\pagemark}
+\setlength{\headheight}{16pt}
+\RedeclareSectionCommand[beforeskip=10pt,afterskip=18pt]{chapter}
+\setkomafont{chapter}{\Large\bfseries}
+\setkomafont{section}{\large\bfseries}
+\setkomafont{subsection}{\normalsize\bfseries}
+\setlength{\emergencystretch}{2em}
+\RequirePackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\RequirePackage[hidelinks]{hyperref}
+\hypersetup{pdfcreator={LuaLaTeX + latexmk},pdfauthor={Grupo 2 — COS480/UFRJ}}

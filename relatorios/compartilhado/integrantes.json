@@ -1,0 +1,29 @@
+{
+  "source": "Nomes, DREs e ordem enviados pelo usuário nesta conversa.",
+  "integrantes": [
+    {
+      "nome": "Felipe Martins Figueira",
+      "dre": "124286043"
+    },
+    {
+      "nome": "Abraão Carvalho Gomes",
+      "dre": "121066101"
+    },
+    {
+      "nome": "Gabriel Lopes Lima",
+      "dre": "125104870"
+    },
+    {
+      "nome": "Nycolas Silva Feliz",
+      "dre": "121054887"
+    },
+    {
+      "nome": "Carlos Henrique de Almeida Leal",
+      "dre": "118159880"
+    },
+    {
+      "nome": "Ezequiel Santos",
+      "dre": "121056350"
+    }
+  ]
+}
