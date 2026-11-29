@@ -1,0 +1,26 @@
+\chapter{Índice de evidências e reprodução}\label{c:indice-evidencias}
+
+Os caminhos da Tabela~\ref{c:fontes} são relativos à raiz do checkout
+documental. Os logs não são novas execuções. Os READMEs dos casos contêm
+comandos, filtros, versões e condições originais; caminhos temporários
+históricos devem ser substituídos por diretórios novos ao reproduzir.
+O manifesto JSON registra hashes de cada evidência, dos fragmentos e do
+arquivo do snapshot. A revisão humana ainda está pendente.
+
+\input{../docs/frente-c/gerado/fontes.tex}
+
+\section{Reproduzir os artefatos deste relatório}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\footnotesize]
+make -C relatorios tecnico ia slides exemplo
+python3 -B scripts/verificar_entrega_documental.py
+\end{lstlisting}
+Esses comandos compilam e verificam documentos, não o motor. O extrator
+\path{inventariar_frente_c.py}, com \path{--saida DIRETORIO_NOVO}, regenera o
+manifesto, o snapshot e os fragmentos consultando Git e logs existentes.
+Não altera \texttt{HEAD} ou a tag. As instruções de reprodução do motor
+estão nos READMEs históricos, separadas das ferramentas documentais.
+
+O pacote de revisão final identifica os dois PDFs, os slides, a folha de
+rosto e os responsáveis por tipos de revisão, sem presumir sua aprovação.
+O envio dos produtos e a postagem individual da folha de rosto seguem as
+exigências do enunciado; nenhuma postagem é realizada por estes scripts.

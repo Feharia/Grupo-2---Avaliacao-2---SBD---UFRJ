@@ -66,8 +66,8 @@ Não confundir teste funcional com experimento de desempenho.
 
 Proposta corrente: LaTeX `scrreprt` + pequeno `cbd-report.sty`, A4, uma coluna,
 11 pt, margens ~25 mm, Latin Modern, LuaLaTeX/latexmk/biblatex-Biber.
-O ambiente original possui as ferramentas, mas essa combinação ainda não foi
-compilada. Quem prepara o estilo verifica a disponibilidade em sua máquina.
+O estilo e a amostra foram compilados em A; C reutiliza essa infraestrutura.
+Quem reproduz verifica as dependências em relatorios/README.md.
 Usar booktabs, tabelas multipágina quando necessário e figuras vetoriais.
 Não criar classe própria, migrar tudo para template de revista ou perseguir
 metas de páginas. Texto, código e figuras precisam ser legíveis no tamanho final.

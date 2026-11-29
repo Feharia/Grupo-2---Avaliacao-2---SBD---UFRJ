@@ -84,7 +84,12 @@ está estabelecida no capítulo A de validação e nos limites experimentais B.
 
 A revisão final dos seis integrantes ocorre sobre os dois relatórios
 completos. Este técnico fornece a parte pronta; não distribui tarefas de
-redação entre eles nem antecipa a aprovação para postagem. Publicação de
-branch/PR e status do Project precisa de confirmação real do terminal do
-usuário; registros locais não a substituem. Não realizar merge na main
-ou postagem no AVA sem instrução do usuário.
+redação entre eles nem antecipa a aprovação para postagem.
+
+Publicação confirmada pelo usuário: [PR #40](https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/pull/40),
+SHA `44e40a9`, sobre `docs/frente-b`. As cinco tarefas estão em Done no Project;
+comprovante em `evidencias/FRENTE-A/2026-11-28/publicacao/`. O usuário confirmou
+depois os seis checks do CI aprovados, também registrados nessa pasta.
+Não houve merge; revisão humana segue pendente. O PDF está nesta branch,
+em `relatorios/tecnico/relatorio-tecnico.pdf`, e ainda não foi integrado à main.
+Não realizar merge na main ou postagem no AVA sem instrução do usuário.

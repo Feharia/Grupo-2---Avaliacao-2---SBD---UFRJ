@@ -1,0 +1,14 @@
+test_historical_sources_are_bound_in_the_qa (__main__.PublicationBoundaryTests.test_historical_sources_are_bound_in_the_qa) ... FAIL
+
+======================================================================
+FAIL: test_historical_sources_are_bound_in_the_qa (__main__.PublicationBoundaryTests.test_historical_sources_are_bound_in_the_qa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/scripts/testar_publicacao_frente_c.py", line 50, in test_historical_sources_are_bound_in_the_qa
+    self.assertEqual(qa['sources_sha256'].get(record['path']), record['sha256'], record['path'])
+AssertionError: None != '3a42cb84b9c6cc8b4562d1f553b3fee4c88c95a67c2c990107ff6194dba2c673' : PrototipoIA/Implementacao/PROMPTS.md
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

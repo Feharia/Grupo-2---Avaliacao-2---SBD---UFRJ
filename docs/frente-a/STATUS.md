@@ -33,9 +33,10 @@ Não editar motor, tag, dados oficiais nem material de autoria histórica.
 
 - Os seis nomes/DREs foram enviados pelo usuário e incluídos na ordem
   indicada em relatorios/compartilhado/integrantes.{json,tex}.
-- GitHub indisponível no ambiente anteriormente. Tomada das tarefas será
-  registrada pelo publicador/terminal do usuário; não alegar Project alterado
-  antes da confirmação. Ninguém em A segundo informação expressa do usuário.
+- Publicação confirmada pelo terminal do usuário: PR #40 e cinco tarefas
+  Done no Project; seis checks do CI aprovados conforme saída enviada depois.
+  Ninguém havia assumido
+  A segundo informação expressa do usuário antes da produção.
 - Integração com C inclui compartilhar estilo/metadata; não editar seu texto.
 
 Skills: redação científica e pdf já usadas em B; aplicada visualização de
@@ -88,7 +89,19 @@ reprodução alteradas após a validação (antes: três falhas; depois: zero).
 O manifesto abrange entradas TeX efetivas e Bib/DOT/SVG/PNG/Makefile/geradores.
 Revisão independente reconferiu as fronteiras do publicador.
 
-Resta executar o publicador pelo terminal do usuário, onde o GitHub está
-acessível. Publicação e CI deste novo commit não podem ser
-presumidos. O comentário de entrega em DOC-01 comunicará o estilo/metadata
-para C. Nenhum merge autorizado; revisão humana final permanece pendente.
+## Publicação confirmada
+
+O usuário executou `/tmp/publicar-frente-a.sh` com sucesso. Entrega publicada
+no SHA `44e40a9bf3a62385663ad4930a1325444a1a08d5`, PR #40 sobre `docs/frente-b`.
+DOC-01/A1/A2/A3/I1 foram confirmadas em Done no Project #2. O comentário de
+entrega em DOC-01 inclui o estilo/metadata para C. Comprovante real em
+`evidencias/FRENTE-A/2026-11-28/publicacao/publicacao.json`.
+
+O publicador não consultou o CI. Depois, o usuário enviou a confirmação dos
+seis checks aprovados do PR #40: normal, sanitizers e gate, em push e
+pull_request, sem falhas ou pendências. Runs 46217673257 e 46217680853;
+comprovante estruturado ao lado de publicacao.json. A saída não contém
+headSha, portanto não substitui a identificação separada da publicação.
+Não houve merge nem envio da main/tag. Revisão humana final
+permanece pendente, com DOC-I2 aguardando também C. Registros posteriores
+salvos localmente, sem novo commit ou push.

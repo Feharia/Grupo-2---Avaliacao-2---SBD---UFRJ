@@ -1,0 +1,203 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[brazil]{babel}
+\usepackage{fontspec,booktabs,graphicx,tabularx,siunitx}
+\setmainfont{Latin Modern Sans}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=4}
+\definecolor{cbdblue}{HTML}{17384E}
+\setbeamercolor{structure}{fg=cbdblue}
+\setbeamercolor{frametitle}{fg=cbdblue}
+\setbeamercolor{block title}{fg=white,bg=cbdblue}
+\setbeamercolor{block body}{bg=black!4}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\title{Indexação e processamento de consultas}
+\subtitle{Bancada acadêmica — COS480/UFRJ, 2026.2}
+\author{\footnotesize\input{compartilhado/integrantes.tex}}
+\date{Programa d95acc6 · tag de entrega de 27/11/2026}
+\graphicspath{{slides/figuras/}}
+\hypersetup{pdftitle={COS480 — Indexação e processamento de consultas},pdfauthor={Grupo 2 — COS480/UFRJ}}
+\newcommand{\fonte}[1]{\par\vfill{\footnotesize\color{black!65}Fonte: #1}}
+\newcommand{\grafico}[2]{\begin{center}\includegraphics[width=.94\linewidth,height=.71\textheight,keepaspectratio]{#1}\end{center}\vspace{-2mm}{\small #2}}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Qual configuração favorece cada carga?}
+\begin{itemize}
+\item Comparar organizações e caminhos de acesso com algoritmos explícitos.
+\item Métrica principal: blocos transferidos entre arquivo e buffer pool.
+\item A resposta depende de porte, seletividade, ordem e memória disponível.
+\end{itemize}
+\begin{block}{Recorte}Heap, B+ e Hash estático; BNL, Sort-Merge e Partition-Hash; LRU/MRU. Sem parser SQL ou otimizador.\end{block}
+\fonte{Enunciado §§1--6; técnico, capítulos de escopo e metodologia.}
+\end{frame}
+
+\begin{frame}{Quatro camadas e uma fronteira de medição}
+\begin{enumerate}
+\item Bancada: dados, configurações, repetições e CSVs.
+\item Monitor: seleção/junção, planejamento e janela medida.
+\item Armazenamento: arquivos primários, índices, cursores e temporários.
+\item Arquivos e buffer: páginas, reservas, pins, substituição e contadores.
+\end{enumerate}
+\medskip
+\textbf{Comparabilidade:} o acesso medido passa pelo pool; o cache do SO pode atender as transferências.
+\fonte{Técnico, arquitetura e fronteiras de contagem; tag d95acc6.}
+\end{frame}
+
+\begin{frame}{Configuração física e dados}
+\begin{columns}[T]
+\column{.48\textwidth}
+\begin{itemize}
+\item Bloco: 4096 B; extents: oito blocos.
+\item SlottedPage; registros sem cruzar páginas.
+\item Dados/índices/catálogo/trabalho: 32/16/4/32 molduras.
+\end{itemize}
+\column{.48\textwidth}
+\begin{itemize}
+\item Seis tabelas; 36 campos.
+\item Heap; B+ e Hash UNIQUE/NOT UNIQUE; secundários e clustering.
+\item $M=32$ nas junções; $M=2$ nas seleções, incluindo índices.
+\end{itemize}
+\end{columns}
+\fonte{Técnico, dados/arquitetura; manifesto oficial. M não é RSS.}
+\end{frame}
+
+\begin{frame}{Método: mesmos dados, recursos explícitos}
+\begin{itemize}
+\item Rodada oficial no código congelado: escala 1, seed 20261122.
+\item 3--10 repetições, tolerância 5\%; 697 medições, 168 combinações.
+\item SQLite integral: contagem/checksum; tuplas completas no perfil reduzido.
+\item E/S convergiu em todos os grupos; sete sem convergência de tempo.
+\end{itemize}
+\medskip
+Pequena = cabe na reserva. N/A, inviável e ausente têm significados diferentes.
+\fonte{Técnico, metodologia; aceitação oficial de 27/11.}
+\end{frame}
+
+\begin{frame}{Junção pequena: evitar trabalho intermediário}
+\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+Heap/Heap & BNL & Sort-Merge & Hash \\\midrule
+Curso--Disciplina & 19 & 57 & 19 \\
+Curso--Aluno & 653 & 1979 & 653 \\\bottomrule
+\end{tabular}
+\medskip\par\raggedright
+\begin{itemize}
+\item A entrada pequena cabe na reserva.
+\item Ordenar adiciona trabalho sem uma vantagem que o compense.
+\end{itemize}
+\fonte{Técnico, junções pequenas/grande--pequena; medianas LRU, M=32, blocos por operação.}
+\end{frame}
+
+\begin{frame}{Junção grande: a organização muda o vencedor}
+\grafico{juncao.pdf}{Aluno--Inscrição, medianas LRU e $M=32$. Eixo logarítmico. Ordem em B+ favorece Sort-Merge; Hash primário favorece Partition-Hash.}
+\end{frame}
+
+\begin{frame}{Os mecanismos por trás dos custos}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Aluno--Inscrição & BNL & Sort-Merge & Hash \\\midrule
+Heap/Heap & \num{70141} & \num{11723} & \num{7075} \\
+B+/B+ & \num{147292} & \num{3395} & \num{8125} \\
+Hash/Hash & \num{147840} & \num{12902} & \num{4840} \\\bottomrule
+\end{tabular}
+\medskip\par\raggedright\normalsize
+\begin{itemize}
+\item B+ evita ordenar quando a ordem é utilizável.
+\item Hash/Hash reutiliza o pré-particionamento da interna neste caso.
+\item Repetir scans em estruturas esparsas pode custar mais.
+\end{itemize}
+\fonte{Técnico, resultados de junções; medianas LRU, transferências por operação.}
+\end{frame}
+
+\begin{frame}{Igualdade UNIQUE: comparar o mesmo lote}
+\begin{itemize}
+\item Três lotes comuns entre caminhos; mil chaves por lote.
+\item Nos caminhos medidos, Hash favorece a busca pontual.
+\item Primário e secundário têm organização e manutenção distintas.
+\item Medianas de todo o lote não são custos de uma única busca.
+\end{itemize}
+\fonte{Técnico, seleções pontuais; M=2 inclui páginas de índices. Custos de manutenção não medidos nessa janela.}
+\end{frame}
+
+\begin{frame}{Faixa: maior seletividade pode favorecer scan}
+\grafico{faixa.pdf}{CR em Heap, medianas LRU. Faixa pequena: secundário = 201 contra 646 do scan; faixa grande: 9700 contra 646. Eixo logarítmico.}
+\end{frame}
+
+\begin{frame}{Política de buffer e validade do modelo}
+\begin{itemize}
+\item MRU reduziu um pouco a E/S em passagens repetidas do BNL.
+\item Nos demais acessos predominaram empates/diferenças pequenas.
+\item Custos estimados não são oráculos de correção: cache, ocupação e arredondamentos importam.
+\item Não medimos um $M$ ótimo, todas as sementes ou uma carga mista ponderada.
+\end{itemize}
+\fonte{Técnico, modelos, comparação pareada e limitações.}
+\end{frame}
+
+\begin{frame}{Revisão de IA: testes verdes não bastavam}
+\begin{itemize}
+\item B+ inicial: 22 registros geravam folhas com 21 e um; mínimo = 16.
+\item O verificador também ignorava a última folha não raiz.
+\item Após revisão independente do oráculo: 13 falhas na biblioteca original; suíte corrigida com 59 casos aprovada.
+\end{itemize}
+\begin{block}{Lição}Derivar o esperado do contrato e de dados conhecidos, evitando testar o verificador com ele próprio.\end{block}
+\fonte{Relatório de IA, IA-01; evidências CBD-001 de 12/11.}
+\end{frame}
+
+\begin{frame}{Refatorar exigiu testar recursos e fronteiras}
+\begin{itemize}
+\item Slot na região livre: corrigido limite do offset.
+\item Prefetch: ignorar blocos livres para preservar alocação posterior.
+\item Sort-Merge: tamanho máximo observado evita inviabilidade falsa.
+\item BNL: reter molduras do diretório e processar páginas em parcelas.
+\end{itemize}
+\fonte{Relatório de IA, IA-02--IA-04; regressões antes/depois do PR 19.}
+\end{frame}
+
+\begin{frame}{Cumprir M pode aumentar as leituras}
+\begin{itemize}
+\item Antes: $M=2$ para dados mais cache adicional de índices.
+\item Depois: dados e índices disputam as duas molduras.
+\item No perfil reduzido, DRE/B+ em MRU: 102 $\to$ 202 leituras por lote.
+\item Aumento registrado e explicado; não se preserva memória oculta para evitar um alerta.
+\end{itemize}
+\fonte{Relatório de IA, IA-06; 168 cenários, 29 alertas. Comparação entre versões, distinta da rodada oficial.}
+\end{frame}
+
+\begin{frame}{O que as evidências sustentam — e seus limites}
+\begin{itemize}
+\item 114 casos C++ e 69 Python documentados; CI normal e ASan/UBSan aprovados.
+\item Estresse dirigido: transições da árvore, variáveis, 2500 casos exploratórios e pressão de memória.
+\item Sem cobertura percentual; LeakSanitizer não validado.
+\item Primeiro snapshot preservado não é a primeira resposta literal da IA.
+\end{itemize}
+\fonte{Relatório de IA, testes/estresse e proveniência. Revisão humana final pendente.}
+\end{frame}
+
+\begin{frame}{Recomendações condicionadas à carga}
+\begin{itemize}
+\item Entrada pequena cabe: BNL/Hash evitam preparação desnecessária.
+\item Heaps grandes: Partition-Hash; entradas já ordenadas: Sort-Merge.
+\item Igualdade UNIQUE: avaliar Hash; faixa pequena: B+ pode compensar.
+\item Faixa grande dispersa: scan pode ser mais econômico.
+\end{itemize}
+\medskip
+Sem vencedor universal: organização, algoritmo, índices e memória precisam ser escolhidos em conjunto.
+\fonte{Técnico, conclusões; custos de manutenção não comparados por consulta.}
+\end{frame}
+
+\begin{frame}{Artefatos e responsabilidade da entrega}
+\begin{itemize}
+\item Dois relatórios: técnico (A+B) e revisão crítica/IA (C).
+\item Código congelado, dados, scripts, logs, fontes e POST\_MORTEM preservados.
+\item Os colegas revisam o conjunto completo e conferem evidências por tópico.
+\item Um integrante posta os produtos; os demais postam a folha de rosto.
+\end{itemize}
+\medskip
+Os slides são uma síntese para apresentação; os limites e localizadores completos estão nos relatórios.
+\fonte{Enunciado §7.3; roteiro de revisão final. Aprovação/envio permanecem humanos.}
+\end{frame}
+\end{document}

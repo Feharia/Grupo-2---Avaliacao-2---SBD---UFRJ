@@ -1,0 +1,15 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+WTABPC+LMSans17-Regular              CID Type 0C       Identity-H       yes yes yes     18  0
+BMBUEV+LMSans12-Regular              CID Type 0C       Identity-H       yes yes yes     19  0
+WAHXED+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes     20  0
+YEMIWR+LMSans8-Regular               CID Type 0C       Identity-H       yes yes yes     21  0
+BFLQCD+MSAM10                        Type 1            Builtin          yes yes no      28  0
+CHJPFI+LMSans10-Bold                 CID Type 0C       Identity-H       yes yes yes     34  0
+MITPZR+LMSans12-Oblique              CID Type 0C       Identity-H       yes yes yes     40  0
+DUGOTF+CMR12                         Type 1            Builtin          yes yes no      41  0
+KJCSFR+LMSans10-Oblique              CID Type 0C       Identity-H       yes yes yes     58  0
+HNFUFE+CMR10                         Type 1            Builtin          yes yes no      59  0
+DHWXIT+LMSans10-Regular              Type 1C           WinAnsi          yes yes yes     60  0
+IUBGCC+LMSans10-Regular              Type 1C           WinAnsi          yes yes yes     82  0
+ASZHDD+CMSY10                        Type 1            Builtin          yes yes no     109  0

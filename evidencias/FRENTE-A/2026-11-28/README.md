@@ -85,5 +85,9 @@ publicação, acesso ao GitHub ou CI remoto.
 
 O script publica apenas `docs/frente-a`, sem tags/force, cria/reutiliza PR
 draft sobre B e registra entrega nas tarefas #24–27/#34. Não realiza merge,
-não fecha issues e mantém a revisão humana pendente. A execução remota ainda
-não ocorreu nesta sessão; o terminal do usuário é o ponto de continuação.
+não fecha issues e mantém a revisão humana pendente.
+
+Execução real posteriormente confirmada pelo usuário: PR #40, SHA 44e40a9,
+cinco tarefas Done no Project. Comprovante copiado para `publicacao/`.
+O publicador não consultou CI. Posteriormente, o usuário confirmou os seis
+checks aprovados do PR #40; a saída estruturada está em `publicacao/`.

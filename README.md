@@ -1,5 +1,14 @@
 # Grupo-2---Avaliacao-2---SBD---UFRJ
 
+**Materiais completos para revisão, nesta branch documental:**
+[relatório técnico A+B](relatorios/tecnico/relatorio-tecnico.pdf),
+[relatório de IA](relatorios/ia/relatorio-ia.pdf),
+[slides](relatorios/slides/apresentacao.pdf) e
+[folha de rosto](relatorios/folha-de-rosto.pdf).
+O [roteiro de revisão dos colegas](docs/revisao-final/README.md) identifica
+fontes, evidências e checklist de postagem. Revisão/aprovação humanas pendentes;
+não pressupor que esses arquivos já estejam na main.
+
 **Produção documental por três IAs:** leia o
 [contexto e os guias das frentes A/B/C](docs/coordenacao-documental/README.md).
 O acompanhamento será feito no [Project #2](https://github.com/users/Feharia/projects/2).

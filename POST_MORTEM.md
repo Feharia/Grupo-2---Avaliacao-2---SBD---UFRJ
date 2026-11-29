@@ -1944,3 +1944,93 @@ contadores apresentou 3 requests, 2 hits, 1 miss, 1 leitura e 1 escrita no flush
   comentários/status nas cinco tarefas; sem merge, tags ou fechamento de
   issues. Execução real depende do terminal do usuário. DOC-I2/revisão
   conjunta aguardam C completo; aprovação e postagem no AVA são humanas.
+
+
+### Publicação confirmada da Frente A e técnico integrado — 28/11/2026
+
+- Usuário executou `/tmp/publicar-frente-a.sh` com sucesso. SHA publicado
+  44e40a9bf3a62385663ad4930a1325444a1a08d5; PR #40 sobre docs/frente-b.
+  O publicador confirmou DOC-01/A1/A2/A3/I1 (#24–27/#34) em Done no Project
+  Feharia/2. Comprovante real copiado de /tmp para
+  evidencias/FRENTE-A/2026-11-28/publicacao/; checkpoints atualizados.
+- Não houve merge ou envio da main/tag. O publicador não consulta CI;
+  publicação e status Done não comprovam checks aprovados no PR #40.
+  CI ainda precisa de confirmação. DOC-I2/revisão conjunta aguardam C;
+  revisão humana final permanece pendente.
+- Este registro posterior foi salvo localmente, sem novo commit, push,
+  execução do motor ou recompilação. Alterações exclusivamente documentais.
+
+
+### CI da entrega A confirmado pelo usuário — 28/11/2026
+
+- Usuário enviou a saída de gh pr checks 40 --watch: seis checks aprovados,
+  sem falhas, cancelamentos, skips ou pendências. Normal, sanitizers e gate
+  passaram em push (run 46217673257) e pull_request (46217680853).
+  Resultados, durações e URLs preservados em
+  evidencias/FRENTE-A/2026-11-28/publicacao/ci-confirmado-pelo-usuario.json.
+- A fonte é a saída fornecida pelo usuário, sem consulta adicional à API.
+  Ela não contém headSha; o SHA 44e40a9 é o da publicação registrada antes.
+  Checkpoints atualizados; nenhum novo commit, push, teste local ou merge.
+- Usuário confirmou ter encontrado o PDF ao consultar a branch própria;
+  antes estava olhando apenas main. A+B formam o técnico integrado em
+  docs/frente-a; o relatório de IA pertence à Frente C. Revisão conjunta
+  dos dois documentos completos e aprovação humana continuam pendentes.
+
+
+### Frente C e conjunto documental completo para revisão — 29/11/2026
+
+- Usuário autorizou assumir também C e concluir a produção; seus colegas
+  ficam com a revisão final, incluindo a parte antes atribuída a ele. Orientou
+  não esperar conversas/exportações externas. Criada docs/frente-c em worktree
+  próprio sobre A 44e40a9; registros posteriores de publicação/CI de A copiados,
+  preservando o worktree e alterações originais.
+- Produzido relatório de IA completo: 19 páginas, cinco capítulos, oito
+  prompts transcritos, recortes posteriores identificados e seis casos de
+  revisão/refatoração com logs antes/depois, oráculos, estresse e trade-offs.
+  Snapshot b61 arquivado diretamente do Git, quatro fragmentos literais com
+  localizador/hash e 28 evidências indexadas. A primeira resposta literal
+  integral não está disponível; lacuna explicitada, sem criar tag retroativa
+  ou inventar autoria/modelos, execução de testes ou aprovação humana.
+- Conferidos os casos CBD-001, página/prefetch, sort-merge variável, BNL/
+  memória, ocupação/CLI e aumentos de E/S. O relatório preserva diferenças
+  entre testes unitários/integração/estresse e desempenho, memória/RSS,
+  checksums/tuplas completas, explorações antigas e oráculos normativos.
+  Revisão independente apontou imprecisão CMake/GoogleTest; corrigido: CMake
+  local permite o substituto, CI exige GoogleTest real.
+- Técnico A+B 52 páginas preservado; slides completos de 17 páginas, duas
+  figuras com fontes Gnuplot/TSV derivadas das medianas validadas, capa
+  individual e roteiro de apresentação. Seis eixos de revisão distribuíveis
+  entre os colegas, sem nomes ou aprovações presumidos; checklist do AVA
+  distingue postagem completa por um integrante e capa pelos demais.
+- A inspeção corrigiu fragmento de código quebrado, parágrafo isolado,
+  filename sem quebra e til enhanced do Gnuplot que sobrepunha percentuais.
+  Não houve redução artificial de fonte/metas de páginas. Um extrator inicial
+  assumia igual número de casos RED/GREEN do BNL, mas o GREEN inclui unitário
+  adicional. O seletor dos slides precisou usar identidade da variante porque
+  Sort-Merge pode inverter operandos. Correções dos auxiliares, não do motor.
+- Uma primeira QA foi capturada durante compilações sobrepostas no mesmo
+  diretório: contagem 19 contra render de 20 páginas. A conferência foi
+  invalidada/preservada, os builds passaram a sequenciais e o checker confere
+  hash do PDF antes/depois e número de quebras de página no texto. QA final
+  e outro build independente concordaram em textos, páginas e 112 insumos.
+- Segunda revisão encontrou hashes históricos apenas aninhados no manifesto,
+  sem conferência pelo publicador. Novo teste falhou antes; fontes primárias
+  e prompts complementares passaram a integrar o preflight. Nove testes
+  finais simulados OK; comparação de pixels dos gráficos regenerados e
+  reconferência independente sem pendências nesses pontos.
+- Inspecionadas as 19 páginas de IA e 17 slides; técnico/amostra idênticos
+  em pixels aos 52/8 fólios já inspecionados; capa derivada do técnico e
+  identificação dos seis integrantes conferida. Fontes embutidas, referências
+  resolvidas e sem erros de layout. Gate numérico A/B reaplicado aos dados
+  preservados, sem nova execução do SBD ou benchmark. LSan continua sem
+  validação; nenhuma alegação nova de cobertura ou correção universal.
+- Usadas scientific-writing/pdf e revisão/verificação com adaptações ao
+  escopo acadêmico; biblioteca de skills identificada bibliograficamente,
+  sem eficácia demonstrada ou conformidade normativa alegada. Fontes externas
+  consultadas seletivamente; não redistribuídas normas/livros.
+- Fontes/PDFs em relatorios/, contexto em docs/frente-c/ e docs/revisao-final/,
+  evidências em evidencias/FRENTE-C/2026-11-29/. Programa d95acc6, dados,
+  main/tag e arquivos históricos preservados. Preparado publicador de C,
+  PR draft sobre A, cinco tarefas de produção Done e aviso em #37 sem concluir
+  revisão humana. GitHub inacessível aqui; publicação e CI dependem de
+  confirmação real no terminal do usuário. Sem merge, aprovação ou postagem.
