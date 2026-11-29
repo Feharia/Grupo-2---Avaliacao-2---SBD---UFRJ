@@ -1,0 +1,12 @@
+{
+  "branch": "docs/frente-b",
+  "base": "7f9f2b29682633f53ae6a717e5ddc63b9fac207a",
+  "frozen_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "tag_object": "51ce612a7bbfe53e7c94e9852476c6b0470a8ba9",
+  "local_main": "4091762d65a52495c02c9cf63da5bc630998ff4d",
+  "implementation_diff_empty": true,
+  "official_evidence_and_draft_unchanged": true,
+  "reproduced_data_table_files_identical": 29,
+  "human_review": "pending",
+  "preview_sha256": "9701e5dfa1cb06634a33a6bf4ef676b5a703b49b3b1d845c598ee9686438320d"
+}

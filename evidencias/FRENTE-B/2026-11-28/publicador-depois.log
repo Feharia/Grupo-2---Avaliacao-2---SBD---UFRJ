@@ -1,0 +1,10 @@
+test_authorized_single_push_destination_is_accepted (__main__.PublicationBoundaryTests.test_authorized_single_push_destination_is_accepted) ... ok
+test_different_push_destination_is_rejected (__main__.PublicationBoundaryTests.test_different_push_destination_is_rejected) ... ok
+test_existing_draft_pr_is_reused_for_exact_three_tasks (__main__.PublicationBoundaryTests.test_existing_draft_pr_is_reused_for_exact_three_tasks) ... ok
+test_existing_ready_pr_is_rejected_before_comments_or_status_updates (__main__.PublicationBoundaryTests.test_existing_ready_pr_is_rejected_before_comments_or_status_updates) ... ok
+test_multiple_push_destinations_are_rejected (__main__.PublicationBoundaryTests.test_multiple_push_destinations_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK

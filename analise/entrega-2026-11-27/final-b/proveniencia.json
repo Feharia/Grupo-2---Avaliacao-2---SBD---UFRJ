@@ -1,0 +1,201 @@
+{
+  "frozen_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "raw_rows": 697,
+  "combinations": 168,
+  "models_recomputed": 168,
+  "script_sha256": "fa598aafa7cbbfd2a154e6af2525b47a6a1a6d787448547cf522a4e1413ddacf",
+  "source_sha256": {
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/constantes.csv": "d45240b39af4c1c59e0798137d5acd2f4bc1cc0ff9e3da53170569a38d97c7e5",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/convergencia.csv": "a7ce633177199c618bd0341b883f3ebf7eb37365370af91f9a77aaf23ac20779",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/resultados.csv": "8a7349846ab26a57bf9a70a8e1cf4072838e811c62dc2b4fb14645d6c894b537",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/estatisticas.csv": "9abc30eb1223d86632cf5a7d9e971c31417d210c37d0faf1a4d925933eb19a60",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/esquema.csv": "c5509d81e1196a86d6795a842f103324c5b02950daa7783bcc454f1f5299e520",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/ocupacao.csv": "759c7d150280d8d7e1982c055b53c3eacbbb92adad9370253bb0e31a937eaffa",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/operacoes.csv": "9dec7904bbce0ffe9402a47ec56156e21a751e9108dd927d7989c3fecf41a1c9",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/referencia.csv": "c12cf532880cb633867afa884681b3373d696895016b11f48bfeb1cf6e3ff9fa",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/metodos.csv": "24a5e2447d82b5671b4d4a68bf3ed0cc98ce75e1ac3b4b59b8b8c06c9050d5d9",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/fases.csv": "bbda59829b1ef8d899143049817808d233f6c3583c12d265e09d22b5bbb4e112",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/caminhos.csv": "8a1f2d79b1436ad41977bff5593b29cc41fc2b28e210a8b734d40bd69f29a826",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/configuracoes.csv": "217a6751dcf67fa9c47330ec7441b1933d0bce4238d7f61c29247567d658f6d9",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/parametros.csv": "06439f93052b2f062c987ef7085fb085421154416a100f246db83e92a10f1edc",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/manifesto.txt": "90b474d45652f9e2bfb6d1b88007c1af107cc3b46733fa5cababc6f286b55f0b",
+    "analise/entrega-2026-11-27/gerado/tabelas/constantes.csv": "d45240b39af4c1c59e0798137d5acd2f4bc1cc0ff9e3da53170569a38d97c7e5",
+    "analise/entrega-2026-11-27/gerado/tabelas/estatisticas.csv": "9abc30eb1223d86632cf5a7d9e971c31417d210c37d0faf1a4d925933eb19a60",
+    "analise/entrega-2026-11-27/gerado/tabelas/legenda_politicas.csv": "34fb25033499d079e60e31ba61f6eeedadb9d120fad4ceb159bc8ce2f5051467",
+    "analise/entrega-2026-11-27/gerado/tabelas/politicas_resumo_pareado.csv": "c0fbc53e5a792498f33e03421b39e4aa9542cb9b8cbb10ea1a6c09713dc2792c",
+    "analise/entrega-2026-11-27/gerado/tabelas/politicas_repeticoes_pareadas.csv": "8d144029e415f5c0f553a64f0956da17bfdce94b78fd03b1b5196cb46236612f",
+    "analise/entrega-2026-11-27/gerado/tabelas/ocupacao_sem_duplicar_politicas.csv": "cf777e8a339f4688f5de36ac37b254c337595a0917aad21c5341f5ee86c68f81",
+    "analise/entrega-2026-11-27/gerado/tabelas/legenda_erros.csv": "a015b6cf51facef5e763266f9b1f6bbbb3a202e64de9a2c7c0cab43f7664c38a",
+    "analise/entrega-2026-11-27/gerado/tabelas/metodos.csv": "24a5e2447d82b5671b4d4a68bf3ed0cc98ce75e1ac3b4b59b8b8c06c9050d5d9",
+    "analise/entrega-2026-11-27/gerado/tabelas/nao_executadas.csv": "1a8af00c0aa9824ea5af19e82e60b1e157595642c9d1b13a7de2cc4a915c9a25",
+    "analise/entrega-2026-11-27/gerado/tabelas/resumo_168_combinacoes.csv": "c8f1201382c52dc27af7d7efacb6fbf9d3b7736741ab4fcbd37ac6464eda7dbf",
+    "analise/entrega-2026-11-27/gerado/tabelas/estimativas_todas.csv": "fef6cae93ef6d43593b9d738fd4e112274bd65c3e1f5a2dda02f315524037bb4",
+    "analise/entrega-2026-11-27/gerado/tabelas/caminhos.csv": "8a1f2d79b1436ad41977bff5593b29cc41fc2b28e210a8b734d40bd69f29a826",
+    "analise/entrega-2026-11-27/gerado/tabelas/configuracoes.csv": "217a6751dcf67fa9c47330ec7441b1933d0bce4238d7f61c29247567d658f6d9",
+    "analise/entrega-2026-11-27/gerado/tabelas/convergencia_grupos_medidos.csv": "53b8d66fe4809c390ae6ea9692940c9325c515ca171ed402a408dd08070479c6",
+    "analise/entrega-2026-11-27/gerado/tabelas/parametros.csv": "06439f93052b2f062c987ef7085fb085421154416a100f246db83e92a10f1edc",
+    "analise/entrega-2026-11-27/gerado/tabelas/igualdade_lotes_pareados.csv": "ef1e1a3ec93f811c8cf4fba06e0e4f46919994bd0ba178582a0ac02fbbd54ca7"
+  },
+  "output_sha256": {
+    "dados/faixas-0.tsv": "a9e9705053cafb36fa0aebb485827a8c1638e166d50487e9569aadc802c14e2b",
+    "dados/faixas-1.tsv": "0a6dff2c85a5536e37283a95d6463584925c41fa0e8321a73ff269664bf2e707",
+    "dados/faixas-2.tsv": "8168f9dab169a70dce2fe2b25fbf63d9f492f1c189ff1661f7fac31be78cc9fa",
+    "dados/faixas-3.tsv": "7ab5d06b847b252471771b7fcc5e4b5a9049d574d7d279e59213f577c48bc3d6",
+    "dados/faixas-4.tsv": "b112de1974ee7c4a01d42403665cca9c024896ddd110f33b0db35f0da28071a6",
+    "dados/join-gg-bnl.tsv": "9fc0d3fe456a21d9e4763eb8b299a18d79c7b393b907dcbaadb374e8578eb0c3",
+    "dados/join-gg-hash.tsv": "3e8fc3c9474aa3868be351c1203058194a72df284a569d3f79f913614389f0e2",
+    "dados/join-gg-sort_merge.tsv": "d427df9fd2e115a755b72383610281482dd34380cec105581dd9c05dc384281a",
+    "dados/join-pg-bnl.tsv": "b45c21bc29cce7efed002a0fa1fe0dc928c4d47eede6c648c06ddd63936e1432",
+    "dados/join-pg-hash.tsv": "d389c509aa9974ee973d8b79cf9346495f552150651bb36b353f018367f5790d",
+    "dados/join-pg-sort_merge.tsv": "2a6a3e570fb812a36d22750f2c5faf8b98d2e758d47f9b15b3dcf1af03273744",
+    "dados/join-pp-bnl.tsv": "2a45fe6d7414cc8c7f45aa8cb39bad0ef339d49650c9599ab61c58addbbd1fd1",
+    "dados/join-pp-hash.tsv": "2b447dc812920e1150d2d552107c1e6fec751852735763e61e5c3fd7c265e7b2",
+    "dados/join-pp-sort_merge.tsv": "98ae92cc818bf472099b262d35c5a00a96d45d9a037257f73443348b1a74f3f5",
+    "dados/ocupacao-antes.tsv": "628e919b46ec8b84bafd0524e194ccc5ebf1e263359531187e56168ae8ccda59",
+    "dados/ocupacao-depois.tsv": "30af55698dc2da1be07b76b85b4d612cd5c86a0525748dded6cb82be4f40fc32",
+    "dados/paridade-0.tsv": "c42ca42196f86ed95135b314ed810a21833d51ae1ba02707178ba89947202a08",
+    "dados/paridade-1.tsv": "7e9fd839aa83e442c415b53f55d7fd1e8198edca74951df883a867a976cfb52f",
+    "dados/paridade-2.tsv": "a73a7f83c148f31aea331c4759cc12b73b24af60727312dafefe5cbd0ca064df",
+    "dados/paridade-3.tsv": "2089bdb2996777652e4314d8e94068ba2fcc22f1049a9631d256146a50f82bb0",
+    "dados/paridade-4.tsv": "23554eab9f5c7def17ee4ae3f0b1c0ffc0cd64661b903b3e2236f2115ab0f27b",
+    "dados/politicas.tsv": "5a71479eb1f49143aff68c5ed37a1f9556c0f5c69e3227b5a60b8998d39ef5ef",
+    "dados/pontos-LRU.tsv": "454f6ac7c0cad4ea3f0e6d20c2dc909d9a2da5cc3719e5d2d061acbffa287b8f",
+    "dados/pontos-MRU.tsv": "98c8867c637d388aca2a632438dde76da275e325fa125b3c59ed57ae80f7b98b",
+    "figuras/b-faixas.pdf": "bc195f45134d88d22c5ec30a72e674d06031fa4a458c021ee3c464cda88619b1",
+    "figuras/b-faixas.png": "b35da304de6ab892db20e34ca7a7eed15827ccb75f42e41c7c0ce05d35857b79",
+    "figuras/b-faixas.svg": "d6a061f3fc16bb6843ee77f327dcb65666650ab64e37acc1d36b40e10a306961",
+    "figuras/b-juncao-gg.pdf": "92f27986dc1c1da1bbd497539029d5da7b1b019e8dec62d917f069dd4ec77472",
+    "figuras/b-juncao-gg.png": "33eb5e051bacd7e31f4d95e1bb7cfe00d5f4118c630b0a79bb1363f5bfece1e8",
+    "figuras/b-juncao-gg.svg": "e6e3e61bc30183928d8695fbbec18ad3c5cc79300fef7d89951add81d16b9b21",
+    "figuras/b-juncao-pg.pdf": "bb4e251906df567b9fb5573a0005ac5e684432afb2cd91a4d9c9613c7f40b6d6",
+    "figuras/b-juncao-pg.png": "0c68ee899a8d80523580320110239c618befa8af464eb2fdacfe07e5e1486cbd",
+    "figuras/b-juncao-pg.svg": "380519c855c7a4229c448812f3ea0eed5bcc676f77743244c7f5ca362f9f0196",
+    "figuras/b-juncao-pp.pdf": "fdc9f54ac516e9188bd762221b95693ea0d22bc2c818289f1952fa8319bf8be8",
+    "figuras/b-juncao-pp.png": "97b84f7affc0b6e76f8d9f7c282c59dd73b4f26e2b79c147f62fb4feed95bce7",
+    "figuras/b-juncao-pp.svg": "dd35d242688be5a006c0ddd16bdc902b11e048ad038bddb8e45a7d4d6d29c6ad",
+    "figuras/b-modelos.pdf": "01daee15c1d7cad19f759946c50eabc209e3552eaccbd6d055ceaec451ab7452",
+    "figuras/b-modelos.png": "082b736eaca3ba85b543a6a3eefc92187b190f8a89528aeb498f808ce29e7fab",
+    "figuras/b-modelos.svg": "e9012b74f91977d724026e6792c73168429025a07dd67076748b2779b8a67606",
+    "figuras/b-ocupacao.pdf": "35117fff175654d1942e7a191215994b89b77d775eb33cab0631026a1fb45aa5",
+    "figuras/b-ocupacao.png": "6f6a0b46a34cda6143c4f532b544aa95f45c7cc3c738a520374c75a27d98d1e1",
+    "figuras/b-ocupacao.svg": "37652e7f10c7422a867e313d97d0e71b292a651b585a8a367ee63df8dccf6d75",
+    "figuras/b-politicas.pdf": "cce7f12b8f9204430a628424577db1d1422c3da4e4ab449a8a082799fbf33266",
+    "figuras/b-politicas.png": "93262d90c7a3351380a53142f9c9a5496a46c808692dfe5c11b3c5cb8e375a23",
+    "figuras/b-politicas.svg": "d0ea4997e2e75695ac4801113a225942c8558c4cbd37a3cea0eb199c05b723fb",
+    "figuras/b-pontuais.pdf": "43066349830eea66f6c61363e1ff6d2cc35dd64e31542e5ee63b57f21a82843e",
+    "figuras/b-pontuais.png": "ddde3feb863477b9e73a03a7c2ae69a99bd15ad344b3a0eec421e4cdbfd36765",
+    "figuras/b-pontuais.svg": "9bdcdbe29d0aa9dbe27956e6c361ded276a038ab396ae06034608532f0623fad",
+    "gnuplot/b-faixas-pdf.gp": "7d40283dbf6e46a121feed313c55f729545df22e93bf91aee043835547d06165",
+    "gnuplot/b-faixas-svg.gp": "4f18f6defc4be699272b2657d12857f46b8cd6c88b64bb3f286cebf5efa8e3ee",
+    "gnuplot/b-juncao-gg-pdf.gp": "8ad8cc2e297aa1cd92019bac968e2b148c1f7958265b8e6ee69b4397a6dd27ad",
+    "gnuplot/b-juncao-gg-svg.gp": "1982566cf84bcf847b38a5844f3019ed6a15c9956ab4fb431635e6254aed3ff4",
+    "gnuplot/b-juncao-pg-pdf.gp": "3c14bab3db3567ce487f6f206b0ffb2d19685bc7856b444ec7ec73eec380eda7",
+    "gnuplot/b-juncao-pg-svg.gp": "2e7da4dc41fa1a1c26ce6d81715963aea176b809e9f7f5cd289d6236ad612c97",
+    "gnuplot/b-juncao-pp-pdf.gp": "ab90b48b625d646db427af67f07c2aec25bee2e6750349f5ec5583e97bd12234",
+    "gnuplot/b-juncao-pp-svg.gp": "a72abb4b55f83d7c42d34f84c5282043a800d47bf0205c19bd7cb0c366918927",
+    "gnuplot/b-modelos-pdf.gp": "48c80c01099a0fb8249e3bb477d31a53ba920ee55ff629cbb36de676b20c1dc1",
+    "gnuplot/b-modelos-svg.gp": "2f0ddd95657e51887865fe8ea71cea78c8684c621b971dbb5d919a93ee32bba3",
+    "gnuplot/b-ocupacao-pdf.gp": "06863d3f1c768223f41ee4569df41443fd85da5306531a0c7b1f4ef96d7a6ad3",
+    "gnuplot/b-ocupacao-svg.gp": "5fe8a352016e8e4631e1541e650fe27e4e3c9dc9ae8be7e011c44a505d7cd393",
+    "gnuplot/b-politicas-pdf.gp": "2cee7d3ea9f3d6a22b7b100225dec5d5339f6e16dbfd0e67e9320cdde7f584c0",
+    "gnuplot/b-politicas-svg.gp": "e8ec0fea495ee9bef8acdd58fc7a3fc6bbd45496deaf4aa272bdf55b70afcdb5",
+    "gnuplot/b-pontuais-pdf.gp": "8c39476f2f8fa6b5b1d7c40bc569dc422faa33230897eb2b13e3d7a1a248f027",
+    "gnuplot/b-pontuais-svg.gp": "6fe3ba004bdfe813ef95788dc8de9be3fcb577073640422e91e0b738c15768ca",
+    "tabelas/b-buffer.tex": "d2b98bdcd5504924ff8859481ec1f61f71e8fd1e69a3e633d6be50d20b354cf7",
+    "tabelas/b-custos.tex": "11fffc63e27b2b89254da45763b784e833b6af14d37b6cf1a42ec838275dab29",
+    "tabelas/b-ocupacao.tex": "2bd450b74e3e8fa5980d7ccd7ef18319094c14ff2130698e414e91d8debf8a0d",
+    "tabelas/custos-completos.csv": "c8f1201382c52dc27af7d7efacb6fbf9d3b7736741ab4fcbd37ac6464eda7dbf",
+    "tabelas/modelos-recalculados.csv": "ad071a771843e1afc9edeba28ffb0fcff32730fd6b3cc23ea9128c68f3f996bc"
+  },
+  "figures": [
+    {
+      "id": "b-juncao-pp",
+      "width_mm": 160,
+      "height_mm": 91,
+      "question": "Como organização e porte alteram o custo da junção?",
+      "sources": [
+        "resultados.csv",
+        "j_pequenas"
+      ],
+      "note": "LRU; mediana e amplitude observada; 3–10 repetições por combinação."
+    },
+    {
+      "id": "b-juncao-pg",
+      "width_mm": 160,
+      "height_mm": 91,
+      "question": "Como organização e porte alteram o custo da junção?",
+      "sources": [
+        "resultados.csv",
+        "j_grande_pequena"
+      ],
+      "note": "LRU; mediana e amplitude observada; 3–10 repetições por combinação."
+    },
+    {
+      "id": "b-juncao-gg",
+      "width_mm": 160,
+      "height_mm": 91,
+      "question": "Como organização e porte alteram o custo da junção?",
+      "sources": [
+        "resultados.csv",
+        "j_mestre_detalhe"
+      ],
+      "note": "LRU; mediana e amplitude observada; 3–10 repetições por combinação."
+    },
+    {
+      "id": "b-pontuais",
+      "width_mm": 160,
+      "height_mm": 92,
+      "question": "Qual acesso favorece a igualdade UNIQUE?",
+      "sources": [
+        "igualdade_lotes_pareados.csv",
+        "resultados.csv"
+      ],
+      "note": "3 lotes comuns por operação; 1.000 chaves/lote; barras são mínimo–máximo."
+    },
+    {
+      "id": "b-faixas",
+      "width_mm": 160,
+      "height_mm": 105,
+      "question": "Em quais faixas um índice reduz ou aumenta a E/S?",
+      "sources": [
+        "resultados.csv",
+        "constantes.csv"
+      ],
+      "note": "LRU; caminhos não aplicáveis ao campo são omitidos, não custo zero; n e dispersão no quadro completo."
+    },
+    {
+      "id": "b-politicas",
+      "width_mm": 160,
+      "height_mm": 96,
+      "question": "Qual a diferença nas mesmas repetições?",
+      "sources": [
+        "politicas_resumo_pareado.csv",
+        "politicas_repeticoes_pareadas.csv"
+      ],
+      "note": "Seis casos representativos; delta mediano pareado / mediana LRU; amplitude não é IC."
+    },
+    {
+      "id": "b-modelos",
+      "width_mm": 160,
+      "height_mm": 136,
+      "question": "Quais famílias se afastam da igualdade entre custo estimado e medido?",
+      "sources": [
+        "resumo_168_combinacoes.csv",
+        "modelos-recalculados.csv"
+      ],
+      "note": "168 combinações; pontos sobrepostos; dois eixos log; diagonal indica igualdade."
+    },
+    {
+      "id": "b-ocupacao",
+      "width_mm": 160,
+      "height_mm": 89,
+      "question": "Como a manutenção alterou o tamanho lógico das estruturas primárias de Aluno?",
+      "sources": [
+        "ocupacao.csv"
+      ],
+      "note": "Inclui usados, livres reservados e auxiliares intrínsecos; índices secundários separados; políticas não somadas."
+    }
+  ],
+  "gnuplot": "gnuplot 6.0 patchlevel 0",
+  "chart_policy": "LRU reference + explicit paired policy analysis; point intervals are observed min/max, not confidence intervals"
+}

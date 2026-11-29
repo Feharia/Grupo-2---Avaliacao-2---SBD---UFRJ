@@ -1,0 +1,324 @@
+\chapter{Resultados e discussão}
+\label{b:resultados}
+
+Usamos LRU como referência para detalhar organizações e algoritmos; MRU é
+comparada separadamente nas mesmas repetições. O apêndice preserva ambas as
+políticas em todas as 168 combinações. Os gráficos de pontos usam escalas
+logarítmicas quando as ordens de grandeza diferem; suas posições representam
+custos, sem barras cujo comprimento sugerisse uma diferença linear.
+
+\section{Junções: memória e organização mudam a escolha}
+\label{b:juncoes}
+\begin{table}[htbp]
+\centering
+\caption{Transferências medianas nas junções selecionadas, com LRU e papéis padrão. A tabela destaca mecanismos distintos; o quadro completo inclui os demais arranjos, MRU e repetições.}
+\label{b:tab-juncoes}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Cenário & BNL & Sort-Merge & Partition-Hash \\
+\midrule
+Curso--Disciplina, Heap/Heap & \num{19} & \num{57} & \num{19} \\
+Curso--Aluno, Heap/Heap & \num{653} & \num{1979} & \num{653} \\
+Aluno--Inscrição, Heap/Heap & \num{70141} & \num{11723} & \num{7075} \\
+Aluno--Inscrição, B+/B+ & \num{147292} & \num{3395} & \num{8125} \\
+Aluno--Inscrição, Hash/Hash & \num{147840} & \num{12902} & \num{4840} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Quando a entrada de build ou o chunk externo cabe na reserva, BNL e Hash
+podem evitar particionamento externo e múltiplas passagens da interna.
+Nos dois Heaps pequenos, ambos transferem 19 blocos, enquanto Sort-Merge
+transfere 57: a ordenação introduz runs temporárias sem uma vantagem de
+acesso que compense esse trabalho. Curso--Aluno mantém o empate BNL/Hash
+em 653; o custo de Sort-Merge sobe para \num{1979}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-juncao-pp.pdf}
+\caption{Curso--Disciplina, pequeno--pequeno, M=32, LRU. Pontos: medianas; segmentos: mínimo e máximo observados de 3--10 repetições. O segmento desaparece quando os valores coincidem. As seis linhas correspondem à Tabela~\ref{b:tab-arranjos}. Escala logarítmica.}
+\label{b:fig-pp}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-juncao-pg.pdf}
+\caption{Curso--Aluno, pequeno--grande, M=32, LRU; mesma agregação da Figura~\ref{b:fig-pp}. A escala é logarítmica, com limites ajustados ao porte. Os limites diferem entre as figuras de junção; os valores dos eixos permanecem em blocos por operação.}
+\label{b:fig-pg}
+\end{figure}
+
+A situação muda em Aluno--Inscrição, quando nenhuma entrada cabe inteira
+na reserva. Em Heap, o custo de BNL coincide com as 41 passagens previstas
+na Equação~\ref{b:eq-bnl-exemplo}. Partition-Hash utiliza \num{7075}
+transferências, contra \num{11723} de Sort-Merge. Nessa configuração,
+particionar é mais econômico em E/S que ordenar as duas entradas.
+A conclusão é sobre contagem de blocos; não convertemos esses fatores em
+aceleração de tempo de parede.
+
+Com duas B+ primárias já ordenadas pelo campo de junção, Sort-Merge reduz
+seu custo para \num{3395} leituras, sem escritas. O benefício vem da ordem
+utilizável, que evita a geração de arquivos ordenados. Em contrapartida,
+BNL transfere \num{147292} blocos: repetir varreduras de uma organização
+mais esparsa não aproveita essa ordem. A organização que favorece um
+algoritmo pode aumentar o trabalho de outro.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-juncao-gg.pdf}
+\caption{Aluno--Inscrição, grande--grande, M=32, LRU. Medianas e amplitude observada de 3--10 repetições, em escala logarítmica. B+/B+ favorece Sort-Merge; Hash/Hash favorece Partition-Hash. A conclusão depende do caminho efetivamente executado e das estruturas disponíveis.}
+\label{b:fig-gg}
+\end{figure}
+
+Em Hash/Hash, o menor custo é o de Partition-Hash: \num{4840} transferências.
+Seus indicadores são \texttt{pre\_ext=nao} e \texttt{pre\_int=sim}: nesta execução,
+somente a interna reaproveita o pré-particionamento. A simples presença de
+dois arquivos Hash não autoriza dizer que ambos foram reutilizados.
+Esse resultado, e a vantagem da ordem no caso B+, sustentam uma escolha
+condicionada às propriedades físicas, coerente com a existência de casos
+favoráveis a cada família discutida por Graefe et al.~\cite{b-graefe}.
+Os percentuais obtidos em outro executor não são previsões para esta bancada.
+
+Os pares A/E e B/D coincidem em várias junções, embora E/D disponham de
+índices secundários. \path{caminhos.csv} mostra que esses algoritmos não
+necessariamente percorrem o índice apenas porque ele está disponível.
+O resultado caracteriza a implementação e o plano escolhidos; não demonstra
+que índices secundários não tenham utilidade para outras operações.
+
+\subsection{Papéis das entradas e equijoins opcionais}
+Na junção grande em Heap, inverter o par solicitado altera Partition-Hash
+ de \num{7075} para \num{12035} transferências em LRU. Build e probe deixam
+de ter os mesmos tamanhos, e os temporários/reparticionamentos mudam.
+O rótulo ``papéis trocados'' identifica a variante solicitada: o monitor
+pode reorganizar Sort-Merge para manter a entrada UNIQUE como interna.
+Por isso, \path{configuracoes.csv} e os parâmetros efetivos acompanham cada
+algoritmo, em vez de inferir a orientação só pelo nome da variante.
+
+\begin{table}[htbp]
+\centering
+\caption{Equijoins opcionais: medianas de transferências com LRU. Não substituem a cobertura das junções obrigatórias.}
+\label{b:tab-opcionais}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Consulta & BNL & Sort-Merge & Partition-Hash \\
+\midrule
+Aluno--Detalhes por CPF, UNIQUE & \num{22506} & \num{4880} & \num{3624} \\
+Aluno--Turma por professor, NOT UNIQUE & \num{1980} & \num{1950} & \num{1940} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aluno--Detalhes favorece Hash, enquanto os três custos de Aluno--Turma
+ficam próximos. Portanto, nem todos os pares grandes reproduzem a diferença
+ de Aluno--Inscrição: blocagem, número de registros e distribuição de chaves
+mudam. O fato de o segundo equijoin conter duplicatas também exige preservar
+todos os pares de resultado, validando a semântica antes de comparar E/S.
+
+\section{Seleções: o campo e a seletividade importam}
+\label{b:selecoes}
+\subsection{Igualdade em campos UNIQUE}
+A Figura~\ref{b:fig-pontuais} utiliza os mesmos três lotes em todos os
+caminhos de cada operação e nas duas políticas. Em LRU, a varredura por DRE
+consome mediana de \num{326680} leituras por lote, contra \num{3041} na B+
+primária e \num{1007} no Hash primário. Para CPF, o Heap consome
+\num{319669} e o Hash secundário, \num{1992}. As escritas são zero nesses casos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-pontuais.pdf}
+\caption{Igualdade UNIQUE: transferências por chave, obtidas dividindo o custo do lote por \num{1000}. Mediana e amplitude de três lotes comuns por operação, separadamente para DRE e CPF; as pequenas diferenças entre políticas podem não se distinguir visualmente. Eixo logarítmico.}
+\label{b:fig-pontuais}
+\end{figure}
+
+O Hash primário apresenta o menor custo observado para DRE nessa
+configuração. O Hash secundário em CPF inclui o acesso ao índice e a
+recuperação do registro no Heap. Não se trata de comparar todos os caminhos
+para o mesmo campo: DRE e CPF têm predicados e chaves diferentes.
+Também não é um experimento com mil bases independentes; é um lote de mil
+buscas sobre a mesma base. Os valores por chave não devem ser usados
+como se fossem custos de uma única consulta de faixa.
+
+\subsection{Faixas em NOT UNIQUE}
+\begin{table}[htbp]
+\centering
+\caption{Faixas em CR e curso com LRU: linhas efetivas e transferências medianas. Traços indicam caminho não incluído para o campo, e não custo zero.}
+\label{b:tab-faixas}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Consulta & Linhas & Heap & B+ sec. & B+ prim. & Clust. Hash \\
+\midrule
+CR, alvo 1\% & \num{199} & \num{646} & \num{201} & — & — \\
+CR, alvo 50\% & \num{9976} & \num{646} & \num{9700} & — & — \\
+curso, alvo 1\% & \num{207} & \num{646} & — & \num{13} & \num{10} \\
+curso, alvo 50\% & \num{9967} & \num{646} & — & \num{477} & \num{668} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O índice secundário disperso por CR favorece a faixa pequena: 201 blocos,
+contra 646 da varredura. Na faixa grande, o mesmo caminho custa \num{9700},
+cerca de \num{15.02} vezes o scan. Recuperar muitos RIDs dispersos passa
+ a custar mais que ler o arquivo uma vez. O plano M=2 não ordena os RIDs
+para reduzir dispersão. Foram medidas duas seletividades; não há dados
+para localizar precisamente o cruzamento entre os custos.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-faixas.pdf}
+\caption{Faixas em campos NOT UNIQUE, M=2, LRU: mediana das transferências por consulta. Clustering sobre B+ tem os mesmos custos da B+ primária nos casos de curso; os símbolos estão deslocados verticalmente para distinguir coincidências. Caminhos ausentes não foram tratados como zero. Os números de repetições e o detalhamento de MRU estão no apêndice.}
+\label{b:fig-faixas}
+\end{figure}
+
+Para curso, B+ primária e clustering sobre B+ custam 13 e 477 blocos nas
+faixas pequena e grande, respectivamente. O clustering sobre Hash passa
+ de 10 a 668: a vantagem na faixa pequena não se mantém na grande,
+pois a organização Hash não fornece uma faixa física sequencial como a B+.
+No alvo 50\%, seu custo fica inclusive acima dos 646 blocos do Heap.
+
+As seletividades efetivas diferem ligeiramente dos alvos por empates e
+cardinalidade do campo. CR retorna \(199/20000=0{,}995\%\) na faixa pequena
+ e \(9976/20000=49{,}88\%\) na grande; curso retorna
+\(207/20000=1{,}035\%\) e \(9967/20000=49{,}835\%\).
+As frações calculadas pelas contagens são mais precisas que a exportação
+arredondada de \path{constantes.csv}. A faixa opcional em DRE consta do
+quadro completo, sem substituir essas comparações em NOT UNIQUE.
+
+\section{LRU e MRU sobre repetições comuns}
+\label{b:politicas}
+Em 68 dos 84 casos pareados, todas as repetições comuns têm contagens de
+E/S idênticas entre políticas. Quatorze favorecem MRU em todas as repetições;
+um favorece LRU, e outro alterna empate com pequena vantagem de LRU.
+A Figura~\ref{b:fig-politicas} apresenta seis casos representativos, com
+os deltas definidos na Equação~\ref{b:eq-pareamento}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-politicas.pdf}
+\caption{Diferença MRU frente a LRU: mediana das diferenças pareadas dividida pela mediana LRU dos mesmos lotes. Segmentos mostram o mínimo e o máximo dessas diferenças, com o mesmo denominador; não são intervalos de confiança. Há 3--10 pares por caso. À esquerda de zero, MRU transfere menos blocos.}
+\label{b:fig-politicas}
+\end{figure}
+
+A maior redução mediana relativa é \num{1.6662}\% no BNL de Aluno--Detalhes.
+No BNL de Aluno--Inscrição em Heap, o delta é \(-493\) blocos,
+\(-0{,}7029\%\); na variante invertida, \(-955\), ou \(-1{,}3610\%\).
+São diferenças compatíveis com retenção de páginas entre passagens, que o
+modelo de Q leituras completas da interna não reproduz em detalhe.
+Não foi isolado o efeito de cada página ou da ordem de referências, portanto
+não se atribui toda diferença a uma única decisão de expulsão.
+
+Nos scans pontuais, o delta mediano pareado é \(-455\) por lote de DRE
+(\(-0{,}1393\%\)) e \(-539\) por lote de CPF (\(-0{,}1677\%\)).
+Esses valores usam os pares disponíveis em cada caminho, não necessariamente
+ a mesma coorte da Figura~\ref{b:fig-pontuais}. No Hash secundário CPF,
+a diferença mediana é positiva, \num{0.2510}\%: há uma pequena vantagem de
+LRU. MRU reduz modestamente alguns custos de BNL, mas não domina todos os
+acessos. Não se testaram FIFO, Clock ou outros tamanhos de buffer.
+
+\section{Estimativa e medição: aproximações e desvios}
+\label{b:desvios}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-modelos.pdf}
+\caption{Paridade entre estimado e medido nas 168 combinações, com medianas por combinação. A diagonal indica igualdade, e ambos os eixos são logarítmicos. Há sobreposição de pontos e inclusão das duas políticas; não são 168 bases independentes. Custos pontuais correspondem ao lote completo.}
+\label{b:fig-modelos}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Erro absoluto relativo das estimativas, agrupado por família. A mediana do erro absoluto não é o erro da mediana global de custos.}
+\label{b:tab-erros}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Família & Combinações & Mediana (\%) & Máximo (\%) \\
+\midrule
+BNL & 42 & \num{0.00} & \num{1.69} \\
+Sort-Merge & 42 & \num{0.21} & \num{7.41} \\
+Partition-Hash & 42 & \num{0.00} & \num{29.21} \\
+Igualdade UNIQUE & 10 & \num{1.11} & \num{9.82} \\
+Faixas & 32 & \num{0.00} & \num{43.73} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A proximidade em muitos casos não elimina desvios localizados importantes.
+A Tabela~\ref{b:tab-erros} é descritiva das configurações executadas; duplicar
+uma configuração sob duas políticas não cria duas evidências independentes
+sobre a generalização de uma fórmula. Três situações ajudam a interpretar
+os limites do modelo.
+
+\paragraph{Clustering sobre Hash na faixa grande de curso.}
+O estimado exportado é \num{375.9}, contra 668 medidos, erro de
+\(-43{,}73\%\). O modelo usa um nível interno mais
+\(100\cdot(791/211)\simeq374{,}88\), por quantidade de valores e cadeia média
+global. A execução registrou duas leituras de índice e 666 de dados.
+O cursor percorre cadeias a partir do primeiro RID correspondente a cada
+valor, e a média global dos buckets não é uma medição do trabalho
+condicionado aos valores dessa faixa. A distribuição específica de colisões
+e de sufixos percorridos não foi exportada por chave; não a reconstruímos
+como causa quantitativa comprovada. O modelo subestima este caso sem que
+isso implique erro nas tuplas retornadas.
+
+\paragraph{Hash Join grande com papéis invertidos.}
+A Equação~\ref{b:eq-hash} produz
+\(2341+4\cdot2341+4\cdot31^2=\num{15549}\), frente a
+\num{12035} em LRU, \(+29{,}20\%\). A árvore completa de fator 31 difere
+do particionamento adaptativo do executor. As fases registram 32
+reparticionamentos e zero bailouts; 32 é uma contagem de eventos, não a
+profundidade da recursão. A diferença de premissa fundamenta a tendência
+de superestimação, mas não permite alocar exatamente todas as transferências
+ a cabeçalhos e dados sem telemetria adicional por arquivo.
+
+\paragraph{B+ secundária dispersa na faixa grande de CR.}
+A previsão \(2+9976=9978\) fica próxima de \num{9700} medidos
+(\(+2{,}87\%\)). Entretanto, a execução leu 130 blocos de índice e
+\num{9570} de dados, enquanto a aproximação usa dois blocos de índice e
+uma leitura por RID. O total próximo resulta de compensação entre
+componentes. Há 406 acertos globais no buffer nessa execução; eles são
+compatíveis com reutilização, mas não substituem um detalhamento de acertos
+por arquivo. Uma boa previsão do total não valida automaticamente cada
+hipótese do modelo.
+
+Desvios menores, como a faixa pequena de curso e os lotes Hash UNIQUE,
+também permanecem no apêndice. Não alteramos alturas, fill, cadeias ou
+coeficientes apenas para aproximar a previsão dos pontos observados.
+A distinção entre previsão, medição e hipótese explicativa permite discutir
+limitações sem confundi-las com falhas funcionais.
+
+\section{Ocupação antes e depois da manutenção}
+\label{b:ocupacao}
+O tamanho lógico da B+ por curso permanece em 970, embora as páginas de dados
+usadas passem de 952 a 955. Páginas livres já reservadas absorvem crescimento;
+a estabilidade do comprimento não significa ausência de alterações.
+No índice B+ secundário de CR, o comprimento sobe de 161 para 185 blocos
+(\num{14.91}\%), e o overflow passa de 93 para 117.
+
+A comparação de espaço total de um arranjo precisa somar apenas os índices
+que ele mantém. \texttt{aluno\_heap} possui vários secundários; o Heap sem
+índices não os possui. A Figura~\ref{b:fig-ocupacao} isola as estruturas primárias para
+explicitar sua evolução, sem apresentar esse recorte como o espaço total
+ de cada configuração. A ocupação não mede E/S de manutenção; não há base
+para concluir, somente por esse crescimento, qual organização atualiza com
+menor número de leituras e escritas.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{b-ocupacao.pdf}
+\caption{Ocupação lógica de cinco estruturas primárias de Aluno antes e depois da manutenção. Inclui usados, livres reservados e auxiliares intrínsecos; na B+, soma folhas e nós internos. Índices secundários ficam separados. As 31 estruturas e a separação usados/livres constam da Tabela~\ref{b:tab-ocupacao-completa}. LRU e MRU têm os mesmos valores de ocupação e não foram somadas.}
+\label{b:fig-ocupacao}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Crescimento lógico das estruturas primárias selecionadas, em blocos.}
+\label{b:tab-ocupacao}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Estrutura & Antes & Depois & Variação (\%) \\
+\midrule
+Heap sem índices & 649 & 681 & \num{4.93} \\
+B+ por DRE & 970 & \num{1026} & \num{5.77} \\
+B+ por curso & 970 & 970 & \num{0.00} \\
+Hash por DRE & 897 & 937 & \num{4.46} \\
+Hash por curso & 793 & 833 & \num{5.04} \\
+\bottomrule
+\end{tabularx}
+\end{table}

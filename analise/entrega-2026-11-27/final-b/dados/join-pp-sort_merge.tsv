@@ -1,0 +1,7 @@
+cenario	y	mediana	minimo	maximo	n
+Heap/Heap	6.0	57	57	57	3
+B+/Heap	5.0	46	46	46	3
+B+/B+	4.0	27.0	27	27	4
+Hash/Hash	3.0	66.0	66	66	4
+B+/sec. B+	2.0	46	46	46	7
+sec. Hash/sec. B+	1.0	57	57	57	3

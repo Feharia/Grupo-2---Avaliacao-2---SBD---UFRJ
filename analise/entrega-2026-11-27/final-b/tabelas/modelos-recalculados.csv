@@ -1,0 +1,169 @@
+politica,operacao,variante,algoritmo,recalculado,exportado,diferenca_arredondamento
+LRU,sel_pt_dre,aluno_heap_sem_indices:scan,,323000.0,323000.0,0.0
+LRU,sel_pt_dre,aluno_bt_dre:primary_btree,,3000.0,3000.0,0.0
+LRU,sel_pt_dre,aluno_h_dre:primary_hash,,1107.540173053152,1107.5,0.04017305315210251
+LRU,sel_pt_cpf,aluno_heap_sem_indices:scan,,323000.0,323000.0,0.0
+LRU,sel_pt_cpf,aluno_heap:secondary_hash,,2000.0,2000.0,0.0
+LRU,sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+LRU,sel_rg_dre_baixa,aluno_bt_dre:primary_btree,,12,12.0,0.0
+LRU,sel_rg_cr_baixa,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+LRU,sel_rg_cr_baixa,aluno_heap:secondary_btree,,201.0,201.0,0.0
+LRU,sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+LRU,sel_rg_curso_baixa,aluno_bt_curso:primary_btree,,12,12.0,0.0
+LRU,sel_rg_curso_baixa,aluno_bt_curso:clustering_btree,,11,11.0,0.0
+LRU,sel_rg_curso_baixa,aluno_h_curso:clustering_btree,,12.246445497630331,12.2,0.0464454976303319
+LRU,sel_rg_dre_alta,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+LRU,sel_rg_dre_alta,aluno_bt_dre:primary_btree,,478,478.0,0.0
+LRU,sel_rg_cr_alta,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+LRU,sel_rg_cr_alta,aluno_heap:secondary_btree,,9978.0,9978.0,0.0
+LRU,sel_rg_curso_alta,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+LRU,sel_rg_curso_alta,aluno_bt_curso:primary_btree,,477,477.0,0.0
+LRU,sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,476,476.0,0.0
+LRU,sel_rg_curso_alta,aluno_h_curso:clustering_btree,,375.8815165876777,375.9,-0.018483412322268578
+LRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,bnl,70141.0,70141.0,0.0
+LRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),bnl,70171.0,70171.0,0.0
+LRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,sort_merge,11705.0,11705.0,0.0
+LRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),sort_merge,11705.0,11705.0,0.0
+LRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,hash,7135.0,7135.0,0.0
+LRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),hash,15549.0,15549.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,bnl,102652.0,102652.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,sort_merge,9427.0,9427.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,hash,7441.0,7441.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,bnl,147292.0,147292.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,sort_merge,3391.0,3391.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,hash,8185.0,8185.0,0.0
+LRU,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,bnl,147840.0,147840.0,0.0
+LRU,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,sort_merge,12884.0,12884.0,0.0
+LRU,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,hash,4924.0,4924.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,bnl,102652.0,102652.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,sort_merge,9427.0,9427.0,0.0
+LRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,hash,7441.0,7441.0,0.0
+LRU,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,bnl,70141.0,70141.0,0.0
+LRU,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,sort_merge,11705.0,11705.0,0.0
+LRU,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,hash,7135.0,7135.0,0.0
+LRU,j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,bnl,19.0,19.0,0.0
+LRU,j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,sort_merge,57.0,57.0,0.0
+LRU,j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,hash,19.0,19.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,bnl,21.0,21.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,sort_merge,45.0,45.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,21.0,21.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,bnl,25.0,25.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,sort_merge,25.0,25.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,hash,25.0,25.0,0.0
+LRU,j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,bnl,28.0,28.0,0.0
+LRU,j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,sort_merge,66.0,66.0,0.0
+LRU,j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,hash,28.0,28.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,bnl,21.0,21.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,45.0,45.0,0.0
+LRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,hash,21.0,21.0,0.0
+LRU,j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,bnl,19.0,19.0,0.0
+LRU,j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,sort_merge,57.0,57.0,0.0
+LRU,j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,hash,19.0,19.0,0.0
+LRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,bnl,653.0,653.0,0.0
+LRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,sort_merge,1959.0,1959.0,0.0
+LRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,hash,653.0,653.0,0.0
+LRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,bnl,959.0,959.0,0.0
+LRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,sort_merge,973.0,973.0,0.0
+LRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,hash,959.0,959.0,0.0
+LRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,bnl,961.0,961.0,0.0
+LRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,sort_merge,961.0,961.0,0.0
+LRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,961.0,961.0,0.0
+LRU,j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,bnl,802.0,802.0,0.0
+LRU,j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,sort_merge,2108.0,2108.0,0.0
+LRU,j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,hash,802.0,802.0,0.0
+LRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,bnl,655.0,655.0,0.0
+LRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,sort_merge,1947.0,1947.0,0.0
+LRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,hash,655.0,655.0,0.0
+LRU,j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,bnl,653.0,653.0,0.0
+LRU,j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,sort_merge,1959.0,1959.0,0.0
+LRU,j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,hash,653.0,653.0,0.0
+LRU,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,bnl,22506.0,22506.0,0.0
+LRU,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,sort_merge,4644.0,4644.0,0.0
+LRU,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,hash,3686.0,3686.0,0.0
+LRU,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,bnl,1980.0,1980.0,0.0
+LRU,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,sort_merge,2064.0,2064.0,0.0
+LRU,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,hash,2076.0,2076.0,0.0
+MRU,sel_pt_dre,aluno_heap_sem_indices:scan,,323000.0,323000.0,0.0
+MRU,sel_pt_dre,aluno_bt_dre:primary_btree,,3000.0,3000.0,0.0
+MRU,sel_pt_dre,aluno_h_dre:primary_hash,,1107.540173053152,1107.5,0.04017305315210251
+MRU,sel_pt_cpf,aluno_heap_sem_indices:scan,,323000.0,323000.0,0.0
+MRU,sel_pt_cpf,aluno_heap:secondary_hash,,2000.0,2000.0,0.0
+MRU,sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+MRU,sel_rg_dre_baixa,aluno_bt_dre:primary_btree,,12,12.0,0.0
+MRU,sel_rg_cr_baixa,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+MRU,sel_rg_cr_baixa,aluno_heap:secondary_btree,,201.0,201.0,0.0
+MRU,sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+MRU,sel_rg_curso_baixa,aluno_bt_curso:primary_btree,,12,12.0,0.0
+MRU,sel_rg_curso_baixa,aluno_bt_curso:clustering_btree,,11,11.0,0.0
+MRU,sel_rg_curso_baixa,aluno_h_curso:clustering_btree,,12.246445497630331,12.2,0.0464454976303319
+MRU,sel_rg_dre_alta,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+MRU,sel_rg_dre_alta,aluno_bt_dre:primary_btree,,478,478.0,0.0
+MRU,sel_rg_cr_alta,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+MRU,sel_rg_cr_alta,aluno_heap:secondary_btree,,9978.0,9978.0,0.0
+MRU,sel_rg_curso_alta,aluno_heap_sem_indices:scan,,646.0,646.0,0.0
+MRU,sel_rg_curso_alta,aluno_bt_curso:primary_btree,,477,477.0,0.0
+MRU,sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,476,476.0,0.0
+MRU,sel_rg_curso_alta,aluno_h_curso:clustering_btree,,375.8815165876777,375.9,-0.018483412322268578
+MRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,bnl,70141.0,70141.0,0.0
+MRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),bnl,70171.0,70171.0,0.0
+MRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,sort_merge,11705.0,11705.0,0.0
+MRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),sort_merge,11705.0,11705.0,0.0
+MRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,hash,7135.0,7135.0,0.0
+MRU,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),hash,15549.0,15549.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,bnl,102652.0,102652.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,sort_merge,9427.0,9427.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,hash,7441.0,7441.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,bnl,147292.0,147292.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,sort_merge,3391.0,3391.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,hash,8185.0,8185.0,0.0
+MRU,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,bnl,147840.0,147840.0,0.0
+MRU,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,sort_merge,12884.0,12884.0,0.0
+MRU,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,hash,4924.0,4924.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,bnl,102652.0,102652.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,sort_merge,9427.0,9427.0,0.0
+MRU,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,hash,7441.0,7441.0,0.0
+MRU,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,bnl,70141.0,70141.0,0.0
+MRU,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,sort_merge,11705.0,11705.0,0.0
+MRU,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,hash,7135.0,7135.0,0.0
+MRU,j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,bnl,19.0,19.0,0.0
+MRU,j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,sort_merge,57.0,57.0,0.0
+MRU,j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,hash,19.0,19.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,bnl,21.0,21.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,sort_merge,45.0,45.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,21.0,21.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,bnl,25.0,25.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,sort_merge,25.0,25.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,hash,25.0,25.0,0.0
+MRU,j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,bnl,28.0,28.0,0.0
+MRU,j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,sort_merge,66.0,66.0,0.0
+MRU,j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,hash,28.0,28.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,bnl,21.0,21.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,45.0,45.0,0.0
+MRU,j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,hash,21.0,21.0,0.0
+MRU,j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,bnl,19.0,19.0,0.0
+MRU,j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,sort_merge,57.0,57.0,0.0
+MRU,j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,hash,19.0,19.0,0.0
+MRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,bnl,653.0,653.0,0.0
+MRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,sort_merge,1959.0,1959.0,0.0
+MRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,hash,653.0,653.0,0.0
+MRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,bnl,959.0,959.0,0.0
+MRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,sort_merge,973.0,973.0,0.0
+MRU,j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,hash,959.0,959.0,0.0
+MRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,bnl,961.0,961.0,0.0
+MRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,sort_merge,961.0,961.0,0.0
+MRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,961.0,961.0,0.0
+MRU,j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,bnl,802.0,802.0,0.0
+MRU,j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,sort_merge,2108.0,2108.0,0.0
+MRU,j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,hash,802.0,802.0,0.0
+MRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,bnl,655.0,655.0,0.0
+MRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,sort_merge,1947.0,1947.0,0.0
+MRU,j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,hash,655.0,655.0,0.0
+MRU,j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,bnl,653.0,653.0,0.0
+MRU,j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,sort_merge,1959.0,1959.0,0.0
+MRU,j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,hash,653.0,653.0,0.0
+MRU,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,bnl,22506.0,22506.0,0.0
+MRU,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,sort_merge,4644.0,4644.0,0.0
+MRU,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,hash,3686.0,3686.0,0.0
+MRU,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,bnl,1980.0,1980.0,0.0
+MRU,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,sort_merge,2064.0,2064.0,0.0
+MRU,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,hash,2076.0,2076.0,0.0
