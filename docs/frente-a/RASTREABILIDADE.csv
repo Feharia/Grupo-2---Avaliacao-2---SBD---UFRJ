@@ -1,0 +1,25 @@
+id,enunciado,tema,labels,fontes_relativas_a_Implementacao,simbolos,limite
+A01,1;7.2a,Objetivo e fronteiras de escopo,a:escopo,src/layer1/bench.cpp,Spec;spec_padrao,Descrição do programa; não SGBD de produção
+A02,6.4;3.1.2,"Seis tabelas, 36 campos e tipos",a:dados,src/layer1/bench.cpp,generate_base,Esquema extraído e comparado com esquema.csv; volumes em B
+A03,3.1.2,"NULL, fixos, variáveis e campos achatados",a:formato,src/layer3/record.cpp;src/common/common.cpp,encode_record;make_schema,"Sem campos multivalorados; CR gerado, não derivado das notas"
+A04,2.1.1,Bloco 4096 e extents de oito,a:formato;a:justificativas,src/layer4/file_manager.cpp;src/common/common.hpp,FileManager::grow;Config,Escolha implementada; outras dimensões não medidas
+A05,2.1.2;2.1.3,Descritor e bitmap,a:formato;a:justificativas,src/layer4/file_manager.cpp,write_header;read_header;allocate_block,Bitmap em um bloco; temporários não são reabertos
+A06,2.1.4,Contagem sequencial e aleatória,a:execucao,src/layer4/file_manager.cpp,FileManager::count,Transferência anterior global; não seek observado no SSD
+A07,2.2.1;2.2.2;2.2.3,"84 molduras, quatro áreas e reservas",a:memoria;b:configuracao,src/common/common.hpp;src/layer4/buffer_pool.cpp,Config;BufferPool::reserve;region_for,336 KiB só de arena; M não é RSS
+A08,2.2.4;2.2.5,LRU/MRU e toss,a:memoria;a:justificativas,src/layer4/replacement_policy.cpp,ListPolicy::on_unpin;pick_victim,Recência no último unpin; FIFO/Clock não implementadas
+A09,2.2.6;2.2.7,Pins e gravação forçada,a:memoria,src/layer4/buffer_pool.cpp,PageGuard::write;BufferPool::flush_all,Flush não promete durabilidade transacional
+A10,2.2.8;2.2.9,Prioridade e prefetch,a:memoria,src/layer4/buffer_pool.cpp,BufferPool::prefetch;BufferPool::area_of,Áreas fixas; sem prioridade dinâmica; flags desligadas na rodada
+A11,3.1.1;3.1.3;3.1.5,Página e blocagem unspanned,a:formato,src/layer3/page.hpp;src/layer3/page.cpp,PageHeader;sp_capacity;sp_insert,24 B cabeçalho; 4 B slot; sem registro cruzando páginas
+A12,3.1.4;3.2.1;3.2.2,Heap e compactação,a:estruturas;a:justificativas,src/layer3/structures.cpp;src/layer3/page.cpp,HeapFile::insert;HeapFile::erase;sp_compact,FSM não escolhe página antiga; compactação por necessidade contígua
+A13,3.4.1;3.4.2,"Chaves, folhas, internos e fan-out B+",a:estruturas,src/layer3/bplus.hpp;src/layer3/page.cpp,BPlusEngine;internal_capacity,509 chaves Int32/510 filhos; depende do codec
+A14,3.4.3;3.4.4,"Mínimos B+, raiz e bulk load",a:estruturas;a:testes,src/layer3/bplus.cpp,BPlusEngine::bulk_load;leaf_ok;fix_internal,Variáveis em bytes; carga impossível rejeitada
+A15,3.5.1;3.5.2;3.5.4,Hash estático e overflow,a:estruturas;a:justificativas,src/layer3/structures.cpp;src/layer3/storage_manager.cpp,HashFile::insert;HashFile::erase;StorageManager::suggest_buckets,Sem hashing dinâmico; skew não eliminado
+A16,3.5.3;7.2a,"Função hash, domínio e parâmetros",a:justificativas,src/common/common.cpp;src/layer3/storage_manager.cpp,hash_key;fnv1a64;suggest_buckets,Justificativa retrospectiva; sem benchmarking de funções
+A17,4.2,Secundários e clustering,a:estruturas,src/layer3/structures.hpp;src/layer3/structures.cpp;src/layer3/storage_manager.cpp,BPlusIndex;HashIndex;create_index;make_clustering_search,64 RIDs inline; API clustering também aceita UNIQUE
+A18,4.2;7.1,Manutenção dos RIDs,a:estruturas;a:testes,src/layer3/storage_manager.cpp;src/layer3/bplus.hpp,on_moved;reorganize;set_on_move,Sem classe IndexMaintainer; reorganização reconstrói secundários
+A19,1;7.1,Ownership e handles,a:camadas;a:memoria,src/layer3/handles.hpp;src/layer3/record.hpp;src/layer4/buffer_pool.hpp,RecordView;PageGuard;PinnedRecord;SearchCursor,Visão emprestada; não reter após avanço/liberação
+A20,5.1;5.2,Primitivas e interpretação de natural_join,a:execucao,src/layer1/bench.cpp;src/layer2/monitor.hpp;src/layer2/monitor.cpp;src/layer2/algorithms.cpp,Monitor::join;ResultSink::emit_pair;spec_padrao,JOIN ON explícito; não resolução automática de NATURAL SQL
+A21,1;6.1,Catálogo e estatísticas,a:execucao,src/layer3/catalog.cpp;src/layer3/storage_manager.cpp,Catalog::persist;StorageManager::refresh_stats,Resumo persistido não reconstitui catálogo completo
+A22,7.1;7.2,Testes C++/Python e oráculos,a:testes;a:validacao,tests/test_layer2.cpp;tests/test_layer3.cpp;tests/test_layer4.cpp;tests/cbd001_spec_fixture.hpp,TEST;fixture CBD001,114/69 históricos; unidade/integração/estresse distintos
+A23,7.1;7.2,Memória auxiliar,a:testes,tests/memoria/contador.hpp;tests/memoria/test_bnl.cpp;tests/memoria/test_juncoes.cpp,contador::Escopo;TEST,"Pico de alocações no escopo, não RSS"
+A24,5;6;7.2b;7.2c,"Método, custos, gráficos e recomendações",b:metodologia;b:modelos;b:resultados;b:conclusoes,src/layer2/algorithms.cpp;src/layer2/monitor.cpp,estimate_join;estimate_select;Monitor::measured,168 combinações; brutos e modelos preservados

@@ -1,0 +1,1454 @@
+{
+  "frozen_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "implementation_tree": "5e5e354e6e77fb42020d0b08c18f94589553edd6",
+  "schemas": [
+    {
+      "table": "curso",
+      "fields": [
+        {
+          "name": "codigo",
+          "type": "Int32",
+          "size": 4,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "nome",
+          "type": "Char",
+          "size": 40,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "escola",
+          "type": "Char",
+          "size": 30,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "carga_horaria_total",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "coordenador",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "Char",
+          "size": 40,
+          "unique": false,
+          "nullable": false
+        }
+      ],
+      "max_record_bytes": 122,
+      "null_bytes": 0,
+      "var_fields": 0,
+      "nominal_bfr": 32
+    },
+    {
+      "table": "disciplina",
+      "fields": [
+        {
+          "name": "codigo",
+          "type": "Int32",
+          "size": 4,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "curso",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "nome",
+          "type": "Char",
+          "size": 40,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "carga_horaria",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        }
+      ],
+      "max_record_bytes": 52,
+      "null_bytes": 0,
+      "var_fields": 0,
+      "nominal_bfr": 72
+    },
+    {
+      "table": "turma",
+      "fields": [
+        {
+          "name": "numero",
+          "type": "Int32",
+          "size": 4,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "disciplina",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "semestre",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "sala",
+          "type": "Char",
+          "size": 8,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "professor",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        }
+      ],
+      "max_record_bytes": 24,
+      "null_bytes": 0,
+      "var_fields": 0,
+      "nominal_bfr": 145
+    },
+    {
+      "table": "aluno",
+      "fields": [
+        {
+          "name": "dre",
+          "type": "Int32",
+          "size": 4,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "cpf",
+          "type": "Char",
+          "size": 11,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "nome",
+          "type": "Char",
+          "size": 40,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "nascimento",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "sexo",
+          "type": "Char",
+          "size": 1,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "curso",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "cr",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "professor_orientador",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": true
+        },
+        {
+          "name": "logradouro",
+          "type": "Char",
+          "size": 32,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "numero",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "cep",
+          "type": "Char",
+          "size": 8,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "cidade",
+          "type": "Char",
+          "size": 10,
+          "unique": false,
+          "nullable": false
+        }
+      ],
+      "max_record_bytes": 127,
+      "null_bytes": 1,
+      "var_fields": 0,
+      "nominal_bfr": 31
+    },
+    {
+      "table": "inscricao",
+      "fields": [
+        {
+          "name": "dre",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "turma",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "frequencia",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "media",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "semestre",
+          "type": "Int32",
+          "size": 4,
+          "unique": false,
+          "nullable": false
+        },
+        {
+          "name": "obs",
+          "type": "Char",
+          "size": 44,
+          "unique": false,
+          "nullable": false
+        }
+      ],
+      "max_record_bytes": 64,
+      "null_bytes": 0,
+      "var_fields": 0,
+      "nominal_bfr": 59
+    },
+    {
+      "table": "detalhes",
+      "fields": [
+        {
+          "name": "cpf",
+          "type": "Char",
+          "size": 11,
+          "unique": true,
+          "nullable": false
+        },
+        {
+          "name": "hobby",
+          "type": "VarChar",
+          "size": 40,
+          "unique": false,
+          "nullable": true
+        },
+        {
+          "name": "observacao",
+          "type": "VarChar",
+          "size": 200,
+          "unique": false,
+          "nullable": true
+        }
+      ],
+      "max_record_bytes": 256,
+      "null_bytes": 1,
+      "var_fields": 2,
+      "nominal_bfr": 15
+    }
+  ],
+  "cpp_tests": [
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "BnlDiretorioDentroDasMolduras",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_bnl.cpp",
+      "line": 49,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "BnlControleNaoCresceComOsDados",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_bnl.cpp",
+      "line": 93,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "BnlPaginasDesiguaisNaoPassamDoDiretorio",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_bnl.cpp",
+      "line": 112,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "SortMergeListaDeRunsDentroDeM",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp",
+      "line": 75,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "HashDescritoresDePartesLimitadosPorM",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp",
+      "line": 105,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "SortMergeGrupoGrandeFicaInviavel",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp",
+      "line": 131,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "HashInscricaoComoBuildEmM32",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp",
+      "line": 148,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "TabelaDeArquivosReaproveitaTemporariosApagados",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp",
+      "line": 171,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "ScratchSpaceDentroDasPaginas",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_scratch.cpp",
+      "line": 75,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "OrdenarRidsDentroDaPagina",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_scratch.cpp",
+      "line": 99,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "MemoriaAuxiliar",
+      "case": "ContadorSoContaOEscopo",
+      "file": "PrototipoIA/Implementacao/tests/memoria/test_scratch.cpp",
+      "line": 121,
+      "executable": "testes_memoria"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "FolhasRespeitamMinimoCom22Registros",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 322,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "InternosRespeitamMinimoCom7500Registros",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 329,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "VerifyRejeitaUltimaFolhaSubocupada",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 338,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "VerifyRejeitaUltimaFolhaVariavelSubocupadaEmBytes",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 364,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "RaizFolhaPodeFicarAbaixoDoMinimo",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 390,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "DuasFolhasValidasPreservamOsRegistros",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 400,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "FolhasRespeitamMinimoNosLimitesAdjacentes",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 409,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "InternosRespeitamMinimoNosLimitesAdjacentes",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 421,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "InternosRespeitamMinimoSemCaudaSubocupada",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 434,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "InternosNaoRaizRespeitamMinimoEmTresNiveis",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 442,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "PreenchimentosExtremosRespeitamMinimo",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 452,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "RegistrosVariaveisRespeitamMinimoEmBytes",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 467,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "CargaEReorganizacaoPreservamIndiceSecundario",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 478,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "VariaveisDesiguaisRepartemMaisDeDuasFolhas",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 513,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "VariaveisNaoDeixamFolhaIntermediariaSubocupada",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 520,
+      "executable": "testes"
+    },
+    {
+      "suite": "BPlusBulkLoadIntegration",
+      "case": "VariaveisSemParticaoValidaSaoRejeitados",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 525,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageBPlusContract",
+      "case": "CargaPreservaLinhasEBuscasUnicas",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 532,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageBPlusContract",
+      "case": "BuscaPorFaixaRespeitaLimites",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 557,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageBPlusContract",
+      "case": "OrganizacaoNaoUnicaPreservaDuplicatas",
+      "file": "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp",
+      "line": 576,
+      "executable": "testes"
+    },
+    {
+      "suite": "Convergencia",
+      "case": "SerieEstavelConvergeNoMinimo",
+      "file": "PrototipoIA/Implementacao/tests/test_convergencia.cpp",
+      "line": 23,
+      "executable": "testes"
+    },
+    {
+      "suite": "Convergencia",
+      "case": "TempoOscilanteParaNoTeto",
+      "file": "PrototipoIA/Implementacao/tests/test_convergencia.cpp",
+      "line": 32,
+      "executable": "testes"
+    },
+    {
+      "suite": "Convergencia",
+      "case": "EsVariavelTambemParaNoTeto",
+      "file": "PrototipoIA/Implementacao/tests/test_convergencia.cpp",
+      "line": 44,
+      "executable": "testes"
+    },
+    {
+      "suite": "Convergencia",
+      "case": "ConvergeDepoisDoAquecimento",
+      "file": "PrototipoIA/Implementacao/tests/test_convergencia.cpp",
+      "line": 54,
+      "executable": "testes"
+    },
+    {
+      "suite": "Convergencia",
+      "case": "FalhaNaPrimeiraNaoExecuta",
+      "file": "PrototipoIA/Implementacao/tests/test_convergencia.cpp",
+      "line": 60,
+      "executable": "testes"
+    },
+    {
+      "suite": "Convergencia",
+      "case": "TetoIgualAoMinimoNaoConvergeSemCriterio",
+      "file": "PrototipoIA/Implementacao/tests/test_convergencia.cpp",
+      "line": 67,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "BlocosDensosUsamABlocagemMedia",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 26,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "Bnl",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 31,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "SortMergeComUmPasseEEntradaOrdenada",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 48,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "HashSemPartesComUmEComDoisNiveis",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 67,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "SelecaoPelaBPrimaria",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 89,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "ClusteringSobreHash",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 113,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "HashesEBMaisSecundaria",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 133,
+      "executable": "testes"
+    },
+    {
+      "suite": "Estimativas",
+      "case": "Varredura",
+      "file": "PrototipoIA/Implementacao/tests/test_estimativas.cpp",
+      "line": 152,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "TresAlgoritmosConcordamEmTodasAsOrganizacoes",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 89,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "PapeisTrocadosNaoMudamOChecksum",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 109,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "DiretorioDoBnlCabeEmM",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 123,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "BnlRetemAsMoldurasDoDiretorio",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 152,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "BnlDividePaginaDensaComTresMolduras",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 179,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "BnlDiretorioExatamenteCheioNaoRevarreInternaVazia",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 204,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "EsDosTemporariosFicaDentroDaMedicao",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 237,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SequenciaManualDeEs",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 282,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "PreparoFlushEOperacaoSeparados",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 339,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SelecaoComIndicesDentroDeM",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 359,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "MruLeMenosQueLruNoBnlComVariasPassadas",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 386,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SemCacheOcultoEntreAreasDeTrabalho",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 399,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "InaplicaveisDevolvemMotivo",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 411,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "HashJoinRecursivoComMPequeno",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 424,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "HashJoinBailoutEmGrupoIndivisivel",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 443,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SelecoesConcordamEntreCaminhos",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 457,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "GrupoDeDuplicatasQueNaoCabeViraInaplicavel",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 488,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeComVarCharCurtoIndependeDoMaximoDeclarado",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 499,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeVarCharAposManutencao",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 529,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeCapacidadeZeroViraInviavelNoPlano",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 550,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeRejeitaUniqueViolado",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 567,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "HashPreParticionadoIncompativelUsaSoOMaior",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 601,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeAproveitaEntradaOrdenada",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 616,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeClusteringHashContaIndiceEDados",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 630,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "SortMergeDistingueClusteringHashDeClusteringBPlus",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 665,
+      "executable": "testes"
+    },
+    {
+      "suite": "Monitor",
+      "case": "TabelaMenorCabeNumaPassada",
+      "file": "PrototipoIA/Implementacao/tests/test_layer2.cpp",
+      "line": 693,
+      "executable": "testes"
+    },
+    {
+      "suite": "SlottedPage",
+      "case": "SlotsNaoSaoRenumerados",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 54,
+      "executable": "testes"
+    },
+    {
+      "suite": "SlottedPage",
+      "case": "RejeitaSlotNaRegiaoLivre",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 71,
+      "executable": "testes"
+    },
+    {
+      "suite": "SlottedPage",
+      "case": "PaginaMalformadaFalhaSemAcessoInvalido",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 93,
+      "executable": "testes"
+    },
+    {
+      "suite": "SlottedPage",
+      "case": "CasosLimiteContinuamValidos",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 141,
+      "executable": "testes"
+    },
+    {
+      "suite": "Record",
+      "case": "NuloVarCharEVerificacaoSempreLigada",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 173,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "BPlusUnicaContraOraculo",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 195,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "BPlusNaoUnicaComDuplicatas",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 227,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "HashRejeitaDuplicataSoNoUnique",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 248,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "OverflowDoHashESeguidoELiberado",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 261,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "RidsEstaveisComDivisoesEReorganize",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 274,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "HeapNaoLiberaBlocosForaDoReorganize",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 334,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "EstatisticasSemEntradaESaida",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 362,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "ValidaCriacaoDeIndices",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 376,
+      "executable": "testes"
+    },
+    {
+      "suite": "TempFile",
+      "case": "SealGravaKBlocosEReleituraLeK",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 386,
+      "executable": "testes"
+    },
+    {
+      "suite": "ScratchSpace",
+      "case": "OrdenaEMontaHash",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 410,
+      "executable": "testes"
+    },
+    {
+      "suite": "ScratchSpace",
+      "case": "DiretorioCabeNasPaginasDaReserva",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 439,
+      "executable": "testes"
+    },
+    {
+      "suite": "ScratchSpace",
+      "case": "OrdenarRidsNaoAlocaFora",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 463,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "IndicesDentroDaReserva",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 482,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "ClusteringSobreHashComColisoesContraOraculo",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 534,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "ClusteringSobreHashEBPlus",
+      "file": "PrototipoIA/Implementacao/tests/test_layer3.cpp",
+      "line": 581,
+      "executable": "testes"
+    },
+    {
+      "suite": "FileManager",
+      "case": "CriaAbreEConfereCabecalho",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 26,
+      "executable": "testes"
+    },
+    {
+      "suite": "FileManager",
+      "case": "BlockSizeDiferenteNaAberturaLanca",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 50,
+      "executable": "testes"
+    },
+    {
+      "suite": "FileManager",
+      "case": "CabecalhoTruncadoLancaEmVezDeTravar",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 61,
+      "executable": "testes"
+    },
+    {
+      "suite": "FileManager",
+      "case": "ClassificaSequencialEAleatorio",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 68,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "AcertosFaltasEAlocacoes",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 88,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "SubpoolNaoPassaDeM",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 105,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "LruEMruEscolhemVitimasDiferentes",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 117,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "TossImmediateViraProximaVitima",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 131,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "FreeBlockDePaginaFixadaLanca",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 146,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "FetchDeBlocoLivreLanca",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 162,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "FlushAllContaEDepoisZera",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 185,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "InvalidateAllComCatalogoFixado",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 194,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "ReservaLiberadaLancaLogicError",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 205,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "PedidoSemReservaEmDadosEContado",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 216,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "MigracaoParaOSubpoolContaComoAcerto",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 229,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "PrefetchIgnoraBlocosLivres",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 242,
+      "executable": "testes"
+    },
+    {
+      "suite": "BufferPool",
+      "case": "PrefetchLeAteOFimDoExtent",
+      "file": "PrototipoIA/Implementacao/tests/test_layer4.cpp",
+      "line": 268,
+      "executable": "testes"
+    },
+    {
+      "suite": "StorageManager",
+      "case": "ManutencaoVariavelPreservaConteudoNosCaminhos",
+      "file": "PrototipoIA/Implementacao/tests/test_maintenance.cpp",
+      "line": 34,
+      "executable": "testes"
+    },
+    {
+      "suite": "Occupancy",
+      "case": "HeapDistingueArquivoVazioEPrimeiroExtent",
+      "file": "PrototipoIA/Implementacao/tests/test_occupancy.cpp",
+      "line": 27,
+      "executable": "testes"
+    },
+    {
+      "suite": "Occupancy",
+      "case": "HeapCresceSemConfundirBlocosLidosComReservados",
+      "file": "PrototipoIA/Implementacao/tests/test_occupancy.cpp",
+      "line": 43,
+      "executable": "testes"
+    },
+    {
+      "suite": "Occupancy",
+      "case": "HashReconciliaOverflowLiberadoEReutilizado",
+      "file": "PrototipoIA/Implementacao/tests/test_occupancy.cpp",
+      "line": 52,
+      "executable": "testes"
+    },
+    {
+      "suite": "Occupancy",
+      "case": "BPlusSomaDoisArquivosIncluindoCabecalhos",
+      "file": "PrototipoIA/Implementacao/tests/test_occupancy.cpp",
+      "line": 71,
+      "executable": "testes"
+    },
+    {
+      "suite": "Occupancy",
+      "case": "HashSecundarioIncluiAFolgaDoArquivo",
+      "file": "PrototipoIA/Implementacao/tests/test_occupancy.cpp",
+      "line": 82,
+      "executable": "testes"
+    },
+    {
+      "suite": "Occupancy",
+      "case": "BPlusSecundariaContaPostingELiberacao",
+      "file": "PrototipoIA/Implementacao/tests/test_occupancy.cpp",
+      "line": 89,
+      "executable": "testes"
+    }
+  ],
+  "python_tests": [
+    {
+      "case": "test_consulta_filtrada_confere_com_sqlite",
+      "file": "PrototipoIA/Implementacao/tests/python/test_bench_filter.py"
+    },
+    {
+      "case": "test_filtro_sem_correspondencia_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_bench_filter.py"
+    },
+    {
+      "case": "test_inventory_rejects_same_variant_missing_on_both_sides",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_real_compile_options_normalize_paths_but_preserve_flags",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_identical_has_zero_deltas",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_increase_warns_and_decrease_remains_visible",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_large_integers_are_exact",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_missing_or_extra_scenario_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_duplicates_rejected_on_either_side",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_skipped_scenario_and_status_changes_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_empty_success_set_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_wrong_results_or_m_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_negative_or_noninteger_counter_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_missing_column_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_different_input_configuration_or_tool_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_unvalidated_or_unknown_protocol_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_protocols_cannot_be_mixed",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_different_commit_is_expected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_historical_v1_remains_readable",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_changed_csv_after_validation_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_versioned_inventory_rejects_same_omission_on_both_sides",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_cli_warns_without_failing_and_never_overwrites",
+      "file": "PrototipoIA/Implementacao/tests/python/test_comparar_io.py"
+    },
+    {
+      "case": "test_tudo_conferido",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_linha_sem_referencia_e_ausente",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_operacao_declarada_sem_linha_e_ausente",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_dump_ausente",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_dump_sem_referencia",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_divergencias",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_diretorio_vazio_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_nenhuma_medicao_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_combinacao_declarada_ausente_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_compare.py"
+    },
+    {
+      "case": "test_falha_de_verificacao_reprova_a_bancada",
+      "file": "PrototipoIA/Implementacao/tests/python/test_maintenance.py"
+    },
+    {
+      "case": "test_csv_reconcilia_arquivo_heap_com_bitmap",
+      "file": "PrototipoIA/Implementacao/tests/python/test_occupancy.py"
+    },
+    {
+      "case": "test_todas_as_estruturas_exportam_as_tres_quantidades",
+      "file": "PrototipoIA/Implementacao/tests/python/test_occupancy.py"
+    },
+    {
+      "case": "test_total_novo_inclui_folga_do_extent",
+      "file": "PrototipoIA/Implementacao/tests/python/test_occupancy.py"
+    },
+    {
+      "case": "test_ocupacao_muda_dentro_do_mesmo_extent",
+      "file": "PrototipoIA/Implementacao/tests/python/test_occupancy.py"
+    },
+    {
+      "case": "test_csv_historico_continua_legivel",
+      "file": "PrototipoIA/Implementacao/tests/python/test_occupancy.py"
+    },
+    {
+      "case": "test_complete_profile_passes",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_optional_unexecuted_rows_are_allowed",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_every_required_scenario_is_required",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_all_skipped_is_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_empty_results_are_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_missing_dump_is_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_duplicate_execution_is_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_unknown_status_is_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_missing_fields_are_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_bad_repetition_is_rejected",
+      "file": "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py"
+    },
+    {
+      "case": "test_teto_aparece_e_e_contado",
+      "file": "PrototipoIA/Implementacao/tests/python/test_tabelas_convergencia.py"
+    },
+    {
+      "case": "test_serie_estavel_nao_aparece",
+      "file": "PrototipoIA/Implementacao/tests/python/test_tabelas_convergencia.py"
+    },
+    {
+      "case": "test_matriz_completa_aprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_omitir_uma_celula_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_juncao_obrigatoria_nao_aplicavel_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_selecao_nao_aplicavel_fora_do_caso_3_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_variante_nao_aplicavel_com_outra_executada_aprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_inviavel_aparece_mas_nao_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_porte_falso_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_rodada_reduzida_nao_prova_a_matriz",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_politica_ausente_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_scan_em_tabela_indexada_nao_prova_config_a",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_indice_em_outro_campo_nao_muda_config_a",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_config_b_com_secundario_na_outra_tabela_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_config_c_sem_primarias_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_selecao_a_indexada_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_sem_metadados_fisicos_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_repeticao_unica_reprova_ainda_com_manifesto_tres",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_tudo_inviavel_sem_motivo_reprova",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_inventario",
+      "file": "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py"
+    },
+    {
+      "case": "test_artifacts_require_successful_path_initialization",
+      "file": "PrototipoIA/Implementacao/tests/python/test_workflow_ci.py"
+    },
+    {
+      "case": "test_job_env_does_not_reference_runtime_contexts",
+      "file": "PrototipoIA/Implementacao/tests/python/test_workflow_ci.py"
+    }
+  ],
+  "execution_source": "evidencias/PR-21/2026-11-27-revisao",
+  "execution_kind": "historical artifacts; no new motor/test execution",
+  "human_review": "pending",
+  "source_sha256": {
+    "PrototipoIA/Implementacao/src/common/common.cpp": "1e8f04797d7aed467fe142f2fa1b15f7fea441e1623be4276fcbf5b374112576",
+    "PrototipoIA/Implementacao/src/common/common.hpp": "c689b2468b7b89162486bd690d68db02fadee078fb30dea3ac34906e54951c0a",
+    "PrototipoIA/Implementacao/src/layer1/bench.cpp": "a3108d2750ed3e146f85fc8362678e614ad28bd88dd2d0d7f26274de356b681a",
+    "PrototipoIA/Implementacao/src/layer1/convergencia.hpp": "3b4cf3475acd3e21cdf3cfe88429787c41c85f422e792ef5dff040e94896077c",
+    "PrototipoIA/Implementacao/src/layer2/algorithms.cpp": "4dfcbcb0335f35b0cd251a0e3d1cb9fe7ed78cc0d573f3a96eef6c641cab878e",
+    "PrototipoIA/Implementacao/src/layer2/algorithms.hpp": "d9cf6bebc94a2e5a85fa3815d49c27991ab118202e0fbf8b1098a30ddab930eb",
+    "PrototipoIA/Implementacao/src/layer2/monitor.cpp": "8e7c788bf2ef7d81a940c5537847d25cb031a0bb3e2bd8a189435ec47924e177",
+    "PrototipoIA/Implementacao/src/layer2/monitor.hpp": "5d6d949c4fd63272c763aa7f73e4c2cddbe17f5a10fb386d07ca04c61e7539fd",
+    "PrototipoIA/Implementacao/src/layer3/bplus.cpp": "30a075c50289bde95e9ba300f9520ff035c97a5077496e15a5b2d24e641c2296",
+    "PrototipoIA/Implementacao/src/layer3/bplus.hpp": "7a7b5ae02bf96b23715442866b708f5ac13d2190a16cddba2f093acf9a125a33",
+    "PrototipoIA/Implementacao/src/layer3/catalog.cpp": "5c2b8bd64c03fa3b3d687caa05dc79cf2eb0915e61a1aa7312063f87dc49b301",
+    "PrototipoIA/Implementacao/src/layer3/catalog.hpp": "793450c2061de3c9bfca5efb7e18e8e634ef58c8fce153b8ffeeeca02c931cd5",
+    "PrototipoIA/Implementacao/src/layer3/handles.cpp": "c70e1f74fd97e480408f6ba1cf564fba2f5a6e321e05c86d216f80fa14ab257d",
+    "PrototipoIA/Implementacao/src/layer3/handles.hpp": "b7ecaa91693b3abe9df208495069a9093355b7d923e631188f4abb956c50957a",
+    "PrototipoIA/Implementacao/src/layer3/page.cpp": "e02196d58282458fd027256a8fbfa1533af8101d1566a61bff2680ce6fae8671",
+    "PrototipoIA/Implementacao/src/layer3/page.hpp": "67791ceb9514dc348de46192deb2ae97afcb4943e1e37effa2c383125f9789a0",
+    "PrototipoIA/Implementacao/src/layer3/record.cpp": "43394274eb46386d0e00cba6e03cc06f1c4610a3f316806faaf0f96b45b6b64a",
+    "PrototipoIA/Implementacao/src/layer3/record.hpp": "1b1700b17c2d171e37281f593596b369cc86a4567aa1e0fe01be99eb50cdc288",
+    "PrototipoIA/Implementacao/src/layer3/storage_manager.cpp": "a84f474c5ca9b4df0744c38d8e63eeaf7345fc7ec8c1a4b8ef7b12582c06b50e",
+    "PrototipoIA/Implementacao/src/layer3/storage_manager.hpp": "22a86dd89b0ef75e5d44c8c1772d112d764f4e7d6e414bbc246f4a7a5cfa3822",
+    "PrototipoIA/Implementacao/src/layer3/structures.cpp": "ea2a4f8d6923f828c02c7d4c144a131f34b923119938ecb6405ec252080592af",
+    "PrototipoIA/Implementacao/src/layer3/structures.hpp": "96ed342048e0da50c2fce508e2b5fc1ab4501aae66ef12954ee7ccd67830333e",
+    "PrototipoIA/Implementacao/src/layer4/buffer_pool.cpp": "a1132105171b8965c938d451b27106a8822cc44adcc53e5701aa8998e1ff9252",
+    "PrototipoIA/Implementacao/src/layer4/buffer_pool.hpp": "4e2c180a1d8aa5aca00cf8f7963b761517d0bac990c1b12883a7b5dda4e068f0",
+    "PrototipoIA/Implementacao/src/layer4/file_manager.cpp": "8416ffff2da508f7578a8da70d6a1543a10913ce12bdc8dc6a6e1de97f1357fa",
+    "PrototipoIA/Implementacao/src/layer4/file_manager.hpp": "0ccfe5fdb0b4549b1b23f8a776920d799470e0bb52e14a3f7020d2e93a33f5a5",
+    "PrototipoIA/Implementacao/src/layer4/posix_io.cpp": "8d1b6c1eacc9ae3ecbdadfe720d2dc96e7069cdefdc19eafa7081e5fbd0b1c0f",
+    "PrototipoIA/Implementacao/src/layer4/posix_io.hpp": "8d97fea6a586265b72dc4802539449460387e21de9542759278e3bccad37145d",
+    "PrototipoIA/Implementacao/src/layer4/replacement_policy.cpp": "6bd7b4b3129ea456b0e067751af8a54179eb66d1bd7482becbf6f32ffc12a772",
+    "PrototipoIA/Implementacao/src/layer4/replacement_policy.hpp": "f783be799ccab07d6125e07f18f1571edb95cc04e933c0987be0e21b1551ed5c",
+    "PrototipoIA/Implementacao/tests/memoria/contador.cpp": "e95f64988d4d474dd7701c3d636c10bc35dbcbfd99edaf1f0d7dfe7d4537c0cf",
+    "PrototipoIA/Implementacao/tests/memoria/test_bnl.cpp": "3d57bf418e8616d6275b8e5556ab223ce5c64df81c65ac4ae22e1d0b5ba986f4",
+    "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp": "06b1f52725a84677c37f80bc68d589cbcf20bf74e7fa83b129f2339637b9e3a9",
+    "PrototipoIA/Implementacao/tests/memoria/test_scratch.cpp": "126858ff4798bc13872f3dc6cd83a3146ece535cc4c916ece3007b96e88d21dc",
+    "PrototipoIA/Implementacao/tests/mini_main.cpp": "3e33bfd037efbfc1c585a1ff6465ef146f8a9640c5baa2a8828030b4e14e1ed6",
+    "PrototipoIA/Implementacao/tests/python/test_bench_filter.py": "73d584f6de3b5ba76dc50a4a6426ecc78dad208cb5f38af6a44f36daf2254f38",
+    "PrototipoIA/Implementacao/tests/python/test_comparar_io.py": "99daef7ca3ac474d1e76e1f858c014e9f387b5732e9de4e84bb153d9257df2f4",
+    "PrototipoIA/Implementacao/tests/python/test_compare.py": "a64d66e8bc55c78c781b051d91d2d1f19935a05c118233fc8b44aeb94871be7b",
+    "PrototipoIA/Implementacao/tests/python/test_maintenance.py": "9d679ddfa24ab3047ff9cfd73d213e493b0e238067924ce3a989014bef503f12",
+    "PrototipoIA/Implementacao/tests/python/test_occupancy.py": "480b989bd466d790f282cba2363233a293407eb05fe68db55311730161e39b0c",
+    "PrototipoIA/Implementacao/tests/python/test_smoke_ci.py": "97a4fca0e083d285a35b6f1abba5e28097e344a08c25531c2dc56eac79f6dbeb",
+    "PrototipoIA/Implementacao/tests/python/test_tabelas_convergencia.py": "9825c25762cbf06ba07a51bfad29c6d047c08b77de2bdc3391fa8b05e30aaa72",
+    "PrototipoIA/Implementacao/tests/python/test_verificar_matriz.py": "4176ceee835760e80cf14758cb4d5c26e0347807f5cf67a5345c87d5f4a7456e",
+    "PrototipoIA/Implementacao/tests/python/test_workflow_ci.py": "43936f93462eb2298a5dcbe99b15026afff175760ae38ad3a8b4cfdd5c224416",
+    "PrototipoIA/Implementacao/tests/support/bench_verify_failure.cpp": "40d8f36332c2df4f45deddaebe67350733625f18b46e54f51577e04f9b60d68e",
+    "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp": "d297e151695b264ba4979a13b3de716620aa0ad804a59b48011e2462274d9984",
+    "PrototipoIA/Implementacao/tests/test_convergencia.cpp": "336c344f944a381fd522acaa4d85261ca465f0ea4063ef6e4caa90d83066171a",
+    "PrototipoIA/Implementacao/tests/test_estimativas.cpp": "87819d81ee71e94cb236a1ed76437d2d792e2bafb873196278b92ba42d658023",
+    "PrototipoIA/Implementacao/tests/test_layer2.cpp": "64fd5c1139ab66be5f35046914f9c855e2ac137f0723a7ca40bb5185cc1c8ba5",
+    "PrototipoIA/Implementacao/tests/test_layer3.cpp": "c81daca2fde6f28ef32dcfdebf81a8bd0573ab2a7d97b338eb95c563f57e6aca",
+    "PrototipoIA/Implementacao/tests/test_layer4.cpp": "a39798dafd4b0606d3fff20d5163a386da2b8db20c62ee812addb438c09745c6",
+    "PrototipoIA/Implementacao/tests/test_maintenance.cpp": "1a0362048ef52a5e1a69a6f14425003e3e769f2dc8aa4306c4a25ab9b857a67f",
+    "PrototipoIA/Implementacao/tests/test_occupancy.cpp": "8b7c48b2b0dcab16bdd9f9d1cb58e2f23b75f27aca0f74531d66f4ce688c22c5",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/esquema.csv": "c5509d81e1196a86d6795a842f103324c5b02950daa7783bcc454f1f5299e520",
+    "evidencias/CONGELAMENTO/2026-11-27-entrega/full/estatisticas.csv": "9abc30eb1223d86632cf5a7d9e971c31417d210c37d0faf1a4d925933eb19a60",
+    "evidencias/PR-21/2026-11-27-revisao/gtest/testes.xml": "a8914a62611e3ffa534bd3968180533422213bb9c1c316bb21053f108aa24654",
+    "evidencias/PR-21/2026-11-27-revisao/gtest/testes_memoria.xml": "deb19690e7e84ae845eefad38ba6b3ca50c65e876ac17b2807ee874d1d0713f1",
+    "evidencias/PR-21/2026-11-27-revisao/python.log": "93160d1c519095d3c3bac50963ba45bc28e86b2c45e82706c5d56c8ba6cdc698"
+  },
+  "script_sha256": "1d6154433bc4cfac7dbdc737af117cf9f51509686029c32b14d3c96d134fee89"
+}

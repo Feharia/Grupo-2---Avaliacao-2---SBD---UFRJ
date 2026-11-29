@@ -1,0 +1,19 @@
+digraph schema {
+  graph [margin=0,rankdir=TB, bgcolor="white", pad=0.12, nodesep=0.32, ranksep=0.48, splines=polyline];
+  node [shape=plain, fontname="Latin Modern Sans", fontsize=12];
+  edge [fontname="Latin Modern Sans", fontsize=11, color="#34495E", arrowsize=0.65, dir=back];
+  curso [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E9EFF4"><B>Curso</B></TD></TR><TR><TD ALIGN="LEFT">codigo (UNIQUE)</TD></TR></TABLE>>];
+  disciplina [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E9EFF4"><B>Disciplina</B></TD></TR><TR><TD ALIGN="LEFT">codigo (UNIQUE)<BR ALIGN="LEFT"/>curso</TD></TR></TABLE>>];
+  aluno [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E9EFF4"><B>Aluno</B></TD></TR><TR><TD ALIGN="LEFT">dre, cpf (UNIQUE)<BR ALIGN="LEFT"/>curso<BR ALIGN="LEFT"/>professor_orientador (anulável)</TD></TR></TABLE>>];
+  turma [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E9EFF4"><B>Turma</B></TD></TR><TR><TD ALIGN="LEFT">numero (UNIQUE)<BR ALIGN="LEFT"/>disciplina<BR ALIGN="LEFT"/>professor</TD></TR></TABLE>>];
+  detalhes [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E9EFF4"><B>Detalhes</B></TD></TR><TR><TD ALIGN="LEFT">cpf (UNIQUE)<BR ALIGN="LEFT"/>hobby, observacao (anulável)</TD></TR></TABLE>>];
+  inscricao [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#E9EFF4"><B>Inscrição</B></TD></TR><TR><TD ALIGN="LEFT">dre<BR ALIGN="LEFT"/>turma<BR ALIGN="LEFT"/>sem chave UNIQUE declarada</TD></TR></TABLE>>];
+  curso -> aluno [label="curso → codigo\nN : 1"];
+  curso -> disciplina [label="curso → codigo\nN : 1"];
+  disciplina -> turma [label="disciplina → codigo\nN : 1"];
+  aluno -> detalhes [label="cpf → cpf\n1 : 1"];
+  aluno -> inscricao [label="dre → dre\nN : 1"];
+  turma -> inscricao [label="turma → numero\nN : 1"];
+  {rank=same; aluno; disciplina;}
+  {rank=same; detalhes; turma;}
+}

@@ -1,0 +1,235 @@
+\chapter{Justificativas de projeto e validação funcional}
+\label{a:decisoes-testes}
+
+\section{Opções adotadas e alternativas}
+\label{a:justificativas}
+As justificativas abaixo explicam o programa efetivamente congelado. Não
+constituem registro retrospectivo de aprovação de cada detalhe pelo grupo,
+nem resultados de experimentos que não foram executados. Onde a comparação
+depende de medição, remetemos aos resultados em vez de atribuir à escolha
+uma superioridade geral.
+
+\paragraph{Bloco de 4 KiB e alocação por extents.}
+O tamanho intermediário entre as sugestões de 2, 4 e 8 KiB permite páginas
+com vários registros e árvores de alto fan-out, mantendo uma unidade única
+para dados, índices e trabalho. Usar a mesma unidade simplifica reservas
+e contadores. Extents de oito blocos reduzem a frequência de extensão do
+arquivo em relação ao crescimento posição a posição, em troca de folga
+lógica reservada. Não foram medidas outras combinações para afirmar que
+4 KiB ou oito blocos seriam ótimos. A separação entre páginas usadas e
+reservadas evita ocultar esse custo de espaço.
+
+\paragraph{Descritor e bitmap de um bloco.}
+Um mapa de alocação por arquivo permite validar blocos livres e reutilizar
+overflow removido sem percorrer cadeias de blocos livres no disco. Mantê-lo
+espelhado em memória simplifica a gerência desta carga. A contrapartida é o
+limite de posições descrito em~\ref{a:formato}; não há bitmap multinível
+ou crescimento ilimitado de metadados. A versão e a identificação do
+formato permitem rejeitar arquivos incompatíveis. Não equivalem a um
+mecanismo de recuperação após interrupção.
+
+\paragraph{SlottedPage, nulidade e registros unspanned.}
+Um mesmo diretório suporta registros fixos/variáveis e exclusões sem
+renumerar slots. Há custo de quatro bytes por slot e fragmentação até a
+compactação. VarChar economiza o espaço não utilizado pelo valor, mas
+introduz términos, tamanhos variáveis e cuidados adicionais na ocupação da
+B+. Char foi mantido nos campos de tamanho declarado para tornar sua
+representação simples e sua capacidade calculável. O custo de espaço é
+explícito; não se presume que seja a melhor codificação de texto.
+Não dividir um registro entre blocos evita uma segunda estrutura de
+recomposição e estabelece um limite que o codec/página devem rejeitar.
+NULL possui bitmap próprio; não é confundido com zero ou string vazia.
+O formato nativo little-endian reduz conversões neste ambiente homogêneo,
+ao custo de portabilidade binária para outra ordem de bytes.
+
+\paragraph{Heap por apêndice e reorganização explícita.}
+A inserção no fim torna previsível a ordem de varredura e mantém RIDs
+locais estáveis diante de exclusões. Não procurar todas as páginas com
+espaço evita uma política adicional de colocação, mas deixa lacunas antigas
+até reorganização e pode aumentar o número de páginas lidas. O mapa de
+espaço livre não deve ser apresentado como uma política de best-fit que
+o código não executa. Reorganizar copia registros vivos e reconstrói
+índices; essa operação tem custo próprio, fora da comparação de consultas.
+
+\paragraph{B+ única/não única, ordem e bulk load.}
+DRE/códigos sustentam buscas UNIQUE; curso e DRE em Inscrição sustentam
+grupos NOT UNIQUE e as junções mestre--detalhe. A ordem usa um campo por
+organização; não se implementou uma chave composta genérica. O fan-out
+é derivado do comprimento da chave e do layout, sem assumir uma ordem
+fixa independente do tipo. Separar folhas de dados e nós internos permite
+identificar seu papel nos contadores, embora a operação medida cobre ambos
+na reserva. O mínimo contratual e a correção da cauda impedem que o fill
+pretendido de 0,7 legitime páginas subocupadas.
+
+Bulk load recebe registros ordenados para montar a estrutura inicial;
+inserções posteriores exercitam divisão e manutenção. A folga de carga
+acomoda crescimento, mas aumenta as páginas de uma varredura em relação
+a uma cópia densa. O trade-off aparece nos blocos reais e nos modelos;
+não foi comparada uma grade de fatores de preenchimento. Rejeitar uma
+carga variável sem partição válida preserva o contrato, em vez de aceitar
+silenciosamente uma árvore fora das invariantes.
+
+\paragraph{Hash estático, função e controle de carga.}
+A organização estática atende ao escopo do enunciado e mantém o diretório
+de buckets estável. O alvo de carga 0,8, o arredondamento para primo e a
+função de mistura são parâmetros concretos, não prova da melhor dispersão
+para todo domínio. Overflow encadeado permite armazenar colisões; sua
+desvantagem são cadeias maiores e acesso disperso. Concentração de chaves
+NOT UNIQUE não desaparece por aumentar apenas a quantidade de buckets.
+Uma reorganização pode reconstruir o arquivo; o código não implementa
+split de buckets durante cada inserção.
+Como justificativa técnica retrospectiva, os inteiros sequenciais de
+DRE/códigos e os CPFs de 11 caracteres pedem uma função que use os bits
+ou bytes da chave inteira antes do módulo, em lugar de selecionar apenas
+seu sufixo. A composição FNV/mistura fornece uma rotina determinística
+para esses domínios e permite repetir a mesma partição entre organizações compatíveis.
+O primo é uma precaução contra periodicidades simples no módulo, sem
+garantia de uniformidade. O alvo 0,8 deixa folga nominal de capacidade,
+quando não prevalece o limite por distintos, em troca de mais buckets.
+Limitar a quantidade pelo número de valores evita ampliar esse diretório
+apenas por repetição da mesma chave; em curso, essa escolha também deixa
+grupos grandes nas cadeias. Nenhum desses argumentos substitui uma
+comparação de funções, alvos de carga ou distribuições alternativas. A comparação de igualdade e faixa
+em~\ref{b:selecoes} mostra os efeitos observados dessas propriedades.
+
+\paragraph{Secundários com uma entrada por chave.}
+Hash sobre UNIQUE evita uma posting list sem utilidade para aquele
+contrato. B+ sobre NOT UNIQUE mantém a chave uma vez e associa todos os
+RIDs, com limite inline 64 e overflow. A escolha inline reduz indirection
+para listas pequenas, mas amplia as entradas e o trabalho de manutenção;
+não se mediram valores alternativos de 64. Clustering mantém o primeiro
+RID porque a organização primária permite continuar a busca. Em Hash,
+essa continuação precisa filtrar colisões, não equivale a uma faixa física
+contígua. Índices extras também ocupam espaço; as recomendações de consulta
+não incluem um custo comparativo de sua manutenção.
+
+\paragraph{Áreas fixas, reservas, políticas e opções do buffer.}
+Áreas por tipo isolam capacidades fora da operação; a reserva por operador
+torna explícita a concorrência entre dados, índices e estruturas auxiliares
+dentro de M. O plano retém o espaço cobrado para impedir contagem dupla.
+Isso é mais fácil de inspecionar nesta bancada que áreas autoajustáveis;
+não demonstra que a partição fixa maximize o aproveitamento de RAM.
+O catálogo fixado protege seu único resumo durante a execução; não há
+política dinâmica de prioridade adicional para índices e metadados.
+
+LRU e MRU permitem contrastar retenção nas passagens repetidas de BNL.
+FIFO e Clock não foram acrescentadas, pois as políticas do enunciado são
+alternativas para escolha do grupo. Toss-immediate e prefetch possuem
+implementação e testes dirigidos, mas foram desligados para não introduzir
+dois fatores adicionais na comparação principal. Pins por RAII e marcação
+dirty por \texttt{write()} reduzem o número de caminhos manuais de
+liberação/atualização que o chamador precisa coordenar; não dispensam
+testes de lifetime, erro e quota.
+
+\paragraph{Medição por transferências e papéis explícitos.}
+Centralizar os dados no buffer permite confrontar os custos com uma unidade
+controlada pelo programa. Usar contagem de bytes físicos do dispositivo
+misturaria efeitos do SO fora desse controle. A fronteira snapshot/execução
+evita incluir carga e preparo, incluindo os temporários do algoritmo.
+Resultado consumido sem materialização torna a fronteira comparável entre
+os três JOINs; acrescentar custo de uma relação de saída apenas à fórmula
+mudaria a comparação. O monitor prepara parâmetros, e a bancada escolhe
+os papéis, preservando a decisão experimental explícita.
+
+\section{Estratégia e oráculos dos testes}
+\label{a:testes}
+Documentamos objetivo, condição exercitada, oráculo, resultado registrado
+e limitação. Essa organização retém os elementos úteis de um relatório
+de testes~\cite{a-nasa-testes}, sem reproduzir um plano institucional
+completo ou alegar conformidade com ISO 29119. Correção funcional,+invariantes, estresse de recursos e experimento de desempenho são
+evidências diferentes.
+
+\begin{table}[htbp]
+\centering
+\caption{Casos C++ presentes na versão congelada. Os números são casos GoogleTest, não quantidade de executáveis CTest.}
+\label{a:tab-testes}
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+Grupo/arquivo & Casos & Natureza e foco \\
+\midrule
+\texttt{test\_layer4} & 17 & Unidade/integração local: descritores, bitmap, políticas, pins e contadores. \\
+\texttt{test\_layer3} & 20 & Unidade de página/registro e integração de organizações, índices e cursores. \\
+\texttt{test\_bplus\_bulk\_load\_integration} & 19 & Integração de contrato B+, limites, registros variáveis e reorganização. \\
+\texttt{test\_layer2} & 26 & Integração de consultas, duplicatas, quotas, fases e caminhos. \\
+\texttt{test\_convergencia} & 6 & Unidade: critério de parada com séries determinísticas. \\
+\texttt{test\_estimativas} & 8 & Unidade: expressões e parâmetros com resultados esperados explícitos. \\
+\texttt{test\_occupancy} & 6 & Integração: usados, livres reservados, cabeçalhos e overflow. \\
+\texttt{test\_maintenance} & 1 & Integração: conteúdo/índices após inserir, remover e reorganizar. \\
+\texttt{tests/memoria/} & 11 & Integração e estresse dirigido de memória auxiliar. \\
+\midrule
+Total & 114 & 103 casos em \texttt{testes}; 11 em \texttt{testes\_memoria}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os testes de página e registro exercitam nulidade, VarChar, slots removidos
+e limites malformados. O caso de offset dentro da região livre deve
+falhar antes de formar uma visão; registros válidos de limite continuam
+aceitos. Na camada 4, os testes distinguem hits/misses de transferências,
+verificam reserva liberada, expulsão de páginas fixadas e leitura de bloco
+livre. Prefetch deve ignorar blocos livres sem impedir sua alocação posterior.
+São testes locais de invariantes e tratamento de erros, não avaliação de
+segurança de um serviço.
+
+A bateria de B+ inclui casos com 22 registros, limites adjacentes de
+folhas/nós, três níveis, raiz excepcional e tamanhos variáveis desiguais.
+A fixture \path{tests/cbd001_spec_fixture.hpp} fixa o contrato físico
+independentemente dos headers do motor: bloco 4096, cabeçalho 24, slot 4,
+capacidade fixa 31/mínimo 16 e mínimo variável 2036 bytes úteis. O observador
+da fixture lê os bytes por esse contrato, em vez de chamar o codec do
+produto para decidir o resultado esperado. Outros testes usam o verificador
+da própria estrutura como checagem adicional; esse segundo mecanismo não
+é um oráculo independente e não substitui o primeiro.
+
+Nos testes de consulta, concordância entre algoritmos é combinada com
+cardinalidades conhecidas, conjuntos/multiconjuntos esperados e a referência
+SQLite. Apenas fazer três algoritmos concordarem não excluiria um erro
+compartilhado. Casos de duplicatas verificam multiplicidade, e não só
+presença de uma chave. A manutenção compara registros lógicos com modelo
+em memória e refaz buscas por caminhos primários/secundários depois das
+alterações; assim, mede a consistência dos RIDs mantidos pelo sistema.
+
+O executável separado \texttt{testes\_memoria} intercepta new/delete e
+mede o pico de bytes vivos alocados dentro de um escopo. Seus casos
+pressionam diretórios BNL, ScratchSpace, descritores de runs/partições e
+reutilização da tabela de temporários. Não é medição de RSS, stack, cache
+do SO ou de todo custo constante do processo. Os limites exercitados são
+os contratos explícitos de memória auxiliar, além da verificação das
+molduras simultaneamente fixadas.
+
+Os 69 testes Python do motor cobrem consumidores e comandos: matriz
+obrigatória, dumps/contagem/checksum, comparação de I/O, ocupação,
+convergência, filtros da bancada e workflow. Incluem entradas incompletas
+e falha de verificação induzida para impedir falso sucesso. Esse total
+exclui os scripts documentais produzidos depois do congelamento.
+
+\section{Resultados preservados e alcance da validação}
+\label{a:validacao}
+Os XMLs da revisão do PR~21 registram 103 casos no executável
+\texttt{testes} e 11 em \texttt{testes\_memoria}, com zero falhas,
+erros ou desativados. O log Python registra 69 testes aprovados.
+Essa execução ocorreu no candidato
+\texttt{a502a5f573626623b6fd2b71195902aeceeadb24}; a árvore de
+\path{PrototipoIA/Implementacao/} é idêntica à da tag final. A comparação
+Git e a correspondência dos nomes dos 114 casos com os XMLs foram
+reconferidas para este relatório, sem executar novamente o motor.
+
+O CI da integração da tag final foi aprovado em normal e
+ASan/UBSan~\cite{a-evidencias-testes}. Os checks posteriores do PR~39
+também foram confirmados pelo terminal do usuário, em ambos os modos.
+Isso verifica as condições efetivamente executadas; não prova ausência
+de todo defeito ou de toda classe de lifetime incorreto. LeakSanitizer
+permanece desativado/não validado, e não há percentual de cobertura de
+linhas ou ramos coletado que autorize declarar cobertura total.
+
+A rodada integral confrontou contagem e checksum com SQLite; o perfil
+reduzido também comparou tuplas completas. A diferença de oráculo entre
+os perfis é mantida em~\ref{b:validade}. Checksum e cardinalidade são
+evidências úteis, mas não uma prova universal de igualdade de relações.
+Os experimentos de E/S descrevem eficiência e qualidade do modelo; não
+substituem esses testes de correção.
+
+O catálogo completo de casos, os XMLs/logs e o mapa de fontes permanecem
+localizáveis no repositório. Casos históricos de falha/correção e o material
+bruto de IA são tratados no relatório específico, sem inventar uma versão
+inicial ou uma medição antes/depois que não tenha sido preservada.

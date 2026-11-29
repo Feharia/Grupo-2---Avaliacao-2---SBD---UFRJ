@@ -1,0 +1,141 @@
+{
+  "method": "Render 90 dpi; comparação de corpos, excluindo cabeçalho/rodapé e paginação. Todas as páginas anteriores foram vistas em folhas de contato; capa também em resolução integral.",
+  "same_body_pages": {
+    "pagina-01.png": [
+      "pagina-01.png"
+    ],
+    "pagina-06.png": [
+      "pagina-07.png"
+    ],
+    "pagina-08.png": [
+      "pagina-08.png"
+    ],
+    "pagina-14.png": [
+      "pagina-14.png"
+    ],
+    "pagina-15.png": [
+      "pagina-16.png"
+    ],
+    "pagina-16.png": [
+      "pagina-17.png"
+    ],
+    "pagina-17.png": [
+      "pagina-18.png"
+    ],
+    "pagina-18.png": [
+      "pagina-19.png"
+    ],
+    "pagina-19.png": [
+      "pagina-20.png"
+    ],
+    "pagina-20.png": [
+      "pagina-21.png"
+    ],
+    "pagina-21.png": [
+      "pagina-22.png"
+    ],
+    "pagina-22.png": [
+      "pagina-23.png"
+    ],
+    "pagina-23.png": [
+      "pagina-24.png"
+    ],
+    "pagina-24.png": [
+      "pagina-25.png"
+    ],
+    "pagina-25.png": [
+      "pagina-26.png"
+    ],
+    "pagina-26.png": [
+      "pagina-27.png"
+    ],
+    "pagina-27.png": [
+      "pagina-28.png"
+    ],
+    "pagina-28.png": [
+      "pagina-29.png"
+    ],
+    "pagina-29.png": [
+      "pagina-30.png"
+    ],
+    "pagina-30.png": [
+      "pagina-31.png"
+    ],
+    "pagina-31.png": [
+      "pagina-32.png"
+    ],
+    "pagina-32.png": [
+      "pagina-33.png"
+    ],
+    "pagina-33.png": [
+      "pagina-34.png"
+    ],
+    "pagina-34.png": [
+      "pagina-35.png"
+    ],
+    "pagina-35.png": [
+      "pagina-36.png"
+    ],
+    "pagina-36.png": [
+      "pagina-37.png"
+    ],
+    "pagina-37.png": [
+      "pagina-38.png"
+    ],
+    "pagina-38.png": [
+      "pagina-39.png"
+    ],
+    "pagina-39.png": [
+      "pagina-40.png"
+    ],
+    "pagina-41.png": [
+      "pagina-43.png"
+    ],
+    "pagina-42.png": [
+      "pagina-44.png"
+    ],
+    "pagina-43.png": [
+      "pagina-45.png"
+    ],
+    "pagina-44.png": [
+      "pagina-46.png"
+    ],
+    "pagina-45.png": [
+      "pagina-47.png"
+    ],
+    "pagina-46.png": [
+      "pagina-48.png"
+    ],
+    "pagina-47.png": [
+      "pagina-49.png"
+    ],
+    "pagina-48.png": [
+      "pagina-50.png"
+    ],
+    "pagina-49.png": [
+      "pagina-51.png"
+    ],
+    "pagina-50.png": [
+      "pagina-52.png"
+    ],
+    "pagina-51.png": [
+      "pagina-53.png"
+    ],
+    "pagina-52.png": [
+      "pagina-54.png"
+    ]
+  },
+  "changed_pages": [
+    "pagina-02.png",
+    "pagina-03.png",
+    "pagina-04.png",
+    "pagina-05.png",
+    "pagina-07.png",
+    "pagina-09.png",
+    "pagina-10.png",
+    "pagina-11.png",
+    "pagina-12.png",
+    "pagina-13.png",
+    "pagina-40.png"
+  ]
+}

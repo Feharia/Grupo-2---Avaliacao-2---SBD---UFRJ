@@ -1,0 +1,57 @@
+\chapter{Objetivo, escopo e organização do relatório}
+\label{a:escopo}
+
+Esta bancada compara configurações de armazenamento e algoritmos de
+consulta pelo número de blocos transferidos entre arquivos e buffer pool.
+A pergunta do trabalho é qual combinação de organização primária, índices
+e gerência de buffer favorece uma carga de trabalho conhecida, sobre uma
+mesma base lógica~\cite{a-enunciado}. O programa permite escolher
+explicitamente o caminho de acesso e o algoritmo; a avaliação não envolve
+um otimizador decidindo por eles.
+
+As junções comparam Nested-loop em blocos (BNL), Sort-Merge e Partition-Hash
+em portes e organizações diferentes. As seleções contrastam igualdade
+UNIQUE e faixas NOT UNIQUE, por varredura, organização primária ou índice
+secundário. As recomendações são condicionadas aos casos medidos, pois uma
+disposição física pode favorecer um algoritmo e aumentar o trabalho de outro.
+
+\section{Versão documentada e limites do sistema}
+\label{a:versao}
+A implementação descrita é a tag \path{entrega-programa-2026-11-27},
+commit \path{d95acc612b7885e6d35839f15c227c1cd527fca0}~\cite{b-codigo}.
+Os resultados vêm da rodada oficial dessa versão~\cite{b-dados}; commits
+posteriores de redação não identificam outro programa avaliado. A base
+universitária sintética exercita relações, duplicatas, nulidade e tamanhos
+distintos; não usa registros pessoais coletados.
+
+O executável C++20, de processo único para Linux/WSL2 e E/S POSIX, não
+inclui parser SQL, otimizador, transações, recuperação ou concorrência.
+SQLite é a referência externa de resultados. Sua arquitetura inclui
+compilação SQL e máquina virtual~\cite{a-sqlite-arquitetura}; a nossa
+invoca primitivas diretamente.
+
+A palavra \emph{plano} designa a preparação determinística dos parâmetros
+do algoritmo escolhido: reserva, capacidade de diretório, runs, grupos e
+partições. O monitor não pesquisa alternativas de execução por custo.
+O sink consome os registros para contar linhas e calcular checksum; a
+rodada integral não materializa uma relação de saída em arquivo.
+
+\section{Como ler e verificar a descrição}
+Adotamos vistas selecionadas de módulos, dados, formato físico e execução.
+A seleção relaciona elementos, interfaces e justificativas às perguntas
+dos leitores~\cite{a-views}: confrontar escolhas com requisitos e acompanhar
+uma consulta até as páginas e contagens. Não se pretende conformidade
+formal com um padrão arquitetural.
+
+O Capítulo~\ref{a:arquitetura} descreve dados, estruturas e contratos.
+O Capítulo~\ref{a:decisoes-testes} justifica as escolhas e distingue as
+evidências de testes de suas limitações. A metodologia, os modelos e os
+resultados experimentais aparecem nos Capítulos~\ref{b:metodologia}
+a~\ref{b:conclusoes}. Os apêndices preservam o dicionário dos campos e os
+quadros completos, sem substituir a discussão no corpo do relatório.
+
+Os fatos foram confrontados com a tag, sem tomar documentação histórica
+como contrato superior ao código. Motivações sem registro histórico são
+justificativas técnicas retrospectivas, sem atribuir aprovação ao grupo.
+O mapa de fontes está em \path{docs/frente-a/}; o processo assistido por IA
+pertence ao relatório específico e ao \path{POST_MORTEM.md}.

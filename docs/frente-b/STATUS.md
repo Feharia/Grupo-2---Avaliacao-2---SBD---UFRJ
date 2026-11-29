@@ -23,14 +23,22 @@ quatro capítulos, apêndice e oito gráficos concluída; validação final apro
 - Revisão independente realizada; ajustes incorporados e reconferidos. Revisão humana final continua pendente (DOC-R1).
 - Sem edição do motor, dados oficiais, main ou tag. Sem nova rodada da bancada.
 
-## Restante desta entrega
+## Publicação e ponto de encontro
+
+Publicação confirmada pelo usuário: SHA
+`83cfb5b46e30483260936647cc6677ca53565449`, PR #39 contra
+`docs/coordenacao-relatorios`. DOC-B1/#28, B2/#29 e B3/#30 estão em Done
+no Project #2. Comprovante preservado em
+`evidencias/FRENTE-B/2026-11-28/publicacao/publicacao.json`.
 
 Prévia final: 34 páginas inspecionadas, sem Overfull nem referências ausentes.
-Evidências, README de integração e POST_MORTEM consolidados. Falta executar a
-publicação no GitHub/Project pelo terminal do usuário; branch local preparada.
-A infraestrutura comum e a integração A+B pertencem a DOC-01/DOC-I1.
-Acesso remoto indisponível neste ambiente: concluir localmente e preparar um
-único comando para o terminal do usuário. Não confundir preparo com publicação.
+Evidências, README de integração e POST_MORTEM consolidados. Produção B entregue;
+infraestrutura comum e integração A+B pertencem a DOC-01/DOC-I1.
+CI do PR #39 confirmado posteriormente pela saída enviada pelo usuário:
+seis checks aprovados (normal, sanitizers e gate em push/pull_request),
+sem checks pendentes/falhos. Runs 46212439938 e 46212447062. Comprovante
+estruturado ao lado de publicacao.json. O publicador não fez essa consulta.
+Revisão humana final pendente. Não houve merge nem envio de main/tag.
 
 ## Âncoras para retomada
 

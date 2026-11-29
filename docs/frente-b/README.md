@@ -105,10 +105,14 @@ seletivamente; não se reivindica conformidade com TPC-H/ISO/SIGMOD.
 
 ## Estado de coordenação
 
-DOC-B1/#28, B2/#29 e B3/#30 têm entregas locais prontas para integração.
-A publicação remota e os status do Project exigem a execução confirmada
-do publicador no terminal do usuário; um arquivo local não prova que isso
-ocorreu. A integração A+B e a revisão humana continuam em DOC-I1/R1.
+Publicação confirmada pelo usuário no SHA `83cfb5b46e30483260936647cc6677ca53565449`,
+[PR #39](https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/pull/39)
+contra `docs/coordenacao-relatorios`. DOC-B1/#28, B2/#29 e B3/#30 estão
+em Done no Project #2. O comprovante real foi preservado em
+`evidencias/FRENTE-B/2026-11-28/publicacao/`. O usuário confirmou também
+os seis checks aprovados do PR #39: normal, sanitizers e gate em push e
+pull_request (runs 46212439938 e 46212447062).
+A integração A+B e a revisão humana continuam em DOC-I1/R1.
 Não é necessário aguardar nova redação de B para iniciar essa integração.
 
 
@@ -120,7 +124,8 @@ followTags, abre/reutiliza um PR **draft** contra `docs/coordenacao-relatorios`
 e registra a entrega nas issues #28–30 e seus itens existentes do Project.
 Não modifica corpos de issues, não as fecha, não integra main e não aguarda
 CI. Os status Done significam produção B pronta; integração/revisão humana
-são tarefas separadas. CI remoto ainda deverá ser observado no GitHub.
+são tarefas separadas. CI remoto foi confirmado posteriormente pelo usuário,
+com evidência preservada no diretório de publicação.
 
 O publicador exige HEAD esperado/árvore limpa, tag correta e um único destino
 de push autorizado. É retomável: comentário existente com mesmo ID/commit

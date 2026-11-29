@@ -1,0 +1,17 @@
+{
+  "base_documental": "83cfb5b46e30483260936647cc6677ca53565449",
+  "programa_congelado": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "implementation_tree": "5e5e354e6e77fb42020d0b08c18f94589553edd6",
+  "tag_object": "51ce612a7bbfe53e7c94e9852476c6b0470a8ba9",
+  "protected_paths": [
+    "PrototipoIA",
+    "analise",
+    "resultados_exemplo",
+    "relatorios/tecnico/secoes/b-*.tex",
+    "relatorios/compartilhado/propostas-b.bib",
+    "relatorios/tecnico/previa-frente-b.pdf"
+  ],
+  "changed_tracked_paths": [],
+  "new_motor_execution": false,
+  "remote_publication_confirmed": false
+}

@@ -1,0 +1,14 @@
+digraph architecture {
+  graph [margin=0,rankdir=TB, bgcolor="white", pad=0.1, nodesep=0.25, ranksep=0.30];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F7F9", color="#34495E", fontname="Latin Modern Sans", fontsize=12, width=5.5, margin="0.15,0.10"];
+  edge [color="#34495E", fontname="Latin Modern Sans", fontsize=11, arrowsize=0.7];
+  l1 [label="1 · Bancada — bench.cpp\nGera base, declara variantes e escolhe operações\nEscreve CSVs e coordena a referência externa"];
+  l2 [label="2 · Mini monitor — Monitor / algorithms\nValida e prepara parâmetros; executa a primitiva\nRegistra fases, resultado e estimativa"];
+  l3 [label="3 · StorageManager — fachada\nPrimárias e secundários · catálogo e estatísticas\nCursores · TempFile · ScratchSpace"];
+  l4 [label="4 · BufferPool + FileManager\nReservas, guards, pins e substituição\nAlocação e transferências contadas por bloco"];
+  os [label="Arquivos do sistema operacional\npread / pwrite · blocos de 4096 bytes", fillcolor="white", style=rounded];
+  l1 -> l2 [label="join / select + caminho explícito"];
+  l2 -> l3 [label="scan / find / probe / fetch + reserva"];
+  l3 -> l4 [label="páginas, guards, temporários e controle"];
+  l4 -> os [label="E/S POSIX; o SO mantém seu próprio cache"];
+}

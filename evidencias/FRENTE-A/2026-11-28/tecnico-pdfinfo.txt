@@ -1,0 +1,22 @@
+Title:           Bancada de indexação e processamento de consultas — Relatório técnico
+Subject:         
+Keywords:        
+Author:          Grupo 2 — COS480/UFRJ
+Creator:         LuaLaTeX + latexmk
+Producer:        LuaTeX-1.17.0
+CreationDate:    Sat Nov 28 23:27:26 2026 -03
+ModDate:         Sat Nov 28 23:27:26 2026 -03
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           52
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       501140 bytes
+Optimized:       no
+PDF version:     1.7

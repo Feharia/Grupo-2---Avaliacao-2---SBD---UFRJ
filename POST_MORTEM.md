@@ -1859,3 +1859,88 @@ contadores apresentou 3 requests, 2 hits, 1 miss, 1 leitura e 1 escrita no flush
   exige destino único autorizado e recusa reutilizar PR pronto. Cinco testes
   finais passaram, usando API/subprocessos simulados e sem rede. Isso não
   comprova autenticação, publicação ou atualização real do Project.
+
+
+### Publicação confirmada da Frente B — 28/11/2026
+
+- O usuário executou `/tmp/publicar-frente-b.sh` com sucesso. SHA remoto
+  83cfb5b46e30483260936647cc6677ca53565449; PR #39 contra
+  docs/coordenacao-relatorios. DOC-B1/B2/B3 (#28–30) verificados em Done no
+  Project Feharia/2. O comprovante real da execução foi copiado de /tmp para
+  evidencias/FRENTE-B/2026-11-28/publicacao/; status local atualizado.
+- Não houve merge. Main/tag e programa congelado preservados. A ferramenta
+  não consultou CI, logo publicação bem-sucedida não significa Actions
+  aprovado. Integração A+B e revisão humana continuam pendentes. Este registro
+  posterior foi salvo localmente, sem novo commit ou operação remota.
+
+
+### CI da entrega B confirmado pelo usuário — 28/11/2026
+
+- O usuário enviou a saída de gh pr checks 39 --watch: seis checks aprovados,
+  nenhum falho, cancelado, ignorado ou pendente. Normal, sanitizers e gate
+  passaram nos eventos push (run 46212439938) e pull_request (46212447062).
+- Preservados resultados, durações e URLs em
+  evidencias/FRENTE-B/2026-11-28/publicacao/ci-confirmado-pelo-usuario.json;
+  README/checkpoint atualizados. A fonte é a saída enviada pelo usuário;
+  ela não contém headSha, registrado separadamente na publicação 83cfb5b.
+- Não houve nova execução local, commit, push ou merge neste registro.
+  Produção B entregue com checks do PR aprovados; o ponto de encontro é
+  DOC-I1, integração com A, seguida da revisão humana final do conjunto.
+
+
+### Frente A, infraestrutura editorial e técnico integrado — 28/11/2026
+
+- Usuário autorizou assumir A, ainda sem responsável segundo sua informação.
+  Criada branch docs/frente-a em worktree próprio, baseada na entrega B
+  83cfb5b. Assumidas DOC-A1/A2/A3 (#25–27), DOC-01 (#24) e DOC-I1 (#34).
+  Os seis nomes/DREs foram fornecidos pelo usuário e usados na ordem enviada.
+  Os integrantes dividirão a revisão final dos documentos completos, sem
+  divisão da produção textual. C continua independente.
+- Produzidos capítulos de escopo, dados/arquitetura e decisões/testes,
+  apêndice com 36 campos, quatro vistas editáveis DOT e exportações vetoriais.
+  Cada descrição foi confrontada com a tag. Justificativas sem decisão
+  histórica preservada são identificadas como análise retrospectiva. Não
+  foram inventados parser, transações, recuperação de catálogo ou classes.
+- Inventário específico das declarações literais da tag conferiu seis
+  tabelas/36 campos contra CSV/estatísticas e 114 testes C++ contra XMLs
+  (103+11), além de 69 Python com fontes/log. Isso é consulta a evidências
+  históricas, não nova execução do motor. Árvores Implementacao de a502,
+  congelamento d95 e base atual são idênticas; sem alegação de cobertura
+  percentual, correção universal ou LeakSanitizer validado.
+- Revisão independente encontrou três ajustes documentais: NOT UNIQUE é
+  configuração de clustering medida, não restrição geral da API; explicar
+  gatilho de compactação/reuso; justificar parâmetros Hash/domínio. Também
+  esclareceu comparação com a transferência anterior global nas contagens
+  sequenciais. Ajustes incorporados e reconferidos sem modificar o motor.
+- Estilo pequeno cbd-report.sty sobre scrreprt, A4/11 pt/25 mm, identificação
+  e bibliografia comuns; sem classe própria. Amostra editorial de oito
+  páginas e técnico A+B de 52 páginas compilados por LuaLaTeX/Biber/latexmk.
+  Não houve criação/edição do conteúdo C nem recalibração dos dados B.
+  Primeiro build detectou uso de par em argumento curto da capa, corrigido
+  com quebra apropriada; avisos de fontes/floats/versão PDF foram resolvidos.
+- QA verificou 40 refs internas, 14 chaves bibliográficas e 12 figuras,
+  fontes embutidas e ausência de erros de layout/referências/caracteres.
+  O gate numérico B foi reaplicado aos dados preservados. Dois builds em
+  diretórios distintos produziram texto extraído e hashes de fontes iguais;
+  inventário reproduzido byte a byte. Diferenças de metadados PDF são aceitas.
+- Inspeção visual cobriu todas as páginas: versão inicial de 54 páginas e
+  amostra, seguida das 11 páginas alteradas do técnico final; 41 corpos
+  ficaram idênticos na comparação. Posição de figuras e repetições foram
+  ajustadas, sem reduzir fonte ou omitir campos. Revisão de IA e inspeção
+  visual não equivalem à aprovação humana.
+- Revisão do publicador revelou que o recorder TeX não inclui bibliografia
+  lida pelo Biber e fontes editáveis. Três regressões reproduziram aceitação
+  de Bib/DOT/Makefile alterados após QA: oito testes, três falhas. Manifesto
+  explícito acrescentado (19 insumos além dos 29 compilados); oito testes
+  finais OK e reconferência independente. Testes usam Git/API simulados,
+  sem provar publicação real, autenticação ou CI remoto.
+- Fontes/evidências em docs/frente-a/, relatorios/ e
+  evidencias/FRENTE-A/2026-11-28/. Registros posteriores de publicação/CI de
+  B foram copiados do worktree B, preservado. Nenhuma alteração do programa,
+  tag, dados oficiais, material histórico ou main. Usadas referências
+  seletivas e skills de redação/PDF/visualização/revisão/verificação, sem
+  alegação de conformidade normativa ou eficácia demonstrada de skills.
+- Preparado publicador restrito à branch A, PR draft sobre docs/frente-b e
+  comentários/status nas cinco tarefas; sem merge, tags ou fechamento de
+  issues. Execução real depende do terminal do usuário. DOC-I2/revisão
+  conjunta aguardam C completo; aprovação e postagem no AVA são humanas.
