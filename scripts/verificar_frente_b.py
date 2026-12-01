@@ -83,8 +83,12 @@ def main():
     all_tex='\n'.join(p.read_text() for p in [*fragments,*sorted((art/'tabelas').glob('*.tex'))])
     labels=re.findall(r'\\label\{([^}]+)\}',all_tex)
     references=re.findall(r'\\ref\{([^}]+)\}',all_tex)
+    external_tex='\n'.join(p.read_text() for p in [
+        *sorted((ROOT/'relatorios/tecnico/secoes').glob('h-*.tex')),
+        *sorted((ROOT/'docs/revisao-final/gerado-hash').glob('*.tex'))])
+    external_labels=set(re.findall(r'\\label\{([^}]+)\}',external_tex))
     assert len(labels)==len(set(labels))
-    assert set(references)<=set(labels),set(references)-set(labels)
+    assert set(references)<=set(labels)|external_labels,set(references)-set(labels)-external_labels
     bib=(ROOT/'relatorios/compartilhado/propostas-b.bib').read_text()
     bibkeys=set(re.findall(r'@\w+\{([^,]+)',bib))
     cites={key for citation in re.findall(r'\\cite(?:\[[^\]]*\])*\{([^}]+)\}',all_tex) for key in citation.split(',')}
@@ -145,9 +149,12 @@ local. Revisão humana final pendente.
 \input{tecnico/secoes/b-metodologia.tex}
 \input{tecnico/secoes/b-modelos.tex}
 \input{tecnico/secoes/b-resultados.tex}
+\input{tecnico/secoes/b-sensibilidade.tex}
 \input{tecnico/secoes/b-conclusoes.tex}
+\input{tecnico/secoes/h-candidato.tex}
 \appendix
 \input{tecnico/secoes/b-apendice.tex}
+\input{tecnico/secoes/h-apendice.tex}
 \printbibliography
 \end{document}
 '''

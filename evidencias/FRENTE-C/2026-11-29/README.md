@@ -66,4 +66,6 @@ com os mesmos 19 fólios e fontes finais. Não foi defeito do SBD.
 DOC-C1/C2/C3 e I2/I3 estão prontos para integração/revisão. DOC-R1 e a
 aprovação/envio de F1 continuam humanos. Publicador preparado para branch C,
 PR draft sobre A e aviso a #37, sem merge/tags/fechamento de issues/postagem.
-Este preparo não confirma alteração remota do Project nem CI de C.
+Posteriormente, o usuário confirmou a publicação no PR #41, SHA a4a3ce6,
+com as cinco tarefas Done no Project. Comprovante copiado para publicacao/.
+O publicador não consulta CI; checks de C ainda não confirmados.

@@ -1,0 +1,57 @@
+{
+  "candidate": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "base": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "patch_sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+  "source_manifest_sha256": "d327c0c84e64cadc60f88f64b4dbbc315034b4de995c1b965261290a105f0f3d",
+  "paired_rows": 504,
+  "groups": 168,
+  "io_improvements": 16,
+  "io_unchanged": 152,
+  "io_regressions": 0,
+  "models_reexpressed": 168,
+  "new_motor_execution": false,
+  "human_review": "pending",
+  "generator_sha256": "7b3b630de81fb51018e1c4c8c2b4e32c0379f1aa677c55cfd309ba91dd412feb"
+}
+{
+  "documents": {
+    "tecnico": {
+      "pages": 64,
+      "sha256": "68d6a730602bc7440ac61a37228ec12ffcde791e6d3faa3fa3e4b0b75793c181",
+      "text_sha256": "809deeee1ed5eb7ffb620350095f69ab4e776000de6b619568b8ef7da039ac16",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "ia": {
+      "pages": 27,
+      "sha256": "1a135798f330a4ad66c0ccd2e75582fe74a4f30cd4ddcffe4aa5dd899ea60fec",
+      "text_sha256": "4a12eea944a74af1b939c4bb9f1e7704ddc7c6d6c8d59175c23bbac6bd92f75a",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "slides": {
+      "pages": 19,
+      "sha256": "ed1e89cacac4cc5328a53e00c830aef95fe8625cd840c9c2c7b17ab1b47037e0",
+      "text_sha256": "35688cfbfff35807ebbd0d0b9bd16dc8eff9126b72a89edbc6f6102ad28fb8ef",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "344976cc2dd0f3c7f76ffadbf0c4981c9ca8aebd408cc7621b2b880c33035438",
+      "text_sha256": "ad4a4edefeff00c5e6738e30f5190ff015bbb942eaae644faa1516554a559f69",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "capa": {
+      "pages": 1,
+      "sha256": "7c33c611cd44a236c585919268085034240ca0b3e8890d980e3668dd21db250b",
+      "text_sha256": "a74f7256ba2aa2bcf1c5038a58a546eef178f69f34f1c26db416f1b82f4c1e8c",
+      "embedded_fonts": true,
+      "layout_errors": []
+    }
+  },
+  "sources": 231,
+  "human_review": "pending"
+}
+Evidências: /tmp/cbd-fechamento-qa-4

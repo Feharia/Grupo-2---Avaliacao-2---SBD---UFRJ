@@ -1,0 +1,113 @@
+\chapter{Escolha de hash após a revisão}
+\label{h:candidato}
+
+\section{Decisão e identificação da versão}
+\label{h:versao}
+Adotamos módulo euclidiano para inteiros nos arquivos e índices Hash
+estáticos, com base na dispersão da Seção~\ref{b:sensibilidade-hash} e na
+E/S medida neste capítulo. A alteração melhora a eficiência nos domínios
+avaliados; a versão anterior já retornava as mesmas tuplas.
+
+O candidato é a base d95acc6 acrescida do patch identificado por
+\texttt{hash-1fe318d6ce92}. Esse sufixo é um identificador derivado do hash
+do patch, \textbf{não um novo SHA de commit}. A tag de 27/11 foi preservada.
+O patch completo, os hashes das fontes/binário e o manifesto da execução
+estão em \path{evidencias/HASH-INTEIROS/2026-11-29/}. O código foi validado no worktree da branch
+\texttt{fix/hash-inteiros-entrega} e registrado no commit
+\path{3828e21c5660cb1f43c6e966d93704a84f3b9508}. A conferência dos hashes liga esse commit
+às mesmas fontes da execução preservada, sem atribuir nova execução
+ao ato de versionar. A consolidação reúne código, testes e evidências
+na branch \texttt{entrega/consolidacao-final}. Os capítulos anteriores e o Apêndice~\ref{b:apendice}
+preservam a referência congelada; este capítulo e o Apêndice~\ref{h:apendice}
+registram as diferenças e os resultados do candidato recomendado.
+
+\section{Alteração restrita e validação}
+O helper interno \path{static_hash_bucket} é usado por HashFile e HashIndex.
+Int32/Int64 usam resto não negativo em $[0,\text{buckets})$; o divisor é
+promovido a Int64, sem aplicar valor absoluto ao menor inteiro representável.
+Strings mantêm exatamente FNV/mistura anteriores, preservando CPF com zeros.
+Somente \path{structures.cpp} e \path{structures.hpp} mudam no motor.
+\path{hash_key}, as sementes dos temporários, M, layout e contadores não mudam.
+No pré-particionamento, o join usa o cálculo do próprio arquivo para rotear
+a outra entrada. As organizações são reconstruídas dos CSVs; não se promete
+migração de arquivos produzidos pela função anterior.
+
+Cinco testes de integração exercitam dispersão, duplicatas, negativos,
+extremos e manutenção do secundário. Seus esperados vêm do domínio e da
+capacidade das páginas. A bateria final, ligada à biblioteca original,
+reprovou quatro casos e manteve um controle aprovado. No candidato, os
+cinco passaram, assim como os 108 casos do executável principal, 11 de
+memória auxiliar e 69 Python, sem skips. Em 30/11, uma execução no terminal
+do usuário aprovou os mesmos 119 casos C++ com ASan/UBSan/LSan, sem
+diagnósticos nas suítes. O controle limpo terminou normalmente e o controle
+positivo detectou o vazamento conhecido de 1337 bytes. Fontes, XMLs, logs
+e hashes estão em
+\path{evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/}.
+
+A nova bancada integral executou \num{1004} medições em 168 configurações,
+com os parâmetros oficiais de semente, escala, políticas, M=32/2 e chunk
+BNL padrão 16. Os seis arquivos de dados e 20 lotes são idênticos aos
+arquivados. SQLite integral encontrou zero divergências de contagem/checksum,
+a matriz foi aprovada e o perfil reduzido concordou também nas tuplas
+completas. Todas as medições tiveram flush final zero. E/S convergiu nos
+168 grupos; 37 não convergiram no tempo. Por isso não se conclui aceleração
+temporal entre as rodadas. Não se combinam estes números com chunk 26 ou
+M=8, testados separadamente na versão de referência.
+
+\section{Efeitos e recomendações atualizadas}
+Para comparar versões, fixamos as repetições 1, 2 e 3 comuns em cada
+configuração. As 504 operações pareadas preservaram linhas/checksum;
+nenhuma aumentou leituras ou escritas. Dezesseis combinações reduziram E/S
+e 152 empataram. O total é calculado por operação antes da mediana, sem
+somar custos de cargas distintas como se suas frequências fossem conhecidas.
+
+\input{../docs/revisao-final/gerado-hash/h-destaques.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../docs/revisao-final/gerado-hash/h-custos.pdf}
+\caption{Efeito da especialização de hash em cinco casos LRU. Mesmas três repetições em cada linha; eixo logarítmico. Igualdade em DRE é por lote de mil chaves; as demais linhas são por operação. A figura compara versões dentro de cada caso, sem ordenar cargas diferentes por qualidade.}
+\label{h:fig-custos}
+\end{figure}
+
+A faixa alta de curso com clustering sobre Hash cai de 668 para 375
+transferências, enquanto B+ primária/clustering permanece em 477 e Heap
+em 646. A recomendação para \emph{essa distribuição e faixa} passa a
+favorecer Hash com clustering. Os 200 valores de curso ocupam buckets
+distintos entre 211 disponíveis, evitando colisões entre grupos e leituras
+de registros de outros cursos. Não se atribui ao Hash uma garantia geral
+de ordem: outra distribuição pode voltar a favorecer B+.
+
+A vantagem sobre a B+ também depende da densidade das páginas. A carga
+B+ usa fill solicitado de 0,7, com meta de 21 registros de Aluno por folha
+de capacidade 31; o Hash preenche páginas até a capacidade, com possíveis
+sobras no fim das cadeias. Assim, a comparação 375 contra 477 inclui a
+folga deixada na B+ para inserções. Ela não isola apenas a organização.
+Uma B+ mais densa pode inverter essa recomendação; não se mediu aqui uma
+nova configuração de fill. Já a redução 668 para 375 compara as funções
+Hash com os demais parâmetros preservados.
+
+Na junção grande Hash/Hash, Partition-Hash cai de \num{4840} para
+\num{4254}, ainda acima das \num{3395} da junção em duas B+ ordenadas.
+Na igualdade por DRE, o Hash passa de \num{1007} para 998 leituras por lote
+em LRU; B+ permanece em \num{3041} com M=2. Não se demonstrou uma opção
+que domine todas as cargas, e manutenção/materialização continuam fora
+dessa recomendação por consulta. A redução de overflow prevista foi
+confirmada nas estatísticas da execução: 87 e 495 páginas passam a zero;
+em curso, 580 passam a 549, com cadeia máxima de 14 para 5 páginas.
+
+Módulo também pode ter má dispersão em domínios periódicos, por exemplo
+valores separados pelo número de buckets. A evidência cobre esta base,
+semente e tamanho de bloco; não prova ótimo global. O custo estimado do
+candidato foi reexpresso com as mesmas fórmulas e estatísticas novas, sem
+calibração para aproximar as medidas. Os resultados completos permanecem
+consultáveis no apêndice e nos CSVs.
+
+\section{Sequencialidade das transferências}
+\input{../docs/revisao-final/gerado-revisao/sequencial.tex}
+O BNL transfere mais blocos, predominantemente em sequência; Sort-Merge e
+Partition-Hash reduzem o total, mas intercalam arquivos de runs e partições.
+A classificação considera o bloco sucessor da transferência global anterior,
+no mesmo arquivo. Hits no buffer não entram nesse traço, e alternar arquivos
+rompe a sequência. R e W são as somas das duas classes, conferidas em todas
+as \num{1004} medições. Essa divisão não estima a latência de seeks físicos.

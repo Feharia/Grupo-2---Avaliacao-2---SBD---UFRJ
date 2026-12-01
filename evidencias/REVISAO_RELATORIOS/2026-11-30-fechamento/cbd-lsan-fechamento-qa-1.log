@@ -1,0 +1,57 @@
+{
+  "candidate": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "base": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "patch_sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+  "source_manifest_sha256": "d327c0c84e64cadc60f88f64b4dbbc315034b4de995c1b965261290a105f0f3d",
+  "paired_rows": 504,
+  "groups": 168,
+  "io_improvements": 16,
+  "io_unchanged": 152,
+  "io_regressions": 0,
+  "models_reexpressed": 168,
+  "new_motor_execution": false,
+  "human_review": "pending",
+  "generator_sha256": "7b3b630de81fb51018e1c4c8c2b4e32c0379f1aa677c55cfd309ba91dd412feb"
+}
+{
+  "documents": {
+    "tecnico": {
+      "pages": 64,
+      "sha256": "38db0b2c36f62ee87758d55ec8203a023150c0527d208c08dd3038cb79373d05",
+      "text_sha256": "f902b75bb8aac52cafc4ea22278b141a2105de195df80a074f15be40756e9994",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "ia": {
+      "pages": 27,
+      "sha256": "1c3d4d7c0a4247d73316810d9a1e8b7d449e498395834ed0aca9cbad196e24fb",
+      "text_sha256": "725db4645e74c0691caffe56d0c043c70f25b94c6641af3efa6eae7f6a58095e",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "slides": {
+      "pages": 19,
+      "sha256": "a83ac01f58582b976c155505e896a72eeb6da78c7a5825eb4f064fad79c4ef5f",
+      "text_sha256": "d39b6eb93dcd8bf5ee406219d5e2424bb56470ce482944de3c649935db53f002",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "3633ad13ad8e0845e4ca3958ea618367be1e3d3acdc72a4a65eae3d99af8c3cd",
+      "text_sha256": "ad4a4edefeff00c5e6738e30f5190ff015bbb942eaae644faa1516554a559f69",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "capa": {
+      "pages": 1,
+      "sha256": "0ff596b73479760671c00f07ab4edfb83cdcdc9d06898653d68f48ae417593d8",
+      "text_sha256": "a74f7256ba2aa2bcf1c5038a58a546eef178f69f34f1c26db416f1b82f4c1e8c",
+      "embedded_fonts": true,
+      "layout_errors": []
+    }
+  },
+  "sources": 246,
+  "human_review": "pending"
+}
+Evidências: /tmp/cbd-lsan-fechamento-qa-1

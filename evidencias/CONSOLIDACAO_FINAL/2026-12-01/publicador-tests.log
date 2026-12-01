@@ -1,0 +1,14 @@
+test_ci_failure_prevents_merge_and_tag (test_publicar_consolidacao.PublicationTest.test_ci_failure_prevents_merge_and_tag) ... ok
+test_divergent_local_tag_is_rejected_even_if_remote_is_correct (test_publicar_consolidacao.PublicationTest.test_divergent_local_tag_is_rejected_even_if_remote_is_correct) ... Merge confirmado: cccccccccccccccccccccccccccccccccccccccc. Pode repetir este comando para retomar.
+ok
+test_existing_final_tag_prevents_new_merge (test_publicar_consolidacao.PublicationTest.test_existing_final_tag_prevents_new_merge) ... ok
+test_open_pr_refreshes_head_after_push (test_publicar_consolidacao.PublicationTest.test_open_pr_refreshes_head_after_push) ... Merge confirmado: cccccccccccccccccccccccccccccccccccccccc. Pode repetir este comando para retomar.
+ok
+test_repository_auto_delete_prevents_merge (test_publicar_consolidacao.PublicationTest.test_repository_auto_delete_prevents_merge) ... ok
+test_resume_merged_tagged_does_not_repeat_merge_push_or_tag (test_publicar_consolidacao.PublicationTest.test_resume_merged_tagged_does_not_repeat_merge_push_or_tag) ... Merge confirmado: cccccccccccccccccccccccccccccccccccccccc. Pode repetir este comando para retomar.
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

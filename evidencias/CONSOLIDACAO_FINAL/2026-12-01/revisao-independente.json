@@ -1,0 +1,29 @@
+{
+  "revisor": "subagente review_consolidacao_entrega, revisão independente somente leitura",
+  "resultado": "Sem achados pendentes no escopo após correções",
+  "escopo": [
+    "coerência dos ajustes finais e identificação",
+    "vínculo do commit às fontes medidas",
+    "retomada e bloqueios do publicador"
+  ],
+  "correcoes_conferidas": [
+    "reconsulta do HEAD do PR após push",
+    "CI preservado antes do merge e recuperado na retomada",
+    "recusa de exclusão automática de branches",
+    "tags locais/remotas verificadas e conflitos bloqueados antes de novo merge"
+  ],
+  "testes_publicador": {
+    "casos": 6,
+    "isolados": true,
+    "sem_rede_ou_Git_real": true,
+    "reexecutados_pelo_revisor": true
+  },
+  "fontes_sha256": {
+    "scripts/publicar_consolidacao.py": "146ecdc4b1ee0064ad03996c8d110ea45ef24988230a01151edc2e342b503207",
+    "scripts/tests/test_publicar_consolidacao.py": "95fa11766e0d2a54d6f6597cf606ad1940ffe66ac8fc895af9ee0d264857847e"
+  },
+  "limites": [
+    "Não houve publicação real pelo revisor.",
+    "PDFs/gates finais são conferidos pelo agente principal após a revisão."
+  ]
+}

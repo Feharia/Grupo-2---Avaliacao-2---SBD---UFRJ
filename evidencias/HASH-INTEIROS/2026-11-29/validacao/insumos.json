@@ -1,0 +1,31 @@
+{
+  "official_archive_sha256": "a65f643d2300285eed825d21ea025c3e441a2156025fdeea4a93f8918671b6e9",
+  "inputs_sha256": {
+    "dados/aluno.csv": "8d44b501fcfdaa69dbabd7e98e43d0534c75a89c49a899c839f6477b7a0a4cfa",
+    "dados/curso.csv": "28f064c9e8fb00856cb27b04fd7c53ca8f0ca795e9c3d74c9f6d61eef2943894",
+    "dados/detalhes.csv": "ed46a007300450f8bc41979584652bac73cb2a7bece0aa2197fbd95e84c7d529",
+    "dados/disciplina.csv": "6bb3bc223a573ffc1e032a96945e9e6c2fcb07e8176153e310d17f6b879791ae",
+    "dados/inscricao.csv": "4779edb9ce002ef8759e50245870f238b80d60f5011395eae9a705965175442a",
+    "dados/turma.csv": "fc24624e2930a982d94007e2f7ccaf1b7e0bcf20c4c1306bbed8b1d3ac0c3baf",
+    "lotes/sel_pt_cpf_1.csv": "2b0dbcdfdc465f5f4b2d26e2a3b8eadf36ccd24324fc7a783166a4a4d8afd1f9",
+    "lotes/sel_pt_cpf_10.csv": "1f77aafae0af588e54d733a313123b365dd3be361ac0024561598419dc0136a3",
+    "lotes/sel_pt_cpf_2.csv": "4d244b2e09eb5da3c6e9806e53d7fda41799eef9efb9be6452ef6dbbb70130e4",
+    "lotes/sel_pt_cpf_3.csv": "2b00bfd24a2cdc3ed006b7b5a8a7f419330f55cbc4d70084872ec8fd4ea8d223",
+    "lotes/sel_pt_cpf_4.csv": "6e94b6224ed1cf6b623f627bdb9e8928adcec78a98928fa47972682ca5ccc342",
+    "lotes/sel_pt_cpf_5.csv": "1ab60691ac43a6f9790a9e8ed869743bdeee96bb57ce390afcd51a1c40595701",
+    "lotes/sel_pt_cpf_6.csv": "7ebff6cf23aea476602fc509dc05fcdac748802482292e8d6a212d014e6e996a",
+    "lotes/sel_pt_cpf_7.csv": "867e792a6b5b18fe4f43e6077c1b193ed072762a91343526f4e85d4a8e2dda84",
+    "lotes/sel_pt_cpf_8.csv": "4e52327e855b5ada91f8b7079d61d4dfeb16c6fdaf872f633b94e74a5f54ee55",
+    "lotes/sel_pt_cpf_9.csv": "b2622e6cbaa689260ebc8446c6bbd99e9a32104e8c5b1d980704ac2faf2f649b",
+    "lotes/sel_pt_dre_1.csv": "25bbe6016953fbb39e5c88f986d83baa79abe1ce2e13cab3677bd46f7d06d15c",
+    "lotes/sel_pt_dre_10.csv": "aa16802484973ac45d299a02c2070b1b86a3ec8e489b20d0c3f57c2e76bd37f0",
+    "lotes/sel_pt_dre_2.csv": "3bc343bd95eaba221d94ed9a7a52298c98944d32aea357b118192c69b43e8676",
+    "lotes/sel_pt_dre_3.csv": "41ccdbf97cbc138ef00f91a0c0695452f47d1049e5613c9c07f81c6c2f2c7eec",
+    "lotes/sel_pt_dre_4.csv": "75c8c0ab233e90bd6bf130fc4aad5ac53890eeeec8dd7e7699250a1291a81b3b",
+    "lotes/sel_pt_dre_5.csv": "8df20ba54247de0ffd9026f852f6458596bca76dd523eeb7b7df66b317ef5b0c",
+    "lotes/sel_pt_dre_6.csv": "52ed7e3aa92df86321e2f2876d98428daa4562b14de4ddf8492a7008195a3fba",
+    "lotes/sel_pt_dre_7.csv": "9c4c96537cce2e929af0ffad717fe56c3442678a941c58ff539b98b14e271529",
+    "lotes/sel_pt_dre_8.csv": "eccc49f29c93df5d67aaa3fd7124ba84cc53b87b3abf2c03eca7a6aa87048e55",
+    "lotes/sel_pt_dre_9.csv": "70c6293c1bf9085dc1786c03a9488feeb997a12e4dd4c069feb53a20aa6cb6fc"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "candidate": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "source_files_checked": 50,
+  "controls": {
+    "clean_returncode": 0,
+    "known_leak_returncode": 23,
+    "known_leak_bytes": 1337
+  },
+  "suites": {
+    "testes": {
+      "cases": 108,
+      "failures": 0,
+      "skips": 0,
+      "returncode": 0
+    },
+    "testes_memoria": {
+      "cases": 11,
+      "failures": 0,
+      "skips": 0,
+      "returncode": 0
+    }
+  },
+  "total_cases": 119,
+  "diagnostics_in_project_suites": 0,
+  "new_motor_execution_by_verifier": false,
+  "evidence_sha256": {
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/build.log": "3bddd55131e0724558fa2b4f281b7cc7498406ac2edf2ee8ebd9ad0ac22155b1",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/configure.log": "ed2ae853190f959a01e6cdd5e6750cba0fba800ee2b200a7468c3d3ddb834b51",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/limpo-build.log": "a2a53e132acbaa24e5f8bca53de196ee70a5bf075ca924ec862176f97b3bd7e4",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/limpo.cpp": "deac66ccb79f6d31c0fa7d358de48e083c15c02ff50ec1ebd4b64314b9e6e196",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/limpo.log": "55575994a83a93818acfe054395fb03a31ab856506295b8c5984f500a8549387",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/resultado.json": "4ccb35cf98ad55229e5e648460e0ab4dd1aca1d2f639f00007ae260e5a301d36",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes.log": "7dde036d77f4ddf29934e50d500f576137929934ef831b498c9208d02b243c59",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes.xml": "e2b58d087963c2fd85d0c978064f3424140807335768c4d2705cedc250b77fac",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes_memoria.log": "43e003822ae4e18ddcc41c88815cf801d455d02cc054ae6bc427fa8ef3731164",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes_memoria.xml": "0c6623e78e9cbbad48ca873d44305af267da0247033142be0245885d5e4f819e",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento-build.log": "974491dbcaf5cb5a580bcbecb8683241d0486f252c7218ab71fb490cc91c4ce1",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento.cpp": "3e57470193e476e8d554bf3d7739f0571118532dddb7dc2ffdb565dc6a09f7ee",
+    "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento.log": "ac9770a3270609a09b840b6c352d826d40f99ab183bd95f181fbb163a3059b65"
+  }
+}

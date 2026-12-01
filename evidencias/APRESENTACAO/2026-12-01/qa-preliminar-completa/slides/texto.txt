@@ -1,0 +1,485 @@
+Indexação e processamento de consultas
+
+ Bancada acadêmica — COS480/UFRJ
+ Como escolher configurações físicas pelo custo de E/S?
+ Felipe Martins Figueira             DRE 124286043
+ Abraão Carvalho Gomes               DRE 121066101
+ Gabriel Lopes Lima                  DRE 125104870
+ Nycolas Silva Feliz                 DRE 121054887
+ Carlos Henrique de Almeida Leal     DRE 118159880
+ Ezequiel Santos                     DRE 121056350
+
+
+ Versão preliminar completa · 01/12/2026. Apresentação em 09/12/2026.
+ Referência d95acc6 e candidato Hash; identificação completa nos slides de apoio.
+
+
+
+
+ Grupo 2 · COS480     |   Abertura                                                  1/20
+Do requisito à decisão e à evidência
+
+
+  Requisito                           Decisão concreta                     Como conferir
+  Armazenar e localizar               Bloco de 4 KiB; slots e RID          Layout, capacidade e
+  registros                                                                ocupação
+  Respeitar memória limitada          Reserva M e cobrança de              Testes de limites e pressão
+                                      auxiliares                           de memória
+  Comparar configurações              Heap/B+/Hash;                        Mesmas tuplas, parâmetros
+                                      BNL/SM/PH; LRU/MRU                   e contagem de E/S
+
+  As escolhas são justificadas pelo contrato e pela carga avaliada.
+
+  Enunciado §§2–7; relatório técnico, decisões e escopo. Algoritmos explícitos, sem parser SQL ou otimizador.
+
+
+
+  Grupo 2 · COS480     |   Planejamento e desenvolvimento                                               2/20
+O protótipo passou por revisão e experimentação
+
+
+       Plano e               Protótipo            Revisão e              Correções            Medição e
+      contratos               com IA              regressões            e validação           discussão
+
+
+     • Grupo: contratos, prioridades, avaliação dos testes e decisões.
+     • IA: geração e revisão assistidas, confrontadas com evidências.
+     • Baselines, diffs e resultados preservados no post-mortem.
+
+
+  Relatório de IA: método, casos de revisão e proveniência. Processo iterativo, sem atribuir todos os controles
+  ao planejamento inicial.
+
+
+
+
+  Grupo 2 · COS480      |   Planejamento e desenvolvimento                                                3/20
+Uma busca atravessa quatro camadas
+                                                       Exemplo: Aluno com DRE = k.
+            1. Bancada
+       consulta e configuração                            • Caminho de acesso escolhido
+                                                            explicitamente.
+             2. Monitor                                   • Hit: página já no buffer.
+      plano, reserva e operador
+                                                          • Leitura: página transferida do
+                                                            arquivo.
+         3. Armazenamento
+       cursor, índice e registro                       SQLite confere o resultado fora do motor.
+
+         4. Buffer e arquivos
+       páginas e transferências
+ Relatório técnico: arquitetura e fronteira de medição. As camadas são módulos de um mesmo processo
+ C++20.
+
+ Grupo 2 · COS480    |   Arquitetura e implementação                                                  4/20
+Slots separam localização e posição dos bytes
+
+            Cabeçalho: 24 B                             RID = (bloco, slot)
+      Slots: offset + comprimento                       8 B: bloco (4), slot (2), reservado (2).
+
+                 Região livre                              • Compactar a página preserva o
+                                                             número do slot.
+                 Registros ↑                               • Registros não atravessam páginas.
+  Bloco de 4096 B; desenho sem escala.
+                                                        Registro
+                                                                de 127
+                                                                      B, slot de 4 B:
+                                                          4096 − 24
+                                                                    = 31 registros.
+                                                           127 + 4
+
+  Relatório técnico: formato e blocagem; page.hpp e common.hpp. RID é relativo à tabela; movimentação
+  entre páginas exige manutenção dos índices.
+
+
+
+  Grupo 2 · COS480    |   Arquitetura e implementação                                               5/20
+M inclui páginas e estruturas auxiliares
+
+  Exemplo de plano BNL: M=32, chunk externo=16.
+
+                             16                         3     1                12
+
+                  16: chunk       3: diretório   1: página interna     12: cache livre
+
+    • Dados e índices usados pela operação disputam a reserva.
+    • M é orçamento de trabalho; não é a RAM total do processo.
+
+
+  Relatório técnico: contratos de memória e BNL. Rodada principal: M=32 nas junções e M=2 nas seleções.
+
+
+
+
+  Grupo 2 · COS480    |   Arquitetura e implementação                                              6/20
+Cada propriedade tem um oráculo adequado
+
+
+ Propriedade                    Oráculo                                Verificação
+ Tuplas                         Dados conhecidos; SQLite               Testes de integração
+ B+, Hash e páginas             Contratos; modelos                     Invariantes e regressões
+                                independentes
+ Memória e temporários          Quotas e casos-limite                  Integração e estresse dirigido
+
+ Candidato: 119 casos C++ e 69 Python.
+ Experimentos de desempenho comparam custo após conferir a correção.
+
+ Relatório de IA: testes, estresse e evidências. Contagem de casos não é cobertura percentual nem prova
+ universal de correção.
+
+
+
+ Grupo 2 · COS480     |   Testes e qualidade                                                          7/20
+A B+ devolvia tuplas e violava a ocupação
+
+  Antes: 22 registros, capacidade                      Depois, neste caso
+  31.
+                                                         Raiz folha: 22 registros
+                      Raiz
+                                                       Cauda fundida/redistribuída; todas as
+   Folha: 21                       Folha: 1            folhas não raiz verificadas.
+
+  Mínimo: 16 por folha não raiz.
+  19 regressões revisadas: 13 falham na original; seis controles passam.
+
+  IA-01 / CBD-001. Após a correção, 59 casos da suíte histórica passam em Release e ASan/UBSan. A raiz
+  tem exceção de ocupação.
+
+
+
+  Grupo 2 · COS480    |   Testes e qualidade                                                       8/20
+O CI bloqueia falhas e sinaliza aumentos de E/S
+
+  Falha bloqueia                                         Aumento de E/S gera alerta
+          Compilação e testes                               • Comparação pareada de R e W.
+                                                            • Relatório e artefatos preservados.
+              ASan/UBSan                                    • Investigação da causa e do
+                                                              contrato.
+      Smoke, SQLite e protocolo
+
+  Cumprir M pode aumentar leituras antes ocultadas por cache extra.
+
+  Workflow de correção e IA-06. LSan foi validação complementar no terminal; a evidência do candidato não é
+  um novo CI remoto.
+
+
+
+  Grupo 2 · COS480     |   Testes e qualidade                                                         9/20
+Mesmos dados, portes definidos em relação a M
+
+                     Porte                   Par de tabelas       Blocos em Heap
+                     Pequeno–pequeno         Curso–Disciplina                7 + 12
+                     Pequeno–grande          Curso–Aluno                    7 + 646
+                     Grande–grande           Aluno–Inscrição            646 + 1695
+
+     • Organizações sobre a mesma base sintética; semente registrada.
+     • BNL, Sort-Merge e Partition-Hash; LRU e MRU.
+     • Igualdade UNIQUE e faixas de 1%/50% nos campos NOT UNIQUE.
+
+  Técnico: metodologia. 168 configurações por versão; M=32/2. Referência: 697 medições; candidato: 1004,
+  com repetição adaptativa.
+
+
+
+  Grupo 2 · COS480    |   Protocolo experimental                                                  10/20
+O custo soma transferências durante a operação
+
+                                            T =R +W
+                    Blocos entre arquivo e buffer; não acessos físicos ao SSD.
+
+            Carga e preparo                  Execução medida                       Flush final
+             fora da janela                inclui runs e partições             registrado à parte
+
+
+     • Buffer do programa invalidado; cache do SO preservado.
+     • Repetições, convergência e equivalência com SQLite registradas.
+
+  Técnico: fronteiras e agregação. Pontuais: mil chaves/lote. Integral: contagem/checksum; perfil reduzido:
+  tuplas completas.
+
+
+
+  Grupo 2 · COS480     |   Protocolo experimental                                                     11/20
+Quando a pequena cabe, ordenar pode custar mais
+
+                                             Leituras        Escritas
+
+
+             Partition-Hash                  19
+
+                Sort-Merge                                                     57
+
+                      BNL                    19
+
+                              0    10       20          30       40       50    60
+
+                                           Transferências (blocos/operação)
+
+
+
+ BNL e Hash evitam preparação; Sort-Merge gera temporários.
+ Referência d95acc6, LRU, M=32; Curso–Disciplina em Heap. Medianas R+W por operação; segmentos
+ distinguem leituras e escritas.
+
+ Grupo 2 · COS480    |   Resultados e discussão                                             12/20
+A organização muda a melhor junção
+                                     BNL             Sort-Merge         Partition-Hash
+
+
+                Hash/Hash
+
+
+                  B+/B+
+
+
+                Heap/Heap
+
+
+                        1 000                      10 000                       100 000
+
+                                     Transferências (blocos/operação; escala log10)
+
+
+
+   • Heap: particionar custa menos que ordenar neste par.
+   • B+ ordenada: Sort-Merge evita a ordenação das entradas.
+ Referência d95acc6, Aluno–Inscrição, LRU, M=32, chunk BNL=16. Medianas R+W; escala log10. Valores
+ completos no apoio A2.
+ Grupo 2 · COS480   |   Resultados e discussão                                               13/20
+Muitos acessos dispersos podem perder para o scan
+                                                     Scan           B+ secundária
+
+                                                    646
+                  Alta (50%)
+                                                                                           9700
+                                                    646
+                  Baixa (1%)
+                                    201
+                                                            1 000                          10 000
+
+                                          Transferências (blocos/operação; escala log10)
+
+
+
+     • Faixa pequena de CR: o índice secundário compensa.
+     • Faixa ampla: recuperar RIDs dispersos custa mais.
+  Referência d95acc6, LRU, CR; percentuais-alvo. Medianas de transferências; escala log10. Dois pontos não
+  determinam um limiar exato.
+  Grupo 2 · COS480     |   Resultados e discussão                                                    14/20
+Um chunk maior reduz passagens do BNL
+
+
+
+                   Chunk 26                                     43021
+
+
+
+                   Chunk 16                                                      70141
+
+
+                              0         20 000         40 000           60 000      80 000
+
+                                             Leituras (blocos/operação; LRU)
+
+
+
+ Menos 38,7% de leituras em LRU; ainda acima de SM/PH neste par.
+ Com chunk 26: LRU 43021 e MRU 43020 — empate prático.
+ Sensibilidade em d95acc6: Heap Aluno–Inscrição, M=32, três repetições. Medianas de leituras; zero escritas.
+
+ Grupo 2 · COS480     |   Resultados e discussão                                                      15/20
+Memória e política atuam em conjunto
+                                                                     B+   Hash
+
+                                                       LRU                                       MRU
+                            3 000                                           3 000
+          Leituras / lote
+
+
+
+                            2 000                                           2 000
+
+
+                            1 000                                           1 000
+
+
+                               0                                                 0
+                                        2          4                 8               2       4                 8
+
+                                               Reserva M (páginas)                       Reserva M (páginas)
+
+
+
+ Em LRU, a razão B+/Hash cai de 3,02 para 1,25.
+ Sensibilidade em d95acc6: DRE, mil chaves/lote, mesmos três lotes. Pontos medidos em M=2/4/8; linhas
+ são guias. Zero escritas.
+
+ Grupo 2 · COS480                   |       Resultados e discussão                                                 16/20
+A dispersão do Hash mudou uma recomendação
+
+
+               Hash anterior                                                      668
+
+             Hash candidato                                 375
+
+                B+ primária                                         477
+
+                               0   100   200       300     400     500     600    700   800
+
+                                               Transferências (blocos/operação)
+
+
+
+ Módulo para inteiros; faixa via B+ clustering sobre Hash.
+ 168 configurações pareadas: 16 reduções, 152 empates, zero aumentos observados.
+ Curso 50%, LRU. Candidato d95acc6+patch hash-1fe318d6ce92; 504 operações pareadas. Strings e hash
+ temporário preservados; B+ em 477.
+ Grupo 2 · COS480     |   Resultados e discussão                                               17/20
+O modelo não reproduz cada reparticionamento
+
+
+
+                  Estimado                                                             15549
+
+
+
+                    Medido                                               12035
+
+
+                             0   2000   4000    6000   8000   10000   12000   14000   16000   18000
+
+                                               Transferências (blocos/operação)
+
+
+
+ Árvore completa estimada 6= particionamento adaptativo executado.
+ Estimativa 29,2% acima da medição; isso não é erro nas tuplas.
+ Referência d95acc6: Hash Join grande em Heap, papéis invertidos, LRU. Medianas; fórmulas preservadas,
+ sem calibração artificial.
+ Grupo 2 · COS480     |   Resultados e discussão                                                      18/20
+Mesmo tamanho lógico, outra ocupação
+
+ B+ primária por curso: 970 blocos antes e depois.
+
+                  Estado     Dados usados         Outros usados   Livres reservados
+                  Antes                  952                 6                    12
+                  Depois                 955                 6                     9
+
+
+                             3 páginas             reuso        3 páginas
+                           já reservadas                     passam a dados
+
+
+ Referência d95acc6; ocupação antes/depois da manutenção. Outros usados = usados totais − dados.
+ Ocupação não mede E/S de manutenção.
+
+
+ Grupo 2 · COS480    |   Resultados e discussão                                                    19/20
+Escolher organização, algoritmo e memória em conjunto
+
+  Carga                        Favorecido nos casos medidos            Condição
+  Uma entrada cabe             BNL ou Partition-Hash                   Evitar preparação
+  Junção grande                PH em Heap; SM em B+                    Partição ou ordem utilizável
+  Igualdade UNIQUE             Hash                                    Domínio e reserva M
+  Faixas por CR                B+ na pequena; scan na ampla            Dispersão dos RIDs
+  Curso 50%, candidato         Hash com clustering                     Distribuição desta base
+
+
+  Comparação útil exige tuplas corretas, recursos explícitos e E/S confiável.
+
+  Relatório técnico: resultados, sensibilidade, candidato e conclusões. Uma base/semente/bloco; tempo e
+  carga mista fora dessas recomendações.
+
+
+
+  Grupo 2 · COS480     |   Recomendações e encerramento                                              20/20
+A1 · Configuração e cobertura da bancada
+
+
+ Parâmetro                                 Valor       Arranjo     Organizações disponíveis
+ Bloco / extent            4096 B / 8 blocos           A           Heap / Heap
+ Dados / índices            32 / 16 molduras           B           B+ / Heap
+ Catálogo / trabalho         4 / 32 molduras           C           B+ / B+ ou Hash / Hash
+ Junções / seleções            M=32 / M=2              D           B+ / Heap com B+ secundária
+ Fill B+ / alvo Hash                0,7 / 0,8          E           Heap com Hash sec. / Heap com
+ Semente / escala               20261122 / 1                       B+ sec.
+
+
+ Técnico: configuração e matriz. 108 células obrigatórias executadas, 12 N/A; zero ausentes/inviáveis
+ obrigatórios. Disponibilidade de índice não implica uso.
+
+
+
+
+ Grupo 2 · COS480     |   Apoio: parâmetros e cobertura                                                 A1/5
+A2 · Custos e versões da junção grande
+
+               Referência d95acc6, LRU             BNL    Sort-Merge     Partition-Hash
+               Heap/Heap                         70 141        11 723              7 075
+               B+/B+                            147 292         3 395              8 125
+               Hash/Hash                        147 840        12 902              4 840
+               Candidato, Hash/Hash             109 388        12 320              4 254
+
+    • Mesmos dados; principal com M=32 e chunk BNL=16.
+    • Hash/Hash reaproveita a partição da interna neste caso.
+
+  Técnico: junções e candidato. R+W em blocos/operação. Comparação do candidato usa a coorte fixa das
+  repetições 1/2/3.
+
+
+
+  Grupo 2 · COS480    |   Apoio: valores das junções                                             A2/5
+A3 · Testes e estresse: o que foi exercitado
+
+
+     • B+: cauda, variáveis e transição para três níveis.
+     • Hash: colisões, overflow, duplicatas e manutenção.
+     • Operadores: memória limitada, grupos e particionamento.
+     • Candidato: 119 C++ e 69 Python; ASan/UBSan/LSan nos C++.
+
+  LSan: controle limpo passou; controle positivo detectou o vazamento.
+
+
+  IA: testes, estresse e evidências E43/E44 de 30/11. Ausência de diagnósticos nos caminhos exercitados; sem
+  alegação de cobertura universal.
+
+
+
+
+  Grupo 2 · COS480     |   Apoio: testes e limites                                                    A3/5
+A4 · Versões, entradas e reprodução
+
+  Referência
+  Tag entrega-programa-2026-11-27; commit d95acc6.
+  Candidato documentado
+  Base d95acc6 + patch hash-1fe318d6ce92; o sufixo não é um novo SHA.
+
+    • Mesmos seis arquivos de dados e 20 lotes de busca.
+    • Scripts, manifests, CSVs, comandos e hashes preservados.
+    • 168 grupos convergem em E/S; tempo não converge em todos.
+
+  Técnico: metodologia/candidato; evidências HASH-INTEIROS e REVISAO_RELATORIOS. Fontes desta
+  apresentação: slides/estrutura.json e figuras-preliminar/proveniencia.json.
+
+
+
+  Grupo 2 · COS480   |   Apoio: versões e reprodução                                       A4/5
+A5 · Referências e artefatos
+
+     • Enunciado revisado em 04/11/2026; relatórios técnico e de IA do grupo.
+     • Shapiro (1986), Join Processing in Database Systems with Large Main Memories.
+       DOI: 10.1145/6314.6315.
+     • Graefe, Linville e Shapiro (1994), Sort vs. Hash Revisited. DOI: 10.1109/69.334883.
+     • Kassis et al. (2026), Scientific Agent Skills. arXiv:2609.00065. Apoio de
+       ferramentas; sem eficácia presumida.
+
+  Repositório do grupo: código, dados, scripts e evidências.
+  Guias de apresentação consultados seletivamente: Orchestra, K-Dense e Noi1r.
+
+  Referências completas nos relatórios. Fontes e transformações de cada figura acompanham a apresentação;
+  notas guardam as qualificações da fala.
+
+
+
+  Grupo 2 · COS480     |   Apoio: fontes                                                             A5/5
+

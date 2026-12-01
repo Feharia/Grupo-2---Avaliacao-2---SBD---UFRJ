@@ -1,0 +1,9 @@
+{
+  "commit_programa": "3828e21c5660cb1f43c6e966d93704a84f3b9508",
+  "referencia": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "identificador_experimental": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "patch_sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+  "fontes_identicas_ao_candidato_medido": true,
+  "tag_planejada": "entrega-programa-2026-12-01",
+  "nota": "O commit identifica o código; a publicação e a integração são verificadas separadamente. Dados históricos mantêm base+patch."
+}

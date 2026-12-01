@@ -35,8 +35,9 @@ pelo usuário; os seis checks do CI do PR #40 foram confirmados depois como
 aprovados. Em 29/11 o usuário autorizou assumir também C, sem esperar
 conversas externas: [entrega C](../frente-c/README.md) e
 [conjunto completo para revisão](../revisao-final/README.md) em docs/frente-c.
-Os colegas assumem também sua parte da revisão. Publicação de C ainda depende
-de confirmação real; as evidências de A/B estão nos respectivos checkpoints.
+Os colegas assumem também sua parte da revisão. C foi publicada no PR #41
+sobre A, SHA a4a3ce6, com cinco tarefas Done confirmadas pelo usuário; o CI
+do novo PR ainda não foi confirmado. Evidências nos respectivos checkpoints.
 
 ## Fluxo
 

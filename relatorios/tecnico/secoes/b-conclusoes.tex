@@ -2,7 +2,10 @@
 \label{b:conclusoes}
 
 A configuração deve ser escolhida em função dos predicados, das propriedades
-físicas aproveitadas e da memória disponível. Nos cenários medidos, uma
+físicas aproveitadas e da memória disponível. Este capítulo incorpora os
+resultados do candidato com hash especializado (Capítulo~\ref{h:candidato}).
+A sensibilidade de M/chunk, identificada separadamente, usa a referência
+d95acc6. Nos cenários medidos, uma
 organização favorável à busca pontual não é necessariamente favorável à
 faixa, e o algoritmo de junção preferível muda quando a entrada já está
 ordenada ou particionada. A Tabela~\ref{b:tab-recomendacoes} resume as
@@ -17,17 +20,43 @@ recomendações sustentadas pela rodada, sem propor um ótimo universal.
 Situação observada & Recomendação e fundamento \\
 \midrule
 Junção com entrada pequena cabendo na reserva & BNL ou Hash: nos Heaps, empatam em 19 e 653 blocos nos pares pequeno--pequeno e pequeno--grande. Evitar ordenação externa sem benefício demonstrado. \\
-Junção grande em Heaps & Partition-Hash com escolha adequada de build/probe; o caso padrão custa \num{7075}, contra \num{11723} de Sort-Merge e \num{70141} de BNL. \\
+Junção grande em Heaps & Partition-Hash com build/probe adequado: \num{7075}, contra \num{11723} de Sort-Merge e \num{70141} de BNL com chunk 16. Na sensibilidade da referência, chunk 26 reduz BNL a \num{43021}. \\
 Junção grande em duas B+ ordenadas pelo campo & Sort-Merge aproveita a ordem e lê \num{3395} blocos sem escritas. A recomendação pressupõe ordem efetivamente utilizável. \\
-Junção sobre Hash primário compatível & Avaliar Partition-Hash e verificar o pré-particionamento aproveitado: o caso medido custa \num{4840} e reutiliza a interna. \\
-Igualdade UNIQUE & Nos caminhos medidos, Hash apresenta baixo custo por chave. Distinguir Hash primário de secundário e considerar o custo de manter a organização/índice, não medido por consulta. \\
+Junção sobre Hash primário compatível & Partition-Hash reutiliza a interna: \num{4254}, contra \num{4840} antes da especialização, nas mesmas três repetições. \\
+Igualdade UNIQUE & Hash primário por DRE: 998 leituras por lote no candidato/LRU/M=2, contra \num{3041} na B+. Na referência, a razão B+/Hash cai de 3,02 a 1,25 ao elevar M de 2 a 8. \\
 Faixa pequena em CR sobre Heap & B+ secundária reduz a mediana de 646 para 201 blocos. \\
 Faixa grande em CR sobre Heap & Scan: 646 contra \num{9700} do secundário disperso. Não é recomendação de remover todo índice do campo para uma carga mista. \\
-Faixa grande por curso & B+ primária ou clustering sobre B+ nos arranjos avaliados: 477 contra 646 do Heap e 668 do clustering sobre Hash. \\
-Buffer em passagens repetidas do BNL & MRU apresentou pequenas reduções de E/S. Nos demais acessos, predominam empates ou diferenças pequenas; comparar os mesmos lotes e preservar M. \\
+Faixa grande por curso & No candidato, Hash com clustering: 375 contra 477 da B+ e 646 do Heap. Vale para B+ com fill 0,7 e valores 1--200 nos 211 buckets; outra densidade pode inverter a escolha. \\
+Buffer em passagens repetidas do BNL & MRU reduz um pouco a E/S com chunk 16. Na sensibilidade com 26, há empate prático entre as políticas. Priorizar a divisão de M sobre essa diferença residual. \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\section{Síntese por perfil de carga}
+Para buscas pontuais por DRE, o Hash primário foi a opção de menor E/S nos
+orçamentos avaliados. Um secundário permite preservar outra organização
+primária, mas essa flexibilidade custa espaço e manutenção. A comparação
+disponível entre Hash primário em DRE e secundário em CPF não isola esse
+custo, pois também muda o campo.
+
+Para faixas NOT UNIQUE pequenas sobre Heap, o secundário B+ é vantajoso no
+caso CR de 1\%; na faixa de 50\%, o scan custa menos. Não se mediu o ponto
+exato de troca. B+ primária mantém interesse em cargas com faixas e junções
+que aproveitam ordem. O clustering sobre Hash vence a faixa alta por curso
+na distribuição candidata, após a redução das colisões entre grupos, com
+fill 0,7 na B+. Essa vantagem inclui a diferença de densidade; não se
+estende automaticamente a uma B+ carregada mais densamente.
+
+Para junções grandes sem ordem útil, Partition-Hash evita as repetidas
+passagens do BNL. Com as duas entradas ordenadas pelo campo, Sort-Merge
+atinge menor custo. Quando a entrada pequena cabe no orçamento, BNL e Hash
+evitam o trabalho de ordenação externa e podem empatar.
+
+No buffer, M e sua divisão são decisões anteriores à escolha da política:
+o chunk maior reduz passagens, e mais memória favorece a retenção de índices
+em LRU. Manter 32/16/4/32 é uma configuração reprodutível, não uma recomendação
+universal de partição. A eficiência das áreas de carga/manutenção não foi
+comparada; sua capacidade deve ser reavaliada se esse trabalho integrar a carga.
 
 As recomendações não incluem frequências de uma carga combinada. Uma escolha
 entre manter índice e varrer arquivo exige ponderar consultas, atualizações
@@ -36,13 +65,23 @@ já tivesse sido fornecida. Os dados de ocupação tornam explícito parte desse
 compromisso, mas o perfil não mede comparativamente leituras/escritas de
 manutenção nem o custo de materializar todas as respostas em arquivo.
 
-M=32 nas junções e M=2 nas seleções são os valores efetivamente usados.
-Não avaliamos uma curva de memória, outros tamanhos de bloco, novas sementes
+M=32 nas junções e M=2 nas seleções são os valores da rodada principal.
+O estudo na referência mantém M=32 e varia o chunk do BNL, ou testa M=2/4/8
+na igualdade por DRE. Essa sensibilidade
+não cobre todos os tamanhos de memória, outros blocos, novas sementes
 ou políticas FIFO/Clock. Portanto, não há evidência de um M ótimo, de uma
 fronteira exata de seletividade para trocar índice por scan, ou de uma
 política que domine em todas as cargas. Para configurações próximas às
 medidas, as opções da tabela são pontos de partida fundamentados; fora
 delas, é necessário reavaliar as hipóteses e os custos.
+
+O módulo inteiro produziu menos overflow e E/S no candidato, sem aumentar
+leituras ou escritas nas 504 operações pareadas. A evidência cobre uma
+semente e um domínio sintético; domínios periódicos podem colidir no módulo.
+Os 37 grupos sem convergência de tempo impedem concluir uma aceleração
+temporal geral. A cobertura de arranjos com
+secundários nas junções tampouco demonstra o efeito de usá-los: os
+secundários não clustering de D/E não participam dos caminhos medidos.
 
 O modelo serve para tornar o mecanismo do algoritmo examinável, além de
 prever o total. Seus maiores desvios revelam a necessidade de considerar

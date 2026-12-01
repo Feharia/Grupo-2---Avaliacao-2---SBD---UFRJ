@@ -1,0 +1,270 @@
+{
+  "frozen_program": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "first_preserved_snapshot": "b61b87b4c3363e84eb199a21afaaee063a74e775",
+  "first_literal_ai_response_available": false,
+  "sources": {
+    "E01": {
+      "path": "PrototipoIA/Implementacao/PROMPTS.md",
+      "sha256": "3a42cb84b9c6cc8b4562d1f553b3fee4c88c95a67c2c990107ff6194dba2c673",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E02": {
+      "path": "docs/cbd001/CONTRATO_E_RASTREABILIDADE.md",
+      "sha256": "f49e4faa413df190e976fb9095e70d1caaab8a737a9b861832137739400db39a",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E03": {
+      "path": "evidencias/CBD-001/2026-11-12-normativa-AqCN94/final-red-baseline.log",
+      "sha256": "579070f0e8c95d97e164e28d77fa1a2f33c7acc75afbca33b89c46260b3b151b",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E04": {
+      "path": "evidencias/CBD-001/2026-11-12-normativa-AqCN94/full-release-cases.log",
+      "sha256": "489213176f3a54c1eced7478f59edfcb47ad7316cce7ec8ff09ca328a69da20f",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E05": {
+      "path": "evidencias/CBD-001/2026-11-12-normativa-AqCN94/full-sanitizers-cases.log",
+      "sha256": "a0be31f90ce082856894d30b230b5e3f7a510d2ee94444ba2962a813a70ae7e2",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E06": {
+      "path": "evidencias/CBD-001/2026-11-12-green-voCJqx/validated-review-oracle.log",
+      "sha256": "ef199cacc3d00283b70fcc62ea5d4248c06eec8c6236c1dec6ea4f8cbf0ca8d3",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E07": {
+      "path": "evidencias/CBD-001/2026-11-12-green-voCJqx/confirmacao/resumo.json",
+      "sha256": "4fa1a759cdcbb9d4e01118903c7e83b733f4eb4a3a74bde8208bbef23830e579",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E08": {
+      "path": "evidencias/PR-19/2026-11-22-slot-prefetch/red.log",
+      "sha256": "b930399231e34b05ab53c282d57d2e0be945b1cd02309724f810441a202be338",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E09": {
+      "path": "evidencias/PR-19/2026-11-22-slot-prefetch/green.log",
+      "sha256": "545cedc2d6d8668dfc12c8451d6fdb25fc8daabeeeed8e2bf4e4a2821fcb1b1d",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E10": {
+      "path": "evidencias/PR-19/2026-11-22-sort-merge-variavel/red.log",
+      "sha256": "b93df0177664d90c1fbc3ab696eb106a36e484595e0f8023280ca293acb956bd",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E11": {
+      "path": "evidencias/PR-19/2026-11-22-sort-merge-variavel/green.log",
+      "sha256": "47e1b844bd048d07f92c9203d430feab8f13670da87fa42c39f26e6e6209b2f3",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E12": {
+      "path": "evidencias/PR-19/2026-11-22-bnl/red.log",
+      "sha256": "50aafef46a4190839b8ba5093d97db8ee34cb6f7addc7c796f777fa879b9c937",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E13": {
+      "path": "evidencias/PR-19/2026-11-22-bnl/green.log",
+      "sha256": "62967e181c640d41523d66f022f193ff868819a84584c47445b8804880065127",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E14": {
+      "path": "evidencias/PR-19/2026-11-22-bnl/green-memory.log",
+      "sha256": "9f5c01277b1e3e9fec3ed1c60ce880eb1185e03a2d527861fd1f19f1817bec3b",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E15": {
+      "path": "evidencias/CONGELAMENTO/2026-11-23-correcoes/ocupacao-cpp-red.log",
+      "sha256": "b29b4466101bb3179a23064771873b0fc30293d31279161d8d96e6c827fce955",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E16": {
+      "path": "evidencias/CONGELAMENTO/2026-11-23-correcoes/ocupacao-cpp-green.log",
+      "sha256": "55e7d9ad00dca79b7b2b413d6269978f3cb9fe8a2d67c2fa63378be1b2db37d9",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E17": {
+      "path": "evidencias/CONGELAMENTO/2026-11-23-correcoes/manutencao-red.log",
+      "sha256": "02921c1a3c8a2fa1f2752e9015ebbeed4a927472bbbf8a6f1447e86a24c33762",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E18": {
+      "path": "evidencias/CONGELAMENTO/2026-11-23-correcoes/make-maintenance.log",
+      "sha256": "8d128ce1b576f26016ca9374181d0413ba1ec9e45a2215a27cb53593e41894d7",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E19": {
+      "path": "evidencias/PR-19/2026-11-22-io-main/decomposicao-pontuais.csv",
+      "sha256": "a972b2709307ae1898ebfcfde6a6fd7f1aa5765d0bf6396d399ad18b1ce893ab",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E20": {
+      "path": "evidencias/CONGELAMENTO/2026-11-27-entrega/aceitacao.json",
+      "sha256": "53120656b283a5fcda965af4dd7434982317fdffc000ca29e28de5f4ae02ba8c",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E21": {
+      "path": "docs/frente-a/gerado/inventario.json",
+      "sha256": "068f7ecb1425e57a4ff20455a9ca8e75687b1c90d7f68e267a608ab4ac05bcd3",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E22": {
+      "path": "evidencias/CBD-001/2026-11-12-normativa-AqCN94/README.md",
+      "sha256": "134b36b880cd343abf456a76d57d7ea0f7fb71a60f8440af5c600b344651d3e1",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E23": {
+      "path": "evidencias/PR-19/2026-11-22-slot-prefetch/README.md",
+      "sha256": "f6bedd7e66ad2b97e6e3d1b67c038ec5abae0b35c3a38f648f9479132982dc2c",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E24": {
+      "path": "evidencias/PR-19/2026-11-22-sort-merge-variavel/README.md",
+      "sha256": "4aba9a8214992eacbd3f7a00a08b30f6ce38b687248393301bd4e72796e358e9",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E25": {
+      "path": "evidencias/PR-19/2026-11-22-bnl/README.md",
+      "sha256": "945dad95b910b14927cee09acd1a525e98fa9737438addf1c2a2157052e5c57d",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E26": {
+      "path": "evidencias/CONGELAMENTO/2026-11-23-correcoes/README.md",
+      "sha256": "ce168a1841c755467867bb374ac7b9fcd7c7be1f4a7e0a999bd622bc03f36e25",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E27": {
+      "path": "evidencias/PR-19/2026-11-22-io-main/README.md",
+      "sha256": "deb44c4ea8e2c02cd1feb2faf446652957120b8b5ceecf0736a4288957ec5adb",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E28": {
+      "path": "evidencias/CBD-001/2026-11-12-green-voCJqx/README.md",
+      "sha256": "2bcd827c3de3e1c743341cd7bc02a53491c4bf6e63ccb6655ab74c6b8e98098e",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E29": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/aceitacao.json",
+      "sha256": "f3e94c27e9905bcaa589ac653303e4ff7f33afa0036ceb411c9544e5b6a77dfe",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E30": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/final-tests-original-red.log",
+      "sha256": "5fbe7550edba7549ae50f66eacc70b825f8b39ccbc29af8572eb4c2a3d529f7b",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E31": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/directed.log",
+      "sha256": "4e3c9264bb28c3c72638dafe81b53965157891c3b11d81cd78f7fd503e887d8e",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E32": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/normal-casos.log",
+      "sha256": "b2dbea70b7a0917a04addcf5b59bdd0fd7d873ab0140ed1a306a3c59c37658f7",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E33": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/sanitizers-casos.log",
+      "sha256": "f824d5cf273d48b21e0b6b77e28eafc0fa42431029efb5585dd0a43ce4463ed7",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E34": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/python.log",
+      "sha256": "5fe47ceb5370e94894e20f0e27ce23159316e8666ea6e699729b2106e1e8f6eb",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E35": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/comparacao.csv",
+      "sha256": "f60986791f3162d4aee7f40c3b8d761eba9a72a3c691919c94da0e4dd70565e4",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E36": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/implementacao.patch",
+      "sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E37": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/insumos.json",
+      "sha256": "75cc78b022388eb34f2d4de6811c67d02c3f878dabd2d4027950f82f7583b262",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E38": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/decisao.json",
+      "sha256": "edb53307b4032ebd1624e997934a8824e119e992a110c22dfddb39a8d29096ab",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E39": {
+      "path": "evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/controles.json",
+      "sha256": "3b720e965dc3dfa121eb1adb03c90a33bb89969cdd19c489ac0ceadd6164c3f9",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E40": {
+      "path": "docs/revisao-final/catalogo-achados.json",
+      "sha256": "0623c1174a210f244e1ee7755d8fd0e7cfbf901b44d812cc8e449e23ad35ce63",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E41": {
+      "path": "docs/revisao-final/gerado-revisao/proveniencia.json",
+      "sha256": "e91041c2b579068b4f6b09750f2a60a2b26fc2f6ba9e3c638697ed5dc0c9eec4",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E42": {
+      "path": "docs/revisao-final/skills-utilizadas.json",
+      "sha256": "395fe263c7ddc966bb5cbf8bcb4cdaeb4c06ed9fe816e15b0e2dee8ae7a72f68",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E43": {
+      "path": "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/resultado.json",
+      "sha256": "4ccb35cf98ad55229e5e648460e0ab4dd1aca1d2f639f00007ae260e5a301d36",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E44": {
+      "path": "evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/conferencia-lsan.json",
+      "sha256": "70856cf7fef697f4924df4278f06a984d01e8323d868f2f437bfffe108d45414",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    }
+  },
+  "fragments": {
+    "bplus-antes": {
+      "commit": "b61b87b4c3363e84eb199a21afaaee063a74e775",
+      "path": "PrototipoIA/Implementacao/src/layer3/bplus.cpp",
+      "first_line": 587,
+      "lines": 2,
+      "sha256": "49122cf4b3685a7335ff55989cf57059eb138209746949cd3517d62c3e2109b2"
+    },
+    "bplus-depois": {
+      "commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+      "path": "PrototipoIA/Implementacao/src/layer3/bplus.cpp",
+      "first_line": 749,
+      "lines": 2,
+      "sha256": "e2ad854b8bb083f7026dadf2dccc4875d0391978ee0deb3173c8852d33e407a4"
+    },
+    "slot-antes": {
+      "commit": "f8177711ac3f6816f321948dff8bef798018b934",
+      "path": "PrototipoIA/Implementacao/src/layer3/page.cpp",
+      "first_line": 47,
+      "lines": 4,
+      "sha256": "d7153fcc2c2b73c3c3a5124a3655fa8ba9292f87c29e538b52252a89a0139ba8"
+    },
+    "slot-depois": {
+      "commit": "2f0148c0ce16517bcf80de1c8bfe828e0b8b686b",
+      "path": "PrototipoIA/Implementacao/src/layer3/page.cpp",
+      "first_line": 47,
+      "lines": 4,
+      "sha256": "0f7cc32fccac334646ee692cebe3cd9844a2394fdf9a97d373e7b7ba2b1a7f7e"
+    }
+  },
+  "archive_sha256": "3a4a52f657161edad781ed75f8118f1cc731361cfd1998ccaece0508803da46a",
+  "historical_assertions_checked": {
+    "bplus_red_failed": 13,
+    "bplus_green_passed": 59,
+    "slot_prefetch_red_failed": 2,
+    "sort_merge_red_failed": 3,
+    "bnl_red_failed": 2,
+    "occupancy_red_failed": 6,
+    "exploratory_cases": 2500
+  },
+  "transcribed_prompts": 8,
+  "new_motor_execution": false,
+  "human_review": "pending"
+}

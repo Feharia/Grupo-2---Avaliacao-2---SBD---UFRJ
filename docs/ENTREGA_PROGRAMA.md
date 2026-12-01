@@ -1,5 +1,13 @@
 # Versão de entrega do programa
 
+**Atualização de 01/12/2026:** o código recomendado está registrado no commit
+`3828e21c5660cb1f43c6e966d93704a84f3b9508`, com fontes conferidas contra o
+candidato medido `d95acc6 + hash-1fe318d6ce92`. Código, teste e evidências
+integram a [consolidação final](revisao-final/FECHAMENTO_ENTREGA.md).
+A identificação está em `relatorios/compartilhado/versao-entrega.json`.
+O restante desta página descreve o congelamento **anterior**, preservado
+como referência histórica, incluindo o estado de LSan daquela etapa.
+
 A versão congelada é a tag anotada **`entrega-programa-2026-11-27`**, publicada
 no commit **`d95acc612b7885e6d35839f15c227c1cd527fca0`**. O objeto da tag é
 `51ce612a7bbfe53e7c94e9852476c6b0470a8ba9`. O PR #21 foi integrado por squash,

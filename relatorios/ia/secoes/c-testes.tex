@@ -22,6 +22,8 @@ Referência relacional & Contagens/checksums; tuplas completas em perfis reduzid
 CI e ferramentas & Build, suítes, smoke, metadados e pareamento da comparação. & Checks verdes não aprovam o texto nem todos os requisitos.\\
 \bottomrule\end{tabularx}\end{table}
 
+\input{ia/secoes/c-sintese.tex}
+
 \section{Estresse com evidência preservada}\label{c:estresse}
 
 No CBD-001, a revisão normativa usa cargas adjacentes a transições de páginas
@@ -84,14 +86,29 @@ rápida ou que todo custo foi reduzido. A comparação oficial entre configuraç
 do programa congelado está no técnico, com outra finalidade e outro conjunto
 de medições.
 
+\section{Validação de vazamentos e condição de execução}\label{c:lsan}
+O runtime falhou inicialmente até no programa vazio, com mensagem de
+incompatibilidade com ptrace (E39). A execução seguinte, no terminal do
+usuário em 30/11, validou os controles: programa limpo com retorno zero e
+vazamento conhecido de 1337 bytes detectado com retorno 23. Com
+\texttt{detect\_leaks=1}, os 108 casos principais e 11 de memória passaram,
+sem falhas, skips ou diagnósticos de ASan/UBSan/LSan nas suítes (E43/E44).
+
+O auxiliar \path{scripts/validar_lsan_entrega.py} preservou comandos,
+ambiente, fontes, hashes dos binários, logs e XMLs. Os 50 arquivos de fontes
+e testes correspondem ao candidato. O verificador documental reconcilia
+esses registros sem executar novamente o motor. O resultado é ausência de
+vazamentos detectados nos caminhos executados, não cobertura universal.
+
 \section{Aceitação do programa congelado}\label{c:aceitacao}
 
 O catálogo consultado na entrega registra 114 casos C++ (103 principais e
 11 de memória) e 69 Python. As fontes e os XMLs históricos foram confrontados
 pela Frente A; não se somam esses casos aos de versões anteriores como se
 fossem testes distintos executados na mesma revisão. ASan/UBSan passaram
-nas etapas documentadas e no CI; LeakSanitizer permaneceu desativado e sem
-validação. Não foi produzida medida de cobertura percentual de código.
+nas etapas documentadas e no CI. LeakSanitizer estava desativado nessa
+aceitação histórica; a validação posterior do candidato é descrita na
+Seção~\ref{c:lsan}. Não foi medida cobertura percentual de código.
 
 E20 registra 697 medições em 168 combinações, 108 células obrigatórias
 executadas e 12 não aplicáveis, sem ausentes ou inviáveis. Na integral, SQLite

@@ -1,0 +1,16 @@
+[
+  {
+    "worktree": "frente-c-relatorio-ia",
+    "arquivos": 211,
+    "sha256_arquivo": "0467a7816025eeb6ae6faee3602f94603adad205384c53a48fe5b0976616f122",
+    "divergencias_no_arquivo": [],
+    "divergencias_ao_iniciar_analise": []
+  },
+  {
+    "worktree": "candidato-hash-entrega",
+    "arquivos": 313,
+    "sha256_arquivo": "d170612e4881ac32c2132fde92043d36d8b3531956cb7b733988b3fd5130d7f6",
+    "divergencias_no_arquivo": [],
+    "divergencias_ao_iniciar_analise": []
+  }
+]

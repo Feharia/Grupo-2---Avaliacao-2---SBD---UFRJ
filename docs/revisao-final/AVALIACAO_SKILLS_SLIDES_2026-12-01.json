@@ -1,0 +1,258 @@
+{
+  "data": "2026-12-01",
+  "escopo": "Avaliação estática das quatro candidatas antes de instalação; apresentação acadêmica COS480 de até 30 minutos, apoiada nos relatórios e evidências existentes.",
+  "operacoes_excluidas": [
+    "instalação de skills ou dependências",
+    "execução de scripts das candidatas",
+    "produção ou alteração de slides/PDFs",
+    "push, commit ou merge"
+  ],
+  "metodo": [
+    "leitura integral dos quatro SKILL.md",
+    "inspeção de referências, templates, scripts e documentação relevantes",
+    "consulta a perfis, metadados públicos, histórico acessível e contadores por skill",
+    "conferência local de executáveis, pacotes TeX e módulos do Python ativo",
+    "análise de evidências de testes e comparação com/sem skill"
+  ],
+  "versoes": {
+    "referencia": "URLs em main consultadas por navegador; alguns resultados usam cache. Não foi possível fixar todos os HEADs por API. Fixar commit e revalidar arquivos antes de eventual adoção.",
+    "skills": [
+      {
+        "url": "https://raw.githubusercontent.com/Noi1r/beamer-skill/main/beamer/SKILL.md",
+        "linhas": 930,
+        "linhas_inspecionadas": 930,
+        "palavras_aproximadas": 7654
+      },
+      {
+        "url": "https://raw.githubusercontent.com/wanshuiyin/Auto-claude-code-research-in-sleep/main/skills/paper-slides/SKILL.md",
+        "linhas": 568,
+        "linhas_inspecionadas": 568,
+        "palavras_aproximadas": 3330
+      },
+      {
+        "url": "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/SKILL.md",
+        "linhas": 337,
+        "linhas_inspecionadas": 337,
+        "palavras_aproximadas": 2702
+      },
+      {
+        "url": "https://raw.githubusercontent.com/Orchestra-Research/AI-Research-SKILLs/main/20-ml-paper-writing/presenting-conference-talks/SKILL.md",
+        "linhas": 270,
+        "linhas_inspecionadas": 270,
+        "palavras_aproximadas": 1515
+      }
+    ]
+  },
+  "ambiente": {
+    "python_ativo": "3.11.14",
+    "presentes": [
+      "latexmk",
+      "LuaLaTeX",
+      "XeLaTeX",
+      "pdfLaTeX",
+      "Beamer",
+      "Metropolis",
+      "appendixnumberbeamer",
+      "pgfplots",
+      "bibtex",
+      "biber",
+      "pdftoppm",
+      "pdfinfo",
+      "LibreOffice",
+      "Gnuplot",
+      "Pillow",
+      "Node.js"
+    ],
+    "ausentes_no_python_ativo": [
+      "PyMuPDF/fitz",
+      "pypdf",
+      "python-pptx",
+      "requests"
+    ],
+    "outros_ausentes": [
+      "pdf2svg"
+    ],
+    "atual": "relatorios/Makefile compila slides com latexmk -lualatex; slides/main.tex usa fontspec. Não é necessário instalar dependências para o fluxo Beamer já existente.",
+    "limite": "Ausência de módulo refere-se ao Python ativo, não a todos os ambientes do sistema. Não foram consultados valores de credenciais."
+  },
+  "candidatas": [
+    {
+      "nome": "scientific-slides",
+      "mantenedor": "K-Dense-AI / K-Dense Inc.",
+      "adocao": {
+        "estrelas_repositorio_aprox": 59100,
+        "instalacoes_skill_aprox": 2600,
+        "fonte": "https://www.skills.sh/k-dense-ai/scientific-agent-skills/scientific-slides"
+      },
+      "pontos_fortes": [
+        "referências separadas sobre estrutura, Beamer, visualização e revisão visual",
+        "orientação explícita para preservar figuras quantitativas originais",
+        "scripts e testes específicos com PDFs, geometria, ordenação e mocks de API",
+        "documenta limites do validador e dos testes de API"
+      ],
+      "ressalvas": [
+        "obrigatoriedade de pesquisa adicional e quotas de referências não se justificam neste projeto",
+        "fluxo generativo de imagens adiciona OpenRouter/modelos/rede e não melhora a rastreabilidade dos gráficos existentes",
+        "validate_presentation.py compila uma vez com pdflatex; não atende diretamente aos slides com fontspec/LuaLaTeX",
+        "checagem indisponível por falta de leitor PDF gera aviso, mas não necessariamente reprova",
+        "heurísticas de quantidade de slides não substituem ensaio; exemplos estatísticos não devem induzir inferência inadequada"
+      ],
+      "eficacia": "Paper da coleção declara não apresentar avaliação de tarefas. Testes dos scripts são evidência de comportamento das ferramentas, não de melhora do entendimento do público. Catálogos de terceiros têm alegações sobre versões/cópias; não foi confirmada equivalência com a versão inspecionada.",
+      "uso_recomendado": "Consulta seletiva às referências; dispensar o fluxo de geração de imagens e o validador redundante."
+    },
+    {
+      "nome": "presenting-conference-talks",
+      "mantenedor": "Orchestra Research",
+      "adocao": {
+        "estrelas_repositorio_aprox": 14900,
+        "instalacoes_skill_aprox": 1200,
+        "fonte": "https://www.skills.sh/orchestra-research/ai-research-skills/presenting-conference-talks"
+      },
+      "pontos_fortes": [
+        "instruções centrais curtas",
+        "exemplo de percurso de requisição pela arquitetura e interpretação das figuras",
+        "notas com tempo e transição",
+        "referência explícita ao guia de Mike Dahlin e reconhecimento da inspiração em ARIS"
+      ],
+      "ressalvas": [
+        "estrutura de artigo/conferência não cobre automaticamente processo de desenvolvimento, testes e autoria exigidos pela disciplina",
+        "prescrições sobre demo, novidade, escalabilidade e quantidade de slides exigem seleção",
+        "template de PPTX é um esqueleto de sete slides; não é conversor de conteúdo Beamer",
+        "revisão predominantemente checklist, sem verificador robusto de fidelidade numérica ou layout"
+      ],
+      "eficacia": "Não localizada comparação controlada específica da skill no material original inspecionado.",
+      "uso_recomendado": "Melhor candidata se for desejada uma única skill leve de planejamento, com regras locais explícitas e saída Beamer apenas."
+    },
+    {
+      "nome": "paper-slides",
+      "mantenedor": "ARIS / wanshuiyin (perfil público: Yang Ruofeng)",
+      "adocao": {
+        "estrelas_repositorio_aprox": 20300,
+        "instalacoes_skill_intervalo_observado": [
+          610,
+          626
+        ],
+        "fonte": "https://www.skills.sh/wanshuiyin/auto-claude-code-research-in-sleep/paper-slides"
+      },
+      "pontos_fortes": [
+        "persistência de estado e separação de esboço, notas e manuscrito oral",
+        "preservação de dados/citações do material de origem",
+        "rotas de revisão com identidade e indisponibilidade explícitas",
+        "suporte documentado a Codex nativo além dos exemplos MCP"
+      ],
+      "ressalvas": [
+        "integração com roteador, helpers e demais convenções ARIS amplia dependências de uma tarefa pontual",
+        "fluxo orientado a um artigo único e a diretórios paper/ e slides/ difere dos dois relatórios do projeto",
+        "exportação PPTX e script oral completo não são requisitos atuais",
+        "limites de palavras/linhas e categorias de duração são heurísticas rígidas",
+        "retomada limitada a estado recente e notificações Feishu não são desejadas como política automática do projeto"
+      ],
+      "eficacia": "Casos de uso e resultados da plataforma ARIS não isolam o efeito de paper-slides; não localizada comparação controlada específica no material original inspecionado.",
+      "uso_recomendado": "Não adotar integralmente nesta entrega; aproveitar apenas ideias de estado, proveniência e notas se fizerem falta."
+    },
+    {
+      "nome": "beamer",
+      "mantenedor": "Noi1r / Lizheng Wang (perfil público: doutorando em criptografia, SJTU)",
+      "adocao": {
+        "estrelas_repositorio_aprox": 384,
+        "instalacoes_skill": null,
+        "fonte": "https://github.com/Noi1r/beamer-skill"
+      },
+      "pontos_fortes": [
+        "revisão detalhada de equações, tabelas, caixas e diagramas",
+        "distinção entre compilação e inspeção visual",
+        "exemplos com fontes e PDFs",
+        "verificação de premissas, citações e alinhamento código/teoria"
+      ],
+      "ressalvas": [
+        "SKILL.md extenso e duplicação com AGENTS.md/referências",
+        "proibição absoluta de overlays e mínimos de conteúdo não são normas universais",
+        "exige XeLaTeX mesmo quando LuaLaTeX já atende",
+        "exemplo de dimensões 364.19x272.65 rotulado 16:9 é aproximadamente 4:3",
+        "fórmula de altura TikZ assume coordenadas em pontos, sem explicitar unidades; inadequada para coordenadas usuais em centímetros",
+        "rubrica excellence aceita até dois problemas críticos como Excellent, sem base para aceite técnico",
+        "instrução de instalação Codex copia AGENTS.md sobre o arquivo do projeto; não aplicar no repositório"
+      ],
+      "eficacia": {
+        "natureza": "comparação relatada pelo autor, duas tarefas, 13 asserções",
+        "com_skill": "13/13",
+        "sem_skill": "6/13",
+        "sobrecusto_relatado": "aproximadamente +30% tokens e +73% tempo",
+        "limites": [
+          "muitas asserções medem adoção das próprias convenções da skill",
+          "não demonstra melhora de compreensão ou fidelidade técnica dos resultados",
+          "não generaliza para Codex atual nem mede este projeto"
+        ]
+      },
+      "uso_recomendado": "Checklist seletivo de revisão técnica e visual, corrigindo erros e dispensando prescrições arbitrárias; não copiar o AGENTS.md."
+    }
+  ],
+  "conflitos": [
+    "Orchestra e ARIS incentivam overlays; Noi1r proíbe.",
+    "K-Dense incentiva contexto bibliográfico adicional; o projeto prioriza referências e evidências já validadas.",
+    "Noi1r exige XeLaTeX, Orchestra/ARIS dão exemplos pdfLaTeX; o projeto usa LuaLaTeX.",
+    "Heurísticas de densidade e número de slides divergem e não são critérios de aceite empíricos.",
+    "Orchestra declara inspiração em ARIS; combiná-las como planejadoras duplica instruções.",
+    "Revisão visual e correção das alegações são dimensões distintas, e a segunda precisa ser obrigatória neste trabalho."
+  ],
+  "alternativas": [
+    {
+      "opcao": "nenhuma skill",
+      "avaliacao": "Viável; o projeto já tem fontes Beamer, gráficos, build e QA. Manter revisão sistemática e ensaio."
+    },
+    {
+      "opcao": "uma skill",
+      "avaliacao": "Orchestra para planejamento se for desejado um guia leve; produzir com infraestrutura existente e revisão própria."
+    },
+    {
+      "opcao": "duas ou mais",
+      "avaliacao": "Orchestra para narrativa e subconjunto revisado de Noi1r para revisão; K-Dense apenas sob consulta para figuras. Não ativar quatro orquestradores."
+    },
+    {
+      "opcao": "referências sem instalação",
+      "avaliacao": "Recomendação para agora. Menor acoplamento, preserva infraestrutura e aproveita os controles úteis."
+    }
+  ],
+  "estrategia_recomendada": {
+    "planejamento": "Enunciado + roteiro e relatórios do projeto; consultar seletivamente Orchestra e estrutura/timing de K-Dense. Nenhuma nova pesquisa ou slide obrigatório por template.",
+    "producao": "Beamer/LuaLaTeX e gráficos vetoriais reproduzíveis existentes. Consulta sob demanda ao guia Beamer.",
+    "revisao": "Checklist técnico e visual selecionado de Noi1r/K-Dense; zero erro factual crítico; conferir todos os slides renderizados, números, fontes, unidades e versões; ensaio humano cronometrado.",
+    "capacidade_incremental": "Os materiais organizam procedimentos e lembretes; não habilitam capacidade indispensável ausente. Valor principal: revisão consistente e reutilizável.",
+    "aceite": "Fidelidade às evidências e ao enunciado, legibilidade em projeção, compilação resolvida e duração ensaiada. Sem nota arbitrária como substituto dessas condições."
+  },
+  "fontes_auxiliares_inspecionadas": [
+    "https://raw.githubusercontent.com/Noi1r/beamer-skill/main/beamer/AGENTS.md",
+    "https://raw.githubusercontent.com/Noi1r/beamer-skill/main/README.md",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/tests/scientific-slides/test_scripts.py",
+    "https://raw.githubusercontent.com/Noi1r/beamer-skill/main/beamer/references/review-actions.md",
+    "https://raw.githubusercontent.com/Noi1r/beamer-skill/main/beamer/references/create-workflow.md",
+    "https://raw.githubusercontent.com/Orchestra-Research/AI-Research-SKILLs/main/20-ml-paper-writing/presenting-conference-talks/references/slide-templates.md",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/scripts/pdf_to_images.py",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/scripts/slides_to_pdf.py",
+    "https://raw.githubusercontent.com/wanshuiyin/Auto-claude-code-research-in-sleep/main/tools/reviewer_route.py",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/references/presentation_structure.md",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/references/beamer_guide.md",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/references/visual_review_workflow.md",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/references/data_visualization_slides.md",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/scripts/validate_presentation.py",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/assets/beamer_template_conference.tex",
+    "https://raw.githubusercontent.com/K-Dense-AI/scientific-agent-skills/main/skills/scientific-slides/scripts/generate_slide_image.py",
+    "https://raw.githubusercontent.com/Noi1r/beamer-skill/main/example/zkagent_slides.tex"
+  ],
+  "limites": [
+    "Inspeção estática, sem executar ferramentas externas das candidatas ou benchmark local de eficácia.",
+    "Histórico detalhado por diretório não esteve acessível para todas; datas de repositório não foram tomadas como datas de cada skill.",
+    "Contadores públicos variam com cache e instalação de pacotes não prova uso individual nem qualidade.",
+    "Alguns arquivos auxiliares foram lidos em trechos relevantes; os quatro SKILL.md foram lidos integralmente."
+  ],
+  "decisao_adotada": {
+    "data": "2026-12-01",
+    "autorizacao": "Usuário delegou a escolha após ler a avaliação e autorizou venv com os módulos necessários aos scripts.",
+    "alternativa": "Referências e checklists selecionados, sem instalação integral das candidatas.",
+    "planejamento": "Consultar orientação narrativa da Orchestra e estrutura/tempo de K-Dense, subordinadas ao enunciado e ao roteiro do projeto.",
+    "producao": "Manter Beamer/LuaLaTeX e os gráficos vetoriais reproduzíveis existentes; consultar documentação auxiliar conforme necessidade.",
+    "revisao": "Aplicar controles selecionados e corrigidos de Noi1r e K-Dense, além da conferência obrigatória de números, unidades, versões e evidências do projeto.",
+    "scripts": "Venv autorizado. Criar ambiente isolado e instalar somente dependências de scripts selecionados que acrescentem verificações úteis; nenhuma instalação realizada nesta decisão.",
+    "justificativa": "Aproveitar orientação de narrativa e revisão sem importar prescrições conflitantes, duplicar o fluxo ou acrescentar serviços e formatos sem necessidade."
+  }
+}

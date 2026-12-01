@@ -1,0 +1,380 @@
+Indexação e processamento de consultas
+
+ Bancada acadêmica — COS480/UFRJ
+ Como escolher configurações físicas pelo custo de E/S?
+ Felipe Martins Figueira             DRE 124286043
+ Abraão Carvalho Gomes               DRE 121066101
+ Gabriel Lopes Lima                  DRE 125104870
+ Nycolas Silva Feliz                 DRE 121054887
+ Carlos Henrique de Almeida Leal     DRE 118159880
+ Ezequiel Santos                     DRE 121056350
+
+
+ Marco M1: estrutura para avaliação. 20 slides, 28 minutos + 2 de margem.
+ Referência d95acc6; candidato identificado pelo patch hash-1fe318d6ce92.
+
+
+
+
+ ESQUELETO M1       Abertura   |   0:00–0:30                                1/20
+Do enunciado às decisões do projeto
+
+ Cada escolha precisa de
+ justificativa e evidência.                                     COMPOSIÇÃO PREVISTA
+
+    • Registros, páginas, arquivos e                                   Requisito → deci-
+                                                                        são → evidência
+      índices.
+    • Memória, operadores e políticas do                          Exemplo: memória limi-
+      buffer.                                                      tada → reserva M →
+    • Correção, custos estimados e E/S                             testes e experimentos.
+      medida.
+
+  Fontes: enunciado §§2–7; técnico, decisões e escopo. Recorte: bancada com algoritmos explícitos.
+
+
+
+
+  ESQUELETO M1       Planejamento e desenvolvimento    |   0:30–1:30                                 2/20
+Como chegamos à versão avaliada?
+
+ O protótipo foi o início de um processo de revisão.
+
+                                   Revisão de
+     Planejamento                                              Correções                Experimentos
+                                   contratos
+      e protótipo                                             e validação                 e revisão
+                                  e regressões
+
+
+    • Grupo: contratos, prioridades, avaliação dos testes e interpretação.
+    • IA: geração e revisão assistidas, confrontadas com evidências.
+    • Baselines, diffs e resultados preservados para explicar as intervenções.
+
+ Fonte: relatório de IA, método e proveniência. O primeiro snapshot não é a primeira resposta literal da IA.
+
+
+
+ ESQUELETO M1        Planejamento e desenvolvimento    |   1:30–3:00                                    3/20
+Uma consulta atravessa quatro camadas
+             1. Bancada
+                                                         Exemplo: buscar um aluno
+        consulta e configuração                          pelo DRE.
+                                                            • O caminho de acesso é escolhido
+              2. Monitor                                      explicitamente.
+       plano, reserva e operador                            • Hit: página já no buffer.
+                                                            • Leitura: transferência do arquivo
+          3. Armazenamento                                    para o buffer.
+            cursor e registro                            SQLite confere o resultado externamente.
+
+
+          4. Buffer e arquivos
+             transferência
+ Fonte: técnico, arquitetura e fronteira de medição. Diagrama esquemático; não representa processos
+ separados.
+ ESQUELETO M1       Arquitetura e implementação    |   3:00–4:30                                      4/20
+Da página ao registro: slots e RID
+
+ Layout define capacidade e                                              Cabeçalho
+ localização.                                                        Diretório de slots ↓
+    • Bloco de 4096 B; cabeçalho de                                       Região livre
+      24 B.
+    • Slot de 4 B; RID de 8 B                                             ↑ Registros
+      identifica bloco/slot na tabela.                             Esquema sem escala
+    • Registros não atravessam                           Heap, folhas B+ e buckets usam páginas.
+      páginas.
+
+  Fontes: técnico, blocos e registros; page.hpp e common.hpp. Campos variáveis exigem validar offsets e
+  comprimentos.
+
+
+
+  ESQUELETO M1       Arquitetura e implementação    |   4:30–6:15                                         5/20
+Memória disponível muda a execução
+
+ M é a reserva de trabalho da                          Exemplo: BNL, M=32, chunk padrão 16.
+ operação.                                             Uso                       Molduras
+   • Dados e índices são cobrados na                   Chunk externo                     16
+     reserva.                                          Diretório de registros             3
+   • Diretórios e descritores também                   Página interna                     1
+     consomem orçamento.                               Cache livre                       12
+   • M não representa toda a RAM do
+                                                       A sensibilidade ao chunk será retomada
+     processo.                                         nos resultados.
+
+ Fontes: técnico, contratos de memória e modelo BNL. M=32 nas junções; M=2 nas seleções da rodada
+ principal.
+
+
+
+ ESQUELETO M1      Arquitetura e implementação   |   6:15–8:00                                  6/20
+Como verificamos a correção?
+
+ Cada propriedade pede um
+ oráculo adequado.                                               COMPOSIÇÃO PREVISTA
+
+    • Tuplas: resultados conhecidos e                        Propriedade ↔ tipo de teste
+      SQLite.                                                    Unitários, integração, inva-
+    • Estruturas: layout, invariantes e                          riantes e estresse dirigido.
+      modelos independentes.                                         Candidato: 119 ca-
+    • Recursos: limites e casos de                                 sos C++ e 69 Python.
+      pressão de memória.
+
+  Fonte: IA, testes e estresse. Contagem de casos não é cobertura percentual nem prova de correção universal.
+
+
+
+
+  ESQUELETO M1       Testes e qualidade |   8:00–9:15                                                   7/20
+A B+ devolvia tuplas e violava o contrato
+
+  O teste precisa verificar a propriedade exigida.
+ Antes: 22 registros; capacidade 31.                     Depois, neste caso: raiz folha com
+                                                         22.
+   Folha: 21            Folha: 1
+                                                         Fusão/redistribuição da cauda e
+                                                         verificação de todas as folhas não raiz.
+ Mínimo contratual: 16 por folha não raiz.
+                                                         19 regressões revisadas na biblioteca
+                                                         original: 13 falhas e seis controles
+                                                         aprovados.
+
+  Fonte: IA-01 e evidências CBD-001. Após a correção, a suíte histórica de 59 casos passou em Release e
+  ASan/UBSan.
+
+
+
+  ESQUELETO M1       Testes e qualidade |   9:15–10:45                                                8/20
+O que o CI bloqueia e o que sinaliza?
+
+ Checks bloqueantes                                       Acompanhamento de desempenho
+    • Compilação e testes.                                 • Comparar leituras e escritas
+    • ASan/UBSan e bancada reduzida.                         pareadas.
+    • SQLite e validade do protocolo.                      • Preservar relatório por
+                                                             configuração.
+                                                           • Investigar aumentos sinalizados.
+  Aumento de E/S gera alerta; seu significado exige análise.
+
+  Fontes: workflow de correção e IA-06. LSan foi validação complementar fora do CI. CI remoto do candidato
+  ainda não executado.
+
+
+
+
+  ESQUELETO M1       Testes e qualidade |   10:45–12:00                                              9/20
+Mesmos dados, configurações explícitas
+
+ Comparar caminhos sobre a
+ mesma base lógica.                                             COMPOSIÇÃO PREVISTA
+
+    • Seis tabelas; geração com semente                            Matriz experimen-
+                                                                    tal simplificada
+      registrada.
+    • Junções pequeno/pequeno,                                      BNL / Sort-Merge
+                                                                     / Partition-Hash
+      pequeno/grande e grande/grande.
+                                                                Heap / B+ / Hash e índices
+    • Organizações, algoritmos, LRU e                               Igualdade e faixas
+      MRU.
+                                                                     168 configurações
+                                                                      em cada versão.
+
+  Fonte: técnico, metodologia. Referência: 697 medições; candidato: 1004. Repetições diferentes não
+  ampliam a cobertura.
+
+
+  ESQUELETO M1       Protocolo experimental   |   12:00–13:30                                         10/20
+O que significa o custo medido?
+
+ T = R + W : transferências de                             Controles e limites
+ blocos.                                                      • Buffer invalidado; cache do SO
+        Preparação e carga: fora                                preservado.
+                                                              • Repetições e convergência
+     Execução: inclui temporários
+                                                                registradas.
+                                                              • SQLite: contagem/checksum na
+                                                                integral; tuplas no perfil reduzido.
+          Flush final: separado
+
+
+  Fonte: técnico, fronteiras e repetições. Buscas pontuais: mil chaves/lote. Blocos transferidos não são
+  acessos físicos ao SSD.
+
+
+
+  ESQUELETO M1        Protocolo experimental   |   13:30–15:00                                             11/20
+Quando cabe, precisamos preparar as entradas?
+
+
+ Preparar as entradas também                             Algoritmo         Transferências
+ custa E/S.
+                                                         BNL                             19
+    • BNL e Hash evitam trabalho                         Sort-Merge                      57
+      intermediário neste caso.                          Partition-Hash                  19
+    • Sort-Merge precisa ordenar e gerar
+                                                         Proposta: comparação gráfica simples,
+      temporários.
+                                                         com leitura/escrita discriminadas.
+
+
+  Referência d95acc6: Curso–Disciplina, Heap/Heap, LRU, M=32. Fonte: técnico, junções pequenas.
+
+
+
+
+  ESQUELETO M1      Resultados e discussão   |   15:00–16:00                                      12/20
+A organização muda a melhor junção
+                                      BNL              Sort-Merge              Partition-Hash
+
+
+       Hash/Hash
+
+          B+/B+
+
+       Heap/Heap
+
+                1000                                10000                                       100000
+                                                 Transferências (blocos/op.)
+
+
+
+    • Em Heap, particionar custa menos; BNL repete varreduras.
+    • Em B+ ordenada, Sort-Merge evita temporários de ordenação.
+ Gráfico existente da referência d95acc6: Aluno–Inscrição, LRU, M=32, chunk BNL=16. Escala logarítmica;
+ custos em blocos/operação.
+
+ ESQUELETO M1       Resultados e discussão   |   16:00–18:00                                             13/20
+Quando o índice perde para o scan?
+
+                                                   Scan         B+ secundária
+
+
+
+        Alta (50%)
+
+
+        Baixa (1%)
+
+
+                            200                       1000                             10000
+                                                  Transferências (blocos/op.)
+
+
+
+     • Poucos registros: o secundário B+ compensa.
+     • Muitos RIDs dispersos: o scan custa menos neste caso.
+  Gráfico existente da referência d95acc6, CR, LRU; escala logarítmica. Dois pontos não determinam o limiar
+  exato de troca de caminho.
+
+  ESQUELETO M1       Resultados e discussão   |   18:00–20:00                                         14/20
+Mais chunk reduz as passagens do BNL
+
+ O diretório também ocupa parte de M.
+
+                    Chunk      Cache livre         Leituras LRU     Leituras MRU
+                         16                  12            70 141           69 648
+                         26                   0            43 021           43 020
+
+    • Menos passagens pela interna: redução de 38,7% em LRU.
+    • Com chunk 26, LRU e MRU empatam na prática.
+
+ Sensibilidade em d95acc6: BNL Heap Aluno–Inscrição, M=32, três repetições. Diretório + página interna
+ cobrados na reserva.
+
+
+
+ ESQUELETO M1       Resultados e discussão    |   20:00–21:30                                     15/20
+Mais memória favorece a B+ nesta busca
+
+ A magnitude da vantagem depende de M e da política.
+
+                                Reserva M        B+ LRU        Hash LRU
+                                             2        3 041          1 007
+                                             8        1 242            995
+
+    • Em LRU, a razão B+/Hash cai de 3,02 para 1,25.
+    • Em MRU, a B+ muda pouco: memória e política atuam juntas.
+
+ Sensibilidade em d95acc6: DRE, mil chaves/lote, três lotes comuns. Leituras; zero escritas. Não combinar
+ com ganhos do candidato.
+
+
+
+ ESQUELETO M1       Resultados e discussão   |   21:30–22:30                                         16/20
+Uma alteração pequena mudou a recomendação
+
+ A dispersão precisa ser                                Faixa alta de curso, LRU
+ avaliada no domínio real.                              Caminho                      Blocos
+   • Hash estático de inteiros: módulo                  Hash clustering anterior        668
+     euclidiano.                                        Hash clustering candidato       375
+   • Menos colisões e overflow na base                  B+ primária/clustering          477
+     avaliada.
+                                                        168 configurações: 16 reduções e 152
+   • Strings e hash dos temporários
+                                                        empates.
+     preservados.
+
+ Candidato d95acc6+hash-1fe318d6ce92: base+patch, não um novo SHA. 504 operações pareadas; sem
+ aumento de R/W observado.
+
+
+
+ ESQUELETO M1      Resultados e discussão   |   22:30–24:00                                   17/20
+Por que estimativa e medição divergem?
+
+ Uma hipótese agregada não                                Modelo / execução Blocos
+ descreve cada acesso.
+                                                          Estimado                  15 549
+    • O modelo usa uma árvore                             Medido                    12 035
+      completa de particionamento.
+                                                          Proposta: decomposição curta da hipótese
+    • O executor particiona de forma
+                                                          e do caminho executado.
+      adaptativa.
+    • Diferença de custo não implica
+      erro nas tuplas.
+
+  Referência d95acc6, junção grande em Heap, LRU, papéis invertidos. Fonte: técnico, desvios dos modelos.
+
+
+
+
+  ESQUELETO M1       Resultados e discussão   |   24:00–25:00                                       18/20
+Consultas não contam todo o custo
+
+ Espaço usado e espaço                                  B+ primária por curso
+ reservado são grandezas
+                                                        Blocos                   Antes     Depois
+ distintas.
+                                                        Comprimento lógico          970        970
+   • Extents podem absorver
+                                                        Dados usados                952        955
+     crescimento em páginas já
+     reservadas.                                        Proposta: desenho de páginas
+   • Ocupação não mede leituras e                       usadas/livres reservadas.
+     escritas de manutenção.
+
+ Referência d95acc6, antes/depois da manutenção. Fonte: técnico, ocupação. Recomendações por consulta
+ não demonstram ótimo para carga mista.
+
+
+
+ ESQUELETO M1      Resultados e discussão   |   25:00–26:00                                     19/20
+Que configuração recomendamos para cada carga?
+
+ Carga                            Escolha observada                      Condição
+ Uma entrada cabe em M            BNL ou Hash                            Preparação pode ser evitada
+ Junção grande                    Hash em Heap; SM em B+                 Particionamento e ordem
+                                                                         utilizável
+ Igualdade UNIQUE                 Hash                                   Domínio, caminho e reserva
+                                                                         M
+ Faixas                           B+ seletiva; scan amplo                Acessos dispersos; candidato
+                                                                         muda curso
+
+ A escolha depende da carga, da ordem e da memória.
+ Fontes: técnico, conclusões e candidato; IA, revisão crítica. Base/semente/bloco avaliados; ensaio e revisão
+ humana pendentes.
+
+
+ ESQUELETO M1        Recomendações e encerramento      |   26:00–28:00                                 20/20
+

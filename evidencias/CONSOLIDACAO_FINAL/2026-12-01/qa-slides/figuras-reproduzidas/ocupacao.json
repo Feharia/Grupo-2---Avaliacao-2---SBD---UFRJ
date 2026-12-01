@@ -1,0 +1,16 @@
+{
+  "estrutura": "aluno_bt_curso:btree",
+  "tabela": "aluno_bt_curso",
+  "dados_antes": "952",
+  "overflow_antes": "0",
+  "usados_antes": "958",
+  "livres_reservados_antes": "12",
+  "total_arquivo_antes": "970",
+  "dados_depois": "955",
+  "overflow_depois": "0",
+  "usados_depois": "961",
+  "livres_reservados_depois": "9",
+  "total_arquivo_depois": "970",
+  "delta_blocos_arquivo": "0",
+  "delta_arquivo_pct": "0.0"
+}

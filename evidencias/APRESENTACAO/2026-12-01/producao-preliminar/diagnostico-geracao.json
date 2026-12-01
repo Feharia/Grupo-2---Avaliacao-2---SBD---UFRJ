@@ -1,0 +1,6 @@
+{
+  "problema": "Gnuplot interpreta percentuais dos rótulos de ticks como formato; percentual literal requer %%",
+  "reproducao": "Mesmo prefixo falha com Baixa (1%) e passa com Baixa (1%%). Padrão já usado no gerador anterior.",
+  "correcao": "Escape dos percentuais na receita e declaração explícita de TSV. Os dados de origem permanecem inalterados.",
+  "alteracao_motor": false
+}

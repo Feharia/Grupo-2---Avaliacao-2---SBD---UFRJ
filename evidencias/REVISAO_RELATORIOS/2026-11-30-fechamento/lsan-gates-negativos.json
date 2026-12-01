@@ -1,0 +1,9 @@
+{
+  "original": "aprovada",
+  "controles_negativos": {
+    "leaks_desativado": "rejeitado",
+    "xml_com_falha": "rejeitado",
+    "controle_sem_deteccao": "rejeitado"
+  },
+  "new_motor_execution": false
+}

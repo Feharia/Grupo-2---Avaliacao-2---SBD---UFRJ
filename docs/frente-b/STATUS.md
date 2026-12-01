@@ -1,5 +1,22 @@
 # Frente B — checkpoint de execução
 
+Atualização final de 29/11: após autorização para decidir, candidato de hash
+validado com1004medições/168configurações;504operações pareadas dão16reduções
+e152empates, sem aumentos deR/W. Nova recomendação para curso50%:
+Hashclustering375, B+477, no domínio medido. Capítulo/apêndice próprios
+preservam resultados anteriores e distinguem7/37grupos sem convergência
+temporal. Ver docs/revisao-final/DECISAO_HASH_2026-11-29.md. Publicação de B
+abaixo é histórica; nova revisão local não atualizou o Project remoto.
+
+## Correções locais posteriores — 29/11
+
+Em `docs/revisao-relatorios`, derivada de C: ajustadas interpretações D/E e
+B/D, justificativas de chunk/M e recomendações. Estudo suplementar da mesma
+implementação tem 48 execuções e 18 controles de E/S, separados da rodada
+oficial. Evidências em `evidencias/REVISAO_RELATORIOS/2026-11-29-correcao/`.
+A publicação original de B descrita abaixo permanece histórica; a prévia
+isolada não foi reescrita. Usar o técnico integrado para esta revisão.
+
 Branch: `docs/frente-b`. Worktree: `frente-b-experimentacao`.
 Base publicada: `7f9f2b29682633f53ae6a717e5ddc63b9fac207a`.
 Programa congelado: `d95acc612b7885e6d35839f15c227c1cd527fca0`.

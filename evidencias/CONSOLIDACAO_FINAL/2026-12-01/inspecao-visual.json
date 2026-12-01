@@ -1,0 +1,26 @@
+{
+  "revisor": "agente principal; revisão visual, não aprovação humana",
+  "resultado": "Sem recortes ou sobreposições identificados nas páginas revistas",
+  "renderizados": {
+    "tecnico": 64,
+    "ia": 27,
+    "slides": 25,
+    "notas": 25
+  },
+  "inspecao": [
+    "Capas e identificação de commit",
+    "Técnico: trechos do candidato, ressalva de densidade e tabela de recomendações",
+    "IA: tabela1.1, IA07, mudança de paginação e catálogo",
+    "Slides17/24: fill e identificação do código; restantes preservam composição já revista"
+  ],
+  "ajuste_editorial": "Trecho sobre aliases realocado ao catálogo e redundância reduzida; eliminadas páginas quase vazias sem mudar fontes/espaçamento.",
+  "pdfs_sha256": {
+    "tecnico": "abf50bab0b4aa0f512e6c7b51a6ee46a3774f833831970fa004b4d350a5dd9f6",
+    "ia": "e6abf0de322e5d30c19a8717d5a9276bb17c325658eb4af44f8142bfb3a188c9",
+    "slides": "35c30fff55330884f223ddcfca5fc819b3a22c32257df66ea19e89dafb66aff7",
+    "exemplo": "10836d7172b010921c6a996a8a679d397574831637ae4a0bc449cc445654413c",
+    "capa": "a72dc754235baaa172dee22a38751ee93ec87a9174c9be42d87761bc1778732a"
+  },
+  "retorno_m1_integro": true,
+  "ensaio_humano": "não realizado nesta consolidação"
+}

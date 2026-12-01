@@ -60,10 +60,15 @@ produz 41 rodadas e o de registros, 40. Assim,
 \widehat T_{BNL}=646+41\cdot1695=\num{70141}.
 \label{b:eq-bnl-exemplo}
 \end{equation}
-Substituir C por 30 descreveria outra configuração e esconderia a cobrança
-de estruturas auxiliares no orçamento. A diferença entre a aproximação de
-passagens completas e as páginas efetivamente retidas é relevante na
-comparação entre políticas.
+Usar C=30 sem contabilizar o diretório ultrapassaria M=32, mas isso não
+justifica escolher 16 em vez de outro chunk viável. O handoff registra
+que o padrão de metade de M deixa cache livre para observar diferenças
+entre LRU e MRU. Com C=16, diretório de três páginas e uma página interna,
+restam 12 molduras; trata-se de uma configuração experimental, não de uma
+regra que minimize as passagens. C=26 exige cinco molduras de diretório
+e cabe exatamente nas 32. A Seção~\ref{b:sensibilidade} mede os dois valores
+pela interface existente, sem alterar o programa. A comparação entre políticas
+deve ser interpretada condicionada a essa divisão do orçamento.
 
 \section{Sort-Merge}
 \label{b:modelo-sm}

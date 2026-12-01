@@ -2,11 +2,15 @@
 \label{b:metodologia}
 
 \section{Versão avaliada e perguntas}
-A avaliação utiliza exclusivamente a rodada oficial de 27 de novembro de
+A avaliação principal utiliza a rodada oficial de 27 de novembro de
 2026, executada sobre o commit
 \texttt{d95acc612b7885e6d35839f15c227c1cd527fca0}, identificado pela tag
 \texttt{entrega-programa-2026-11-27}~\cite{b-codigo,b-dados}.
 A análise documental não alterou o motor, as fórmulas ou os resultados brutos.
+Após a revisão dos relatórios, acrescentou-se um estudo de sensibilidade
+de chunk e memória sobre a mesma implementação, separado da rodada
+oficial na Seção~\ref{b:sensibilidade}. A comparação de funções de hash
+nessa seção é analítica, sem execução de um motor modificado.
 As perguntas são: como o porte e a organização das entradas alteram o custo
  das junções; quando os caminhos indexados favorecem seleções; como LRU e MRU
 se comportam nas mesmas consultas; e em quais situações o modelo de custo
@@ -58,6 +62,18 @@ Os diretórios de registros e descritores de runs têm cobrança específica
 nos planos. As quatro áreas configuradas não constituem uma licença para
 somar caches gratuitos ao orçamento de uma operação. Há metadados do
 processo e do gerenciador de arquivos fora desse modelo; não se mediu RSS.
+
+Nas seleções, adotou-se M=2 como orçamento comum. Duas molduras permitem
+manter uma página de índice e uma de dados. A sensibilidade a M foi avaliada
+com os mesmos três lotes em M=2, 4 e 8. Nas junções, M=32 mantém os três
+portes da carga: duas entradas pequenas, somente uma pequena ou duas
+grandes, conforme os blocos efetivos. O valor cabe na área de trabalho
+configurada e não foi escolhido por uma busca de ótimo.
+
+A referência das comparações é A/LRU/M=32 nas junções e scan/LRU/M=2 nas
+seleções. As comparações de políticas mantêm o restante da configuração;
+as de arranjos comparam organizações completas. Quando uma passagem altera
+mais de um fator, como B/D em Curso--Aluno, seu efeito é discutido em conjunto.
 
 As junções obrigatórias são Curso--Disciplina, Curso--Aluno e
 Aluno--Inscrição, representando pequeno--pequeno, pequeno--grande e
@@ -216,15 +232,14 @@ centrais~\cite{b-sigmod}.
 O apêndice apresenta custos e indicadores das 168 combinações e a ocupação
 das 31 estruturas. Os CSVs preservam cada repetição. A análise e as figuras
 podem ser regeneradas sem executar novamente o motor; os comandos e o mapa
-de evidências estão no pacote da Frente B.\footnote{Python 3.11 com biblioteca
-padrão, GNUplot 6 e Poppler foram usados na preparação. As skills
-\texttt{scientific-writing} e \texttt{scientific-visualization} apoiaram a
-redação e a inspeção, com versões/hashes registrados. Sua utilização não
-é uma validação dos resultados nem uma eficácia demonstrada por benchmark
-neste projeto~\cite{b-skills}.}
+de evidências estão em \path{docs/frente-b/}; os artefatos regeneráveis,
+em \path{analise/entrega-2026-11-27/final-b/}. Python 3.11 com biblioteca
+padrão, GNUplot 6 e Poppler foram usados na preparação.
 
 A validade externa é restrita por uma semente, um tamanho de bloco, uma
-escala, M fixo por classe de operação e uma implementação. A parada adaptativa
+escala e uma implementação. Na rodada principal, M é fixo por classe de
+operação; a análise suplementar restringe-se a dois chunks e três reservas
+em operações selecionadas. A parada adaptativa
 faz o número de amostras depender também do tempo. A máquina original tem
 kernel e compilador registrados, mas não um inventário completo de CPU/RAM;
 isso limita especialmente comparações temporais. Não há carga mista com

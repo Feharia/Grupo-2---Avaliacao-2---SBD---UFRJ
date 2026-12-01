@@ -1,0 +1,23 @@
+{
+  "reports_unchanged_count": 63,
+  "review_copy_matches_original": true,
+  "analytical_calculation_reproduced": true,
+  "new_dbms_run": false,
+  "frozen_implementation_unchanged": true,
+  "frozen_program": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "tag_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "manifest_files_verified": [
+    "relatorios/tecnico/relatorio-tecnico.pdf",
+    "relatorios/ia/relatorio-ia.pdf",
+    "relatorios/slides/apresentacao.pdf",
+    "relatorios/folha-de-rosto.pdf",
+    "POST_MORTEM.md",
+    "docs/frente-c/bruto/snapshot-b61b87b-implementacao.tar.gz"
+  ],
+  "manifest_changes_only": [
+    "POST_MORTEM.md"
+  ],
+  "git_diff_check": "passed",
+  "new_report_edits": false,
+  "assessment": "docs/revisao-final/AVALIACAO_REVISAO_COLEGA_2026-11-29.md"
+}

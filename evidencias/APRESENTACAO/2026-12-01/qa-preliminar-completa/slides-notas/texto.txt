@@ -1,0 +1,284 @@
+Notas dos apresentadores · slide 1
+Indexação e processamento de consultas
+Abertura    |   0:00–0:30
+Mensagem: Apresentar a pergunta que organiza a exposição.
+Apoio à explicação: Identificar o grupo e a bancada. O sistema permite comparar
+organizações e algoritmos explícitos, controlando recursos e verificando os resultados. O foco é
+o número de blocos transferidos, não uma competição entre SGBDs comerciais. São 28
+minutos previstos, com dois de margem.
+Transição: O enunciado deixou várias decisões de projeto para o grupo; começaremos por elas.
+Notas dos apresentadores · slide 2
+Do requisito à decisão e à evidência
+
+Planejamento e desenvolvimento         |   0:30–1:30
+Mensagem: Ligar três exigências aos mecanismos que aparecerão na apresentação.
+Apoio à explicação: O tamanho de bloco foi fixado em 4 KiB para tornar a comparação
+reproduzível; não demonstramos que seja o ótimo entre 2/4/8 KiB. Slots dão localização e
+comportam registros variáveis. A reserva limita o trabalho da consulta. Comparar algoritmos
+exige mesmos dados e caminhos registrados. SM significa Sort-Merge e PH, Partition-Hash. As
+justificativas completas e alternativas estão no técnico.
+Transição: Essas decisões foram concretizadas e refinadas ao revisar o protótipo.
+Notas dos apresentadores · slide 3
+O protótipo passou por revisão e experimentação
+
+Planejamento e desenvolvimento       |   1:30–3:00
+Mensagem: Apresentar desenvolvimento como processo verificável de engenharia.
+Apoio à explicação: A implementação gerada foi reutilizada e revisada. Defeitos reproduzidos
+motivaram testes, e também os próprios oráculos foram revistos. O grupo decidiu contratos e
+prioridades; as evidências permitiram avaliar a correção das propostas. O primeiro snapshot
+preservado não é a primeira resposta literal da IA. Não medimos horas de produtividade ou
+ganho causal por ferramenta.
+Transição: Uma busca concreta ajuda a entender as quatro camadas produzidas.
+Notas dos apresentadores · slide 4
+Uma busca atravessa quatro camadas
+
+Arquitetura e implementação      |   3:00–4:30
+Mensagem: Percorrer a busca, distinguindo requisição de transferência.
+Apoio à explicação: A bancada escolhe a consulta e o acesso. O monitor planeja e reserva
+memória. O StorageManager fornece os cursores e registros da organização. BufferPool
+controla fixação e substituição; FileManager faz a transferência contada. Hit não acrescenta
+leitura de arquivo. SQLite é um oráculo externo, não um componente que executa a consulta
+por nós.
+Transição: Como o registro é identificado dentro de uma página?
+Notas dos apresentadores · slide 5
+Slots separam localização e posição dos bytes
+
+Arquitetura e implementação       |   4:30–6:15
+Mensagem: Conectar layout à capacidade e ao caso B+ seguinte.
+Apoio à explicação: O diretório cresce desde o cabeçalho; os payloads, desde o fim do bloco.
+Cada slot tem quatro bytes. A compactação interna muda offsets, preservando o slot.
+Reorganização entre páginas pode mudar RIDs e aciona manutenção de índices. O limite de 31
+para registros de 127 bytes será usado no teste de ocupação da B+. Os formatos variáveis
+também validam limites antes de formar vistas de bytes.
+Transição: Além de organizar os bytes no arquivo, precisamos limitar as páginas usadas pela
+consulta.
+Notas dos apresentadores · slide 6
+M inclui páginas e estruturas auxiliares
+
+Arquitetura e implementação        |   6:15–8:00
+Mensagem: Mostrar o orçamento como parte da implementação e da validade experimental.
+Apoio à explicação: O diretório de RecordViews e descritores também precisa de cobrança.
+As molduras cobradas ficam retidas para impedir uso simultâneo do mesmo orçamento como
+cache gratuito. PageGuards ajudam no ciclo pin/unpin e dirty. O pool físico tem áreas fixas,
+mas a consulta não soma caches de dados/índices a M. Há metadados do processo fora do
+modelo; não medimos RSS.
+Transição: Como testamos as propriedades e o respeito a esses limites?
+Notas dos apresentadores · slide 7
+Cada propriedade tem um oráculo adequado
+
+Testes e qualidade    |   8:00–9:15
+Mensagem: Distinguir estratégia de teste e avaliação comparativa de desempenho.
+Apoio à explicação: Alguns esperados vêm diretamente do layout e de entradas conhecidas;
+outros usam modelos independentes, como multiconjuntos, ou SQLite. A integral confere
+contagem/checksum; o perfil reduzido confere tuplas completas. Estresse foi dirigido a
+transições de árvore, variáveis, duplicatas e memória. Os números atuais são do candidato; não
+somamos execuções históricas como se fossem casos distintos.
+Transição: Um caso concreto mostra por que a suíte verde não bastava.
+Notas dos apresentadores · slide 8
+A B+ devolvia tuplas e violava a ocupação
+
+Testes e qualidade    |   9:15–10:45
+Mensagem: Demonstrar autoria pela cadeia contrato, regressão, patch e evidência.
+Apoio à explicação: A árvore original preservava o multiconjunto, mas deixava a última folha
+subocupada. O próprio verificador a ignorava. A revisão do oráculo foi feita pelo contrato, não
+chamando o verificador para calcular o esperado. Os 19 casos revisados ligados à biblioteca
+original produziram 13 falhas e seis controles aprovados. A correção posterior ampliou o
+tratamento de internos e registros variáveis. O caso desenhado termina em uma raiz folha, cuja
+exceção de ocupação é legítima.
+Transição: Esse tipo de checagem passou a integrar a rotina de validação.
+Notas dos apresentadores · slide 9
+O CI bloqueia falhas e sinaliza aumentos de E/S
+
+Testes e qualidade    |   10:45–12:00
+Mensagem: Explicar garantia de processo, controle de qualidade e acompanhamento de
+desempenho.
+Apoio à explicação: O gate exige os checks normais e de sanitizers. Aumento de I/O não
+reprova sozinho: o relatório permite investigar. No perfil reduzido histórico, a correção que
+incluiu índices em M elevou DRE/B+ em MRU de 102 para 202 leituras por lote. Isso não é
+uma regressão comparável sob o mesmo orçamento efetivo. LSan foi verificado com controles
+limpo e positivo fora do CI. Este diagrama agrupa verificações; não representa uma sequência
+única dos jobs paralelos.
+Transição: Com correção e recursos controlados, podemos definir o protocolo experimental.
+Notas dos apresentadores · slide 10
+Mesmos dados, portes definidos em relação a M
+
+Protocolo experimental    |   12:00–13:30
+Mensagem: Apresentar carga, controle de fatores e cobertura sem confundir medições com
+configurações.
+Apoio à explicação: A base tem seis tabelas: 200 cursos, 800 disciplinas, 6000 turmas, 20000
+alunos e detalhes, 100000 inscrições. O gerador é reprodutível, seed 20261122. Os portes
+dependem de blocos e da reserva, não apenas de nomes ou registros. A matriz obrigatória foi
+conferida, sem ausências; os arranjos completos aparecem no apoio A1. Repetições variam
+entre três e dez, portanto 697 versus 1004 não significa mais cobertura.
+Transição: O próximo passo é delimitar exatamente a métrica.
+Notas dos apresentadores · slide 11
+O custo soma transferências durante a operação
+
+Protocolo experimental    |   13:30–15:00
+Mensagem: Ligar métrica, fronteira e reprodução.
+Apoio à explicação: Carga e manutenção estão fora do custo de consulta. Preparação inclui
+flush antes do primeiro snapshot. Runs e partições do executor entram em R/W. O resultado é
+consumido por count/checksum, sem materializar uma relação em disco. Flush posterior foi
+zero nas rodadas. A regra de parada usa as três últimas execuções, com tolerância de 5%,
+máximo dez. E/S convergiu nos 168 grupos; tempo não convergiu em sete grupos da referência
+e 37 do candidato. Não alegamos speedup temporal.
+Transição: Começaremos pelos pares em que a entrada pequena cabe na reserva.
+Notas dos apresentadores · slide 12
+Quando a pequena cabe, ordenar pode custar mais
+
+Resultados e discussão    |   15:00–16:00
+Mensagem: Interpretar o custo de preparação.
+Apoio à explicação: BNL e Hash transferem 19 blocos; Sort-Merge, 57, sendo 38 leituras e
+19 escritas. Não há vantagem de acesso que compense ordenar este par em Heap. Uma
+organização já ordenada muda a situação. O gráfico mostra o custo total, sem atribuir
+superioridade universal ao BNL ou ao Hash.
+Transição: Na junção grande, repetição de passagens e organização física passam a dominar.
+Notas dos apresentadores · slide 13
+A organização muda a melhor junção
+
+Resultados e discussão    |   16:00–18:00
+Mensagem: Explicar o mecanismo que acompanha a mudança de ranking.
+Apoio à explicação: Em Heap, BNL custa 70141; Sort-Merge 11723; Partition-Hash 7075.
+BNL repete a interna por chunk. Com duas B+ ordenadas no campo de junção, Sort-Merge
+cai a 3395 leituras, sem escritas de ordenação. BNL sobe porque a organização é mais esparsa.
+Em Hash/Hash, PH tem 4840 e reutiliza o pré-particionamento apenas da interna neste caso.
+Secundários não clustering presentes em alguns arranjos não são percorridos por estes
+executores.
+Transição: Em seleções, a quantidade de registros recuperados também muda a escolha.
+Notas dos apresentadores · slide 14
+Muitos acessos dispersos podem perder para o scan
+
+Resultados e discussão    |   18:00–20:00
+Mensagem: Relacionar seletividade, índice e acesso às páginas do Heap.
+Apoio à explicação: O scan transfere 646 blocos nas duas faixas. O secundário B+ passa de
+201 na faixa baixa a 9700 na alta. O percurso busca chaves/RIDs no índice e recupera
+registros em páginas do Heap; recuperar muitos registros dispersos pode reler páginas. Não se
+conclui que índices sejam ruins para faixas, nem que exista um crossover exato deduzido destes
+dois pontos. O domínio curso com clustering será discutido separadamente.
+Transição: Parte do custo depende de quantas páginas podem permanecer na memória.
+Notas dos apresentadores · slide 15
+Um chunk maior reduz passagens do BNL
+
+Resultados e discussão   |   20:00–21:30
+Mensagem: Explicar a configuração sem confundir melhoria medida com ótimo universal.
+Apoio à explicação: Chunk 16 deixa 12 molduras de cache após cobrar três de diretório e
+uma interna. Chunk 26 exige cinco de diretório e uma interna: usa as 32. A interna é
+percorrida 25 vezes em vez de 41. A diferença LRU/MRU cai a uma leitura, 0,0023%, um
+empate prático. Não usamos chunk 30, pois ignoraria o diretório, e não combinamos este
+estudo com os ganhos posteriores do candidato.
+Transição: Nas buscas, aumentar M também pode mudar o reaproveitamento dos caminhos
+da árvore.
+Notas dos apresentadores · slide 16
+Memória e política atuam em conjunto
+
+Resultados e discussão    |   21:30–22:30
+Mensagem: Delimitar a magnitude da vantagem pontual.
+Apoio à explicação: Na B+ com LRU, as leituras por lote caem de 3041 para 1242; Hash
+varia de 1007 para 995. A B+ tem altura três e quatro páginas internas. A memória maior
+favorece retenção dos caminhos, mas a explicação não é que uma raiz não caiba em M=2. Em
+MRU a árvore muda pouco, mostrando interação entre orçamento e política. Os três pontos
+não permitem prever qualquer M.
+Transição: Outra revisão investigou a dispersão do Hash nos inteiros da base.
+Notas dos apresentadores · slide 17
+A dispersão do Hash mudou uma recomendação
+
+Resultados e discussão    |   22:30–24:00
+Mensagem: Conectar pequena alteração, validação e resultado.
+Apoio à explicação: A alteração especializa Int32/Int64 nos arquivos e índices Hash estáticos.
+Testes cobrem extremos, negativos, duplicatas e manutenção. Dados e lotes são os mesmos.
+Na faixa de curso, 668 passa a 375 contra B+477: a recomendação muda nesse domínio. A
+cadeia máxima por curso cai de 14 para cinco páginas; repetição de chaves ainda produz
+overflow. Módulo pode dispersar mal chaves periódicas. Não se afirma melhor hash universal
+nem aceleração temporal.
+Transição: As estimativas continuam sendo modelos com hipóteses, mesmo quando as
+medidas são confiáveis.
+Notas dos apresentadores · slide 18
+O modelo não reproduz cada reparticionamento
+
+Resultados e discussão   |   24:00–25:00
+Mensagem: Explicar uma divergência quantitativa fundamentada.
+Apoio à explicação: A expressão 2341 + 4 vezes 2341 + 4 vezes 31 ao quadrado produz
+15549. O executor mediu 12035. O modelo considera uma árvore completa de fator 31; a
+execução é adaptativa, com fases registradas. Não ajustamos coeficientes para aproximar a
+observação. Ocupação, blocagem e cache também afetam outros modelos. Previsão de custo
+não é oráculo de correção.
+Transição: Também é preciso distinguir custo de consulta e ocupação após manutenção.
+Notas dos apresentadores · slide 19
+Mesmo tamanho lógico, outra ocupação
+
+Resultados e discussão   |   25:00–26:00
+Mensagem: Mostrar o que o comprimento lógico oculta, sem exagerar a magnitude da
+mudança.
+Apoio à explicação: Usados totais passam de 958 para 961 e livres de 12 para nove; dados de
+952 para 955. O comprimento permanece 970. A manutenção insere mil alunos e seleciona 200
+candidatos à remoção com reposição e deduplicação, portanto não necessariamente 200 chaves
+removidas. Índices também consomem espaço. Não há aqui comparação de custo de
+manutenção em R/W, e a recomendação por consulta não prova ótimo para carga mista.
+Transição: Podemos encerrar com escolhas condicionadas às cargas efetivamente avaliadas.
+Notas dos apresentadores · slide 20
+Escolher organização, algoritmo e memória em conjunto
+
+Recomendações e encerramento          |   26:00–28:00
+Mensagem: Responder à pergunta inicial e fechar a narrativa.
+Apoio à explicação: Retomar os mecanismos: caber em M evita preparação; ordem
+aproveitável elimina ordenação; seletividade e dispersão controlam o custo de índices; memória
+e política interagem. A revisão da IA foi necessária tanto para propriedades funcionais quanto
+para a validade da comparação. Todas as recomendações são condicionadas às cargas e
+fronteiras apresentadas. Os relatórios e dados permitem aprofundar cada resultado.
+Transição: Encerrar a exposição principal e abrir perguntas; os cinco slides seguintes são
+apenas apoio.
+Notas dos apresentadores · slide 21
+A1 · Configuração e cobertura da bancada
+
+Apoio: parâmetros e cobertura      |   Consulta, fora dos 28 minutos
+Mensagem: Consultar parâmetros e cobertura.
+Apoio à explicação: As áreas físicas somam 84 molduras, 336 KiB da arena de páginas, não a
+memória total do processo. M é a reserva de cada operação. C tem duas realizações físicas. Os
+secundários não clustering de D/E não são percorridos por estas junções; os caminhos efetivos
+estão nos CSVs. A tabela resume a matriz, não substitui as variantes completas do relatório.
+Transição: Retornar ao slide da pergunta.
+Notas dos apresentadores · slide 22
+A2 · Custos e versões da junção grande
+
+Apoio: valores das junções    |   Consulta, fora dos 28 minutos
+Mensagem: Fornecer valores para perguntas sobre organização e versão.
+Apoio à explicação: As linhas da referência dão os valores exibidos no gráfico principal. A
+atualização da função estática de Hash também muda a quantidade de páginas e overflow,
+afetando os três algoritmos no arranjo Hash/Hash. Não se combinam estes números com
+chunk 26, medido apenas na referência. Os secundários disponíveis não significam uma junção
+por índice.
+Transição: Retornar ao gráfico ou ao mecanismo solicitado.
+Notas dos apresentadores · slide 23
+A3 · Testes e estresse: o que foi exercitado
+
+Apoio: testes e limites    |   Consulta, fora dos 28 minutos
+Mensagem: Delimitar o alcance das validações.
+Apoio à explicação: A árvore de três níveis foi forçada com 15811 registros no caso fixo. Há
+2500 casos exploratórios com condições válidas/impossíveis preservadas. Memória foi
+exercitada em M=3/7/32, com registros curtos/grandes e duplicatas. O controle positivo de
+LSan tinha 1337 bytes conhecidos. Não inventamos fontes/logs de um estresse sugerido por
+colega e não disponível; isso está registrado no relatório.
+Transição: Consultar os casos e evidências do relatório para o detalhe solicitado.
+Notas dos apresentadores · slide 24
+A4 · Versões, entradas e reprodução
+
+Apoio: versões e reprodução      |   Consulta, fora dos 28 minutos
+Mensagem: Resolver dúvidas sobre as versões sem reescrever a história.
+Apoio à explicação: A tag antiga foi preservada. O candidato é identificado por base e hash
+de patch, com entradas/binários registrados. A bancada integral usa contagem/checksum em
+SQLite; o perfil reduzido também compara tuplas. Não se apresenta a execução local como um
+CI remoto novo, nem o tempo não convergido como prova de aceleração. Slides são produzidos
+a partir dos dados preservados; não houve nova execução do motor nesta etapa.
+Transição: O último apoio lista fontes técnicas e dos artefatos.
+Notas dos apresentadores · slide 25
+A5 · Referências e artefatos
+
+Apoio: fontes    |   Consulta, fora dos 28 minutos
+Mensagem: Distinguir fundamentação técnica, dados do projeto e ferramentas.
+Apoio à explicação: Os artigos ajudam a interpretar propriedades de ordenação e hashing,
+não fornecem previsões numéricas para nosso executor. As contagens desta apresentação vêm
+dos CSVs preservados do projeto. Skills contribuíram como instrumentos de produção/revisão,
+sem autoridade sobre requisitos ou eficácia demonstrada. Os links dos guias estão no roteiro e
+na avaliação de skills do repositório.
+Transição: Retornar às conclusões e à discussão.
+

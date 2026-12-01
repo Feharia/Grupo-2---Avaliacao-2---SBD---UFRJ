@@ -1,0 +1,158 @@
+{
+  "data": "2026-11-30",
+  "tarefa": "Checkpoint e análise de revisões, sem novas correções",
+  "entradas": [
+    {
+      "arquivo": "Devolutiva de Criticas - Felipe.md",
+      "linhas": 218,
+      "bytes": 16827,
+      "sha256": "e9377a057c3558f5b6e088a940389f9302f8c11a3a43a03784b358026ca6f8fa",
+      "leitura": "integral"
+    },
+    {
+      "arquivo": "problemas_relatorio_ia.md",
+      "linhas": 138,
+      "bytes": 9375,
+      "sha256": "ae120dbf1a53fc784adc7f1a5088f60ed90049cfeac1b06984864b5c395728aa",
+      "leitura": "integral"
+    },
+    {
+      "arquivo": "problemas_relatorio_tecnico.md",
+      "linhas": 180,
+      "bytes": 13275,
+      "sha256": "c8109d7587265578722858e3d5b60181c2ebae2e1adadd9efa205ca0bb8474ab",
+      "leitura": "integral"
+    }
+  ],
+  "leitura_md_linhas": 536,
+  "formula_original": {
+    "tex": "\\(2341+4\\cdot2341+4\\cdot31^2=\\num{15549}\\), frente a",
+    "31_ao_quadrado": 961,
+    "total": 15549,
+    "render": "equacao-publicada-p36.png",
+    "pdf_origem": "HEAD:relatorios/tecnico/relatorio-tecnico.pdf",
+    "veredito": "Expressão original correta; extração linear perde o sobrescrito"
+  },
+  "sequencial_aleatorio": {
+    "referencia": {
+      "fonte": "evidencias/CONGELAMENTO/2026-11-27-entrega/full/resultados.csv",
+      "sha256": "8a7349846ab26a57bf9a70a8e1cf4072838e811c62dc2b4fb14645d6c894b537",
+      "grupos": {
+        "bnl": {
+          "n": 3,
+          "reps": [
+            "1",
+            "2",
+            "3"
+          ],
+          "medianas": {
+            "leituras_seq": 70059,
+            "leituras_aleat": 82,
+            "gravacoes_seq": 0,
+            "gravacoes_aleat": 0,
+            "leituras": 70141,
+            "gravacoes": 0
+          }
+        },
+        "hash": {
+          "n": 3,
+          "reps": [
+            "1",
+            "2",
+            "3"
+          ],
+          "medianas": {
+            "leituras_seq": 2938,
+            "leituras_aleat": 1770,
+            "gravacoes_seq": 3,
+            "gravacoes_aleat": 2364,
+            "leituras": 4708,
+            "gravacoes": 2367
+          }
+        },
+        "sort_merge": {
+          "n": 4,
+          "reps": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "medianas": {
+            "leituras_seq": 2250.0,
+            "leituras_aleat": 4782.0,
+            "gravacoes_seq": 3187.0,
+            "gravacoes_aleat": 1504.0,
+            "leituras": 7032.0,
+            "gravacoes": 4691.0
+          }
+        }
+      }
+    },
+    "candidato": {
+      "fonte": "evidencias/HASH-INTEIROS/2026-11-29/validacao/full/resultados.csv",
+      "sha256": "bb242b10166cf2a8c1b2f00a410f1a7ef9b4d463f5b2d7507a1de3684770829d",
+      "grupos": {
+        "bnl": {
+          "n": 3,
+          "reps": [
+            "1",
+            "2",
+            "3"
+          ],
+          "medianas": {
+            "leituras_seq": 70059,
+            "leituras_aleat": 82,
+            "gravacoes_seq": 0,
+            "gravacoes_aleat": 0,
+            "leituras": 70141,
+            "gravacoes": 0
+          }
+        },
+        "hash": {
+          "n": 3,
+          "reps": [
+            "1",
+            "2",
+            "3"
+          ],
+          "medianas": {
+            "leituras_seq": 2938,
+            "leituras_aleat": 1770,
+            "gravacoes_seq": 3,
+            "gravacoes_aleat": 2364,
+            "leituras": 4708,
+            "gravacoes": 2367
+          }
+        },
+        "sort_merge": {
+          "n": 3,
+          "reps": [
+            "1",
+            "2",
+            "3"
+          ],
+          "medianas": {
+            "leituras_seq": 2250,
+            "leituras_aleat": 4782,
+            "gravacoes_seq": 3187,
+            "gravacoes_aleat": 1504,
+            "leituras": 7032,
+            "gravacoes": 4691
+          }
+        }
+      }
+    }
+  },
+  "arxiv": {
+    "url": "https://arxiv.org/abs/2609.00065",
+    "consulta": "2026-11-30",
+    "titulo": "Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents",
+    "versao": "v2, 2026-09-02",
+    "doi": "10.48550/arXiv.2609.00065",
+    "veredito": "Registro primário acessível, título/autores/DOI compatíveis com a referência; pertinência editorial é questão separada"
+  },
+  "novos_testes_motor": false,
+  "novos_experimentos_motor": false,
+  "alteracoes_relatorios": false
+}

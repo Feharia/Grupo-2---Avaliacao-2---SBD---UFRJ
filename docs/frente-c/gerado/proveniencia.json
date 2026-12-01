@@ -105,7 +105,7 @@
     },
     "E21": {
       "path": "docs/frente-a/gerado/inventario.json",
-      "sha256": "00be3cfb0bee2896904f4df407a9b9035ba12b5d8908afef39ccb086e7073577",
+      "sha256": "068f7ecb1425e57a4ff20455a9ca8e75687b1c90d7f68e267a608ab4ac05bcd3",
       "checked_by": "Codex; conferência documental, não aprovação humana"
     },
     "E22": {
@@ -141,6 +141,86 @@
     "E28": {
       "path": "evidencias/CBD-001/2026-11-12-green-voCJqx/README.md",
       "sha256": "2bcd827c3de3e1c743341cd7bc02a53491c4bf6e63ccb6655ab74c6b8e98098e",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E29": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/aceitacao.json",
+      "sha256": "f3e94c27e9905bcaa589ac653303e4ff7f33afa0036ceb411c9544e5b6a77dfe",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E30": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/final-tests-original-red.log",
+      "sha256": "5fbe7550edba7549ae50f66eacc70b825f8b39ccbc29af8572eb4c2a3d529f7b",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E31": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/directed.log",
+      "sha256": "4e3c9264bb28c3c72638dafe81b53965157891c3b11d81cd78f7fd503e887d8e",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E32": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/normal-casos.log",
+      "sha256": "b2dbea70b7a0917a04addcf5b59bdd0fd7d873ab0140ed1a306a3c59c37658f7",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E33": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/sanitizers-casos.log",
+      "sha256": "f824d5cf273d48b21e0b6b77e28eafc0fa42431029efb5585dd0a43ce4463ed7",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E34": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/python.log",
+      "sha256": "5fe47ceb5370e94894e20f0e27ce23159316e8666ea6e699729b2106e1e8f6eb",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E35": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/comparacao.csv",
+      "sha256": "f60986791f3162d4aee7f40c3b8d761eba9a72a3c691919c94da0e4dd70565e4",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E36": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/implementacao.patch",
+      "sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E37": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/validacao/insumos.json",
+      "sha256": "75cc78b022388eb34f2d4de6811c67d02c3f878dabd2d4027950f82f7583b262",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E38": {
+      "path": "evidencias/HASH-INTEIROS/2026-11-29/decisao.json",
+      "sha256": "edb53307b4032ebd1624e997934a8824e119e992a110c22dfddb39a8d29096ab",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E39": {
+      "path": "evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/controles.json",
+      "sha256": "3b720e965dc3dfa121eb1adb03c90a33bb89969cdd19c489ac0ceadd6164c3f9",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E40": {
+      "path": "docs/revisao-final/catalogo-achados.json",
+      "sha256": "0623c1174a210f244e1ee7755d8fd0e7cfbf901b44d812cc8e449e23ad35ce63",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E41": {
+      "path": "docs/revisao-final/gerado-revisao/proveniencia.json",
+      "sha256": "e91041c2b579068b4f6b09750f2a60a2b26fc2f6ba9e3c638697ed5dc0c9eec4",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E42": {
+      "path": "docs/revisao-final/skills-utilizadas.json",
+      "sha256": "395fe263c7ddc966bb5cbf8bcb4cdaeb4c06ed9fe816e15b0e2dee8ae7a72f68",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E43": {
+      "path": "evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/resultado.json",
+      "sha256": "4ccb35cf98ad55229e5e648460e0ab4dd1aca1d2f639f00007ae260e5a301d36",
+      "checked_by": "Codex; conferência documental, não aprovação humana"
+    },
+    "E44": {
+      "path": "evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/conferencia-lsan.json",
+      "sha256": "70856cf7fef697f4924df4278f06a984d01e8323d868f2f437bfffe108d45414",
       "checked_by": "Codex; conferência documental, não aprovação humana"
     }
   },

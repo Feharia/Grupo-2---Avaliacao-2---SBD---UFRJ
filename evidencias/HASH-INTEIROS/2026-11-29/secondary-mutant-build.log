@@ -1,0 +1,8 @@
+[  8%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/storage_manager.cpp.o
+[  8%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/structures.cpp.o
+[ 12%] Linking CXX static library libcbd_motor.a
+[ 60%] Built target cbd_motor
+[ 64%] Building CXX object CMakeFiles/testes.dir/tests/test_hash_domain.cpp.o
+[ 68%] Building CXX object CMakeFiles/testes.dir/tests/test_occupancy.cpp.o
+[ 72%] Linking CXX executable testes
+[100%] Built target testes

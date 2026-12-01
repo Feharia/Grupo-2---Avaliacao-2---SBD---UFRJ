@@ -1390,6 +1390,7 @@
   "execution_source": "evidencias/PR-21/2026-11-27-revisao",
   "execution_kind": "historical artifacts; no new motor/test execution",
   "human_review": "pending",
+  "source_origin": "Frozen Git objects for code/tests; preserved files for execution evidence",
   "source_sha256": {
     "PrototipoIA/Implementacao/src/common/common.cpp": "1e8f04797d7aed467fe142f2fa1b15f7fea441e1623be4276fcbf5b374112576",
     "PrototipoIA/Implementacao/src/common/common.hpp": "c689b2468b7b89162486bd690d68db02fadee078fb30dea3ac34906e54951c0a",
@@ -1450,5 +1451,5 @@
     "evidencias/PR-21/2026-11-27-revisao/gtest/testes_memoria.xml": "deb19690e7e84ae845eefad38ba6b3ca50c65e876ac17b2807ee874d1d0713f1",
     "evidencias/PR-21/2026-11-27-revisao/python.log": "93160d1c519095d3c3bac50963ba45bc28e86b2c45e82706c5d56c8ba6cdc698"
   },
-  "script_sha256": "1d6154433bc4cfac7dbdc737af117cf9f51509686029c32b14d3c96d134fee89"
+  "script_sha256": "b1d8761912b3e842a6ba8b1d699d20ebe28950208d68c13ab7b3211839de8cf2"
 }

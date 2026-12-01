@@ -1,0 +1,4 @@
+["cmake", "-S", "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao", "-B", "/tmp/cbd-hash-inteiros-release", "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_REQUIRE_FIND_PACKAGE_GTest=TRUE", "-DCMAKE_PREFIX_PATH=/home/carlos/.local/cbd-deps/googletest-03597a01ee50ed33e9dfd640b249b4be3799d395"]
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/cbd-hash-inteiros-release

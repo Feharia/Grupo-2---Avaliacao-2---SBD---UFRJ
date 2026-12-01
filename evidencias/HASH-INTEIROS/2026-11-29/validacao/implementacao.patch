@@ -1,0 +1,55 @@
+diff --git a/PrototipoIA/Implementacao/src/layer3/structures.cpp b/PrototipoIA/Implementacao/src/layer3/structures.cpp
+index 5c89fc4..5ce7176 100644
+--- a/PrototipoIA/Implementacao/src/layer3/structures.cpp
++++ b/PrototipoIA/Implementacao/src/layer3/structures.cpp
+@@ -5,6 +5,16 @@
+ 
+ namespace cbd {
+ 
++std::uint32_t detail::static_hash_bucket(const Key& key, std::uint32_t buckets) {
++    // Os construtores de HashFile/HashIndex garantem buckets > 0.
++    std::int64_t value;
++    if (const auto p = std::get_if<std::int32_t>(&key)) value = *p;
++    else if (const auto q = std::get_if<std::int64_t>(&key)) value = *q;
++    else return static_cast<std::uint32_t>(hash_key(key, 0) % buckets);
++    const auto remainder = value % static_cast<std::int64_t>(buckets);
++    return static_cast<std::uint32_t>(remainder < 0 ? remainder + buckets : remainder);
++}
++
+ namespace {
+ 
+ void file_occupancy(Occupancy& o, const BufferPool& pool, std::initializer_list<FileId> files) {
+diff --git a/PrototipoIA/Implementacao/src/layer3/structures.hpp b/PrototipoIA/Implementacao/src/layer3/structures.hpp
+index a37c966..7398c34 100644
+--- a/PrototipoIA/Implementacao/src/layer3/structures.hpp
++++ b/PrototipoIA/Implementacao/src/layer3/structures.hpp
+@@ -14,6 +14,11 @@
+ 
+ namespace cbd {
+ 
++namespace detail {
++// Arquivos estáticos: módulo euclidiano para inteiros; strings mantêm FNV/mistura.
++std::uint32_t static_hash_bucket(const Key&, std::uint32_t buckets);
++}
++
+ using MoveFn = BPlusEngine::MoveFn;
+ 
+ // ======================================================================= organizações primárias
+@@ -80,7 +85,7 @@ public:
+     std::uint32_t data_blocks() override;
+     FieldId key_field() const override { return key_; }
+     std::uint32_t buckets() const { return nbuckets_; }
+-    std::uint32_t bucket_of(const Key& k) const { return static_cast<std::uint32_t>(hash_key(k, 0) % nbuckets_); }
++    std::uint32_t bucket_of(const Key& k) const { return detail::static_hash_bucket(k, nbuckets_); }
+ private:
+     Key key_of(std::span<const std::byte> r) const { return detail::make_view(r, schema_.get()).key(key_); }
+     BufferPool& pool_;
+@@ -149,7 +154,7 @@ public:
+     std::uint32_t buckets() const { return nbuckets_; }
+ private:
+     friend class HashIndexRids;
+-    std::uint32_t bucket_of(const Key& k) const { return static_cast<std::uint32_t>(hash_key(k, 0) % nbuckets_); }
++    std::uint32_t bucket_of(const Key& k) const { return detail::static_hash_bucket(k, nbuckets_); }
+     BufferPool& pool_;
+     FileId file_;
+     KeyCodec codec_;

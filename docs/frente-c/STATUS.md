@@ -1,4 +1,40 @@
+# Consolidação final — 01/12/2026
+
+Código em `3828e21`; branch `entrega/consolidacao-final`. Estado e publicação
+atual em [FECHAMENTO_ENTREGA.md](../revisao-final/FECHAMENTO_ENTREGA.md).
+As entradas abaixo são históricas e preservam o estado de cada etapa.
+
 # Frente C e pacote completo para revisão — checkpoint
+
+## Estado atual — revisão de 30/11
+
+Execução do plano atualizado autorizada pelo usuário. Complementos do técnico,
+IA e slides estão na branch local `docs/revisao-relatorios`; os registros
+abaixo preservam a produção/publicação anterior. Situação corrente e comandos:
+`docs/revisao-final/EXECUCAO_REVISAO_2026-11-30.md`. O runtime LSan local falhou até no controle vazio; a execução externa de
+30/11 aprovou os 119 casos C++ com ASan/UBSan/LSan, com controles conferidos.
+Aprovação humana, nova publicação e integração permanecem pendentes.
+
+## Histórico anterior
+
+Atualização final de 29/11: autorizado decidir o hash; candidato recomendado
+hash-1fe318d6ce92, base d95acc6, com119casosC++ normais/sanitizers e69Python.
+Relatório inclui IA-07, fontesE29–E38 e origem do helper arquivado sem commit.
+Slides incluem a decisão e distinguem CI histórico de testes locais novos.
+Tag anterior preservada; sem novo commit/publicação/aprovação humana.
+Decisão/reprodução em docs/revisao-final/DECISAO_HASH_2026-11-29.md. As notas
+abaixo sobre limite analítico/pedido pendente descrevem a etapa anterior.
+
+## Correções locais posteriores — 29/11
+
+Branch atual `docs/revisao-relatorios`, criada sobre a4a3ce6 preservando as
+edições locais anteriores dos prompts. IA agora inclui a revisão posterior
+dos relatórios, distinguindo estudo de configuração, análise de hash e
+refatorações históricas. Slides/roteiro incluem o novo estudo. Não houve
+mudança da implementação, tag, publicação remota ou aprovação humana.
+O comprovante de publicação C abaixo refere-se à versão anterior, não a
+estas correções. Resposta e evidências em `docs/revisao-final/` e
+`evidencias/REVISAO_RELATORIOS/2026-11-29-correcao/`.
 
 Autorização do usuário em 29/11/2026: assumir C e concluir a produção; os
 colegas ficam com a revisão final. Não esperar exportações/conversas de terceiros.
@@ -65,7 +101,28 @@ produziram mesmos textos, páginas e 112 insumos. Todos os renders de C/slides
 inspecionados; técnico/amostra idênticos em pixels à inspeção anterior.
 Evidências consolidadas em evidencias/FRENTE-C/2026-11-29/.
 
-Resta publicar C e confirmar seu CI pelo terminal do usuário, onde o GitHub
-está acessível. Publicador cria PR draft sobre A, conclui cinco tarefas de
-produção e avisa #37, sem marcar revisão humana Done. DOC-R1 e aprovação/
-postagem F1 pendentes. Programa, main e tag preservados; nenhum merge.
+## Publicação confirmada
+
+O usuário executou `/tmp/publicar-frente-c.sh` com sucesso: SHA
+`a4a3ce6ccaed6961d0f13c1457e8c1145240486e`, PR #41 sobre `docs/frente-a`.
+DOC-C1/C2/C3/I2/I3 confirmadas em Done no Project #2. O publicador avisa #37
+da disponibilidade do conjunto, sem marcar revisão humana Done. Comprovante
+real em evidencias/FRENTE-C/2026-11-29/publicacao/publicacao.json.
+
+O publicador não consultou CI; checks do PR #41 ainda precisam de confirmação.
+DOC-R1 e aprovação/postagem F1 pendentes. Programa/main/tag preservados;
+nenhum merge. Registros posteriores locais, sem novo commit ou push.
+
+## Revisão editorial posterior — local, ainda não publicada
+
+Usuário pediu rever a seleção e contextualização dos exemplos. Apêndice A
+agora destaca as solicitações de diagnóstico e regressão com critérios
+verificáveis. Respostas curtas integram uma tabela cronológica contextualizada,
+mantendo os oito registros literais de E01. O recorte sobre independência
+abrevia a abertura com [...], preservando a fonte completa disponível.
+
+PDF local atualizado para 20 páginas; QA aprovada e inspeção do sumário/
+apêndices concluída. Evidências separadas em
+evidencias/FRENTE-C/2026-11-29-revisao-prompts/. O aceite da publicação a4a3ce6
+continua preservado no diretório anterior. Sem commit ou push desta edição;
+o script de publicação anterior identifica a4a3ce6, não a revisão local.

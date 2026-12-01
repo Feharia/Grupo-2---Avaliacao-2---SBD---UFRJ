@@ -187,3 +187,60 @@ elevação de E/S. Rejeitar aumentos sem considerar o contrato incentivaria
 preservar uma implementação que usa memória além de $M$. O critério adotado
 foi manter resultados corretos, comparação válida e recursos explicitados,
 sem ocultar o custo que a correção trouxe.
+
+\section{IA-07 — especializar o hash depois de confrontar o domínio}
+\label{c:hash-inteiro}
+\textbf{Natureza.} Revisão de eficiência e escolha de projeto. A função
+anterior não foi demonstrada como causadora de perda de tuplas; sua dispersão
+criava overflow evitável nos inteiros da carga. Após a crítica e a análise
+inicial, o usuário autorizou decidir pela alternativa apropriada (E38). A mudança
+foi isolada em candidato identificado por base d95acc6 mais patch
+\texttt{hash-1fe318d6ce92}, sem inventar novo SHA ou alterar a tag anterior.
+O código foi registrado depois no commit \texttt{\CodigoEntregaCurto},
+conferido contra as fontes medidas. Essa otimização parte de uma referência já revisada, distinta do primeiro
+snapshot b61b87b. Seus ganhos não são apresentados como uma comparação
+integral com a primeira geração.
+
+\textbf{Esperado independente.} Com 17 buckets, 51 inteiros consecutivos
+distribuem três registros por bucket. Os registros dirigidos cabem quatro
+por página; zero overflow é suficiente. O secundário foi exercitado também
+diretamente com 3400 chaves, 200 entradas por bucket e capacidade 203.
+Essa carga dirigida é aproximadamente 0,985, distinta do alvo automático
+0,8 da bancada. Resíduos de negativos/extremos foram fixados por cálculo
+modular, sem usar o helper para definir o esperado.
+
+\textbf{Antes/depois.} Na biblioteca original, a bateria final reprovou
+quatro dos cinco testes (E30); o controle de manutenção passou. O candidato
+aprovou os cinco (E31). Uma primeira versão tinha somente quatro casos;
+a revisão independente pediu reforçar o contrato dos extremos e o consumidor
+secundário. O novo caso também rejeitou um mutante que mantinha só o
+secundário na função antiga, com seis páginas de overflow. Não se apresenta
+esse refinamento como cobertura já existente na primeira tentativa.
+
+Antes, ambos os arquivos calculavam \texttt{hash\_key(k,0) \% buckets}.
+Depois, ambos usam o helper interno abaixo, transcrito da fonte preservada:
+\lstinputlisting[language=C++]{../docs/revisao-final/gerado-hash/h-helper.cpp}
+
+A mudança evita \texttt{abs(INT64\_MIN)} e o cast unsigned de negativos;
+strings mantêm o cálculo anterior. A rotina comum com seed e os temporários
+do Hash Join permanecem intactos. O outro lado de uma junção pré-particionada
+é roteado pelo cálculo do arquivo, preservando a compatibilidade. O diff
+completo é E36.
+
+\textbf{Efeito medido.} A suíte completa aprovou 108+11 casos C++ normais e
+com ASan/UBSan (E32/E33), e 69 Python sem skips (E34). A execução posterior
+com LSan aprovou os 119 casos C++, sem diagnósticos nas suítes (E43/E44).
+A nova bancada e a
+referência SQLite aprovaram as 168 configurações e as tuplas do perfil
+reduzido. Os 26 arquivos de entrada coincidem com os arquivados (E37).
+Nas 504 operações pareadas, 16 combinações reduziram E/S e 152 empataram,
+sem aumento de leituras/escritas (E29/E35). A faixa alta de curso em Hash
+com clustering caiu de 668 para 375, mudando a recomendação frente à B+
+de 477 nesse domínio, com fill 0,7 na B+. Essa comparação entre organizações
+também inclui a diferença de densidade das páginas; não invalida a redução
+668 para 375 obtida mantendo os demais parâmetros. O técnico apresenta
+todos os resultados e estimativas.
+
+\textbf{Limite.} Domínios periódicos podem colidir. A evidência de uma
+base/semente não demonstra ótimo global nem aceleração temporal: 37 grupos
+não convergiram em tempo, embora E/S sim.

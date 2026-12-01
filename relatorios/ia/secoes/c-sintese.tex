@@ -1,0 +1,44 @@
+\section{Conferência dos pontos de atenção do enunciado}
+\label{c:quadro-review}
+
+A Tabela~\ref{c:quadro-sete} relaciona os sete pontos do §7.1 às verificações
+preservadas. O catálogo do Apêndice~\ref{c:apendice-catalogo} amplia essa
+visão e distingue defeitos confirmados de riscos e escolhas de projeto.
+
+\begin{table}[htbp]\centering\small
+\caption{Pontos de atenção, verificações e alcance.}\label{c:quadro-sete}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}X@{}}\toprule
+Ponto do §7.1 & Evidência e resultado \\ \midrule
+Blocos obtidos fora do buffer & Chamadas das camadas superiores e contadores conferidos; \path{SequenciaManualDeEs} e \path{PreparoFlushEOperacaoSeparados}. Testes e revisão não substituem análise de todos os caminhos possíveis.\\
+Pins e dirty bit & RAII e testes de liberação, reserva, expulsão e flush em \path{test_layer4.cpp}; páginas fixadas não podem ser vítimas.\\
+Busca sobre registros em vez de blocos & B+ navega entre páginas e procura separadores/registros na página carregada. \path{BPlusUnicaContraOraculo} e contagens dos probes verificam resultado e custo no escopo exercitado.\\
+B+ mínima, folhas e propagação & IA-01: fixture independente confere ocupação, ordem, cadeia e folhas alcançadas em três níveis; 13 regressões reprovam a biblioteca anterior (E03--E05).\\
+Cadeia de overflow Hash & \path{OverflowDoHashESeguidoELiberado} e \path{ClusteringSobreHashComColisoesContraOraculo} conferem busca, remoção e manutenção com colisões.\\
+Auxiliares maiores que a reserva & ScratchSpace, BNL e lista de runs debitados de M; 11 casos de memória medem bytes vivos/pico e limites declarados. Overhead limitado e RSS são grandezas distintas (IA-04/06).\\
+Campos variáveis fora da página & Cabeçalhos e slots malformados rejeitados; fronteira da região livre corrigida em IA-02. \path{NuloVarCharEVerificacaoSempreLigada} cobre registro/nulidade.\\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Antes e depois por dimensão de qualidade}
+\label{c:sintese-antes-depois}
+As baselines diferem por caso: a primeira biblioteca preservada, revisões
+intermediárias e a referência d95acc6 não são a mesma implementação.
+A tabela reúne ganhos observados sem somar testes de versões diferentes.
+
+\begin{table}[htbp]\centering\small
+\caption{Comparações preservadas: correção, recursos e E/S.}\label{c:antes-depois}
+\begin{tabularx}{\linewidth}{@{}p{15mm}XXX@{}}\toprule
+Caso & Antes & Depois & Dimensão/evidência \\ \midrule
+IA-01 & 13 dos 19 casos revisados falham em b61b87b & Os 19 passam, dentro da suíte de 59 & Ocupação e estrutura; E03--E05.\\
+IA-02 & Dois casos falham em f817771 & Dois aprovados em 2f0148c & Região de registros e alocação; E08/E09.\\
+IA-03 & Três integrações falham em 2f0148c & Três aprovadas em b1c0de5 & Junções viáveis com VarChar curto; E10/E11.\\
+IA-04 & 171 linhas externas: inviável & 171 pares, cinco leituras; controles preservados & Correção e memória limitada, M=3; E12--E14/E25.\\
+IA-05 & Seis falhas de ocupação; manutenção falha com sucesso aparente & Seis aprovadas; erro passa a reprovar a execução & Indicadores e validade da bancada; E15--E18.\\
+IA-06 & Índices ou auxiliares podiam usar recursos não cobrados & Cobrança/ retenção e testes de quota; pode haver mais E/S & Validade da comparação; E19/E21 e commits do catálogo.\\
+IA-07 & Quatro dos cinco casos de dispersão falham em d95acc6 & Cinco passam; 16 reduções de E/S e 152 empates & Eficiência, sem perda de tuplas demonstrada antes; E29--E38.\\
+\bottomrule\end{tabularx}\end{table}
+
+No estresse dirigido, a refatoração passou a respeitar invariantes, aceitar
+casos antes recusados indevidamente e limitar estruturas auxiliares.
+Em eficiência, IA-07 reduz a E/S para a distribuição avaliada. Tempos que
+pioraram no CBD-001 permanecem na comparação seguinte; a superioridade
+nessas dimensões não significa aceleração de toda consulta.

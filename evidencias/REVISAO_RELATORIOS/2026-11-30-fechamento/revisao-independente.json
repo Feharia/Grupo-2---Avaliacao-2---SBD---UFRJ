@@ -1,0 +1,12 @@
+{
+  "scope": "Revisão independente de fontes/dados/scripts e sete páginas novas, somente leitura",
+  "findings": [
+    {
+      "severity": "P3",
+      "description": "Esclarecer 12 BNL dentro das48operações; separar hashes e preservar espaços nas descrições textuais",
+      "status": "corrigido e render reconferido"
+    }
+  ],
+  "material_factual_defects_found": 0,
+  "human_approval": "pending"
+}

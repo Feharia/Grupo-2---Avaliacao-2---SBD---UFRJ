@@ -1,0 +1,32 @@
+{
+  "frente-c-relatorio-ia": {
+    "head_inalterado": "a4a3ce6ccaed6961d0f13c1457e8c1145240486e",
+    "arquivos_anteriores_alterados_nesta_etapa": [
+      "POST_MORTEM.md"
+    ],
+    "arquivos_novos": [
+      "docs/revisao-final/ANALISE_NOVAS_REVISOES_2026-11-30.md",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/README.md",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/checkpoint-verificado.json",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/conferencias.json",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/entradas/Devolutiva de Criticas - Felipe.md",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/entradas/problemas_relatorio_ia.md",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/entradas/problemas_relatorio_tecnico.md",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/equacao-original.tex",
+      "evidencias/REVISAO_RELATORIOS/2026-11-30-analise/equacao-publicada-p36.png"
+    ]
+  },
+  "candidato-hash-entrega": {
+    "head_inalterado": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+    "arquivos_anteriores_alterados_nesta_etapa": [],
+    "arquivos_novos": []
+  },
+  "resumo": {
+    "pareceres_tecnico": 19,
+    "pareceres_ia": 11,
+    "devolutiva": "6 críticas e observações adicionais",
+    "codigo_testes_tex_pdfs_inalterados_desde_pausa": true,
+    "novas_execucoes_do_motor": 0,
+    "checkpoints_preservados": true
+  }
+}

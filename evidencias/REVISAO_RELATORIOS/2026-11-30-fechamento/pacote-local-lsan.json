@@ -1,0 +1,38 @@
+{
+  "candidate": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "documents": {
+    "tecnico": {
+      "pages": 64,
+      "sha256": "38db0b2c36f62ee87758d55ec8203a023150c0527d208c08dd3038cb79373d05"
+    },
+    "ia": {
+      "pages": 27,
+      "sha256": "1c3d4d7c0a4247d73316810d9a1e8b7d449e498395834ed0aca9cbad196e24fb"
+    },
+    "slides": {
+      "pages": 19,
+      "sha256": "a83ac01f58582b976c155505e896a72eeb6da78c7a5825eb4f064fad79c4ef5f"
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "3633ad13ad8e0845e4ca3958ea618367be1e3d3acdc72a4a65eae3d99af8c3cd"
+    },
+    "capa": {
+      "pages": 1,
+      "sha256": "0ff596b73479760671c00f07ab4edfb83cdcdc9d06898653d68f48ae417593d8"
+    }
+  },
+  "canonical_pdfs_match": true,
+  "qa_sources": 246,
+  "evidence_sources": 44,
+  "lsan": "passed_in_external_candidate_suite",
+  "cpp_cases": 119,
+  "leak_diagnostics_in_project_suites": 0,
+  "controls": {
+    "clean_returncode": 0,
+    "known_leak_returncode": 23,
+    "known_leak_bytes": 1337
+  },
+  "human_review": "pending",
+  "new_commit_push_merge": false
+}

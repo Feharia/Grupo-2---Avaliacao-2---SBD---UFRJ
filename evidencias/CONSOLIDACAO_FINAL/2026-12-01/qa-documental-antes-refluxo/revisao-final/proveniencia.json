@@ -1,0 +1,51 @@
+{
+  "new_motor_execution": false,
+  "rows_reconciled": 1004,
+  "sequential_medians": {
+    "bnl": [
+      70059,
+      82,
+      0,
+      0
+    ],
+    "sort_merge": [
+      2250,
+      4782,
+      3187,
+      1504
+    ],
+    "hash": [
+      2938,
+      1770,
+      3,
+      2364
+    ]
+  },
+  "analytical_layout": [
+    [
+      2,
+      15,
+      253,
+      1334
+    ],
+    [
+      4,
+      31,
+      509,
+      646
+    ],
+    [
+      8,
+      62,
+      1021,
+      323
+    ]
+  ],
+  "catalog_entries": 29,
+  "source_sha256": {
+    "evidencias/HASH-INTEIROS/2026-11-29/validacao/full/resultados.csv": "bb242b10166cf2a8c1b2f00a410f1a7ef9b4d463f5b2d7507a1de3684770829d",
+    "docs/frente-a/gerado/inventario.json": "068f7ecb1425e57a4ff20455a9ca8e75687b1c90d7f68e267a608ab4ac05bcd3",
+    "docs/revisao-final/catalogo-achados.json": "0623c1174a210f244e1ee7755d8fd0e7cfbf901b44d812cc8e449e23ad35ce63",
+    "scripts/preparar_revisao_final.py": "0ab8a3e96cfeba7a94c953b14b97b8aa931b1e665223ee74783f6ac59d08c587"
+  }
+}

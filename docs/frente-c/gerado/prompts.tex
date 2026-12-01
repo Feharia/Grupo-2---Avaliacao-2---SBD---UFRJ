@@ -1,8 +1,14 @@
-\paragraph{Prompt 1}\begin{quote}Leia documentos 1 e 2, absorva esse contexto. Leia documento 3 de revisão. Analise o que do documento 3 é válido.\end{quote}
-\paragraph{Prompt 2}\begin{quote}Sim, incorporar\end{quote}
-\paragraph{Prompt 3}\begin{quote}Faça novo diagrama atualizado no mesmo estilo do anexado.\end{quote}
-\paragraph{Prompt 4}\begin{quote}Após, faça um prototipo com tudo que temos dentro da pasta /PrototipoIA\end{quote}
-\paragraph{Prompt 5}\begin{quote}Para os casos 1, 2 e 3 use algo como `nao aplicavel` para eles nos resultados. Registre casos 1 a 4 no .md existente que contém o projeto.\end{quote}
-\paragraph{Prompt 6}\begin{quote}Sim, implementar\end{quote}
-\paragraph{Prompt 7}\begin{quote}Reavalie a arquitetura, buscando erros\end{quote}
-\paragraph{Prompt 8}\begin{quote}otimize com o menor numero de decisoes que nao compromete o resultado do trabalho.\end{quote}
+\begin{longtable}{@{}p{12mm}p{141mm}@{}}
+\caption{Registro cronológico da sessão histórica, com contexto resumido de E01.}\\
+\toprule Etapa & Contexto e registro preservado \\ \midrule\endfirsthead
+\toprule Etapa & Contexto e registro preservado \\ \midrule\endhead
+1 & Análise de três documentos anexados: enunciado, handoff arquitetural e revisão de interfaces. O pedido solicita examinar a validade da revisão antes de incorporar mudanças.\par\smallskip\emph{Registro literal:} \enquote{Leia documentos 1 e 2, absorva esse contexto. Leia documento 3 de revisão. Analise o que do documento 3 é válido.} \\[.6em]
+2 & Resposta de continuidade à análise anterior. E01 registra como resultado a incorporação das decisões 157 a 169 ao handoff. A pergunta imediatamente anterior não foi transcrita; não a reconstruímos como citação.\par\smallskip\emph{Registro literal:} \enquote{Sim, incorporar} \\[.6em]
+3 & Atualização de um diagrama, usando como anexo o diagrama de entidades por camada da versão anterior. O pedido pressupõe esse material visual e a revisão já incorporada.\par\smallskip\emph{Registro literal:} \enquote{Faça novo diagrama atualizado no mesmo estilo do anexado.} \\[.6em]
+4 & Geração de um protótipo apoiado no handoff com decisões 1 a 169 e nas interfaces revisadas. E01 registra que a IA interpretou o escopo como camadas 1 a 4, tipos comuns, build, testes e bancada.\par\smallskip\emph{Registro literal:} \enquote{Após, faça um prototipo com tudo que temos dentro da pasta /PrototipoIA} \\[.6em]
+5 & Tratamento explícito de casos não aplicáveis e registro das decisões no documento de projeto. E01 associa o pedido à decisão 170 e à distinção de estados exportados pela bancada.\par\smallskip\emph{Registro literal:} \enquote{Para os casos 1, 2 e 3 use algo como `nao aplicavel` para eles nos resultados. Registre casos 1 a 4 no .md existente que contém o projeto.} \\[.6em]
+6 & Resposta à proposta de implementar particionamento recursivo com parada para grupos indivisíveis, identificada em E01. O registro associa a implementação à decisão 171 e descreve os testes e o ajuste posterior da estimativa de passes.\par\smallskip\emph{Registro literal:} \enquote{Sim, implementar} \\[.6em]
+7 & Solicitação de uma nova análise da arquitetura. E01 informa que essa etapa produziu somente análise, sem mudança de código.\par\smallskip\emph{Registro literal:} \enquote{Reavalie a arquitetura, buscando erros} \\[.6em]
+8 & Otimização sob restrição de mudanças no conjunto de decisões. E01 registra emendas às decisões 108, 132, 143 e 146, sem criar decisões novas, e relaciona os efeitos no executor e na bancada.\par\smallskip\emph{Registro literal:} \enquote{otimize com o menor numero de decisoes que nao compromete o resultado do trabalho.} \\[.6em]
+\bottomrule
+\end{longtable}

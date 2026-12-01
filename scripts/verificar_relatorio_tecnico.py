@@ -10,6 +10,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 from inventariar_frente_a import inventory, FROZEN
+from preparar_candidato_hash import current_implementation
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / 'relatorios'
@@ -31,7 +32,7 @@ def main():
     saved = json.loads((ROOT / 'docs/frente-a/gerado/inventario.json').read_text())
     fresh = inventory()
     assert saved == fresh, 'Inventário diverge da extração/fingerprints atuais.'
-    assert run(['git', 'diff', FROZEN, '--', 'PrototipoIA/Implementacao'], cwd=ROOT) == ''
+    implementation=current_implementation()
     roster = json.loads((REPORTS / 'compartilhado/integrantes.json').read_text())['integrantes']
     assert len(roster) == 6 and len({p['dre'] for p in roster}) == 6
     assert all(p['nome'].strip() and re.fullmatch(r'\d{9}', p['dre']) for p in roster)
@@ -40,7 +41,9 @@ def main():
     assert not any(w in authors.lower() for w in ['aguardando', 'pendente', 'placeholder'])
     fragments = [*sorted((REPORTS / 'tecnico/secoes').glob('*.tex')),
                  ROOT / 'docs/frente-a/gerado/esquema.tex',
-                 *sorted((ROOT / 'analise/entrega-2026-11-27/final-b/tabelas').glob('*.tex'))]
+                 *sorted((ROOT / 'analise/entrega-2026-11-27/final-b/tabelas').glob('*.tex')),
+                 *sorted((ROOT / 'docs/revisao-final/gerado-hash').glob('*.tex'))]
+    fragments += [ROOT/'docs/revisao-final/gerado-revisao'/name for name in ('blocagem.tex','sequencial.tex')]
     text = '\n'.join(p.read_text() for p in fragments)
     labels = re.findall(r'\\label\{([^}]+)\}', text)
     refs = re.findall(r'\\ref\{([^}]+)\}', text)
@@ -52,7 +55,7 @@ def main():
     citations = {k for c in re.findall(r'\\cite(?:\[[^\]]*\])*\{([^}]+)\}', text) for k in c.split(',')}
     assert citations <= set(bibkeys), citations - set(bibkeys)
     figures = re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}', text)
-    assert len(figures) == len(set(figures)) == 12
+    assert len(figures) == len(set(figures)) == 13
     fonts = {}
     for dot in sorted((REPORTS / 'tecnico/figuras').glob('a-*.dot')):
         svg = ET.parse(dot.with_suffix('.svg')).getroot()
@@ -111,11 +114,12 @@ def main():
             subprocess.run(['pdftoppm', '-r', '90', '-png', str(pdf), str(folder / 'pagina')], check=True, capture_output=True)
     numerical = run(['python3', '-B', 'scripts/verificar_frente_b.py', '--sem-pdf', '--saida', str(output / 'numeros-b')], cwd=ROOT)
     (output / 'numeros-b.log').write_text(numerical)
-    result = {'frozen_commit': FROZEN, 'implementation_unchanged': True,
+    result = {'frozen_commit': FROZEN, 'implementation_unchanged': implementation['kind']=='reference',
+              'documented_implementation':implementation,
               'schemas': 6, 'fields': 36, 'historical_cpp_cases': 114, 'historical_python_cases': 69,
               'new_motor_execution': False, 'authors_identified': 6,
               'internal_references_resolved': len(refs), 'bibliographic_keys': sorted(citations),
-              'figures': 12, 'diagram_min_font_pt': fonts, 'pdfs': records,
+              'figures': 13, 'diagram_min_font_pt': fonts, 'pdfs': records,
               'compiled_source_sha256': compiled_sources,
               'reproduction_source_sha256': reproduction_sources,
               'verification_script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

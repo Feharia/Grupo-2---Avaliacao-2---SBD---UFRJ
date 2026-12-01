@@ -1,0 +1,10 @@
+Internal ctest changing into directory: /tmp/cbd-consolidacao-build-sanitizers
+Test project /tmp/cbd-consolidacao-build-sanitizers
+    Start 1: testes
+1/2 Test #1: testes ...........................   Passed  116.44 sec
+    Start 2: testes_memoria
+2/2 Test #2: testes_memoria ...................   Passed   69.59 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) = 186.03 sec

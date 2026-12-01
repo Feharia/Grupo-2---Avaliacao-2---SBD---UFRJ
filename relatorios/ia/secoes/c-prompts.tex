@@ -1,36 +1,106 @@
 \chapter{Prompts preservados e limites do log}\label{c:prompts}
 
-Os oito textos abaixo foram extraídos da transcrição de
-\texttt{PROMPTS.md} (E01), em sua ordem. O documento registra como anexos
-iniciais o enunciado, o handoff arquitetural e a revisão de interfaces de
-06/11. O terceiro prompt menciona ainda um diagrama da versão anterior.
-Os anexos orientavam a geração; não são respostas de IA. A transcrição
-não equivale a uma exportação integral autenticada da sessão.
+Os exemplos a seguir destacam critérios de revisão, delimitação de escopo
+e exigência de evidências. Cada pedido é relacionado ao seu contexto e ao
+resultado documentado. As citações são literais; \textnormal{[...]} indica
+um início omitido. Os textos completos disponíveis permanecem nos arquivos
+de origem. A Seção~\ref{c:log-contextualizado} apresenta também os oito
+prompts da sessão histórica, com o contexto registrado em E01.
 
-\input{../docs/frente-c/gerado/prompts.tex}
+\section{Solicitações com escopo e critérios de validação}
 
-\section{Direção humana na revisão posterior}
+\paragraph{Diagnóstico antes de alterar o repositório.}
+Na abertura da revisão, o usuário forneceu o contexto e delimitou a primeira
+entrega. A solicitação completa foi:
+\begin{quote}
+Estou continuando a Avaliação 2 de Construção de Banco de Dados (COS480/UFRJ)
+sobre o protótipo existente, gerado pelo Claude. Você está na raiz do
+repositório \path{Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ}.
 
-Na conversa posterior com Codex, o usuário exigiu testes antes da correção:
-\begin{quote}
-Começaremos fazendo um teste que acusa o problema CBD-001. Utilize a ferramenta
-\$cpp-testing para produzir os testes relacionados ao problema. Identifique
-se os testes serão unitários ou de integração.
+Extraia o zip presente no diretório, e leia \path{AGENTS.md},
+\path{codex_context/00_COMECE_AQUI.md}, \path{01_ESTADO_E_FONTES.md},
+\path{02_REQUISITOS_E_ESCOPO.md} e \path{03_PENDENCIAS_PRIORIZADAS.md}.
+Não leia por enquanto os documentos e ZIPs extensos de referência. Confira
+HEAD, working tree, ambiente e os testes existentes. Não presuma que todos
+os problemas de 09/11 continuem presentes.
+
+Primeiro me devolva um diagnóstico breve e factual: SHA atual, build/testes
+disponíveis, três correções mais urgentes que ainda sejam reproduzíveis e
+quais arquivos serão afetados. Não modifique código ainda; eu vou escolher
+a primeira tarefa. Não faça push, PR nem commits sem autorização.
 \end{quote}
-Questionou depois a construção do esperado:
+Esse pedido separa o backlog histórico do diagnóstico da versão realmente
+presente e reserva a escolha de escopo ao usuário. O registro inicial de
+\path{POST_MORTEM.md} descreve a conferência da baseline e os defeitos
+reproduzidos antes das alterações.
+
+\paragraph{Regressões antes do patch, com intervenção delimitada.}
+Na revisão dos defeitos de SlottedPage e prefetch do PR 19, o pedido especificou
+procedimento, preservação das evidências e limites de atuação. O trecho de
+instruções foi:
 \begin{quote}
-Uma coisa que eu esqueci de perguntar: você por acaso utilizou a implementação
-para construir os testes? Isso é importante de saber, dado que testes devem
-ser produzidos com base na especificação, não da implementação
+Execute exclusivamente a seguinte tarefa:
+\begin{itemize}
+\item Leia as implementações e os testes já existentes.
+\item Adicione testes de regressão para esses dois casos.
+\item Execute os testes antes de modificar a implementação, registrando o resultado.
+\item Corrija os defeitos com alterações mínimas.
+\item Reexecute os testes e registre os resultados.
+\end{itemize}
+Salve os testes e as evidências no repositório, em uma branch de correção.
+Não altere a main, não faça push e não realize outras auditorias.
+
+Ao concluir, apresente um resumo curto com arquivos alterados, testes
+executados e resultados. Não investigue outras questões nesta etapa.
 \end{quote}
-E estabeleceu a preservação do processo:
+Os dois testes falhando antes e aprovados depois estão em E08/E09,
+com análise na Seção~\ref{c:paginas}. A relação entre pedido, execução e
+resultado torna o exemplo verificável.
+
+\paragraph{Independência dos esperados.}
+Durante a revisão dos testes de CBD-001, o usuário questionou se a
+implementação havia sido usada para construir o esperado. O critério
+explicitado foi:
 \begin{quote}
-Sempre registre o que for relevante ao POST\_MORTEM.md.
+\textnormal{[...]} testes devem ser produzidos com base na especificação,
+não da implementação
 \end{quote}
+O questionamento levou à revisão normativa dos oráculos, à fixture
+independente das rotinas do motor e à conferência dos esperados contra o
+contrato autorizado. Esse resultado é verificável em E02/E22 e na
+Seção~\ref{c:oraculos}; o exemplo não se limita à formulação de uma intenção.
+
+\paragraph{Validação e comparação de desempenho.}
+Ao autorizar a correção de CBD-001, o usuário vinculou a mudança a uma
+baseline versionada com os novos testes e pediu medição comparativa:
+\begin{quote}
+\textnormal{[...]} execute os testes ao final para validar sua solução;
+Registre valores de desempenho para efeitos de comparação.
+\end{quote}
+O protocolo e os resultados preservados em E07/E28 permitem verificar a
+comparação. A Seção~\ref{c:desempenho} apresenta tanto reduções de E/S
+quanto aumentos de tempo, em vez de pressupor melhora uniforme.
+
+A solicitação de manter o registro em \path{POST_MORTEM.md}, também preservada
+na fonte, complementa a rastreabilidade das intervenções.
 
 Estes são recortes literais selecionados da conversa fornecida ao Codex,
 registrados em 29/11/2026 em
 \path{docs/frente-c/PROMPTS_COMPLEMENTARES.md}. Não afirmamos que constituam
-um log completo nem atribuímos metadados de sessão ausentes. O efeito do
-questionamento sobre os oráculos pode ser conferido em E02/E22 e nas
-evidências normativas preservadas, não apenas na narrativa desta seleção.
+um log completo nem atribuímos metadados de sessão ausentes.
+
+\section{Registro cronológico da sessão histórica}\label{c:log-contextualizado}
+
+Os oito prompts abaixo mantêm a ordem e a redação da transcrição de
+\texttt{PROMPTS.md} (E01). A coluna de contexto resume o que
+o próprio arquivo registra; não acrescenta mensagens aos interlocutores.
+As respostas de continuidade integram essa sequência de etapas. Quando a pergunta anterior não está transcrita, essa ausência é
+indicada.
+
+E01 distingue o pedido de geração do protótipo (etapa 4) das solicitações
+posteriores (etapas 5 a 8). O documento registra como anexos iniciais o enunciado, o handoff
+arquitetural e a revisão de interfaces de 06/11. Os anexos orientavam
+a geração. A transcrição não equivale a uma exportação integral autenticada
+da sessão e não supre a ausência da primeira resposta literal.
+
+\input{../docs/frente-c/gerado/prompts.tex}

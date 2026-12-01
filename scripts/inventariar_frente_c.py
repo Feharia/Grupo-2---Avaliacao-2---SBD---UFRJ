@@ -40,6 +40,22 @@ SOURCES = {
  'E26': 'evidencias/CONGELAMENTO/2026-11-23-correcoes/README.md',
  'E27': 'evidencias/PR-19/2026-11-22-io-main/README.md',
  'E28': 'evidencias/CBD-001/2026-11-12-green-voCJqx/README.md',
+ 'E29': 'evidencias/HASH-INTEIROS/2026-11-29/validacao/aceitacao.json',
+ 'E30': 'evidencias/HASH-INTEIROS/2026-11-29/final-tests-original-red.log',
+ 'E31': 'evidencias/HASH-INTEIROS/2026-11-29/validacao/directed.log',
+ 'E32': 'evidencias/HASH-INTEIROS/2026-11-29/normal-casos.log',
+ 'E33': 'evidencias/HASH-INTEIROS/2026-11-29/sanitizers-casos.log',
+ 'E34': 'evidencias/HASH-INTEIROS/2026-11-29/validacao/python.log',
+ 'E35': 'evidencias/HASH-INTEIROS/2026-11-29/validacao/comparacao.csv',
+ 'E36': 'evidencias/HASH-INTEIROS/2026-11-29/validacao/implementacao.patch',
+ 'E37': 'evidencias/HASH-INTEIROS/2026-11-29/validacao/insumos.json',
+ 'E38': 'evidencias/HASH-INTEIROS/2026-11-29/decisao.json',
+ 'E39': 'evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/controles.json',
+ 'E40': 'docs/revisao-final/catalogo-achados.json',
+ 'E41': 'docs/revisao-final/gerado-revisao/proveniencia.json',
+ 'E42': 'docs/revisao-final/skills-utilizadas.json',
+ 'E43': 'evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/resultado.json',
+ 'E44': 'evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/conferencia-lsan.json',
 }
 
 def git(*args):
@@ -70,7 +86,17 @@ def generate(output):
     assert '4860 B' in read('E14') and '5002 B' in read('E14')
     acceptance=json.loads(read('E20'))
     assert acceptance['commit']==FROZEN and acceptance['full_rows']==697 and acceptance['combinations']==168
+    assert '4 FAILED TESTS' in read('E30') and '[  PASSED  ] 5 tests.' in read('E31')
+    for key in ('E32','E33'):
+        assert '[  PASSED  ] 108 tests.' in read(key) and '[  PASSED  ] 11 tests.' in read(key)
+    assert 'Ran 69 tests' in read('E34') and 'skipped=' not in read('E34')
+    candidate=json.loads(read('E29'))
+    assert candidate['groups']==168 and candidate['io_improvements']==16 and candidate['io_regressions']==0
     assert acceptance['required_missing']==acceptance['sqlite_missing']==acceptance['sqlite_different']==0
+    lsan=json.loads(read('E43'))
+    assert lsan['status']=='passed' and lsan['runtime_validated'] is True
+    assert lsan['environment']['ASAN_OPTIONS']=='detect_leaks=1:halt_on_error=1'
+    assert sum(x['cases'] for x in lsan['suites'].values())==119
     fragments={}
     for name,revision,path,needle,count in [
         ('bplus-antes',BASELINE,'src/layer3/bplus.cpp','if (check_occupancy && !meta_.root_is_leaf',2),
@@ -92,7 +118,25 @@ def generate(output):
         match=re.match(r'^(?:\d+\. )?\s*> (.*)',line)
         if match: prompts.append(match[1])
     assert len(prompts)==8,len(prompts)
-    (output/'prompts.tex').write_text('\n'.join('\\paragraph{Prompt '+str(i)+'}\\begin{quote}'+latex(p)+'\\end{quote}' for i,p in enumerate(prompts,1))+'\n')
+    # Contextos resumidos do próprio E01; não são falas adicionais reconstruídas.
+    contexts=[
+        'Análise de três documentos anexados: enunciado, handoff arquitetural e revisão de interfaces. O pedido solicita examinar a validade da revisão antes de incorporar mudanças.',
+        'Resposta de continuidade à análise anterior. E01 registra como resultado a incorporação das decisões 157 a 169 ao handoff. A pergunta imediatamente anterior não foi transcrita; não a reconstruímos como citação.',
+        'Atualização de um diagrama, usando como anexo o diagrama de entidades por camada da versão anterior. O pedido pressupõe esse material visual e a revisão já incorporada.',
+        'Geração de um protótipo apoiado no handoff com decisões 1 a 169 e nas interfaces revisadas. E01 registra que a IA interpretou o escopo como camadas 1 a 4, tipos comuns, build, testes e bancada.',
+        'Tratamento explícito de casos não aplicáveis e registro das decisões no documento de projeto. E01 associa o pedido à decisão 170 e à distinção de estados exportados pela bancada.',
+        'Resposta à proposta de implementar particionamento recursivo com parada para grupos indivisíveis, identificada em E01. O registro associa a implementação à decisão 171 e descreve os testes e o ajuste posterior da estimativa de passes.',
+        'Solicitação de uma nova análise da arquitetura. E01 informa que essa etapa produziu somente análise, sem mudança de código.',
+        'Otimização sob restrição de mudanças no conjunto de decisões. E01 registra emendas às decisões 108, 132, 143 e 146, sem criar decisões novas, e relaciona os efeitos no executor e na bancada.',
+    ]
+    rendered=[r'\begin{longtable}{@{}p{12mm}p{141mm}@{}}',
+              r'\caption{Registro cronológico da sessão histórica, com contexto resumido de E01.}\\',
+              r'\toprule Etapa & Contexto e registro preservado \\ \midrule\endfirsthead',
+              r'\toprule Etapa & Contexto e registro preservado \\ \midrule\endhead']
+    for i,(prompt,context) in enumerate(zip(prompts,contexts),1):
+        rendered.append(str(i)+' & '+latex(context)+r'\par\smallskip\emph{Registro literal:} \enquote{'+latex(prompt)+r'} \\[.6em]')
+    rendered += [r'\bottomrule',r'\end{longtable}']
+    (output/'prompts.tex').write_text('\n'.join(rendered)+'\n')
     result={'frozen_program':FROZEN,'first_preserved_snapshot':BASELINE,
             'first_literal_ai_response_available':False,'sources':records,'fragments':fragments,
             'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),
@@ -100,7 +144,7 @@ def generate(output):
                 'sort_merge_red_failed':3,'bnl_red_failed':2,'occupancy_red_failed':6,'exploratory_cases':2500},
             'transcribed_prompts':8,'new_motor_execution':False,'human_review':'pending'}
     (output/'proveniencia.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    rows=['\\begin{longtable}{@{}p{9mm}p{144mm}@{}}','\\caption{Localizadores das evidências históricas. Os identificadores E01--E28 são usados nos casos.}\\label{c:fontes}\\\\',
+    rows=['\\begin{longtable}{@{}p{9mm}p{144mm}@{}}','\\caption{Localizadores: E01--E28 históricas, E29--E38 do candidato de hash e E39--E44 do fechamento e validação de LSan.}\\label{c:fontes}\\\\',
           '\\toprule ID & Caminho relativo à raiz do repositório \\\\ \\midrule\\endfirsthead',
           '\\toprule ID & Caminho \\\\ \\midrule\\endhead']
     rows += [key+' & \\path{'+path+'} \\\\' for key,path in SOURCES.items()]

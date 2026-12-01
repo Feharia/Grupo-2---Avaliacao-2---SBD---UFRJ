@@ -1,0 +1,16 @@
+{
+  "supplemental_rows": 48,
+  "groups": 16,
+  "io_controls": 18,
+  "row_checksum_matches_official": 48,
+  "tables_reconciled": 3,
+  "hash_model_reproduced": true,
+  "documented_implementation": {
+    "kind": "candidate",
+    "identifier": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+    "source_files": 30,
+    "tests_source_match": true,
+    "benchmark_tools_match": true
+  },
+  "new_motor_execution_by_this_verifier": false
+}

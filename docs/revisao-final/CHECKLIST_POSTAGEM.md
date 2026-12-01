@@ -12,6 +12,8 @@ Este checklist não declara que alguém já postou ou aprovou os documentos.
 - [ ] Nomes completos, DREs e ordem confirmados nas capas.
 - [ ] Limitação sobre código bruto inicial entendida e exposta, sem relato inventado.
 - [ ] Apontamentos respondidos; correções factuais e de legibilidade verificadas.
+- [x] Resultado de LSan conferido: 119 casos C++ sem diagnósticos, controles
+      limpo/positivo aprovados em 30/11; fontes/XMLs/logs vinculados ao candidato.
 - [ ] Aprovação final do conjunto registrada pelo grupo/usuário.
 
 ## Produtos
@@ -21,7 +23,8 @@ Este checklist não declara que alguém já postou ou aprovou os documentos.
 - [ ] Slides PDF e fontes editáveis preservadas.
 - [ ] Repositório com código/scripts/resultados e POST_MORTEM.md na raiz.
 - [ ] Fontes LaTeX, gráficos e hashes correspondem aos PDFs aprovados.
-- [ ] Referência da entrega indica tag congelada e SHA da branch documental.
+- [ ] Identificação da entrega corresponde ao código e aos resultados avaliados;
+      candidato de hash distinguido da tag anterior e da branch documental.
 
 ## Postagem humana no AVA
 

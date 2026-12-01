@@ -10,7 +10,7 @@ SVGS := $(DOTS:.dot=.svg)
 PNGS := $(DOTS:.dot=.png)
 BIBS := $(sort $(wildcard compartilhado/propostas-*.bib))
 
-.PHONY: all tecnico exemplo ia slides capa figuras verificar verificar-todos
+.PHONY: all tecnico exemplo ia slides slides-notas slides-esqueleto verificar-figuras-slides capa figuras verificar verificar-todos
 all: tecnico ia slides exemplo capa
 
 figuras: $(PDFS) $(SVGS) $(PNGS)
@@ -37,9 +37,21 @@ ia: compartilhado/referencias.bib
 	mkdir -p $(BUILD_DIR)/ia $(TEXMFCACHE)
 	$(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=$(BUILD_DIR)/ia ia/main.tex
 
-slides:
+verificar-figuras-slides:
+	$(PYTHON) -B ../scripts/gerar_figuras_apresentacao.py --verificar slides/figuras-preliminar
+
+slides: verificar-figuras-slides
 	mkdir -p $(BUILD_DIR)/slides $(TEXMFCACHE)
 	$(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=$(BUILD_DIR)/slides slides/main.tex
+
+slides-notas: verificar-figuras-slides
+	mkdir -p $(BUILD_DIR)/slides-notas $(TEXMFCACHE)
+	$(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=$(BUILD_DIR)/slides-notas slides/notas.tex
+
+# Marco de avaliação independente da apresentação anterior congelada.
+slides-esqueleto:
+	mkdir -p $(BUILD_DIR)/slides-esqueleto $(TEXMFCACHE)
+	$(LATEXMK) -norc -lualatex -halt-on-error -interaction=nonstopmode -outdir=$(BUILD_DIR)/slides-esqueleto slides/esqueleto/main.tex
 
 capa: tecnico
 	mkdir -p $(BUILD_DIR)/capa

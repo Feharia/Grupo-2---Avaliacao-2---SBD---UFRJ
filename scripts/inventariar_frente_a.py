@@ -31,8 +31,10 @@ def inventory():
     def tree(ref):
         return subprocess.check_output(['git', 'rev-parse', ref + ':PrototipoIA/Implementacao'], cwd=ROOT, text=True).strip()
     implementation = tree(FROZEN)
-    assert tree('HEAD') == tree('a502a5f573626623b6fd2b71195902aeceeadb24') == implementation
-    source = (CODE / 'src/layer1/bench.cpp').read_text()
+    assert tree('a502a5f573626623b6fd2b71195902aeceeadb24') == implementation
+    names=subprocess.check_output(['git','ls-tree','-r','--name-only',FROZEN,'--','PrototipoIA/Implementacao'],cwd=ROOT,text=True).splitlines()
+    def historical(name):return subprocess.check_output(['git','show',FROZEN+':'+name],cwd=ROOT)
+    source = historical('PrototipoIA/Implementacao/src/layer1/bench.cpp').decode()
     schemas = []
     # Extrator limitado à declaração literal BaseTable desta versão; não é parser C++ geral.
     for table, body in re.findall(r'BaseTable\s+\w+\{"(\w+)",\s*\{(.*?)\},\s*\{\}\};', source, re.S):
@@ -60,11 +62,12 @@ def inventory():
                    and not ':sec_' in r['estrutura']]
         assert primary and all(int(r['r']) == schema['max_record_bytes'] and int(r['bfr']) == schema['nominal_bfr'] for r in primary)
     cpp = []
-    for path in sorted((CODE / 'tests').rglob('*.cpp')):
-        for match in re.finditer(r'(?m)^TEST\(([^,]+),\s*([^\)]+)\)', path.read_text()):
-            cpp.append({'suite': match[1].strip(), 'case': match[2].strip(), 'file': str(path.relative_to(ROOT)),
-                        'line': path.read_text()[:match.start()].count('\n') + 1,
-                        'executable': 'testes_memoria' if path.parent.name == 'memoria' else 'testes'})
+    for name in sorted(n for n in names if '/tests/' in n and n.endswith('.cpp')):
+        text=historical(name).decode()
+        for match in re.finditer(r'(?m)^TEST\(([^,]+),\s*([^\)]+)\)', text):
+            cpp.append({'suite': match[1].strip(), 'case': match[2].strip(), 'file': name,
+                        'line': text[:match.start()].count('\n') + 1,
+                        'executable': 'testes_memoria' if Path(name).parent.name == 'memoria' else 'testes'})
     assert len(cpp) == 114
     xml_cases = set()
     for name, total in [('testes', 103), ('testes_memoria', 11)]:
@@ -74,13 +77,15 @@ def inventory():
         xml_cases.update((t.attrib['classname'], t.attrib['name']) for t in root.iter('testcase'))
     assert xml_cases == {(t['suite'], t['case']) for t in cpp}
     py = []
-    for path in sorted((CODE / 'tests/python').glob('test_*.py')):
-        for match in re.finditer(r'(?m)^\s+def (test_\w+)\(', path.read_text()):
-            py.append({'case': match[1], 'file': str(path.relative_to(ROOT))})
+    for name in sorted(n for n in names if '/tests/python/test_' in n and n.endswith('.py')):
+        for match in re.finditer(r'(?m)^\s+def (test_\w+)\(', historical(name).decode()):
+            py.append({'case': match[1], 'file': name})
     assert len(py) == 69
     python_log = (ROOT / REVIEW / 'python.log').read_text()
     assert 'Ran 69 tests' in python_log and python_log.rstrip().endswith('OK')
-    sources = [*(CODE / 'src').rglob('*.[ch]pp'), *(CODE / 'tests').rglob('*.cpp'), *(CODE / 'tests/python').glob('test_*.py'),
+    code_names=[n for n in names if ('/src/' in n and Path(n).suffix in ('.cpp','.hpp')) or
+                ('/tests/' in n and n.endswith('.cpp')) or ('/tests/python/test_' in n and n.endswith('.py'))]
+    sources = [
                ROOT / 'evidencias/CONGELAMENTO/2026-11-27-entrega/full/esquema.csv',
                ROOT / 'evidencias/CONGELAMENTO/2026-11-27-entrega/full/estatisticas.csv',
                ROOT / REVIEW / 'gtest/testes.xml', ROOT / REVIEW / 'gtest/testes_memoria.xml', ROOT / REVIEW / 'python.log']
@@ -88,7 +93,9 @@ def inventory():
             'cpp_tests': cpp, 'python_tests': py, 'execution_source': REVIEW,
             'execution_kind': 'historical artifacts; no new motor/test execution',
             'human_review': 'pending',
-            'source_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(sources))},
+            'source_origin': 'Frozen Git objects for code/tests; preserved files for execution evidence',
+            'source_sha256': {**{n:hashlib.sha256(historical(n)).hexdigest() for n in sorted(code_names)},
+                              **{str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(set(sources))}},
             'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 
 

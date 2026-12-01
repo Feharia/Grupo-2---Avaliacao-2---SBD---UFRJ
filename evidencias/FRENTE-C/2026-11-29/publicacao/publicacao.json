@@ -1,0 +1,38 @@
+{
+  "branch": "docs/frente-c",
+  "headSha": "a4a3ce6ccaed6961d0f13c1457e8c1145240486e",
+  "pr": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/pull/41",
+  "base": "docs/frente-a",
+  "tasks": [
+    {
+      "task": "DOC-C1",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/31",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdWc"
+    },
+    {
+      "task": "DOC-C2",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/32",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsddc"
+    },
+    {
+      "task": "DOC-C3",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/33",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdiU"
+    },
+    {
+      "task": "DOC-I2",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/35",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdss"
+    },
+    {
+      "task": "DOC-I3",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/36",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdxg"
+    }
+  ],
+  "projectStatus": "Done",
+  "frozenProgram": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "merged": false,
+  "humanReview": "pending",
+  "ci": "not checked by this publisher"
+}

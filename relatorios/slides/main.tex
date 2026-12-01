@@ -1,203 +1,561 @@
+% Versão preliminar completa para entrega; fonte única da projeção e das notas.
+% Rodar em relatorios/: make slides slides-notas
 \documentclass[aspectratio=169,12pt]{beamer}
 \usepackage[brazil]{babel}
-\usepackage{fontspec,booktabs,graphicx,tabularx,siunitx}
+\usepackage{fontspec,booktabs,graphicx,tabularx,siunitx,tikz,array}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\input{compartilhado/versao-entrega.tex}
 \setmainfont{Latin Modern Sans}
 \setsansfont{Latin Modern Sans}
 \setmonofont{Latin Modern Mono}
 \sisetup{output-decimal-marker={,},group-separator={\,},group-minimum-digits=4}
 \definecolor{cbdblue}{HTML}{17384E}
+\definecolor{cbdmid}{HTML}{52677A}
+\definecolor{cbdteal}{HTML}{237D91}
+\definecolor{cbdpale}{HTML}{EDF2F5}
 \setbeamercolor{structure}{fg=cbdblue}
 \setbeamercolor{frametitle}{fg=cbdblue}
-\setbeamercolor{block title}{fg=white,bg=cbdblue}
-\setbeamercolor{block body}{bg=black!4}
+\setbeamercolor{normal text}{fg=black!88,bg=white}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
 \setbeamersize{text margin left=8mm,text margin right=8mm}
+\graphicspath{{slides/figuras-preliminar/}}
+\newif\ifapoio
+\apoiofalse
+\newcommand{\blocoatual}{Abertura}
+\newcommand{\tempoatual}{0:00--0:30}
+\newcommand{\meta}[2]{\renewcommand{\blocoatual}{#1}\renewcommand{\tempoatual}{#2}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.88\paperwidth,ht=3.2ex,dp=1.2ex,leftskip=8mm]{normal text}
+      \fontsize{8.5}{10}\selectfont\textcolor{cbdmid}{Grupo 2 · COS480}\quad|\quad\blocoatual
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.12\paperwidth,ht=3.2ex,dp=1.2ex,rightskip=8mm]{normal text}
+      \hfill\fontsize{8.5}{10}\selectfont
+      \ifapoio A\the\numexpr\value{framenumber}-20\relax/5\else\insertframenumber/20\fi
+    \end{beamercolorbox}}}
+\newcommand{\fonte}[1]{\par\vfill{\fontsize{8.5}{10}\selectfont\color{black!70}#1\par}}
+\newcommand{\chave}[1]{\par\medskip{\color{cbdblue}\bfseries #1}\par}
+\newcommand{\figura}[1]{\begin{center}\includegraphics[width=.96\linewidth,height=.56\textheight,keepaspectratio]{#1}\end{center}}
+\newcommand{\nota}[3]{\note{\textbf{\blocoatual\quad|\quad\tempoatual}\par\medskip
+  \textbf{Mensagem:} #1\par\medskip\textbf{Apoio à explicação:} #2\par\medskip
+  \textbf{Transição:} #3}}
+\tikzset{caixa/.style={draw=cbdblue!65,rounded corners=2pt,fill=cbdpale,
+  align=center,font=\small,inner sep=2.5mm},
+  seta/.style={-{Stealth},thick,cbdblue},
+  legenda/.style={font=\small,align=left,text=cbdmid}}
+\ifdefined\NotasSomente\setbeameroption{show only notes}\else\setbeameroption{hide notes}\fi
+% Notas legíveis sem o título longo sobreposto à miniatura do template padrão.
+\setbeamertemplate{note page}{%
+  \vspace*{2mm}
+  {\color{cbdblue}\bfseries\small Notas dos apresentadores · slide \insertframenumber}\par
+  \smallskip{\fontsize{10}{12}\selectfont\insertframetitle\par}
+  \medskip\hrule\medskip
+  {\fontsize{10}{12.5}\selectfont\raggedright\insertnote\par}
+}
 \title{Indexação e processamento de consultas}
 \subtitle{Bancada acadêmica — COS480/UFRJ, 2026.2}
-\author{\footnotesize\input{compartilhado/integrantes.tex}}
-\date{Programa d95acc6 · tag de entrega de 27/11/2026}
-\graphicspath{{slides/figuras/}}
-\hypersetup{pdftitle={COS480 — Indexação e processamento de consultas},pdfauthor={Grupo 2 — COS480/UFRJ}}
-\newcommand{\fonte}[1]{\par\vfill{\footnotesize\color{black!65}Fonte: #1}}
-\newcommand{\grafico}[2]{\begin{center}\includegraphics[width=.94\linewidth,height=.71\textheight,keepaspectratio]{#1}\end{center}\vspace{-2mm}{\small #2}}
+\author{Grupo 2 — COS480/UFRJ}
+\date{Versão para entrega: 01/12/2026 · Apresentação: 09/12/2026}
+\hypersetup{pdftitle={COS480 — Indexação e processamento de consultas},
+  pdfauthor={Grupo 2 — COS480/UFRJ},pdfsubject={Versão preliminar completa; 20 slides principais e cinco de apoio}}
 
 \begin{document}
-\begin{frame}\titlepage\end{frame}
 
-\begin{frame}{Qual configuração favorece cada carga?}
-\begin{itemize}
-\item Comparar organizações e caminhos de acesso com algoritmos explícitos.
-\item Métrica principal: blocos transferidos entre arquivo e buffer pool.
-\item A resposta depende de porte, seletividade, ordem e memória disponível.
-\end{itemize}
-\begin{block}{Recorte}Heap, B+ e Hash estático; BNL, Sort-Merge e Partition-Hash; LRU/MRU. Sem parser SQL ou otimizador.\end{block}
-\fonte{Enunciado §§1--6; técnico, capítulos de escopo e metodologia.}
+% S01 | 30 s
+\meta{Abertura}{0:00--0:30}
+\begin{frame}[label=s01]
+  {\Large\bfseries Indexação e processamento de consultas}\par\smallskip
+  {\large Bancada acadêmica — COS480/UFRJ}\par\medskip
+  \textcolor{cbdblue}{Como escolher configurações físicas pelo custo de E/S?}
+  \par\medskip
+  {\fontsize{9}{11}\selectfont\input{compartilhado/integrantes.tex}}
+  \fonte{Versão preliminar completa · 01/12/2026. Apresentação em 09/12/2026.\newline
+    Referência d95acc6 e candidato Hash; identificação completa nos slides de apoio.}
+  \nota{Apresentar a pergunta que organiza a exposição.}
+    {Identificar o grupo e a bancada. O sistema permite comparar organizações e algoritmos explícitos, controlando recursos e verificando os resultados. O foco é o número de blocos transferidos, não uma competição entre SGBDs comerciais. São 28 minutos previstos, com dois de margem.}
+    {O enunciado deixou várias decisões de projeto para o grupo; começaremos por elas.}
 \end{frame}
 
-\begin{frame}{Quatro camadas e uma fronteira de medição}
-\begin{enumerate}
-\item Bancada: dados, configurações, repetições e CSVs.
-\item Monitor: seleção/junção, planejamento e janela medida.
-\item Armazenamento: arquivos primários, índices, cursores e temporários.
-\item Arquivos e buffer: páginas, reservas, pins, substituição e contadores.
-\end{enumerate}
-\medskip
-\textbf{Comparabilidade:} o acesso medido passa pelo pool; o cache do SO pode atender as transferências.
-\fonte{Técnico, arquitetura e fronteiras de contagem; tag d95acc6.}
+% S02 | 60 s
+\meta{Planejamento e desenvolvimento}{0:30--1:30}
+\begin{frame}[label=s02]{Do requisito à decisão e à evidência}
+  \begin{center}\small
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+      Requisito & Decisão concreta & Como conferir\\\midrule
+      Armazenar e localizar registros & Bloco de 4 KiB; slots e RID & Layout, capacidade e ocupação\\[2mm]
+      Respeitar memória limitada & Reserva M e cobrança de auxiliares & Testes de limites e pressão de memória\\[2mm]
+      Comparar configurações & Heap/B+/Hash; BNL/SM/PH; LRU/MRU & Mesmas tuplas, parâmetros e contagem de E/S\\\bottomrule
+    \end{tabularx}
+  \end{center}
+  \chave{As escolhas são justificadas pelo contrato e pela carga avaliada.}
+  \fonte{Enunciado §§2--7; relatório técnico, decisões e escopo. Algoritmos explícitos, sem parser SQL ou otimizador.}
+  \nota{Ligar três exigências aos mecanismos que aparecerão na apresentação.}
+    {O tamanho de bloco foi fixado em 4 KiB para tornar a comparação reproduzível; não demonstramos que seja o ótimo entre 2/4/8 KiB. Slots dão localização e comportam registros variáveis. A reserva limita o trabalho da consulta. Comparar algoritmos exige mesmos dados e caminhos registrados. SM significa Sort-Merge e PH, Partition-Hash. As justificativas completas e alternativas estão no técnico.}
+    {Essas decisões foram concretizadas e refinadas ao revisar o protótipo.}
 \end{frame}
 
-\begin{frame}{Configuração física e dados}
-\begin{columns}[T]
-\column{.48\textwidth}
-\begin{itemize}
-\item Bloco: 4096 B; extents: oito blocos.
-\item SlottedPage; registros sem cruzar páginas.
-\item Dados/índices/catálogo/trabalho: 32/16/4/32 molduras.
-\end{itemize}
-\column{.48\textwidth}
-\begin{itemize}
-\item Seis tabelas; 36 campos.
-\item Heap; B+ e Hash UNIQUE/NOT UNIQUE; secundários e clustering.
-\item $M=32$ nas junções; $M=2$ nas seleções, incluindo índices.
-\end{itemize}
-\end{columns}
-\fonte{Técnico, dados/arquitetura; manifesto oficial. M não é RSS.}
+% S03 | 90 s
+\meta{Planejamento e desenvolvimento}{1:30--3:00}
+\begin{frame}[label=s03]{O protótipo passou por revisão e experimentação}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[caixa,text width=2.1cm,minimum height=1.05cm] (p) {Plano e\\contratos};
+      \node[caixa,text width=2.1cm,minimum height=1.05cm,right=3mm of p] (i) {Protótipo\\com IA};
+      \node[caixa,text width=2.1cm,minimum height=1.05cm,right=3mm of i] (r) {Revisão e\\regressões};
+      \node[caixa,text width=2.1cm,minimum height=1.05cm,right=3mm of r] (v) {Correções\\e validação};
+      \node[caixa,text width=2.1cm,minimum height=1.05cm,right=3mm of v] (e) {Medição e\\discussão};
+      \draw[seta](p)--(i);\draw[seta](i)--(r);\draw[seta](r)--(v);\draw[seta](v)--(e);
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Grupo: contratos, prioridades, avaliação dos testes e decisões.
+    \item IA: geração e revisão assistidas, confrontadas com evidências.
+    \item Baselines, diffs e resultados preservados no post-mortem.
+  \end{itemize}
+  \fonte{Relatório de IA: método, casos de revisão e proveniência. Processo iterativo, sem atribuir todos os controles ao planejamento inicial.}
+  \nota{Apresentar desenvolvimento como processo verificável de engenharia.}
+    {A implementação gerada foi reutilizada e revisada. Defeitos reproduzidos motivaram testes, e também os próprios oráculos foram revistos. O grupo decidiu contratos e prioridades; as evidências permitiram avaliar a correção das propostas. O primeiro snapshot preservado não é a primeira resposta literal da IA. Não medimos horas de produtividade ou ganho causal por ferramenta.}
+    {Uma busca concreta ajuda a entender as quatro camadas produzidas.}
 \end{frame}
 
-\begin{frame}{Método: mesmos dados, recursos explícitos}
-\begin{itemize}
-\item Rodada oficial no código congelado: escala 1, seed 20261122.
-\item 3--10 repetições, tolerância 5\%; 697 medições, 168 combinações.
-\item SQLite integral: contagem/checksum; tuplas completas no perfil reduzido.
-\item E/S convergiu em todos os grupos; sete sem convergência de tempo.
-\end{itemize}
-\medskip
-Pequena = cabe na reserva. N/A, inviável e ausente têm significados diferentes.
-\fonte{Técnico, metodologia; aceitação oficial de 27/11.}
+% S04 | 90 s
+\meta{Arquitetura e implementação}{3:00--4:30}
+\begin{frame}[label=s04]{Uma busca atravessa quatro camadas}
+  \begin{columns}[T]
+    \column{.48\textwidth}
+      \begin{tikzpicture}[node distance=2.5mm]
+        \node[caixa,text width=5.25cm] (a) {1. Bancada\\consulta e configuração};
+        \node[caixa,text width=5.25cm,below=of a] (b) {2. Monitor\\plano, reserva e operador};
+        \node[caixa,text width=5.25cm,below=of b] (c) {3. Armazenamento\\cursor, índice e registro};
+        \node[caixa,text width=5.25cm,below=of c] (d) {4. Buffer e arquivos\\páginas e transferências};
+        \draw[seta](a)--(b);\draw[seta](b)--(c);\draw[seta](c)--(d);
+      \end{tikzpicture}
+    \column{.48\textwidth}
+      \textbf{Exemplo: Aluno com DRE = k.}\par\medskip
+      \begin{itemize}
+        \item Caminho de acesso escolhido explicitamente.
+        \item Hit: página já no buffer.
+        \item Leitura: página transferida do arquivo.
+      \end{itemize}
+      \par\medskip{\small SQLite confere o resultado fora do motor.}
+  \end{columns}
+  \fonte{Relatório técnico: arquitetura e fronteira de medição. As camadas são módulos de um mesmo processo C++20.}
+  \nota{Percorrer a busca, distinguindo requisição de transferência.}
+    {A bancada escolhe a consulta e o acesso. O monitor planeja e reserva memória. O StorageManager fornece os cursores e registros da organização. BufferPool controla fixação e substituição; FileManager faz a transferência contada. Hit não acrescenta leitura de arquivo. SQLite é um oráculo externo, não um componente que executa a consulta por nós.}
+    {Como o registro é identificado dentro de uma página?}
 \end{frame}
 
-\begin{frame}{Junção pequena: evitar trabalho intermediário}
-\centering
-\begin{tabular}{@{}lrrr@{}}\toprule
-Heap/Heap & BNL & Sort-Merge & Hash \\\midrule
-Curso--Disciplina & 19 & 57 & 19 \\
-Curso--Aluno & 653 & 1979 & 653 \\\bottomrule
-\end{tabular}
-\medskip\par\raggedright
-\begin{itemize}
-\item A entrada pequena cabe na reserva.
-\item Ordenar adiciona trabalho sem uma vantagem que o compense.
-\end{itemize}
-\fonte{Técnico, junções pequenas/grande--pequena; medianas LRU, M=32, blocos por operação.}
+% S05 | 105 s
+\meta{Arquitetura e implementação}{4:30--6:15}
+\begin{frame}[label=s05]{Slots separam localização e posição dos bytes}
+  \begin{columns}[T]
+    \column{.49\textwidth}
+      \begin{tikzpicture}
+        \node[draw=cbdblue,minimum width=6.2cm,minimum height=.55cm,fill=cbdpale] at (0,0) {Cabeçalho: 24 B};
+        \node[draw=cbdblue,minimum width=6.2cm,minimum height=.65cm] at (0,-.60) {Slots: offset + comprimento};
+        \node[draw=cbdmid,dashed,minimum width=6.2cm,minimum height=.95cm] at (0,-1.40) {Região livre};
+        \node[draw=cbdblue,minimum width=6.2cm,minimum height=.70cm,fill=cbdpale] at (0,-2.25) {Registros $\uparrow$};
+        \node[font=\small] at (0,-3.02) {Bloco de 4096 B; desenho sem escala.};
+      \end{tikzpicture}
+    \column{.47\textwidth}
+      \textbf{RID = (bloco, slot)}\par\smallskip
+      {\small 8 B: bloco (4), slot (2), reservado (2).}\par\medskip
+      \begin{itemize}
+        \item Compactar a página preserva o número do slot.
+        \item Registros não atravessam páginas.
+      \end{itemize}
+      \par\medskip
+      {\small Registro de 127 B, slot de 4 B:}\par
+      $\displaystyle\left\lfloor\frac{4096-24}{127+4}\right\rfloor=31$ registros.
+  \end{columns}
+  \fonte{Relatório técnico: formato e blocagem; page.hpp e common.hpp. RID é relativo à tabela; movimentação entre páginas exige manutenção dos índices.}
+  \nota{Conectar layout à capacidade e ao caso B+ seguinte.}
+    {O diretório cresce desde o cabeçalho; os payloads, desde o fim do bloco. Cada slot tem quatro bytes. A compactação interna muda offsets, preservando o slot. Reorganização entre páginas pode mudar RIDs e aciona manutenção de índices. O limite de 31 para registros de 127 bytes será usado no teste de ocupação da B+. Os formatos variáveis também validam limites antes de formar vistas de bytes.}
+    {Além de organizar os bytes no arquivo, precisamos limitar as páginas usadas pela consulta.}
 \end{frame}
 
-\begin{frame}{Junção grande: a organização muda o vencedor}
-\grafico{juncao.pdf}{Aluno--Inscrição, medianas LRU e $M=32$. Eixo logarítmico. Ordem em B+ favorece Sort-Merge; Hash primário favorece Partition-Hash.}
+% S06 | 105 s
+\meta{Arquitetura e implementação}{6:15--8:00}
+\begin{frame}[label=s06]{M inclui páginas e estruturas auxiliares}
+  \textbf{Exemplo de plano BNL: M=32, chunk externo=16.}\par\medskip
+  \begin{center}
+    \begin{tikzpicture}[x=.39cm,y=1cm]
+      \fill[cbdblue] (0,0) rectangle (16,.7);
+      \fill[cbdmid] (16,0) rectangle (19,.7);
+      \fill[cbdteal] (19,0) rectangle (20,.7);
+      \fill[cbdpale] (20,0) rectangle (32,.7);
+      \draw[cbdblue] (0,0) rectangle (32,.7);
+      \node[text=white] at (8,.35) {16};
+      \node[text=white,font=\small] at (17.5,.35) {3};
+      \node[text=white,font=\small] at (19.5,.35) {1};
+      \node[text=cbdblue] at (26,.35) {12};
+    \end{tikzpicture}
+  \end{center}
+  \begin{center}\small
+    \begin{tabular}{@{}llll@{}}
+      16: chunk & 3: diretório & 1: página interna & 12: cache livre
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Dados e índices usados pela operação disputam a reserva.
+    \item M é orçamento de trabalho; não é a RAM total do processo.
+  \end{itemize}
+  \fonte{Relatório técnico: contratos de memória e BNL. Rodada principal: M=32 nas junções e M=2 nas seleções.}
+  \nota{Mostrar o orçamento como parte da implementação e da validade experimental.}
+    {O diretório de RecordViews e descritores também precisa de cobrança. As molduras cobradas ficam retidas para impedir uso simultâneo do mesmo orçamento como cache gratuito. PageGuards ajudam no ciclo pin/unpin e dirty. O pool físico tem áreas fixas, mas a consulta não soma caches de dados/índices a M. Há metadados do processo fora do modelo; não medimos RSS.}
+    {Como testamos as propriedades e o respeito a esses limites?}
 \end{frame}
 
-\begin{frame}{Os mecanismos por trás dos custos}
-\centering\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Aluno--Inscrição & BNL & Sort-Merge & Hash \\\midrule
-Heap/Heap & \num{70141} & \num{11723} & \num{7075} \\
-B+/B+ & \num{147292} & \num{3395} & \num{8125} \\
-Hash/Hash & \num{147840} & \num{12902} & \num{4840} \\\bottomrule
-\end{tabular}
-\medskip\par\raggedright\normalsize
-\begin{itemize}
-\item B+ evita ordenar quando a ordem é utilizável.
-\item Hash/Hash reutiliza o pré-particionamento da interna neste caso.
-\item Repetir scans em estruturas esparsas pode custar mais.
-\end{itemize}
-\fonte{Técnico, resultados de junções; medianas LRU, transferências por operação.}
+% S07 | 75 s
+\meta{Testes e qualidade}{8:00--9:15}
+\begin{frame}[label=s07]{Cada propriedade tem um oráculo adequado}
+  \begin{center}\small
+    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+      Propriedade & Oráculo & Verificação\\\midrule
+      Tuplas & Dados conhecidos; SQLite & Testes de integração\\[1.5mm]
+      B+, Hash e páginas & Contratos; modelos independentes & Invariantes e regressões\\[1.5mm]
+      Memória e temporários & Quotas e casos-limite & Integração e estresse dirigido\\\bottomrule
+    \end{tabularx}
+  \end{center}
+  \chave{Candidato: 119 casos C++ e 69 Python.}
+  {\small Experimentos de desempenho comparam custo após conferir a correção.}
+  \fonte{Relatório de IA: testes, estresse e evidências. Contagem de casos não é cobertura percentual nem prova universal de correção.}
+  \nota{Distinguir estratégia de teste e avaliação comparativa de desempenho.}
+    {Alguns esperados vêm diretamente do layout e de entradas conhecidas; outros usam modelos independentes, como multiconjuntos, ou SQLite. A integral confere contagem/checksum; o perfil reduzido confere tuplas completas. Estresse foi dirigido a transições de árvore, variáveis, duplicatas e memória. Os números atuais são do candidato; não somamos execuções históricas como se fossem casos distintos.}
+    {Um caso concreto mostra por que a suíte verde não bastava.}
 \end{frame}
 
-\begin{frame}{Igualdade UNIQUE: comparar o mesmo lote}
-\begin{itemize}
-\item Três lotes comuns entre caminhos; mil chaves por lote.
-\item Nos caminhos medidos, Hash favorece a busca pontual.
-\item Primário e secundário têm organização e manutenção distintas.
-\item Medianas de todo o lote não são custos de uma única busca.
-\end{itemize}
-\fonte{Técnico, seleções pontuais; M=2 inclui páginas de índices. Custos de manutenção não medidos nessa janela.}
+% S08 | 90 s
+\meta{Testes e qualidade}{9:15--10:45}
+\begin{frame}[label=s08]{A B+ devolvia tuplas e violava a ocupação}
+  \begin{columns}[T]
+    \column{.47\textwidth}
+      \textbf{Antes: 22 registros, capacidade 31.}\par\medskip
+      \begin{tikzpicture}[node distance=5mm]
+        \node[caixa,minimum width=2cm] (r) {Raiz};
+        \node[caixa,below left=6mm and 1mm of r] (a) {Folha: 21};
+        \node[caixa,below right=6mm and 1mm of r] (b) {Folha: 1};
+        \draw[seta](r)--(a);\draw[seta](r)--(b);\draw[seta](a)--(b);
+      \end{tikzpicture}
+      \par\smallskip{\small Mínimo: 16 por folha não raiz.}
+    \column{.47\textwidth}
+      \textbf{Depois, neste caso}\par\medskip
+      \begin{tikzpicture}
+        \node[caixa,minimum width=4.1cm,minimum height=1cm] {Raiz folha: 22 registros};
+      \end{tikzpicture}
+      \par\medskip{\small Cauda fundida/redistribuída; todas as folhas não raiz verificadas.}
+  \end{columns}
+  \chave{19 regressões revisadas: 13 falham na original; seis controles passam.}
+  \fonte{IA-01 / CBD-001. Após a correção, 59 casos da suíte histórica passam em Release e ASan/UBSan. A raiz tem exceção de ocupação.}
+  \nota{Demonstrar autoria pela cadeia contrato, regressão, patch e evidência.}
+    {A árvore original preservava o multiconjunto, mas deixava a última folha subocupada. O próprio verificador a ignorava. A revisão do oráculo foi feita pelo contrato, não chamando o verificador para calcular o esperado. Os 19 casos revisados ligados à biblioteca original produziram 13 falhas e seis controles aprovados. A correção posterior ampliou o tratamento de internos e registros variáveis. O caso desenhado termina em uma raiz folha, cuja exceção de ocupação é legítima.}
+    {Esse tipo de checagem passou a integrar a rotina de validação.}
 \end{frame}
 
-\begin{frame}{Faixa: maior seletividade pode favorecer scan}
-\grafico{faixa.pdf}{CR em Heap, medianas LRU. Faixa pequena: secundário = 201 contra 646 do scan; faixa grande: 9700 contra 646. Eixo logarítmico.}
+% S09 | 75 s
+\meta{Testes e qualidade}{10:45--12:00}
+\begin{frame}[label=s09]{O CI bloqueia falhas e sinaliza aumentos de E/S}
+  \begin{columns}[T]
+    \column{.47\textwidth}
+      \textbf{Falha bloqueia}\par\medskip
+      \begin{tikzpicture}[node distance=2mm]
+        \node[caixa,text width=5.1cm] (a) {Compilação e testes};
+        \node[caixa,text width=5.1cm,below=of a] (b) {ASan/UBSan};
+        \node[caixa,text width=5.1cm,below=of b] (c) {Smoke, SQLite e protocolo};
+        \draw[seta](a)--(b);\draw[seta](b)--(c);
+      \end{tikzpicture}
+    \column{.47\textwidth}
+      \textbf{Aumento de E/S gera alerta}\par\medskip
+      \begin{itemize}
+        \item Comparação pareada de R e W.
+        \item Relatório e artefatos preservados.
+        \item Investigação da causa e do contrato.
+      \end{itemize}
+  \end{columns}
+  \chave{Cumprir M pode aumentar leituras antes ocultadas por cache extra.}
+  \fonte{Workflow de correção e IA-06. LSan foi validação complementar no terminal; a evidência do candidato não é um novo CI remoto.}
+  \nota{Explicar garantia de processo, controle de qualidade e acompanhamento de desempenho.}
+    {O gate exige os checks normais e de sanitizers. Aumento de I/O não reprova sozinho: o relatório permite investigar. No perfil reduzido histórico, a correção que incluiu índices em M elevou DRE/B+ em MRU de 102 para 202 leituras por lote. Isso não é uma regressão comparável sob o mesmo orçamento efetivo. LSan foi verificado com controles limpo e positivo fora do CI. Este diagrama agrupa verificações; não representa uma sequência única dos jobs paralelos.}
+    {Com correção e recursos controlados, podemos definir o protocolo experimental.}
 \end{frame}
 
-\begin{frame}{Política de buffer e validade do modelo}
-\begin{itemize}
-\item MRU reduziu um pouco a E/S em passagens repetidas do BNL.
-\item Nos demais acessos predominaram empates/diferenças pequenas.
-\item Custos estimados não são oráculos de correção: cache, ocupação e arredondamentos importam.
-\item Não medimos um $M$ ótimo, todas as sementes ou uma carga mista ponderada.
-\end{itemize}
-\fonte{Técnico, modelos, comparação pareada e limitações.}
+% S10 | 90 s
+\meta{Protocolo experimental}{12:00--13:30}
+\begin{frame}[label=s10]{Mesmos dados, portes definidos em relação a M}
+  \begin{center}\small
+    \begin{tabular}{@{}llr@{}}\toprule
+      Porte & Par de tabelas & Blocos em Heap\\\midrule
+      Pequeno--pequeno & Curso--Disciplina & $7+12$\\[1.5mm]
+      Pequeno--grande & Curso--Aluno & $7+646$\\[1.5mm]
+      Grande--grande & Aluno--Inscrição & $646+1695$\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Organizações sobre a mesma base sintética; semente registrada.
+    \item BNL, Sort-Merge e Partition-Hash; LRU e MRU.
+    \item Igualdade UNIQUE e faixas de 1\%/50\% nos campos NOT UNIQUE.
+  \end{itemize}
+  \fonte{Técnico: metodologia. 168 configurações por versão; M=32/2. Referência: 697 medições; candidato: 1004, com repetição adaptativa.}
+  \nota{Apresentar carga, controle de fatores e cobertura sem confundir medições com configurações.}
+    {A base tem seis tabelas: 200 cursos, 800 disciplinas, 6000 turmas, 20000 alunos e detalhes, 100000 inscrições. O gerador é reprodutível, seed 20261122. Os portes dependem de blocos e da reserva, não apenas de nomes ou registros. A matriz obrigatória foi conferida, sem ausências; os arranjos completos aparecem no apoio A1. Repetições variam entre três e dez, portanto 697 versus 1004 não significa mais cobertura.}
+    {O próximo passo é delimitar exatamente a métrica.}
 \end{frame}
 
-\begin{frame}{Revisão de IA: testes verdes não bastavam}
-\begin{itemize}
-\item B+ inicial: 22 registros geravam folhas com 21 e um; mínimo = 16.
-\item O verificador também ignorava a última folha não raiz.
-\item Após revisão independente do oráculo: 13 falhas na biblioteca original; suíte corrigida com 59 casos aprovada.
-\end{itemize}
-\begin{block}{Lição}Derivar o esperado do contrato e de dados conhecidos, evitando testar o verificador com ele próprio.\end{block}
-\fonte{Relatório de IA, IA-01; evidências CBD-001 de 12/11.}
+% S11 | 90 s
+\meta{Protocolo experimental}{13:30--15:00}
+\begin{frame}[label=s11]{O custo soma transferências durante a operação}
+  \begin{center}{\Large $T=R+W$}\par\smallskip
+    {\small Blocos entre arquivo e buffer; não acessos físicos ao SSD.}
+  \end{center}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[caixa,text width=3.2cm] (p) {Carga e preparo\\fora da janela};
+      \node[caixa,text width=4.1cm,right=5mm of p,fill=cbdblue!12] (e) {Execução medida\\inclui runs e partições};
+      \node[caixa,text width=3cm,right=5mm of e] (f) {Flush final\\registrado à parte};
+      \draw[seta](p)--(e);\draw[seta](e)--(f);
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Buffer do programa invalidado; cache do SO preservado.
+    \item Repetições, convergência e equivalência com SQLite registradas.
+  \end{itemize}
+  \fonte{Técnico: fronteiras e agregação. Pontuais: mil chaves/lote. Integral: contagem/checksum; perfil reduzido: tuplas completas.}
+  \nota{Ligar métrica, fronteira e reprodução.}
+    {Carga e manutenção estão fora do custo de consulta. Preparação inclui flush antes do primeiro snapshot. Runs e partições do executor entram em R/W. O resultado é consumido por count/checksum, sem materializar uma relação em disco. Flush posterior foi zero nas rodadas. A regra de parada usa as três últimas execuções, com tolerância de 5\%, máximo dez. E/S convergiu nos 168 grupos; tempo não convergiu em sete grupos da referência e 37 do candidato. Não alegamos speedup temporal.}
+    {Começaremos pelos pares em que a entrada pequena cabe na reserva.}
 \end{frame}
 
-\begin{frame}{Refatorar exigiu testar recursos e fronteiras}
-\begin{itemize}
-\item Slot na região livre: corrigido limite do offset.
-\item Prefetch: ignorar blocos livres para preservar alocação posterior.
-\item Sort-Merge: tamanho máximo observado evita inviabilidade falsa.
-\item BNL: reter molduras do diretório e processar páginas em parcelas.
-\end{itemize}
-\fonte{Relatório de IA, IA-02--IA-04; regressões antes/depois do PR 19.}
+% S12 | 60 s
+\meta{Resultados e discussão}{15:00--16:00}
+\begin{frame}[label=s12]{Quando a pequena cabe, ordenar pode custar mais}
+  \figura{pequena.pdf}
+  \chave{BNL e Hash evitam preparação; Sort-Merge gera temporários.}
+  \fonte{Referência d95acc6, LRU, M=32; Curso--Disciplina em Heap. Medianas R+W por operação; segmentos distinguem leituras e escritas.}
+  \nota{Interpretar o custo de preparação.}
+    {BNL e Hash transferem 19 blocos; Sort-Merge, 57, sendo 38 leituras e 19 escritas. Não há vantagem de acesso que compense ordenar este par em Heap. Uma organização já ordenada muda a situação. O gráfico mostra o custo total, sem atribuir superioridade universal ao BNL ou ao Hash.}
+    {Na junção grande, repetição de passagens e organização física passam a dominar.}
 \end{frame}
 
-\begin{frame}{Cumprir M pode aumentar as leituras}
-\begin{itemize}
-\item Antes: $M=2$ para dados mais cache adicional de índices.
-\item Depois: dados e índices disputam as duas molduras.
-\item No perfil reduzido, DRE/B+ em MRU: 102 $\to$ 202 leituras por lote.
-\item Aumento registrado e explicado; não se preserva memória oculta para evitar um alerta.
-\end{itemize}
-\fonte{Relatório de IA, IA-06; 168 cenários, 29 alertas. Comparação entre versões, distinta da rodada oficial.}
+% S13 | 120 s
+\meta{Resultados e discussão}{16:00--18:00}
+\begin{frame}[label=s13]{A organização muda a melhor junção}
+  \figura{juncao.pdf}
+  \begin{itemize}
+    \item Heap: particionar custa menos que ordenar neste par.
+    \item B+ ordenada: Sort-Merge evita a ordenação das entradas.
+  \end{itemize}
+  \fonte{Referência d95acc6, Aluno--Inscrição, LRU, M=32, chunk BNL=16. Medianas R+W; escala log10. Valores completos no apoio A2.}
+  \nota{Explicar o mecanismo que acompanha a mudança de ranking.}
+    {Em Heap, BNL custa 70141; Sort-Merge 11723; Partition-Hash 7075. BNL repete a interna por chunk. Com duas B+ ordenadas no campo de junção, Sort-Merge cai a 3395 leituras, sem escritas de ordenação. BNL sobe porque a organização é mais esparsa. Em Hash/Hash, PH tem 4840 e reutiliza o pré-particionamento apenas da interna neste caso. Secundários não clustering presentes em alguns arranjos não são percorridos por estes executores.}
+    {Em seleções, a quantidade de registros recuperados também muda a escolha.}
 \end{frame}
 
-\begin{frame}{O que as evidências sustentam — e seus limites}
-\begin{itemize}
-\item 114 casos C++ e 69 Python documentados; CI normal e ASan/UBSan aprovados.
-\item Estresse dirigido: transições da árvore, variáveis, 2500 casos exploratórios e pressão de memória.
-\item Sem cobertura percentual; LeakSanitizer não validado.
-\item Primeiro snapshot preservado não é a primeira resposta literal da IA.
-\end{itemize}
-\fonte{Relatório de IA, testes/estresse e proveniência. Revisão humana final pendente.}
+% S14 | 120 s
+\meta{Resultados e discussão}{18:00--20:00}
+\begin{frame}[label=s14]{Muitos acessos dispersos podem perder para o scan}
+  \figura{faixa.pdf}
+  \begin{itemize}
+    \item Faixa pequena de CR: o índice secundário compensa.
+    \item Faixa ampla: recuperar RIDs dispersos custa mais.
+  \end{itemize}
+  \fonte{Referência d95acc6, LRU, CR; percentuais-alvo. Medianas de transferências; escala log10. Dois pontos não determinam um limiar exato.}
+  \nota{Relacionar seletividade, índice e acesso às páginas do Heap.}
+    {O scan transfere 646 blocos nas duas faixas. O secundário B+ passa de 201 na faixa baixa a 9700 na alta. O percurso busca chaves/RIDs no índice e recupera registros em páginas do Heap; recuperar muitos registros dispersos pode reler páginas. Não se conclui que índices sejam ruins para faixas, nem que exista um crossover exato deduzido destes dois pontos. O domínio curso com clustering será discutido separadamente.}
+    {Parte do custo depende de quantas páginas podem permanecer na memória.}
 \end{frame}
 
-\begin{frame}{Recomendações condicionadas à carga}
-\begin{itemize}
-\item Entrada pequena cabe: BNL/Hash evitam preparação desnecessária.
-\item Heaps grandes: Partition-Hash; entradas já ordenadas: Sort-Merge.
-\item Igualdade UNIQUE: avaliar Hash; faixa pequena: B+ pode compensar.
-\item Faixa grande dispersa: scan pode ser mais econômico.
-\end{itemize}
-\medskip
-Sem vencedor universal: organização, algoritmo, índices e memória precisam ser escolhidos em conjunto.
-\fonte{Técnico, conclusões; custos de manutenção não comparados por consulta.}
+% S15 | 90 s
+\meta{Resultados e discussão}{20:00--21:30}
+\begin{frame}[label=s15]{Um chunk maior reduz passagens do BNL}
+  \figura{chunk.pdf}
+  \chave{Menos 38,7\% de leituras em LRU; ainda acima de SM/PH neste par.}
+  {\small Com chunk 26: LRU 43021 e MRU 43020 — empate prático.}
+  \fonte{Sensibilidade em d95acc6: Heap Aluno--Inscrição, M=32, três repetições. Medianas de leituras; zero escritas.}
+  \nota{Explicar a configuração sem confundir melhoria medida com ótimo universal.}
+    {Chunk 16 deixa 12 molduras de cache após cobrar três de diretório e uma interna. Chunk 26 exige cinco de diretório e uma interna: usa as 32. A interna é percorrida 25 vezes em vez de 41. A diferença LRU/MRU cai a uma leitura, 0,0023\%, um empate prático. Não usamos chunk 30, pois ignoraria o diretório, e não combinamos este estudo com os ganhos posteriores do candidato.}
+    {Nas buscas, aumentar M também pode mudar o reaproveitamento dos caminhos da árvore.}
 \end{frame}
 
-\begin{frame}{Artefatos e responsabilidade da entrega}
-\begin{itemize}
-\item Dois relatórios: técnico (A+B) e revisão crítica/IA (C).
-\item Código congelado, dados, scripts, logs, fontes e POST\_MORTEM preservados.
-\item Os colegas revisam o conjunto completo e conferem evidências por tópico.
-\item Um integrante posta os produtos; os demais postam a folha de rosto.
-\end{itemize}
-\medskip
-Os slides são uma síntese para apresentação; os limites e localizadores completos estão nos relatórios.
-\fonte{Enunciado §7.3; roteiro de revisão final. Aprovação/envio permanecem humanos.}
+% S16 | 60 s
+\meta{Resultados e discussão}{21:30--22:30}
+\begin{frame}[label=s16]{Memória e política atuam em conjunto}
+  \figura{memoria.pdf}
+  \chave{Em LRU, a razão B+/Hash cai de 3,02 para 1,25.}
+  \fonte{Sensibilidade em d95acc6: DRE, mil chaves/lote, mesmos três lotes. Pontos medidos em M=2/4/8; linhas são guias. Zero escritas.}
+  \nota{Delimitar a magnitude da vantagem pontual.}
+    {Na B+ com LRU, as leituras por lote caem de 3041 para 1242; Hash varia de 1007 para 995. A B+ tem altura três e quatro páginas internas. A memória maior favorece retenção dos caminhos, mas a explicação não é que uma raiz não caiba em M=2. Em MRU a árvore muda pouco, mostrando interação entre orçamento e política. Os três pontos não permitem prever qualquer M.}
+    {Outra revisão investigou a dispersão do Hash nos inteiros da base.}
 \end{frame}
+
+% S17 | 90 s
+\meta{Resultados e discussão}{22:30--24:00}
+\begin{frame}[label=s17]{A dispersão do Hash mudou uma recomendação}
+  \figura{hash.pdf}
+  \chave{Módulo para inteiros; faixa via B+ clustering sobre Hash.}
+  {\small 168 configurações pareadas: 16 reduções, 152 empates, zero aumentos observados.}
+  \fonte{Curso 50\%, LRU; B+ com fill 0,7. Candidato d95acc6+patch hash-1fe318d6ce92; 504 operações pareadas. A vantagem inclui a diferença de densidade.}
+  \nota{Conectar pequena alteração, validação e resultado.}
+    {A alteração especializa Int32/Int64 nos arquivos e índices Hash estáticos; strings e hash temporário permanecem. Na faixa de curso, 668 passa a 375 com demais parâmetros constantes. A comparação com B+477 também inclui densidade: fill 0,7 dá meta 21 por folha de capacidade 31; uma B+ mais densa pode inverter a escolha. A cadeia máxima por curso cai de 14 para cinco páginas. Módulo pode dispersar mal chaves periódicas. Não se afirma melhor hash universal nem aceleração temporal.}
+    {As estimativas continuam sendo modelos com hipóteses, mesmo quando as medidas são confiáveis.}
+\end{frame}
+
+% S18 | 60 s
+\meta{Resultados e discussão}{24:00--25:00}
+\begin{frame}[label=s18]{O modelo não reproduz cada reparticionamento}
+  \figura{modelo.pdf}
+  \chave{Árvore completa estimada $\neq$ particionamento adaptativo executado.}
+  {\small Estimativa 29,2\% acima da medição; isso não é erro nas tuplas.}
+  \fonte{Referência d95acc6: Hash Join grande em Heap, papéis invertidos, LRU. Medianas; fórmulas preservadas, sem calibração artificial.}
+  \nota{Explicar uma divergência quantitativa fundamentada.}
+    {A expressão 2341 + 4 vezes 2341 + 4 vezes 31 ao quadrado produz 15549. O executor mediu 12035. O modelo considera uma árvore completa de fator 31; a execução é adaptativa, com fases registradas. Não ajustamos coeficientes para aproximar a observação. Ocupação, blocagem e cache também afetam outros modelos. Previsão de custo não é oráculo de correção.}
+    {Também é preciso distinguir custo de consulta e ocupação após manutenção.}
+\end{frame}
+
+% S19 | 60 s
+\meta{Resultados e discussão}{25:00--26:00}
+\begin{frame}[label=s19]{Mesmo tamanho lógico, outra ocupação}
+  \textbf{B+ primária por curso: 970 blocos antes e depois.}\par\medskip
+  \begin{center}\small
+    \begin{tabular}{@{}lrrr@{}}\toprule
+      Estado & Dados usados & Outros usados & Livres reservados\\\midrule
+      Antes & 952 & 6 & 12\\[1.5mm]
+      Depois & 955 & 6 & 9\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{center}
+    \begin{tikzpicture}
+      \node[caixa,text width=3.3cm] (a) {3 páginas\\já reservadas};
+      \node[caixa,text width=3.3cm,right=1.4cm of a] (b) {3 páginas\\passam a dados};
+      \draw[seta](a)--node[above,font=\small]{reuso}(b);
+    \end{tikzpicture}
+  \end{center}
+  \fonte{Referência d95acc6; ocupação antes/depois da manutenção. Outros usados = usados totais − dados. Ocupação não mede E/S de manutenção.}
+  \nota{Mostrar o que o comprimento lógico oculta, sem exagerar a magnitude da mudança.}
+    {Usados totais passam de 958 para 961 e livres de 12 para nove; dados de 952 para 955. O comprimento permanece 970. A manutenção insere mil alunos e seleciona 200 candidatos à remoção com reposição e deduplicação, portanto não necessariamente 200 chaves removidas. Índices também consomem espaço. Não há aqui comparação de custo de manutenção em R/W, e a recomendação por consulta não prova ótimo para carga mista.}
+    {Podemos encerrar com escolhas condicionadas às cargas efetivamente avaliadas.}
+\end{frame}
+
+% S20 | 120 s
+\meta{Recomendações e encerramento}{26:00--28:00}
+\begin{frame}[label=s20]{Escolher organização, algoritmo e memória em conjunto}
+  \begin{center}\small
+    \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+      Carga & Favorecido nos casos medidos & Condição\\\midrule
+      Uma entrada cabe & BNL ou Partition-Hash & Evitar preparação\\[1mm]
+      Junção grande & PH em Heap; SM em B+ & Partição ou ordem utilizável\\[1mm]
+      Igualdade UNIQUE & Hash & Domínio e reserva M\\[1mm]
+      Faixas por CR & B+ na pequena; scan na ampla & Dispersão dos RIDs\\[1mm]
+      Curso 50\%, candidato & Hash com clustering & Esta base; B+ com fill 0,7\\\bottomrule
+    \end{tabularx}
+  \end{center}
+  \chave{Comparação útil exige tuplas corretas, recursos explícitos e E/S confiável.}
+  \fonte{Relatório técnico: resultados, sensibilidade, candidato e conclusões. Uma base/semente/bloco; tempo e carga mista fora dessas recomendações.}
+  \nota{Responder à pergunta inicial e fechar a narrativa.}
+    {Retomar os mecanismos: caber em M evita preparação; ordem aproveitável elimina ordenação; seletividade e dispersão controlam o custo de índices; memória e política interagem. A revisão da IA foi necessária tanto para propriedades funcionais quanto para a validade da comparação. Todas as recomendações são condicionadas às cargas e fronteiras apresentadas. Os relatórios e dados permitem aprofundar cada resultado.}
+    {Encerrar a exposição principal e abrir perguntas; os cinco slides seguintes são apenas apoio.}
+\end{frame}
+
+\appendix
+\apoiotrue
+\meta{Apoio: parâmetros e cobertura}{Consulta, fora dos 28 minutos}
+\begin{frame}[label=a1]{A1 · Configuração e cobertura da bancada}
+  \begin{columns}[T]
+    \column{.46\textwidth}\small
+      \begin{tabular}{@{}lr@{}}\toprule
+        Parâmetro & Valor\\\midrule
+        Bloco / extent & 4096 B / 8 blocos\\
+        Dados / índices & 32 / 16 molduras\\
+        Catálogo / trabalho & 4 / 32 molduras\\
+        Junções / seleções & M=32 / M=2\\
+        Fill B+ / alvo Hash & 0,7 / 0,8\\
+        Semente / escala & 20261122 / 1\\\bottomrule
+      \end{tabular}
+    \column{.50\textwidth}\small
+      \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+        Arranjo & Organizações disponíveis\\\midrule
+        A & Heap / Heap\\
+        B & B+ / Heap\\
+        C & B+ / B+ ou Hash / Hash\\
+        D & B+ / Heap com B+ secundária\\
+        E & Heap com Hash sec. / Heap com B+ sec.\\\bottomrule
+      \end{tabularx}
+  \end{columns}
+  \fonte{Técnico: configuração e matriz. 108 células obrigatórias executadas, 12 N/A; zero ausentes/inviáveis obrigatórios. Disponibilidade de índice não implica uso.}
+  \nota{Consultar parâmetros e cobertura.}
+    {As áreas físicas somam 84 molduras, 336 KiB da arena de páginas, não a memória total do processo. M é a reserva de cada operação. C tem duas realizações físicas. Os secundários não clustering de D/E não são percorridos por estas junções; os caminhos efetivos estão nos CSVs. A tabela resume a matriz, não substitui as variantes completas do relatório.}
+    {Retornar ao slide da pergunta.}
+\end{frame}
+
+\meta{Apoio: valores das junções}{Consulta, fora dos 28 minutos}
+\begin{frame}[label=a2]{A2 · Custos e versões da junção grande}
+  \begin{center}\small
+    \begin{tabular}{@{}lrrr@{}}\toprule
+      Referência d95acc6, LRU & BNL & Sort-Merge & Partition-Hash\\\midrule
+      Heap/Heap & \num{70141} & \num{11723} & \num{7075}\\
+      B+/B+ & \num{147292} & \num{3395} & \num{8125}\\
+      Hash/Hash & \num{147840} & \num{12902} & \num{4840}\\\midrule
+      Candidato, Hash/Hash & \num{109388} & \num{12320} & \num{4254}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Mesmos dados; principal com M=32 e chunk BNL=16.
+    \item Hash/Hash reaproveita a partição da interna neste caso.
+  \end{itemize}
+  \fonte{Técnico: junções e candidato. R+W em blocos/operação. Comparação do candidato usa a coorte fixa das repetições 1/2/3.}
+  \nota{Fornecer valores para perguntas sobre organização e versão.}
+    {As linhas da referência dão os valores exibidos no gráfico principal. A atualização da função estática de Hash também muda a quantidade de páginas e overflow, afetando os três algoritmos no arranjo Hash/Hash. Não se combinam estes números com chunk 26, medido apenas na referência. Os secundários disponíveis não significam uma junção por índice.}
+    {Retornar ao gráfico ou ao mecanismo solicitado.}
+\end{frame}
+
+\meta{Apoio: testes e limites}{Consulta, fora dos 28 minutos}
+\begin{frame}[label=a3]{A3 · Testes e estresse: o que foi exercitado}
+  \begin{itemize}
+    \item B+: cauda, variáveis e transição para três níveis.
+    \item Hash: colisões, overflow, duplicatas e manutenção.
+    \item Operadores: memória limitada, grupos e particionamento.
+    \item Candidato: 119 C++ e 69 Python; ASan/UBSan/LSan nos C++.
+  \end{itemize}
+  \chave{LSan: controle limpo passou; controle positivo detectou o vazamento.}
+  \fonte{IA: testes, estresse e evidências E43/E44 de 30/11. Ausência de diagnósticos nos caminhos exercitados; sem alegação de cobertura universal.}
+  \nota{Delimitar o alcance das validações.}
+    {A árvore de três níveis foi forçada com 15811 registros no caso fixo. Há 2500 casos exploratórios com condições válidas/impossíveis preservadas. Memória foi exercitada em M=3/7/32, com registros curtos/grandes e duplicatas. O controle positivo de LSan tinha 1337 bytes conhecidos. Não inventamos fontes/logs de um estresse sugerido por colega e não disponível; isso está registrado no relatório.}
+    {Consultar os casos e evidências do relatório para o detalhe solicitado.}
+\end{frame}
+
+\meta{Apoio: versões e reprodução}{Consulta, fora dos 28 minutos}
+\begin{frame}[label=a4]{A4 · Versões, entradas e reprodução}
+  \textbf{Referência}\par\smallskip
+  {\small Tag \texttt{entrega-programa-2026-11-27}; commit \texttt{d95acc6}.}\par\medskip
+  \textbf{Candidato documentado}\par\smallskip
+  {\small Commit de código \texttt{\CodigoEntregaCurto}; dados identificados por base d95acc6 + patch \texttt{hash-1fe318d6ce92}.}\par\medskip
+  \begin{itemize}
+    \item Mesmos seis arquivos de dados e 20 lotes de busca.
+    \item Scripts, manifests, CSVs, comandos e hashes preservados.
+    \item 168 grupos convergem em E/S; tempo não converge em todos.
+  \end{itemize}
+  \fonte{Técnico: metodologia/candidato; evidências HASH-INTEIROS e REVISAO\_RELATORIOS. Fontes desta apresentação: slides/estrutura.json e figuras-preliminar/proveniencia.json.}
+  \nota{Resolver dúvidas sobre as versões sem reescrever a história.}
+    {A tag antiga foi preservada. O commit de código coincide por hashes com o candidato medido, antes identificado por base e hash de patch, com entradas/binários registrados. A bancada integral usa contagem/checksum em SQLite; o perfil reduzido também compara tuplas. Não se apresenta a execução local como um CI remoto novo, nem o tempo não convergido como prova de aceleração. Slides são produzidos a partir dos dados preservados; não houve nova execução do motor nesta etapa.}
+    {O último apoio lista fontes técnicas e dos artefatos.}
+\end{frame}
+
+\meta{Apoio: fontes}{Consulta, fora dos 28 minutos}
+\begin{frame}[label=a5]{A5 · Referências e artefatos}
+  \begin{itemize}\small
+    \item Enunciado revisado em 04/11/2026; relatórios técnico e de IA do grupo.
+    \item Shapiro (1986), \emph{Join Processing in Database Systems with Large Main Memories}. \href{https://doi.org/10.1145/6314.6315}{DOI: 10.1145/6314.6315}.
+    \item Graefe, Linville e Shapiro (1994), \emph{Sort vs. Hash Revisited}. \href{https://doi.org/10.1109/69.334883}{DOI: 10.1109/69.334883}.
+    \item Kassis et al. (2026), \emph{Scientific Agent Skills}. \href{https://arxiv.org/abs/2609.00065}{arXiv:2609.00065}. Apoio de ferramentas; sem eficácia presumida.
+  \end{itemize}
+  \par\medskip\small
+  \href{https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ}{\textbf{Repositório do grupo: código, dados, scripts e evidências.}}\par\smallskip
+  Guias de apresentação consultados seletivamente: Orchestra, K-Dense e Noi1r.
+  \fonte{Referências completas nos relatórios. Fontes e transformações de cada figura acompanham a apresentação; notas guardam as qualificações da fala.}
+  \nota{Distinguir fundamentação técnica, dados do projeto e ferramentas.}
+    {Os artigos ajudam a interpretar propriedades de ordenação e hashing, não fornecem previsões numéricas para nosso executor. As contagens desta apresentação vêm dos CSVs preservados do projeto. Skills contribuíram como instrumentos de produção/revisão, sem autoridade sobre requisitos ou eficácia demonstrada. Os links dos guias estão no roteiro e na avaliação de skills do repositório.}
+    {Retornar às conclusões e à discussão.}
+\end{frame}
+
 \end{document}

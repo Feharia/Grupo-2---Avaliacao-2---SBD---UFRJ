@@ -1,0 +1,259 @@
+{
+  "identifier": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "base": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "actual_git_head": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "uncommitted_candidate": true,
+  "source_hashes": {
+    "PrototipoIA/Implementacao/src/common/common.cpp": "1e8f04797d7aed467fe142f2fa1b15f7fea441e1623be4276fcbf5b374112576",
+    "PrototipoIA/Implementacao/src/common/common.hpp": "c689b2468b7b89162486bd690d68db02fadee078fb30dea3ac34906e54951c0a",
+    "PrototipoIA/Implementacao/src/layer1/bench.cpp": "a3108d2750ed3e146f85fc8362678e614ad28bd88dd2d0d7f26274de356b681a",
+    "PrototipoIA/Implementacao/src/layer1/convergencia.hpp": "3b4cf3475acd3e21cdf3cfe88429787c41c85f422e792ef5dff040e94896077c",
+    "PrototipoIA/Implementacao/src/layer2/algorithms.cpp": "4dfcbcb0335f35b0cd251a0e3d1cb9fe7ed78cc0d573f3a96eef6c641cab878e",
+    "PrototipoIA/Implementacao/src/layer2/algorithms.hpp": "d9cf6bebc94a2e5a85fa3815d49c27991ab118202e0fbf8b1098a30ddab930eb",
+    "PrototipoIA/Implementacao/src/layer2/monitor.cpp": "8e7c788bf2ef7d81a940c5537847d25cb031a0bb3e2bd8a189435ec47924e177",
+    "PrototipoIA/Implementacao/src/layer2/monitor.hpp": "5d6d949c4fd63272c763aa7f73e4c2cddbe17f5a10fb386d07ca04c61e7539fd",
+    "PrototipoIA/Implementacao/src/layer3/bplus.cpp": "30a075c50289bde95e9ba300f9520ff035c97a5077496e15a5b2d24e641c2296",
+    "PrototipoIA/Implementacao/src/layer3/bplus.hpp": "7a7b5ae02bf96b23715442866b708f5ac13d2190a16cddba2f093acf9a125a33",
+    "PrototipoIA/Implementacao/src/layer3/catalog.cpp": "5c2b8bd64c03fa3b3d687caa05dc79cf2eb0915e61a1aa7312063f87dc49b301",
+    "PrototipoIA/Implementacao/src/layer3/catalog.hpp": "793450c2061de3c9bfca5efb7e18e8e634ef58c8fce153b8ffeeeca02c931cd5",
+    "PrototipoIA/Implementacao/src/layer3/handles.cpp": "c70e1f74fd97e480408f6ba1cf564fba2f5a6e321e05c86d216f80fa14ab257d",
+    "PrototipoIA/Implementacao/src/layer3/handles.hpp": "b7ecaa91693b3abe9df208495069a9093355b7d923e631188f4abb956c50957a",
+    "PrototipoIA/Implementacao/src/layer3/page.cpp": "e02196d58282458fd027256a8fbfa1533af8101d1566a61bff2680ce6fae8671",
+    "PrototipoIA/Implementacao/src/layer3/page.hpp": "67791ceb9514dc348de46192deb2ae97afcb4943e1e37effa2c383125f9789a0",
+    "PrototipoIA/Implementacao/src/layer3/record.cpp": "43394274eb46386d0e00cba6e03cc06f1c4610a3f316806faaf0f96b45b6b64a",
+    "PrototipoIA/Implementacao/src/layer3/record.hpp": "1b1700b17c2d171e37281f593596b369cc86a4567aa1e0fe01be99eb50cdc288",
+    "PrototipoIA/Implementacao/src/layer3/storage_manager.cpp": "a84f474c5ca9b4df0744c38d8e63eeaf7345fc7ec8c1a4b8ef7b12582c06b50e",
+    "PrototipoIA/Implementacao/src/layer3/storage_manager.hpp": "22a86dd89b0ef75e5d44c8c1772d112d764f4e7d6e414bbc246f4a7a5cfa3822",
+    "PrototipoIA/Implementacao/src/layer3/structures.cpp": "49344899fcb2efcc070d4b3c91fc15f642875a86cec28ac0e6e016143bb32f19",
+    "PrototipoIA/Implementacao/src/layer3/structures.hpp": "a83217779b4426c44bf50febf6803721b5ee14f3218995afd3664e9f10176fd3",
+    "PrototipoIA/Implementacao/src/layer4/buffer_pool.cpp": "a1132105171b8965c938d451b27106a8822cc44adcc53e5701aa8998e1ff9252",
+    "PrototipoIA/Implementacao/src/layer4/buffer_pool.hpp": "4e2c180a1d8aa5aca00cf8f7963b761517d0bac990c1b12883a7b5dda4e068f0",
+    "PrototipoIA/Implementacao/src/layer4/file_manager.cpp": "8416ffff2da508f7578a8da70d6a1543a10913ce12bdc8dc6a6e1de97f1357fa",
+    "PrototipoIA/Implementacao/src/layer4/file_manager.hpp": "0ccfe5fdb0b4549b1b23f8a776920d799470e0bb52e14a3f7020d2e93a33f5a5",
+    "PrototipoIA/Implementacao/src/layer4/posix_io.cpp": "8d1b6c1eacc9ae3ecbdadfe720d2dc96e7069cdefdc19eafa7081e5fbd0b1c0f",
+    "PrototipoIA/Implementacao/src/layer4/posix_io.hpp": "8d97fea6a586265b72dc4802539449460387e21de9542759278e3bccad37145d",
+    "PrototipoIA/Implementacao/src/layer4/replacement_policy.cpp": "6bd7b4b3129ea456b0e067751af8a54179eb66d1bd7482becbf6f32ffc12a772",
+    "PrototipoIA/Implementacao/src/layer4/replacement_policy.hpp": "f783be799ccab07d6125e07f18f1571edb95cc04e933c0987be0e21b1551ed5c"
+  },
+  "patch_sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+  "full_rows": 1004,
+  "groups": 168,
+  "paired_reps": [
+    1,
+    2,
+    3
+  ],
+  "io_improvements": 16,
+  "io_regressions": 0,
+  "io_unchanged": 152,
+  "all_final_flush_zero": true,
+  "time_not_converged": 37,
+  "sqlite_differences": 0,
+  "matrix_failures": 0,
+  "reduced_tuple_differences": 0,
+  "normal_tests": "CTest testes+testes_memoria",
+  "python_tests": "unittest sem skips",
+  "sanitizers": "ASan/UBSan; LSan desativado",
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "binary_sha256": "cd167be7201562cb85bfe6b6d39aafaff16659199199faf17d6706bc70b8d395",
+  "phases": [
+    {
+      "phase": "release-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/tmp/cbd-hash-inteiros-release",
+        "--parallel",
+        "2"
+      ],
+      "seconds": 6.976
+    },
+    {
+      "phase": "directed",
+      "argv": [
+        "/tmp/cbd-hash-inteiros-release/testes",
+        "--gtest_filter=HashDomain.*"
+      ],
+      "seconds": 0.03
+    },
+    {
+      "phase": "normal",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/tmp/cbd-hash-inteiros-release",
+        "--output-on-failure"
+      ],
+      "seconds": 2.545
+    },
+    {
+      "phase": "python",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/python",
+        "-v"
+      ],
+      "seconds": 2.082
+    },
+    {
+      "phase": "sanitize-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao",
+        "-B",
+        "/tmp/cbd-hash-inteiros-sanitize",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCBD_SANITIZE=ON",
+        "-DCMAKE_REQUIRE_FIND_PACKAGE_GTest=TRUE",
+        "-DCMAKE_PREFIX_PATH=/home/carlos/.local/cbd-deps/googletest-03597a01ee50ed33e9dfd640b249b4be3799d395"
+      ],
+      "seconds": 0.355
+    },
+    {
+      "phase": "sanitize-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/tmp/cbd-hash-inteiros-sanitize",
+        "--target",
+        "testes",
+        "testes_memoria",
+        "--parallel",
+        "2"
+      ],
+      "seconds": 47.699
+    },
+    {
+      "phase": "sanitize",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/tmp/cbd-hash-inteiros-sanitize",
+        "--output-on-failure"
+      ],
+      "seconds": 228.809
+    },
+    {
+      "phase": "bancada",
+      "argv": [
+        "/tmp/cbd-hash-inteiros-release/bancada",
+        "--escala",
+        "1",
+        "--politicas",
+        "lru,mru",
+        "--reps-min",
+        "3",
+        "--reps-max",
+        "10",
+        "--tolerancia",
+        "0.05",
+        "--m-juncao",
+        "32",
+        "--m-selecao",
+        "2",
+        "--lote",
+        "1000",
+        "--saida",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+      ],
+      "seconds": 131.712
+    },
+    {
+      "phase": "sqlite",
+      "argv": [
+        "python3",
+        "-I",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/reference.py",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+      ],
+      "seconds": 16.88
+    },
+    {
+      "phase": "compare",
+      "argv": [
+        "python3",
+        "-I",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/compare.py",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+      ],
+      "seconds": 0.037
+    },
+    {
+      "phase": "matrix",
+      "argv": [
+        "python3",
+        "-I",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/verificar_matriz.py",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+      ],
+      "seconds": 0.074
+    },
+    {
+      "phase": "tables",
+      "argv": [
+        "python3",
+        "-I",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/tabelas.py",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+      ],
+      "seconds": 0.114
+    },
+    {
+      "phase": "reduced-tuples",
+      "argv": [
+        "/tmp/cbd-hash-inteiros-release/bancada",
+        "--rapido",
+        "--tuplas",
+        "--saida",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido"
+      ],
+      "seconds": 6.208
+    },
+    {
+      "phase": "reduced-sqlite",
+      "argv": [
+        "python3",
+        "-I",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/reference.py",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido",
+        "--tuplas"
+      ],
+      "seconds": 0.923
+    },
+    {
+      "phase": "reduced-compare",
+      "argv": [
+        "python3",
+        "-I",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/compare.py",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido",
+        "--tuplas"
+      ],
+      "seconds": 1.014
+    },
+    {
+      "phase": "release-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao",
+        "-B",
+        "/tmp/cbd-hash-inteiros-release",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_REQUIRE_FIND_PACKAGE_GTest=TRUE",
+        "-DCMAKE_PREFIX_PATH=/home/carlos/.local/cbd-deps/googletest-03597a01ee50ed33e9dfd640b249b4be3799d395"
+      ],
+      "seconds": 0.034
+    }
+  ],
+  "promotion": "pending review",
+  "reference_results_sha256": "8a7349846ab26a57bf9a70a8e1cf4072838e811c62dc2b4fb14645d6c894b537",
+  "reference_directory": "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/CONGELAMENTO/2026-11-27-entrega/full",
+  "validator_sha256": "2ccf11e4c91e00fb8d8c7e5decddcd1c1758f37167ce74ed7ecc80e2ee00b6c2"
+}

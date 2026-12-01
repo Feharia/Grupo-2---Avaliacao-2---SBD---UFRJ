@@ -2034,3 +2034,683 @@ contadores apresentou 3 requests, 2 hits, 1 miss, 1 leitura e 1 escrita no flush
   PR draft sobre A, cinco tarefas de produção Done e aviso em #37 sem concluir
   revisão humana. GitHub inacessível aqui; publicação e CI dependem de
   confirmação real no terminal do usuário. Sem merge, aprovação ou postagem.
+
+
+### Publicação confirmada de C e conjunto para revisão — 29/11/2026
+
+- Usuário executou `/tmp/publicar-frente-c.sh` com sucesso. SHA remoto
+  a4a3ce6ccaed6961d0f13c1457e8c1145240486e; PR #41 sobre docs/frente-a.
+  DOC-C1/C2/C3/I2/I3 (#31–33/#35–36) confirmadas em Done no Project Feharia/2.
+  O publicador avisa #37 da disponibilidade dos materiais, sem concluir a
+  revisão humana. Comprovante real copiado de /tmp para
+  evidencias/FRENTE-C/2026-11-29/publicacao/.
+- O diretório temporário tem prefixo herdado de A; JSON e saída de push
+  confirmam docs/frente-c e PR #41. Não se alterou o script já validado por
+  essa diferença nominal. O publicador não consulta CI; checks do PR #41
+  ainda precisam de confirmação, sem inferir sucesso da publicação.
+- Não houve merge, aprovação ou postagem. Programa, main, tag e PDFs
+  preservados. Manifesto publicado a4a3ce6 copiado para evidências; o hash
+  local de POST_MORTEM no manifesto de revisão foi atualizado após este
+  acréscimo. Registro exclusivamente documental, sem novo commit, push,
+  compilação ou execução do motor. Revisão dos colegas permanece pendente.
+
+
+### Revisão editorial dos exemplos de prompts — 29/11/2026
+
+- Usuário solicitou rever a representatividade e o contexto da seleção do
+  relatório de IA. Exemplos principais passaram a ser o diagnóstico inicial
+  completo e o procedimento de regressão do PR #19, com escopo, restrições,
+  testes e resultados localizáveis. Critérios de independência dos esperados
+  e de comparação de desempenho permanecem associados aos efeitos observados.
+- Oito registros históricos mantidos literais e na mesma ordem, em tabela
+  cronológica com contexto resumido de PROMPTS.md. Respostas de continuidade
+  deixam de receber destaque individual como prompts-chave. Não foi criada
+  pergunta anterior ausente ou atribuição de implementação ao usuário.
+  Citação abreviada com [...] conserva o texto completo disponível na fonte.
+- Revisor independente conferiu os recortes/contextos e apontou distinguir
+  a sessão histórica da geração inicial: E01 separa o pedido 4 dos posteriores
+  5–8. Ajustado. Também identificou underscore não escapado no novo LaTeX;
+  corrigido com path. Coluna do cabeçalho da tabela ampliada para eliminar
+  excesso de 2,57 pt, mantendo fontes e margens.
+- Novo PDF tem 20 páginas. Compilação e gate documental aprovados, 112 hashes,
+  referências resolvidas/fontes embutidas e sem erros de layout. Sumário e
+  páginas 15–20 inspecionados; as outras 13 páginas anteriores ao apêndice
+  permaneceram idênticas em pixels. Casos, resultados, programa e log histórico
+  original preservados; sem nova execução de testes do motor ou benchmark.
+- Evidências em evidencias/FRENTE-C/2026-11-29-revisao-prompts/. Alterações
+  locais, sem commit ou push; a versão remota do PR #41 segue em a4a3ce6.
+  Revisão humana e CI remoto continuam com os estados anteriormente registrados.
+
+
+### Avaliação da revisão dos relatórios recebida de colega — 29/11/2026
+
+- Lido integralmente o PDF de quatro páginas entregue pelo usuário e
+  confrontados os apontamentos com enunciado, relatórios, fontes congeladas,
+  histórico e resultados oficiais. O PDF relata execuções novas, mas não
+  fornece SHA, scripts, comandos ou logs dessas execuções. Não incorporadas
+  como novas evidências reproduzíveis da suíte do grupo.
+- Confirmado que o chunk 26 do BNL cabe em M=32 neste caso: 26 páginas
+  externas + 5 de diretório + 1 interna. A fórmula sem cache dá 43.021,
+  ante 70.141 com chunk 16. Não se mediu novamente o motor. A explicação
+  documental de cobrança auxiliar não justifica 16 em vez de 26; o handoff
+  registra a intenção de deixar cache para distinguir LRU/MRU. Apontamento
+  aceito, sem atribuir melhora de tempo ou inversão do ranking a essa conta.
+- Contagem analítica independente das chaves oficiais reproduziu overflow
+  e cadeia máxima atuais. Com módulo inteiro e mesmos buckets/capacidade,
+  aluno_h_dre e inscricao_h_dre passariam de 87/495 páginas de overflow a
+  zero; aluno_h_curso, de 80 a 11 buckets vazios e cadeia de 14 a 5 páginas
+  incluindo a primária, equivalentes a 13 a 4 somente de overflow. O último
+  par pode explicar a convenção usada no PDF. Não é medição de consultas
+  com outra função nem prova de superioridade em quaisquer domínios.
+- Confirmado o não uso dos secundários não clustering das junções D/E;
+  a API também dispõe de caminho clustering, portanto evitada generalização
+  para todos os secundários. Confirmada a mistura de fatores B/D em
+  Curso–Aluno. Falta justificar M=2; o técnico já limita conclusões a esse
+  orçamento. A expressão de que a raiz não cabe em duas molduras é imprecisa.
+- Separadas limitações históricas reais de alegações fortes demais:
+  ausência da primeira resposta literal não elimina o snapshot bruto
+  preservado; testes finitos não certificam ausência de bugs; melhoria
+  de correção/memória não implica redução universal de tempo. Cinco skips
+  Python são compatíveis com as guardas de localização do executável.
+- Avaliação em docs/revisao-final/AVALIACAO_REVISAO_COLEGA_2026-11-29.md;
+  PDF original, script analítico, resultados e hashes em
+  evidencias/REVISAO_RELATORIOS/2026-11-29/. Uso de revisão independente
+  e verification-before-completion para conferir argumentos e escopo.
+  Relatórios, dados oficiais, programa e tag preservados. Sem builds,
+  execução da suíte ou bancada, correções do motor, commit, push ou merge.
+  Eventual mudança no hash/chunk requer decisão separada e validação
+  adequada; não foi autorizada nem realizada nesta avaliação.
+
+
+### Correções dos relatórios e estudo suplementar de configuração — 29/11/2026
+
+- Usuário autorizou continuar a proposta de correção, sem pausas por parte.
+  Criada branch docs/revisao-relatorios sobre a4a3ce6, preservando as edições
+  locais dos prompts/publicação C. PDFs, manifesto e diff anteriores foram
+  copiados para evidencias/REVISAO_RELATORIOS/2026-11-29-correcao/antes/.
+  Programa d95acc6, tag e rodada oficial preservados.
+- Registrado protocolo antes da coleta: chunk BNL 16/26 em M32; seleção
+  DRE com M2/4/8; ambas as políticas, três repetições/lotes oficiais, mesma
+  base escala 1/seed 20261122. Driver auxiliar inclui gerador/carga originais
+  e usa APIs existentes, com apenas quatro organizações construídas. Seis
+  CSVs gerados idênticos aos oficiais. Carga e flush/preparo fora da janela,
+  buffer invalidado antes de cada operação. Sem inferência temporal.
+- Executadas 48 operações suplementares. Todas concordam em contagem e
+  checksum com a rodada oficial já validada em SQLite; não se rodou nova
+  referência SQLite. Os 18 controles de chunk16/M2 também reproduziram
+  exatamente leituras/escritas oficiais. Todas as escritas/flushes finais
+  foram zero. Isso não equivale a uma nova suíte completa ou sanitizers.
+- BNL LRU: 70141→43021 leituras; MRU: 69648→43020. Com chunk 26, diretório
+  tem cinco frames e reserva ocupa32; vantagem de MRU cai de493 a1 leitura.
+  Hash/Sort-Merge continuam mais baratos nesse caso. DRE/LRU M2/4/8: B+
+  3041/1715/1242, Hash1007/1005/995; MRU B+3037/3025/3007 e Hash1009/1007/1003.
+  Não se observa inversão nesses orçamentos, mas a razão em LRU diminui.
+- Corrigidos argumentos de chunk/M/hash e recorte sem coleções, identificando
+  razões retrospectivas. Explicitados o não uso dos secundários não clustering
+  D/E e a mistura de fatores B/D em Curso–Aluno. Incluídos resultados novos
+  em seção suplementar; tabelas/gráficos brutos oficiais não substituídos.
+  IA diferencia esse estudo de configuração das refatorações históricas.
+- A análise de módulo inteiro permanece calculada, sem motor com outra
+  função. Foi apresentada ao usuário a decisão separada de manter o
+  congelamento ou preparar/validar nova versão. Não se alterou hash_key,
+  cujo uso em índices/partições exige revisão própria dos consumidores.
+- Gate numérico novo reconcilia 48 operações, cobertura exata de16grupos,
+  controles, dados/driver/runner e três tabelas contra fontes. Rejeitou
+  duplicação, checksum e leitura de controle alterados. Corrigido falso
+  alarme inicial por apresentação TeX opcional num{995}, sem mudar o dado.
+  A revisão independente apontou frase antiga sobre não testar outras
+  memórias; delimitada à rodada principal e reconferida sem pendências.
+- Compilados técnico55 páginas, IA21 e slides18, mais amostra8 e capa1.
+  Gate documental de126fontes passou; citações/referências resolvidas,
+  fontes embutidas e sem erros de layout. Contatos de todas as páginas e
+  páginas novas relevantes inspecionados; revisor conferiu quatro páginas.
+  PDFs canônicos atualizados e edição anterior preservada. Os avisos de
+  compilação do auxiliar C++ ficaram nos logs; não se alega build sem avisos.
+- Skills writing-plans/experimental-design/scientific-writing/pdf e revisão/
+  verificação aplicadas proporcionalmente, reaproveitando bibliografia
+  existente. Revisão humana segue pendente. Sem commit, push, PR ou merge;
+  status locais não são atualização do Project remoto. Resposta item a item
+  em docs/revisao-final/RESPOSTA_REVISAO_COLEGA_2026-11-29.md.
+
+
+### Hash estático inteiro: autorização, candidato e decisão — 29/11/2026
+
+- Usuário delegou a decisão sobre preservar a função ou preparar uma
+  alternativa. Escolhida e validada a especialização no worktree separado
+  candidato-hash-entrega, branch fix/hash-inteiros-entrega, base d95acc6.
+  Tag anterior, documentação histórica e rodada de27/11 preservadas.
+- Mudança restrita a structures.cpp/hpp: helper interno comum a HashFile
+  e HashIndex, módulo euclidiano para Int32/Int64 e cálculo anterior para
+  strings. Não alterados hash_key, seeds dos temporários/HashJoin, M,
+  layout ou contadores. Pré-particionamento roteia a outra entrada pelo
+  cálculo do arquivo. Novas organizações construídas dos CSVs, sem migração
+  prometida dos arquivos produzidos pela função anterior.
+- Oráculos derivados de domínio/layout:51inteiros em17buckets, três
+  por bucket e capacidade4; grupos repetidos, manutenção do secundário,
+  negativos e extremos. Na bateria inicial de4casos,2falharam e2controles
+  passaram. Revisão independente pediu reforçar extremos com resíduos
+  literais e proteger o secundário com3400chaves/17buckets/capacidade203.
+  Bateria final contra biblioteca original:4falhas e1controle aprovado.
+  Mutante que mantinha só secundário antigo reprovou com6overflows.
+  No candidato,5casos dirigidos passaram. São testes de integração e de
+  propriedade da escolha de dispersão, não prova de tuplas perdidas antes.
+- Suítes completas:108+11casos C++ normais e ASan/UBSan aprovados;
+  69Python sem skips. LSan desativado/inconclusivo como anteriormente.
+  Bancada integral nova:1004medições/168configurações, matriz aprovada e
+  zero divergências SQLite de contagem/checksum; perfil reduzido também
+  concordou nas tuplas completas. Seis dados e20lotes idênticos por SHA256
+  ao arquivo oficial. Flushfinalzero; E/S converge em168, tempo não em37.
+- Comparação fixa das repetições1/2/3:504operações preservam linhas/checksum
+  e não aumentam leituras/escritas;16combinações reduzem E/S e152empatam.
+  LRU: GGHash/Hash BNL147840→109388, PH4840→4254, SM12902→12320;
+  DREHash1007→998; curso50% Hashclustering668→375, abaixo daB+477.
+  A recomendação dessa faixa/distribuição mudou. OverflowDRE87/495→0;
+  curso580→549, cadeia14→5. Nenhuma alegação de aceleração temporal ou
+  superioridade em domínios arbitrários/periódicos. Não somadas cargas
+  diferentes como se suas frequências tivessem sido fornecidas.
+- Consolidador inicialmente procurou referência em checkout que não a
+  continha; corrigido por argumento explícito e retomada, sem repetir
+  bancada. Revisão encontrou risco de retomar com fontes diferentes:
+  passou a conferir patch/identificador/fontes/binário antes de reutilizar
+  fases. Controles negativos rejeitaram patch/identificador alterados.
+  Versões executadas dos auxiliares preservadas; reprodução usa build
+  temporário exclusivo e permite saída nova.
+- Identificação é d95acc6 + hash-1fe318d6ce92, derivada do SHA256 do patch,
+  não um novo commit. A decisão local de adoção está em decisao.json.
+  Sem commit, publicação, merge, nova tag ou aprovação humana. Evidências
+  e fontes em evidencias/HASH-INTEIROS/2026-11-29/ nos checkouts; snapshot
+  documental sem duplicar bancos/CSVs de entrada, já preservados no tar.
+- Técnico inclui capítulo/apêndice do candidato, gráfico e168linhas com
+  estimativas reexpressas sem calibrar fórmulas; IA inclui IA-07 eE29–E38.
+  Origem dos fragmentos distingue objetos Git históricos de fonte do
+  candidato arquivada por hash. Revisão independente conferiu código,
+  dados e redação; corrigidas generalizações sobre não reexecução e sobre
+  versão/tempo no roteiro. Qualidade documental e revisão humana são
+  verificações separadas. Skills cpp-testing/TDD, benchmark-optimization-loop,
+  padrões C++, revisão e verificação aplicadas; documentação segue as
+  referências/skills já adotadas, sem eficácia instrumental presumida.
+
+
+### Pausa e avaliação da segunda rodada de revisões — 30/11/2026
+
+- O usuário interrompeu as correções para preservar o progresso, ler
+  integralmente três revisões novas e apresentar parecer/plano. Execução
+  anterior permanece pausada; não houve novas alterações no motor,
+  nos testes ou nos relatórios durante esta avaliação.
+- Checkpoint fora do Git em
+  ../checkpoints/2026-11-30-pausa-antes-novas-revisoes: dois worktrees,
+  524 arquivos alterados/novos, diffs, status, manifestos SHA-256, PDFs
+  recentes e renders/QA antes em /tmp. Os arquivos dos tar.gz foram
+  confrontados com os manifestos e com o estado de trabalho sem divergências.
+- Estado anterior à pausa: candidato hash já integrado localmente ao
+  checkout documental, ainda identificado por d95acc6 + patch
+  hash-1fe318d6ce92. Inventário histórico de A consulta objetos Git
+  congelados; gates distinguem referência/candidato e conferem fontes,
+  testes e ferramentas. Negativos com insumos alterados foram rejeitados.
+  A reprodução da sensibilidade com a fonte d95acc6 arquivada repetiu
+  as 48 contagens anteriores; não somar esse estudo ao ganho do novo hash.
+- O QA anterior registrou técnico 62 páginas, IA 22 e slides 19, com 220
+  fontes. Os PDFs canônicos ainda não haviam sido sincronizados com esses
+  builds. O checkpoint preserva ambos os estados. O QA é histórico;
+  este acréscimo e próximas edições exigirão nova validação no fechamento.
+- Lidos por inteiro problemas_relatorio_tecnico.md (180 linhas),
+  problemas_relatorio_ia.md (138) e Devolutiva de Criticas - Felipe.md (218).
+  Cópias e hashes em evidencias/REVISAO_RELATORIOS/2026-11-30-analise/.
+  As revisões usam versões anteriores, não os builds recentes.
+- Vários pontos já tratados: justificativa de chunk/M2, sensibilidade,
+  alcance D/E e B/D, campos multivalorados e candidato de hash com E/S
+  medida. Restam complementos documentais de áreas/M32, configuração-base,
+  seq/aleatório, síntese por carga, catálogo reconciliado dos achados,
+  quadro dos sete itens de §7.1 e comparação antes/depois por dimensão.
+- Falso positivo confirmado visualmente: a expressão original publicada
+  já era 2341 + 4*2341 + 4*31² = 15549. A extração linear do PDF perde
+  o sobrescrito e produz 312; não há soma errada a corrigir. Página 36
+  renderizada e fonte original preservados. Metadados de Scientific Agent
+  Skills, arXiv:2609.00065, conferidos no registro primário; a referência
+  existe, embora a pertinência no técnico possa ser revista.
+- Ressalvas à devolutiva: chunk26 mediu 43021/43020 (LRU/MRU), não empate
+  exato; M2 é orçamento comum baixo, não mínimo de todo caminho; não
+  generalizar secundários D/E a toda API. Justificativas podem ser mais
+  diretas sem inventar deliberação histórica. Não associar CI da tag antiga
+  à implementação candidata, que ainda não foi publicada.
+- LSan continua como lacuna, sem vazamento demonstrado; futura tentativa
+  deve separar falha do runtime de diagnóstico do projeto. Novas revisões
+  não trouxeram os fontes/logs dos testes de estresse citados pelo colega;
+  não foram computados como execuções reproduzíveis. Prompts ausentes não
+  serão reconstruídos como transcrições literais.
+- Análise item a item e plano em
+  docs/revisao-final/ANALISE_NOVAS_REVISOES_2026-11-30.md. Nesta etapa houve
+  somente registros e leitura/conferência de artefatos existentes. Nenhum
+  teste, benchmark, commit, push, merge ou alteração de tag; estado remoto
+  dos PRs não foi consultado. Skills pdf e verification-before-completion
+  usadas para inspeção da expressão e conferência do checkpoint.
+
+
+### Esclarecimentos das discordâncias da revisão — 30/11/2026
+
+- O usuário considerou desprezível a diferença LRU/MRU de uma leitura em
+  43021 (0,0023244462%). Adotado o tratamento como empate prático na análise,
+  mantendo as contagens exatas. A ressalva anterior recebeu peso excessivo;
+  não justifica nova investigação nem deve distrair da conclusão principal.
+- Reproduzida com pdftotext a perda do sobrescrito de 31² na extração da
+  página 36. Isso não identifica a ferramenta usada pelo colega. A referência
+  arXiv foi novamente confirmada; sua pertinência no técnico é outra questão.
+- Reforçada a orientação editorial: técnico direto, escolhas e consequências
+  claras, sem ressalvas históricas repetidas nem meta de extensão. Histórico
+  necessário ao processo vai ao IA/POST_MORTEM. Registrado na seção 9 da
+  análise, sem alterar os relatórios ou retomar a implementação pausada.
+
+
+### Fechamento dos esclarecimentos editoriais — 30/11/2026
+
+- Usuário conferiu a equação no PDF e confirmou sua correção. Apontamento
+  encerrado sem ação; manter a expressão correta e não levar essa discussão
+  aos relatórios finais. Evidência original permanece preservada.
+- Solicitados links individuais de acesso às skills comentadas no relatório,
+  em notas de rodapé, preferencialmente na primeira menção. Conferir fonte
+  original e distinguir adaptações locais; evitar repetição de notas.
+- Confirmados empate prático entre políticas no caso de uma leitura residual
+  e redação direta, com remoção de ressalvas repetidas. Decisões registradas
+  na seção 10 da análise. Relatórios ainda não editados nesta etapa.
+
+
+### Retomada aprovada: fechamento da segunda revisão — 30/11/2026
+
+- Usuário aprovou executar o plano atualizado: evidências, complementos do
+  técnico/IA, limpeza editorial, PDFs validados e pacote completo para a
+  revisão humana. Preservado o método de produção pelo Codex e revisão final
+  pelo grupo, sem repartir a redação entre os integrantes.
+- LSan: programa vazio e vazamento conhecido de 1337 B falharam no runtime,
+  que informa incompatibilidade com ptrace. Logs e controles em
+  evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/. Não são leaks
+  encontrados no projeto. Auxiliar scripts/validar_lsan_entrega.py exige
+  controles válidos antes da suíte; /tmp/verificar-lsan-entrega.sh preparado
+  e solicitado ao usuário, enquanto o trabalho documental continua.
+- Acrescentadas justificativas diretas de M/áreas, base experimental e
+  alternativas analíticas de blocagem; removidas ressalvas históricas
+  repetidas do técnico. Conclusão deslocada para depois do candidato e
+  atualizada com Hash PH4254 e clustering curso375. A sensibilidade de
+  M8/chunk26 segue atribuída somente à referência d95acc6.
+- Novo gerador preparar_revisao_final.py reconcilia as quatro classes de
+  E/S nas 1004 linhas do candidato, produz tabela sequencial/aleatória,
+  projeção de blocagem e catálogo de 29 itens reconciliados. Não é contagem
+  de 29 bugs distintos: distingue aliases, natureza e situação. Fontes,
+  commits e nomes de testes conferidos; não houve nova execução da bancada.
+- IA recebeu quadro dos sete pontos do §7.1, antes/depois por dimensão e
+  apêndice de achados, com baselines e riscos explicitados. Links das seis
+  skills comentadas foram abertos nas fontes e incluídos em notas na primeira
+  menção. Biblioteca mantida no IA; nota de ferramentas retirada do técnico.
+- Equação correta mantida sem intervenção. MRU/LRU com chunk26 tratado como
+  empate prático, preservando 43021/43020. Acrescentada condição BUILD_DIR
+  para os 69 testes Python; cinco skips sem build não são cinco falhas.
+- Fontes e testes do motor foram confrontados com o checkpoint da pausa:
+  nenhuma mudança nova. Gate documental ampliado para conferir as novas
+  tabelas/fontes. Compilação, revisão independente e QA final em andamento;
+  não declarar entrega aprovada antes de concluir as conferências.
+
+
+### Pacote local revisado e validação documental — 30/11/2026
+
+- Compilação final concluída: técnico64páginas, IA27, slides19, amostra8 e
+  capa1. QA fresco passou com231fontes,42evidências indexadas e13referências
+  internas do IA resolvidas. Sem erros de layout reportados pelo verificador;
+  fontes embutidas e nomes/DREs conferidos. Cópias canônicas dos quatro
+  produtos idênticas por SHA-256 aos PDFs efetivamente validados.
+- Inspecionados contatos de todas as páginas dos três produtos e páginas
+  novas em tamanho integral. Revisor independente conferiu números, fontes,
+  scripts, aliases e sete páginas, sem defeito factual material demonstrado.
+  Tratados três detalhes:12operações BNL dentro de48totais; hashes por linha;
+  descrições textuais sem path para preservar espaços. O sumário do IA
+  prioriza capítulos dos apêndices; bookmarks conservam as seções, evitando
+  uma página isolada só com a entrada Bibliografia sem alterar tipografia.
+- Evidências de QA/render/compilação e pacote-local.json preservadas em
+  evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/. Arquivo de execução
+  e checklist atualizados. Tabelas e gráficos usam dados existentes; nenhum
+  novo benchmark nem mudança adicional do motor/testes.
+- Esta é uma versão completa para revisão humana, com LSan externo ainda
+  pendente. Solicitado bash /tmp/verificar-lsan-entrega.sh; o runtime local
+  falhou inclusive nos controles. Não se declara detecção de leaks aprovada
+  nem ausência de vazamentos. Resultado externo deverá ser incorporado ao
+  texto antes do fechamento definitivo. Sem commit, push, merge ou tag nova.
+
+
+### LSan externo validado e incorporado ao pacote — 30/11/2026
+
+- Usuário executou bash /tmp/verificar-lsan-entrega.sh no terminal. Evidências
+  primárias preservadas em
+  evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/: programa limpo com
+  retorno0; controle positivo com1337B de vazamento, diagnóstico esperado e
+  retorno23;108casos principais+11de memória aprovados, sem falhas/skips nem
+  diagnósticos de ASan/UBSan/LSan nas suítes. Flags detect_leaks=1 e ambiente
+  constam no resultado. Os50arquivos de fontes/testes e os hashes dos dois
+  binários foram conferidos contra o estado local do candidato.
+- Novo verificar_lsan_evidencias.py reconcilia controles, comandos, ambiente,
+  XMLs, logs e hashes, sem executar testes novamente. Rejeitou três cópias
+  negativas:leaks desativado, XML com falha e controle positivo sem diagnóstico.
+  A falha anterior do runtime local/ptrace permanece preservada; não foi
+  convertida em vazamento do projeto nem apagada após a execução válida.
+- Atualizados técnico, IA, slides, catálogo e registros correntes. E43/E44
+  identificam resultado externo/conferência. LSan pertence à execução do
+  candidato em30/11; a aceitação histórica da tag antiga não foi reescrita.
+  A conclusão é ausência de vazamentos detectados nos caminhos exercitados,
+  sem alegação de cobertura universal ou aprovação humana dos relatórios.
+- Compilação e QA novos aprovados: técnico64páginas, IA27, slides19,
+  amostra8/capa1;246fontes e44evidências indexadas. Páginas alteradas
+  inspecionadas; PDFs canônicos correspondem por SHA-256 aos validados.
+  Revisão independente do checker/relato sem defeito material; identificou
+  status antigos de LSan em README/STATUS/execução, corrigidos no fechamento.
+- Registros em evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/
+  qa-documental-lsan e pacote-local-lsan.json. Código/testes do motor não
+  alterados; sem nova bancada, commit, push, merge ou tag. Pacote local
+  pronto para revisão final do grupo; aprovação e publicação posteriores.
+
+
+### Resumo para acompanhar a revisão do grupo — 30/11/2026
+
+- A pedido do usuário, criado relatorios/LEIA_ANTES_DA_REVISAO.md para envio
+  com os PDFs. Identifica os quatro produtos, resume mudanças técnicas,
+  hash/experimentos, IA/testes e explicita o que foi mantido ou não realizado:
+  padrão BNL e estudos separados; estresse do colega sem fontes/logs;
+  histórico ausente; modelos não calibrados; ausência de publicação nova.
+- Indicado no índice docs/revisao-final/README.md. PDFs continuam os mesmos
+  artefatos validados (64/27páginas,19slides,capa1), na branch local
+  docs/revisao-relatorios. Nenhum novo build/teste, mudança do motor,
+  commit, push ou merge foi necessário para produzir esse acompanhamento.
+
+
+### Esboço da apresentação de até 30 minutos — 01/12/2026
+
+- O usuário esclareceu que deseja um esboço da apresentação: divisão em
+  blocos, sequência de slides, tópicos e tempos, para avaliação antes da
+  produção. Proposta: 19 slides, 27 minutos de conteúdo e 3 de margem;
+  planejamento/escopo (3), arquitetura/decisões (5), testes/qualidade (4),
+  protocolo experimental (3), resultados/discussão (10), conclusões (2).
+- Consultados enunciado, roteiro anterior, relatórios revisados e workflow.
+  Distinguir resultados da referência, sensibilidade e candidato Hash;
+  aumentos de E/S geram alertas no CI, sem bloqueio automático por aumento.
+- Apenas proposta na conversa e este registro; slides/PDFs e implementação
+  preservados, sem nova execução de testes/bancada ou operação remota.
+
+
+### Avaliação prévia de skills para a apresentação — 01/12/2026
+
+- A pedido do usuário, avaliadas scientific-slides (K-Dense),
+  presenting-conference-talks (Orchestra), paper-slides (ARIS) e
+  beamer-skill (Noi1r), antes de qualquer instalação. Lidos integralmente
+  os quatro SKILL.md; referências, templates, scripts, histórico público,
+  adoção e evidências de eficácia examinados conforme relevância.
+- Popularidade do repositório, instalações por skill, testes dos scripts
+  e eficácia em apresentações tratados como evidências distintas.
+  Benchmark de Noi1r: 13/13 versus 6/13 asserções em duas tarefas,
+  relatado pelo autor e majoritariamente estrutural; não prova melhora
+  de entendimento, fidelidade técnica ou eficácia neste projeto/Codex.
+- Checagem local: Beamer, LuaLaTeX/XeLaTeX, latexmk e Poppler presentes.
+  Python ativo 3.11.14 sem PyMuPDF, pypdf, python-pptx e requests;
+  o fluxo atual de slides não depende desses módulos. K-Dense requer
+  adaptação do validador pdflatex a fontspec; Noi1r tem exemplo de
+  proporção 16:9 incorreto, regras rígidas e instalação Codex que
+  sobrescreveria AGENTS.md. Nenhuma dessas instruções foi aplicada.
+- Recomendação registrada para avaliação humana: aproveitar referências
+  selecionadas, manter o build e a proveniência atuais; se desejada uma
+  skill leve, Orchestra para narrativa, com revisão visual/técnica
+  delimitada por checklists selecionados. Evitar orquestradores
+  concorrentes, exportações e serviços adicionais sem necessidade.
+- Relatório estruturado e fontes em docs/revisao-final/
+  AVALIACAO_SKILLS_SLIDES_2026-12-01.json. Inspeção estática; sem
+  instalação, execução de scripts remotos, mudança de slides/PDFs,
+  testes do motor, commit, push ou merge. Limites de cache e de acesso
+  ao histórico por diretório explicitados; não se alegou SHA remoto
+  fixado para todas as candidatas.
+
+
+### Decisão sobre as skills da apresentação — 01/12/2026
+
+- Após ler a avaliação, o usuário delegou a escolha da alternativa e
+  autorizou criar venv com os módulos necessários aos scripts.
+- Escolhida consulta seletiva a referências/checklists, sem instalar
+  integralmente as candidatas: Orchestra para narrativa; K-Dense para
+  estrutura/tempo e visualização; controles revisados de Noi1r/K-Dense
+  para conferência técnica e visual. Enunciado, evidências e contratos
+  do projeto permanecem as autoridades de conteúdo.
+- Mantidos Beamer/LuaLaTeX e gráficos reproduzíveis atuais. Venv será
+  usado quando um script selecionado acrescentar verificação útil,
+  com dependências restritas à sua necessidade. A autorização não
+  implica executar os fluxos integrais ou serviços externos.
+- Decisão consolidada no JSON de avaliação. Nesta etapa, sem instalação,
+  criação de venv, alteração de slides/PDFs ou operação Git remota.
+
+
+### Apresentação: congelamento anterior e esqueleto M1 — 01/12/2026
+
+- O usuário pediu congelar a apresentação atual e avançar somente até um
+  esqueleto avaliável. Preservados 19 arquivos (PDF, fonte, figuras,
+  integrantes, Makefile e roteiro) em evidencias/APRESENTACAO/2026-12-01/
+  congelado-a83ac01f5858, com manifesto e SHA-256 por arquivo. O PDF
+  anterior continua a83ac01f58582b976c155505e896a72eeb6da78c7a5825eb4f064fad79c4ef5f;
+  snapshot inclui mudanças locais, não apenas o HEAD a4a3ce6. Sem tag/commit.
+- Criados relatorios/slides/esqueleto/main.tex, estrutura.json e
+  apresentacao-esqueleto.pdf; alvo independente make -C relatorios
+  slides-esqueleto. Apresentação anterior continua preservada no caminho
+  original. ROTEIRO_SLIDES.md atualizado para apontar ambos os materiais.
+- Marco M1: seis blocos, mensagens centrais, fontes por slide, tempos e
+  notas de transição/limites; diagramas esquemáticos de camadas, slots/RID,
+  fronteira de medição e B+; gráficos validados de junções/faixas reutilizados.
+  Sem novas medições, inferência temporal ou gráficos gerados por IA.
+- Durante a execução, o usuário reforçou slides clean/neutros/frios,
+  apoio à fala e propósito verificável, e autorizou aumentar moderadamente
+  a quantidade em vez de comprimir texto. Chunk BNL e M nas seleções foram
+  separados: 19→20 slides, 28 minutos previstos + dois de margem.
+  Estrutura e densidade ainda dependem de avaliação e ensaio humanos.
+- Aplicadas skills pdf e verification-before-completion; mantida a decisão
+  de consulta seletiva às candidatas de slides, sem instalá-las. As
+  ferramentas existentes bastaram, sem venv ou dependências novas.
+- Validação: compilação LuaLaTeX/latexmk aprovada, 20 páginas 16:9,
+  fontes embutidas, zero erros de overflow/referências no log e nenhuma
+  palavra fora da página no bbox. Conferidos 21 valores-âncora nos CSVs
+  de referência/sensibilidade; 504 pares/168 configurações do candidato
+  conferidos na proveniência. Todas as páginas vistas em folhas de
+  contato; 4/5/13/20 também em tamanho integral. Snapshot e três PDFs
+  dos relatórios/capa mantêm hashes anteriores. Evidências em marco-m1.
+- Parada no marco solicitado: seleção/adaptação visual final, acabamento
+  dos diagramas, refino das notas, distribuição nominal de falas, ensaio
+  e aprovação humana permanecem pendentes. Código do motor e relatórios
+  não alterados; sem testes do motor, commit, push ou merge.
+
+
+### Apresentação: retorno M1 e versão preliminar completa — 01/12/2026
+
+- O usuário aprovou o M1 e autorizou finalizar a apresentação preliminar
+  sem novas aprovações intermediárias. Informou apresentação em 09/12 e
+  possibilidade de rever os slides até essa data. Antes da produção,
+  preservados 22 arquivos do estado aprovado em
+  evidencias/APRESENTACAO/2026-12-01/retorno-m1-6e9973f1821d/,
+  incluindo fontes, PDF M1, integrantes, Makefile e roteiro. Manifesto e
+  PONTO_DE_RETORNO_M1.json permitem localizar e conferir a cópia; sem tag/commit.
+- relatorios/slides/main.tex agora contém a versão completa: 20 slides
+  principais em 28 minutos previstos, dois de margem e cinco apoios fora
+  da fala. Cobertos planejamento, revisão assistida, camadas, página/RID,
+  memória, testes, CI, protocolo, sete resultados gráficos e recomendações.
+  Não restam quadros de composição futura ou seções por preencher.
+- Notas da mesma fonte têm mensagens, apoio técnico e transições para os
+  25 slides. Fonte de entrada notas.tex, alvo slides-notas e cópia
+  notas-apresentadores.pdf. Roteiro atualizado com sequência e sugestão
+  não nominal de seis falas. Ensaio humano e avaliação no projetor não
+  foram realizados e não são apresentados como validações concluídas.
+- scripts/gerar_figuras_apresentacao.py gera sete figuras vetoriais com
+  TSV, GNUplot e proveniência a partir dos dados já preservados. Separadas
+  referência d95acc6, sensibilidade e candidato base+patch; nenhum ganho
+  de estudos distintos foi combinado. Eixos logarítmicos identificados;
+  barras começam em zero; R/W separados no exemplo pequeno; escalas
+  iguais no estudo de memória. Não houve nova medição nem uso de imagem
+  generativa para representar resultados.
+- Mantida a consulta seletiva aos guias avaliados, sem instalar candidatas.
+  Aplicadas pdf, scientific-visualization e verification-before-completion;
+  systematic-debugging auxiliou a isolar o rótulo percentual do GNUplot.
+  Kassis et al. creditado como ferramenta, sem presumir eficácia da skill.
+  Bastaram Python padrão, Pillow, GNUplot, LuaLaTeX/Beamer e Poppler existentes.
+- Ajustes de produção: percentuais/underscore escapados no LaTeX, rótulos
+  curtos nos diagramas, legenda explícita de B+ clustering sobre Hash e
+  template de notas sem sobreposição de título. O primeiro parser de bbox
+  rejeitou controles U+0016/U+0017 extraídos de delimitadores matemáticos;
+  a correção preserva texto bruto e coordenadas, substituindo controles
+  somente no parser XML. Fórmula também conferida visualmente.
+- Verificação: make -C relatorios slides slides-notas aprovado; script
+  verificar_apresentacao.py --render aprovado. Dois PDFs de 25 páginas
+  16:9, fontes embutidas, zero overflows/erros de referência e nenhuma
+  palavra fora da página. Sete figuras regeneradas com TSV/GNUplot e pixels
+  idênticos, âncoras quantitativas e 504 pares/168 configurações conferidos.
+  Todos os slides e notas inspecionados em contato, com páginas ampliadas.
+  Evidências em qa-preliminar-completa/; inspecao-visual.json delimita o exame.
+- Cópias sincronizadas: apresentacao.pdf SHA-256
+  2926cbc7d3c81b6f9222b010e5e1ca92d0ead98e3d27995d8074e505e4fa80f0;
+  notas-apresentadores.pdf SHA-256
+  5b1f5ee623895fa72c0d96996c2d1559e8b4e2cc4fb12281095e3ba02d9fee77.
+  Os PDFs técnico/IA/capa mantêm os hashes anteriores; tag, código candidato
+  e fontes de testes/ferramentas do motor conferem com a versão aceita.
+- A mudança é documental e local. Sem alteração/execução do motor, commit,
+  push, PR, merge ou envio de arquivos. O ensaio e a revisão humana podem
+  orientar refinamentos até 09/12; a produção preliminar está completa.
+
+
+### Triagem da revisão final de Carlos — 01/12/2026
+
+- Lidas integralmente e inspecionadas as quatro páginas de
+  ../revisoes-relatorios/Documento de Carlos.pdf, SHA-256
+  212a622796c7b9ba55a7afe0268c2878b248eb8c8bfeadad5da375899c0d31ca.
+  O usuário pediu análise item a item antes de decidir correções e integração.
+- Item 1 confirmado no estado local: main em 4091762, origin/main conhecido
+  em ef8a4e7; docs/revisao-relatorios e docs/frente-c em a4a3ce6. Candidato
+  em structures.cpp/hpp, teste novo, evidências e revisões finais estão
+  modificados/não rastreados. Mergear só branches publicadas não basta.
+  A sequência documental já é ancestral (coordenação → B → A → C), sem
+  necessidade de mesclar cada frente separadamente. Não houve Git mutation.
+  Consulta de leitura a origin falhou por DNS; não foi reconfirmado o remoto.
+- Item 2: concordância com a ressalva de densidade. bulk_load calcula
+  floor(fill*31), isto é, 21 registros para fill 0,7. A faixa tem 9967 tuplas;
+  ceil(9967/21)+2=477 e ceil(9967/31)+2=324 explicam a plausibilidade do
+  ensaio relatado. O resultado 324 não foi executado nem comprovado aqui
+  por logs/CSV; não deve ser apresentado como medição própria. A melhoria
+  668→375 isola a função Hash com fill da B+ constante; já a vantagem
+  375<477 compara organizações com densidades diferentes. Ressalvar fill
+  não invalida os dados nem exige mudar o preenchimento da rodada oficial.
+- Item 3a: descrição h(k,0) mod Nb está correta para a referência, mas
+  merece ponte curta ao candidato. hash_key comum não mudou; os buckets
+  estáticos para inteiros passaram a módulo euclidiano. Item 3b: integrar
+  os caminhos resolve a ausência; explicitar docs/frente-b evita nome vago.
+- Concordância em manter d/e, chunk 16, M=2, lacuna histórica da resposta
+  literal e limites de tempo, pois os relatórios já os delimitam. O ZIP
+  estresse_revisao_externa.zip citado não foi encontrado nos materiais
+  disponibilizados; não incorporar execuções do revisor como validação
+  própria sem fontes/logs. A reprodução independente alegada pelo PDF é
+  evidência relatada; os números coincidem com os registros do projeto.
+- Na futura publicação, associar commit/tag aos hashes do código já testado,
+  preservando identificador do patch, referência e dados históricos. Evitar
+  substituição global de identificadores e não executar literalmente o
+  script genérico da revisão (há worktrees ativos e mudanças não commitadas).
+- Nesta etapa: somente leitura/análise e este registro; sem correção de
+  código/relatórios/slides, nova bancada, testes, commit, push, tag ou merge.
+
+
+### Recuperação de registro local anterior — 01/12/2026
+
+O trecho abaixo foi escrito em 13/11 e permaneceu não commitado no checkout
+antigo da main. É histórico: a proposta de caches adicionais não foi o
+contrato depois adotado e medido (dados/índices e auxiliares cobrados em M).
+Preservado na consolidação, sem atribuir execução nova ao diagnóstico.
+
+## 2026-11-13 — Parecer sobre M: distinção CBD-002/CBD-003
+
+- Antes desta análise, o usuário informou ter concluído o helper de envio,
+  Actions e proteção da main. Posteriormente as referências locais main e
+  origin/main coincidiram em `4091762`, contendo testes/correção CBD-001.
+  A reorganização do repositório foi adiada pelo usuário.
+- O usuário trouxe um parecer de outra IA identificado como P02/E02:
+  páginas de índice/catálogo fora da reserva M não configuram por si só
+  um bug, dependendo do contrato. Comparado ao nosso backlog, esse é o
+  CBD-003; CBD-002 trata da memória auxiliar de ScratchSpace/algoritmos.
+- Conferidos HEAD `4091762`, fontes atuais e trechos relevantes do PDF
+  revisado de 04/11: §2.2 permite particionar o buffer por tipo/operação;
+  §7.1 alerta contra estruturas da linguagem maiores que a área reservada.
+  Portanto o parecer sobre caches é defensável, mas não elimina a questão
+  distinta de vetores/diretórios auxiliares nem autoriza overhead ilimitado.
+- Reexecutado o probe histórico Work com a biblioteca do HEAD atual, em
+  `/tmp/cbd-memoria-JMhVYE/`, sem sobrescrever evidências anteriores:
+  `QUOTA declared=2 reservation_pinned=2 simultaneous_guards=3`;
+  `SCRATCH rows=1364 budget_bytes=8192 max_single_aux_allocation=54560
+  cumulative_aux_allocation=68200`. A última soma não é pico vivo, e a
+  janela do probe não inclui todas as alocações anteriores do scratch.
+- Evidências e reprodução em `evidencias/CBD-002/2026-11-13-diagnostico/`.
+  Trata-se de reproducer histórico reaplicado, não de novos testes de
+  aceitação baseados em um contrato ainda pendente de definição.
+- Não foi alterado código, fundida área de buffer ou adotada nova semântica
+  de M. Este registro/documentação permanece local, sem commit ou push.
+
+### Recomendação discutida para CBD-003 — ainda não adotada
+
+- Após esclarecer que o parecer tratava do CBD-003, o usuário pediu avaliar
+  se a arquitetura faz sentido e qual caminho recomendar. A proposta é
+  conservar M como reserva de trabalho do operador e caches de índice e
+  catálogo como recursos adicionais fixos, declarados, limitados e mantidos
+  constantes entre cenários, conforme a liberdade prevista no PDF §2.2.
+- O relatório deve distinguir M de memória global: capacidade fixa igual
+  não significa que todos os caminhos usem a mesma quantidade efetiva de
+  memória. O benefício de um cache de índice é parte da configuração física
+  avaliada e deve aparecer explicitamente na interpretação dos resultados.
+- Contar leituras/gravações de todas as áreas, incluindo índices/catálogo;
+  conservar protocolo de cache inicial igual. Comparar com fórmulas dos
+  livros somente após declarar que recursos elas estão representando.
+- Aceite proposto: limites e picos dentro/fora da reserva explicitados e
+  testados, inclusive na integração com operadores. Um guard de índice
+  adicional ao M não viola esse contrato por si só.
+- Estruturas auxiliares crescentes dos algoritmos não devem ser rebatizadas
+  como caches de infraestrutura: continuam no CBD-002 e precisam respeitar
+  o orçamento e a exigência de §7.1. Nenhum contrato foi ratificado nem
+  implementação alterada por esta recomendação.
+
+
+### Consolidação final autorizada — 01/12/2026
+
+- O usuário aprovou resolver a revisão final e reunir código/documentos na
+  main. Criada entrega/consolidacao-final a partir da sequência documental
+  coordenação→B→A→C. Backup inicial de 788 arquivos em
+  /tmp/cbd-consolidacao-inicial-cl3ee8oq/ (manifesto e tar.gz).
+- Código do candidato e cinco regressões registrados no commit
+  3828e21c5660cb1f43c6e966d93704a84f3b9508. Trinta fontes conferidas com os
+  hashes do candidato executado; 75 arquivos de fontes/testes/auxiliares/build
+  coincidem com esse commit. Referência d95acc6 e patch identificado mantidos.
+  Não houve implementação adicional nem nova bancada integral nesta etapa.
+- Ajustados técnico, IA e slides: fill 0,7/densidade qualificam 375 versus477,
+  mantendo a explicação da melhora668→375 com demais parâmetros constantes.
+  Não incorporado324/fill1 como medição própria. Descrição do bucket distingue
+  referência/candidato e caminhos de A/B ficaram explícitos. Capas, tabela1.1
+  e IA07 ligam o commit às fontes já medidas; dados/logs antigos não renomeados.
+- Verificação nova: CMake Release e Debug/ASan/UBSan,119casos C++ aprovados;
+ 69Python sem falhas/skips;168consultas reduzidas com tuplas e SQLite sem
+  ausências/divergências. GoogleTest não está instalado no ambiente atual:
+  os C++ usaram o executor local existente. Primeira configuração exigindo
+  GoogleTest falhou por dependência ausente; não é falha do motor. Primeira
+  chamada Python omitiu BUILD_DIR e pulou5casos; repetição corrigida passou69.
+  LSan histórico de30/11 permanece conferido; não se alegou novo LSan.
+- Relatórios recompilados e gates documentais atuais aprovados; cópias PDF
+  sincronizadas. Técnico64p,IA27p,slides25p(20+5),notas25p,capa1p. Inspeção
+  encontrou duas páginas quase vazias após acréscimos; realocados aliases ao
+  catálogo e reduzida redundância, sem mudar tipografia ou espaçamento.
+  SnapshotM1 e tag de27/11 preservados. Evidências em
+  evidencias/CONSOLIDACAO_FINAL/2026-12-01/.
+- Skill requesting-code-review: revisão independente por subagente somente
+  leitura. Corrigidos no publicador: snapshot do PR após push, persistência
+  de CI antes do merge/na retomada e conferência de tags. Publicador bloqueia
+  exclusão automática de branch, conflito de tag e divergência de SHA/árvore.
+  Seis testes simulados passaram, reexecutados pelo revisor. Teste inicial
+  tinha método run que ocultava unittest.TestCase.run; renomeado sem tocar
+  o produto. Revisão final sem achados pendentes no escopo examinado.
+- Recuperado registro de13/11 e cinco arquivos CBD002 que estavam apenas
+  no checkout antigo da main, com qualificação histórica explícita. Skills
+  instaladas e skills-lock locais devem ser preservados; a integração local
+  usa fast-forward e guarda stash dos caminhos recuperados antes de avançar.
+- Git SSH/gh não acessam a rede neste ambiente. O conector GitHub conseguiu
+  confirmar main em ef8a4e7, mas suas permissões são somente leitura. Assim,
+  publicação/PR/merge remoto/tag nova dependem do helper no terminal do
+  usuário. Scripts/publicar_consolidacao.py está preparado para preflight,
+  CI do SHA exato, integração, CI da main e tag nova preservando a antiga.
+  Este registro não declara que a publicação remota já ocorreu.

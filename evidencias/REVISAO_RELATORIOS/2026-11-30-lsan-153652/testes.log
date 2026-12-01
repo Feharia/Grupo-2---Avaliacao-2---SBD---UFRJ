@@ -1,0 +1,268 @@
+["/tmp/cbd-lsan-entrega-ps0vpswh/build/testes", "--gtest_output=xml:/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes.xml"]
+Running main() from /tmp/cbd-googletest.XZl0qX/googletest/googletest/src/gtest_main.cc
+[==========] Running 108 tests from 14 test suites.
+[----------] Global test environment set-up.
+[----------] 16 tests from BPlusBulkLoadIntegration
+[ RUN      ] BPlusBulkLoadIntegration.FolhasRespeitamMinimoCom22Registros
+[       OK ] BPlusBulkLoadIntegration.FolhasRespeitamMinimoCom22Registros (3 ms)
+[ RUN      ] BPlusBulkLoadIntegration.InternosRespeitamMinimoCom7500Registros
+[       OK ] BPlusBulkLoadIntegration.InternosRespeitamMinimoCom7500Registros (251 ms)
+[ RUN      ] BPlusBulkLoadIntegration.VerifyRejeitaUltimaFolhaSubocupada
+[       OK ] BPlusBulkLoadIntegration.VerifyRejeitaUltimaFolhaSubocupada (3 ms)
+[ RUN      ] BPlusBulkLoadIntegration.VerifyRejeitaUltimaFolhaVariavelSubocupadaEmBytes
+[       OK ] BPlusBulkLoadIntegration.VerifyRejeitaUltimaFolhaVariavelSubocupadaEmBytes (3 ms)
+[ RUN      ] BPlusBulkLoadIntegration.RaizFolhaPodeFicarAbaixoDoMinimo
+[       OK ] BPlusBulkLoadIntegration.RaizFolhaPodeFicarAbaixoDoMinimo (2 ms)
+[ RUN      ] BPlusBulkLoadIntegration.DuasFolhasValidasPreservamOsRegistros
+[       OK ] BPlusBulkLoadIntegration.DuasFolhasValidasPreservamOsRegistros (2 ms)
+[ RUN      ] BPlusBulkLoadIntegration.FolhasRespeitamMinimoNosLimitesAdjacentes
+[       OK ] BPlusBulkLoadIntegration.FolhasRespeitamMinimoNosLimitesAdjacentes (16 ms)
+[ RUN      ] BPlusBulkLoadIntegration.InternosRespeitamMinimoNosLimitesAdjacentes
+[       OK ] BPlusBulkLoadIntegration.InternosRespeitamMinimoNosLimitesAdjacentes (495 ms)
+[ RUN      ] BPlusBulkLoadIntegration.InternosRespeitamMinimoSemCaudaSubocupada
+[       OK ] BPlusBulkLoadIntegration.InternosRespeitamMinimoSemCaudaSubocupada (245 ms)
+[ RUN      ] BPlusBulkLoadIntegration.InternosNaoRaizRespeitamMinimoEmTresNiveis
+[       OK ] BPlusBulkLoadIntegration.InternosNaoRaizRespeitamMinimoEmTresNiveis (545 ms)
+[ RUN      ] BPlusBulkLoadIntegration.PreenchimentosExtremosRespeitamMinimo
+[       OK ] BPlusBulkLoadIntegration.PreenchimentosExtremosRespeitamMinimo (24 ms)
+[ RUN      ] BPlusBulkLoadIntegration.RegistrosVariaveisRespeitamMinimoEmBytes
+[       OK ] BPlusBulkLoadIntegration.RegistrosVariaveisRespeitamMinimoEmBytes (13 ms)
+[ RUN      ] BPlusBulkLoadIntegration.CargaEReorganizacaoPreservamIndiceSecundario
+[       OK ] BPlusBulkLoadIntegration.CargaEReorganizacaoPreservamIndiceSecundario (5 ms)
+[ RUN      ] BPlusBulkLoadIntegration.VariaveisDesiguaisRepartemMaisDeDuasFolhas
+[       OK ] BPlusBulkLoadIntegration.VariaveisDesiguaisRepartemMaisDeDuasFolhas (3 ms)
+[ RUN      ] BPlusBulkLoadIntegration.VariaveisNaoDeixamFolhaIntermediariaSubocupada
+[       OK ] BPlusBulkLoadIntegration.VariaveisNaoDeixamFolhaIntermediariaSubocupada (1 ms)
+[ RUN      ] BPlusBulkLoadIntegration.VariaveisSemParticaoValidaSaoRejeitados
+[       OK ] BPlusBulkLoadIntegration.VariaveisSemParticaoValidaSaoRejeitados (1 ms)
+[----------] 16 tests from BPlusBulkLoadIntegration (1619 ms total)
+
+[----------] 3 tests from StorageBPlusContract
+[ RUN      ] StorageBPlusContract.CargaPreservaLinhasEBuscasUnicas
+[       OK ] StorageBPlusContract.CargaPreservaLinhasEBuscasUnicas (20724 ms)
+[ RUN      ] StorageBPlusContract.BuscaPorFaixaRespeitaLimites
+[       OK ] StorageBPlusContract.BuscaPorFaixaRespeitaLimites (2 ms)
+[ RUN      ] StorageBPlusContract.OrganizacaoNaoUnicaPreservaDuplicatas
+[       OK ] StorageBPlusContract.OrganizacaoNaoUnicaPreservaDuplicatas (7 ms)
+[----------] 3 tests from StorageBPlusContract (20735 ms total)
+
+[----------] 6 tests from Convergencia
+[ RUN      ] Convergencia.SerieEstavelConvergeNoMinimo
+[       OK ] Convergencia.SerieEstavelConvergeNoMinimo (0 ms)
+[ RUN      ] Convergencia.TempoOscilanteParaNoTeto
+[       OK ] Convergencia.TempoOscilanteParaNoTeto (0 ms)
+[ RUN      ] Convergencia.EsVariavelTambemParaNoTeto
+[       OK ] Convergencia.EsVariavelTambemParaNoTeto (0 ms)
+[ RUN      ] Convergencia.ConvergeDepoisDoAquecimento
+[       OK ] Convergencia.ConvergeDepoisDoAquecimento (0 ms)
+[ RUN      ] Convergencia.FalhaNaPrimeiraNaoExecuta
+[       OK ] Convergencia.FalhaNaPrimeiraNaoExecuta (0 ms)
+[ RUN      ] Convergencia.TetoIgualAoMinimoNaoConvergeSemCriterio
+[       OK ] Convergencia.TetoIgualAoMinimoNaoConvergeSemCriterio (0 ms)
+[----------] 6 tests from Convergencia (0 ms total)
+
+[----------] 8 tests from Estimativas
+[ RUN      ] Estimativas.BlocosDensosUsamABlocagemMedia
+[       OK ] Estimativas.BlocosDensosUsamABlocagemMedia (0 ms)
+[ RUN      ] Estimativas.Bnl
+[       OK ] Estimativas.Bnl (0 ms)
+[ RUN      ] Estimativas.SortMergeComUmPasseEEntradaOrdenada
+[       OK ] Estimativas.SortMergeComUmPasseEEntradaOrdenada (0 ms)
+[ RUN      ] Estimativas.HashSemPartesComUmEComDoisNiveis
+[       OK ] Estimativas.HashSemPartesComUmEComDoisNiveis (0 ms)
+[ RUN      ] Estimativas.SelecaoPelaBPrimaria
+[       OK ] Estimativas.SelecaoPelaBPrimaria (0 ms)
+[ RUN      ] Estimativas.ClusteringSobreHash
+[       OK ] Estimativas.ClusteringSobreHash (0 ms)
+[ RUN      ] Estimativas.HashesEBMaisSecundaria
+[       OK ] Estimativas.HashesEBMaisSecundaria (0 ms)
+[ RUN      ] Estimativas.Varredura
+[       OK ] Estimativas.Varredura (0 ms)
+[----------] 8 tests from Estimativas (0 ms total)
+
+[----------] 5 tests from HashDomain
+[ RUN      ] HashDomain.InteirosConsecutivosNaoExigemOverflow
+[       OK ] HashDomain.InteirosConsecutivosNaoExigemOverflow (19 ms)
+[ RUN      ] HashDomain.GruposRepetidosNaoColidemArtificialmente
+[       OK ] HashDomain.GruposRepetidosNaoColidemArtificialmente (3 ms)
+[ RUN      ] HashDomain.SecundarioInteiroDispersaEBuscaAposManutencao
+[       OK ] HashDomain.SecundarioInteiroDispersaEBuscaAposManutencao (950 ms)
+[ RUN      ] HashDomain.ExtremosInt64PreservamBuscaERemocao
+[       OK ] HashDomain.ExtremosInt64PreservamBuscaERemocao (1 ms)
+[ RUN      ] HashDomain.SecundarioComBucketsFixosNaoCriaOverflowDesnecessario
+[       OK ] HashDomain.SecundarioComBucketsFixosNaoCriaOverflowDesnecessario (168 ms)
+[----------] 5 tests from HashDomain (1143 ms total)
+
+[----------] 26 tests from Monitor
+[ RUN      ] Monitor.TresAlgoritmosConcordamEmTodasAsOrganizacoes
+[       OK ] Monitor.TresAlgoritmosConcordamEmTodasAsOrganizacoes (3761 ms)
+[ RUN      ] Monitor.PapeisTrocadosNaoMudamOChecksum
+[       OK ] Monitor.PapeisTrocadosNaoMudamOChecksum (1293 ms)
+[ RUN      ] Monitor.DiretorioDoBnlCabeEmM
+[       OK ] Monitor.DiretorioDoBnlCabeEmM (40915 ms)
+[ RUN      ] Monitor.BnlRetemAsMoldurasDoDiretorio
+[       OK ] Monitor.BnlRetemAsMoldurasDoDiretorio (29 ms)
+[ RUN      ] Monitor.BnlDividePaginaDensaComTresMolduras
+[       OK ] Monitor.BnlDividePaginaDensaComTresMolduras (248 ms)
+[ RUN      ] Monitor.BnlDiretorioExatamenteCheioNaoRevarreInternaVazia
+  [bnl] externa=169 pares=169 requisicoes=3 leituras=3 gravacoes=0
+  [bnl] externa=170 pares=170 requisicoes=3 leituras=3 gravacoes=0
+  [bnl] externa=171 pares=171 requisicoes=5 leituras=5 gravacoes=0
+[       OK ] Monitor.BnlDiretorioExatamenteCheioNaoRevarreInternaVazia (269 ms)
+[ RUN      ] Monitor.EsDosTemporariosFicaDentroDaMedicao
+[       OK ] Monitor.EsDosTemporariosFicaDentroDaMedicao (1182 ms)
+[ RUN      ] Monitor.SequenciaManualDeEs
+[       OK ] Monitor.SequenciaManualDeEs (13 ms)
+[ RUN      ] Monitor.PreparoFlushEOperacaoSeparados
+[       OK ] Monitor.PreparoFlushEOperacaoSeparados (6 ms)
+[ RUN      ] Monitor.SelecaoComIndicesDentroDeM
+[       OK ] Monitor.SelecaoComIndicesDentroDeM (998 ms)
+[ RUN      ] Monitor.MruLeMenosQueLruNoBnlComVariasPassadas
+[       OK ] Monitor.MruLeMenosQueLruNoBnlComVariasPassadas (2013 ms)
+[ RUN      ] Monitor.SemCacheOcultoEntreAreasDeTrabalho
+[       OK ] Monitor.SemCacheOcultoEntreAreasDeTrabalho (2102 ms)
+[ RUN      ] Monitor.InaplicaveisDevolvemMotivo
+[       OK ] Monitor.InaplicaveisDevolvemMotivo (963 ms)
+[ RUN      ] Monitor.HashJoinRecursivoComMPequeno
+[       OK ] Monitor.HashJoinRecursivoComMPequeno (1227 ms)
+[ RUN      ] Monitor.HashJoinBailoutEmGrupoIndivisivel
+[       OK ] Monitor.HashJoinBailoutEmGrupoIndivisivel (25656 ms)
+[ RUN      ] Monitor.SelecoesConcordamEntreCaminhos
+[       OK ] Monitor.SelecoesConcordamEntreCaminhos (1063 ms)
+[ RUN      ] Monitor.GrupoDeDuplicatasQueNaoCabeViraInaplicavel
+[       OK ] Monitor.GrupoDeDuplicatasQueNaoCabeViraInaplicavel (1087 ms)
+[ RUN      ] Monitor.SortMergeComVarCharCurtoIndependeDoMaximoDeclarado
+[       OK ] Monitor.SortMergeComVarCharCurtoIndependeDoMaximoDeclarado (1853 ms)
+[ RUN      ] Monitor.SortMergeVarCharAposManutencao
+[       OK ] Monitor.SortMergeVarCharAposManutencao (924 ms)
+[ RUN      ] Monitor.SortMergeCapacidadeZeroViraInviavelNoPlano
+[       OK ] Monitor.SortMergeCapacidadeZeroViraInviavelNoPlano (1 ms)
+[ RUN      ] Monitor.SortMergeRejeitaUniqueViolado
+[       OK ] Monitor.SortMergeRejeitaUniqueViolado (6 ms)
+[ RUN      ] Monitor.HashPreParticionadoIncompativelUsaSoOMaior
+[       OK ] Monitor.HashPreParticionadoIncompativelUsaSoOMaior (1057 ms)
+[ RUN      ] Monitor.SortMergeAproveitaEntradaOrdenada
+[       OK ] Monitor.SortMergeAproveitaEntradaOrdenada (1100 ms)
+[ RUN      ] Monitor.SortMergeClusteringHashContaIndiceEDados
+[       OK ] Monitor.SortMergeClusteringHashContaIndiceEDados (4 ms)
+[ RUN      ] Monitor.SortMergeDistingueClusteringHashDeClusteringBPlus
+[       OK ] Monitor.SortMergeDistingueClusteringHashDeClusteringBPlus (304 ms)
+[ RUN      ] Monitor.TabelaMenorCabeNumaPassada
+[       OK ] Monitor.TabelaMenorCabeNumaPassada (995 ms)
+[----------] 26 tests from Monitor (89082 ms total)
+
+[----------] 4 tests from SlottedPage
+[ RUN      ] SlottedPage.SlotsNaoSaoRenumerados
+[       OK ] SlottedPage.SlotsNaoSaoRenumerados (0 ms)
+[ RUN      ] SlottedPage.RejeitaSlotNaRegiaoLivre
+[       OK ] SlottedPage.RejeitaSlotNaRegiaoLivre (0 ms)
+[ RUN      ] SlottedPage.PaginaMalformadaFalhaSemAcessoInvalido
+[       OK ] SlottedPage.PaginaMalformadaFalhaSemAcessoInvalido (2 ms)
+[ RUN      ] SlottedPage.CasosLimiteContinuamValidos
+[       OK ] SlottedPage.CasosLimiteContinuamValidos (6 ms)
+[----------] 4 tests from SlottedPage (9 ms total)
+
+[----------] 1 test from Record
+[ RUN      ] Record.NuloVarCharEVerificacaoSempreLigada
+[       OK ] Record.NuloVarCharEVerificacaoSempreLigada (0 ms)
+[----------] 1 test from Record (0 ms total)
+
+[----------] 12 tests from StorageManager
+[ RUN      ] StorageManager.BPlusUnicaContraOraculo
+[       OK ] StorageManager.BPlusUnicaContraOraculo (3089 ms)
+[ RUN      ] StorageManager.BPlusNaoUnicaComDuplicatas
+[       OK ] StorageManager.BPlusNaoUnicaComDuplicatas (1521 ms)
+[ RUN      ] StorageManager.HashRejeitaDuplicataSoNoUnique
+[       OK ] StorageManager.HashRejeitaDuplicataSoNoUnique (1 ms)
+[ RUN      ] StorageManager.OverflowDoHashESeguidoELiberado
+[       OK ] StorageManager.OverflowDoHashESeguidoELiberado (42 ms)
+[ RUN      ] StorageManager.RidsEstaveisComDivisoesEReorganize
+[       OK ] StorageManager.RidsEstaveisComDivisoesEReorganize (3465 ms)
+[ RUN      ] StorageManager.HeapNaoLiberaBlocosForaDoReorganize
+[       OK ] StorageManager.HeapNaoLiberaBlocosForaDoReorganize (11 ms)
+[ RUN      ] StorageManager.EstatisticasSemEntradaESaida
+[       OK ] StorageManager.EstatisticasSemEntradaESaida (9 ms)
+[ RUN      ] StorageManager.ValidaCriacaoDeIndices
+[       OK ] StorageManager.ValidaCriacaoDeIndices (1 ms)
+[ RUN      ] StorageManager.IndicesDentroDaReserva
+[       OK ] StorageManager.IndicesDentroDaReserva (1295 ms)
+[ RUN      ] StorageManager.ClusteringSobreHashComColisoesContraOraculo
+[       OK ] StorageManager.ClusteringSobreHashComColisoesContraOraculo (935 ms)
+[ RUN      ] StorageManager.ClusteringSobreHashEBPlus
+[       OK ] StorageManager.ClusteringSobreHashEBPlus (754 ms)
+[ RUN      ] StorageManager.ManutencaoVariavelPreservaConteudoNosCaminhos
+[       OK ] StorageManager.ManutencaoVariavelPreservaConteudoNosCaminhos (1114 ms)
+[----------] 12 tests from StorageManager (12243 ms total)
+
+[----------] 1 test from TempFile
+[ RUN      ] TempFile.SealGravaKBlocosEReleituraLeK
+[       OK ] TempFile.SealGravaKBlocosEReleituraLeK (4 ms)
+[----------] 1 test from TempFile (4 ms total)
+
+[----------] 3 tests from ScratchSpace
+[ RUN      ] ScratchSpace.OrdenaEMontaHash
+[       OK ] ScratchSpace.OrdenaEMontaHash (7 ms)
+[ RUN      ] ScratchSpace.DiretorioCabeNasPaginasDaReserva
+[       OK ] ScratchSpace.DiretorioCabeNasPaginasDaReserva (10 ms)
+[ RUN      ] ScratchSpace.OrdenarRidsNaoAlocaFora
+[       OK ] ScratchSpace.OrdenarRidsNaoAlocaFora (1 ms)
+[----------] 3 tests from ScratchSpace (19 ms total)
+
+[----------] 4 tests from FileManager
+[ RUN      ] FileManager.CriaAbreEConfereCabecalho
+[       OK ] FileManager.CriaAbreEConfereCabecalho (0 ms)
+[ RUN      ] FileManager.BlockSizeDiferenteNaAberturaLanca
+[       OK ] FileManager.BlockSizeDiferenteNaAberturaLanca (0 ms)
+[ RUN      ] FileManager.CabecalhoTruncadoLancaEmVezDeTravar
+[       OK ] FileManager.CabecalhoTruncadoLancaEmVezDeTravar (0 ms)
+[ RUN      ] FileManager.ClassificaSequencialEAleatorio
+[       OK ] FileManager.ClassificaSequencialEAleatorio (0 ms)
+[----------] 4 tests from FileManager (1 ms total)
+
+[----------] 13 tests from BufferPool
+[ RUN      ] BufferPool.AcertosFaltasEAlocacoes
+[       OK ] BufferPool.AcertosFaltasEAlocacoes (0 ms)
+[ RUN      ] BufferPool.SubpoolNaoPassaDeM
+[       OK ] BufferPool.SubpoolNaoPassaDeM (0 ms)
+[ RUN      ] BufferPool.LruEMruEscolhemVitimasDiferentes
+[       OK ] BufferPool.LruEMruEscolhemVitimasDiferentes (1 ms)
+[ RUN      ] BufferPool.TossImmediateViraProximaVitima
+[       OK ] BufferPool.TossImmediateViraProximaVitima (0 ms)
+[ RUN      ] BufferPool.FreeBlockDePaginaFixadaLanca
+[       OK ] BufferPool.FreeBlockDePaginaFixadaLanca (0 ms)
+[ RUN      ] BufferPool.FetchDeBlocoLivreLanca
+[       OK ] BufferPool.FetchDeBlocoLivreLanca (0 ms)
+[ RUN      ] BufferPool.FlushAllContaEDepoisZera
+[       OK ] BufferPool.FlushAllContaEDepoisZera (0 ms)
+[ RUN      ] BufferPool.InvalidateAllComCatalogoFixado
+[       OK ] BufferPool.InvalidateAllComCatalogoFixado (0 ms)
+[ RUN      ] BufferPool.ReservaLiberadaLancaLogicError
+[       OK ] BufferPool.ReservaLiberadaLancaLogicError (0 ms)
+[ RUN      ] BufferPool.PedidoSemReservaEmDadosEContado
+[       OK ] BufferPool.PedidoSemReservaEmDadosEContado (0 ms)
+[ RUN      ] BufferPool.MigracaoParaOSubpoolContaComoAcerto
+[       OK ] BufferPool.MigracaoParaOSubpoolContaComoAcerto (0 ms)
+[ RUN      ] BufferPool.PrefetchIgnoraBlocosLivres
+[       OK ] BufferPool.PrefetchIgnoraBlocosLivres (0 ms)
+[ RUN      ] BufferPool.PrefetchLeAteOFimDoExtent
+[       OK ] BufferPool.PrefetchLeAteOFimDoExtent (0 ms)
+[----------] 13 tests from BufferPool (7 ms total)
+
+[----------] 6 tests from Occupancy
+[ RUN      ] Occupancy.HeapDistingueArquivoVazioEPrimeiroExtent
+[       OK ] Occupancy.HeapDistingueArquivoVazioEPrimeiroExtent (0 ms)
+[ RUN      ] Occupancy.HeapCresceSemConfundirBlocosLidosComReservados
+[       OK ] Occupancy.HeapCresceSemConfundirBlocosLidosComReservados (0 ms)
+[ RUN      ] Occupancy.HashReconciliaOverflowLiberadoEReutilizado
+[       OK ] Occupancy.HashReconciliaOverflowLiberadoEReutilizado (1 ms)
+[ RUN      ] Occupancy.BPlusSomaDoisArquivosIncluindoCabecalhos
+[       OK ] Occupancy.BPlusSomaDoisArquivosIncluindoCabecalhos (5 ms)
+[ RUN      ] Occupancy.HashSecundarioIncluiAFolgaDoArquivo
+[       OK ] Occupancy.HashSecundarioIncluiAFolgaDoArquivo (0 ms)
+[ RUN      ] Occupancy.BPlusSecundariaContaPostingELiberacao
+[       OK ] Occupancy.BPlusSecundariaContaPostingELiberacao (7 ms)
+[----------] 6 tests from Occupancy (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 108 tests from 14 test suites ran. (124884 ms total)
+[  PASSED  ] 108 tests.

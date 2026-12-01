@@ -1,5 +1,9 @@
-\chapter{Resultados e discussão}
+\chapter{Resultados da referência e discussão}
 \label{b:resultados}
+
+Este capítulo descreve a referência d95acc6. O Capítulo~\ref{h:candidato}
+apresenta os resultados da especialização de hash; as recomendações finais
+incorporam essa atualização.
 
 Usamos LRU como referência para detalhar organizações e algoritmos; MRU é
 comparada separadamente nas mesmas repetições. O apêndice preserva ambas as
@@ -43,7 +47,7 @@ em 653; o custo de Sort-Merge sobe para \num{1979}.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{b-juncao-pg.pdf}
-\caption{Curso--Aluno, pequeno--grande, M=32, LRU; mesma agregação da Figura~\ref{b:fig-pp}. A escala é logarítmica, com limites ajustados ao porte. Os limites diferem entre as figuras de junção; os valores dos eixos permanecem em blocos por operação.}
+\caption{Curso--Aluno, pequeno--grande, M=32, LRU; mesma agregação da Figura~\ref{b:fig-pp}. Comparação de arranjos completos: B ordena Aluno.curso, enquanto D ordena Curso.codigo e usa Aluno em Heap. B/D não isolam o efeito do secundário. Escala logarítmica com limites ajustados ao porte; valores em blocos por operação.}
 \label{b:fig-pg}
 \end{figure}
 
@@ -78,11 +82,16 @@ condicionada às propriedades físicas, coerente com a existência de casos
 favoráveis a cada família discutida por Graefe et al.~\cite{b-graefe}.
 Os percentuais obtidos em outro executor não são previsões para esta bancada.
 
-Os pares A/E e B/D coincidem em várias junções, embora E/D disponham de
-índices secundários. \path{caminhos.csv} mostra que esses algoritmos não
-necessariamente percorrem o índice apenas porque ele está disponível.
-O resultado caracteriza a implementação e o plano escolhidos; não demonstra
-que índices secundários não tenham utilidade para outras operações.
+Os secundários não clustering de D/E não são percorridos nessas junções:
+os executores varrem as respectivas organizações primárias, como registra
+\path{caminhos.csv}. Isso explica A=E e B=D em Aluno--Inscrição e
+Curso--Disciplina. A matriz cobre a presença desses arranjos, mas não mede
+um benefício de executar a junção por esses secundários. A API também aceita
+um caminho clustering ordenado em Sort-Merge; não se deve generalizar o
+não uso a todos os secundários. Em Curso--Aluno, B/D mudam ainda qual tabela
+tem organização B+, portanto sua diferença não identifica o efeito isolado
+de adicionar um índice. O resultado caracteriza os caminhos escolhidos,
+sem demonstrar inutilidade geral dos índices secundários.
 
 \subsection{Papéis das entradas e equijoins opcionais}
 Na junção grande em Heap, inverter o par solicitado altera Partition-Hash
@@ -211,7 +220,9 @@ Esses valores usam os pares disponíveis em cada caminho, não necessariamente
  a mesma coorte da Figura~\ref{b:fig-pontuais}. No Hash secundário CPF,
 a diferença mediana é positiva, \num{0.2510}\%: há uma pequena vantagem de
 LRU. MRU reduz modestamente alguns custos de BNL, mas não domina todos os
-acessos. Não se testaram FIFO, Clock ou outros tamanhos de buffer.
+acessos. Não se testaram FIFO ou Clock. Os deltas desta seção pertencem
+à configuração principal; a Seção~\ref{b:sensibilidade} varia o chunk do
+BNL e a memória da igualdade por DRE.
 
 \section{Estimativa e medição: aproximações e desvios}
 \label{b:desvios}

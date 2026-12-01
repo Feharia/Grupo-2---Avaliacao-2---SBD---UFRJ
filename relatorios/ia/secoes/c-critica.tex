@@ -33,7 +33,7 @@ revisto. Em testes de memória do colaborador, uma alocação não usada foi
 eliminada pelo compilador; exigir que aquela alocação fosse observada tornava
 o teste inadequado. Um limite absoluto também dependia da biblioteca padrão.
 Esses episódios estão narrados no \texttt{POST\_MORTEM}, mas não recebem
-aqui o mesmo nível de reconstrução de baseline que os seis casos centrais.
+aqui o mesmo nível de reconstrução de baseline que os casos históricos IA-01--IA-06.
 
 No CI, a expressão \texttt{runner.temp} em um contexto de workflow inadequado
 impediu até iniciar os jobs. Em outra etapa, o driver de E/S do candidato
@@ -70,6 +70,50 @@ a interpretação de \texttt{natural\_join}: campos PK/FK fornecidos e
 concatenação dos dois operandos, comparada com \texttt{JOIN ON} no SQLite,
 sem resolução automática do \texttt{NATURAL JOIN} SQL por nomes comuns.
 
+\section{A revisão dos relatórios também encontrou limites}\label{c:revisao-relatorios}
+
+Depois da redação, uma revisão assistida trazida por um integrante apontou
+justificativas insuficientes. O texto atribuía o chunk 16 do BNL à cobrança
+de memória auxiliar, mas 26 páginas externas, cinco de diretório e uma
+interna cabem em M=32. O handoff registra outra intenção: deixar cache para
+observar diferenças entre políticas. Uma explicação plausível do mecanismo
+não substitui a razão da escolha experimental.
+
+Um estudo suplementar executou a mesma implementação com parâmetros públicos,
+sem substituir o programa ou a rodada oficial. Nas 48 execuções, contagem e
+checksum coincidiram com a referência oficial já validada em SQLite; os
+18 controles reproduziram também a E/S original. Em Heap/LRU, chunk 26
+reduziu o BNL de \num{70141} a \num{43021} leituras. Na busca por DRE/LRU,
+elevar M de 2 a 8 reduziu a B+ de \num{3041} a \num{1242}, enquanto o Hash
+passou de \num{1007} a 995. São comparações de configuração, não novos
+exemplos de refatoração antes/depois. Os resultados completos e a política
+MRU estão no estudo suplementar do relatório técnico.
+
+Uma contagem analítica sobre as chaves oficiais também encontrou menos
+overflow com módulo inteiro que com a mistura congelada: 87 e 495 páginas
+de overflow nos arquivos por DRE passariam a zero. Nessa etapa não se executou
+um motor com outra função, portanto ainda não havia ganho de consultas medido. A justificativa
+anterior sobre usar toda a chave foi retirada: módulo por primo não equivale
+a selecionar apenas seu sufixo. Permanecia uma limitação da escolha de hash,
+sem alegar que já estivesse corrigida naquela etapa. Depois da autorização
+do usuário, IA-07 implementou e validou um candidato com especialização,
+com resultados próprios separados da versão congelada anterior.
+
+A revisão ainda levou a explicitar que os secundários não clustering de
+D/E não são usados nas junções e que B/D em Curso--Aluno mudam dois fatores.
+Driver, resultados, resposta aos apontamentos e cálculo analítico foram
+preservados em \path{evidencias/REVISAO_RELATORIOS/}. Os testes de estresse
+adicionais relatados pelo colega não vieram acompanhados de fontes ou logs;
+não foram incorporados como execuções reproduzíveis do grupo. Essa revisão
+mostra por que texto gerado, mesmo com fontes localizáveis, também exige
+conferir a suficiência de cada justificativa e o alcance das conclusões.
+
+As duas escolhas afetam mecanismos distintos de custo. Aumentar o chunk
+reduz as passagens do BNL pela interna; não muda seu caráter de varreduras
+repetidas quando a externa excede a reserva. Especializar o hash reduz
+cadeias na distribuição avaliada, mas preserva o pior caso de colisões.
+O ganho medido não demonstra uma mudança de complexidade assintótica.
+
 \section{Limitações e responsabilidade final}\label{c:limites}
 
 A principal lacuna histórica é a ausência da resposta literal inicial e
@@ -80,9 +124,9 @@ revisão humana posterior. Não há desenho experimental para medir a eficácia
 de Claude, Codex ou de cada skill, nem esforço humano em horas registrado
 de forma adequada para uma comparação de produtividade.
 
-Os resultados de estresse são finitos e dirigidos; os oráculos e a comparação
-SQLite têm escopo declarado. Sanitizers não demonstram ausência universal
-de erro, e LSan não sustenta uma afirmação de ausência de vazamentos. O
+Os resultados de estresse e a comparação SQLite têm escopo declarado.
+Na execução com LSan, não foram detectados vazamentos nos caminhos da suíte.
+Não se mediu cobertura percentual nem ausência de erro em todo caminho. O
 programa é uma bancada acadêmica, sem transações, concorrência ou recuperação
 de um catálogo completo em outro processo. Não se extrapola a avaliação para
 uso de produção.

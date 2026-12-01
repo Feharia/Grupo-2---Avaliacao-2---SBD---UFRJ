@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "LSAN_OPTIONS": "exitcode=23"
+  },
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "controls": {
+    "limpo": {
+      "argv_compile": [
+        "g++",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/limpo.cpp",
+        "-o",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/limpo"
+      ],
+      "argv": [
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/limpo"
+      ],
+      "exit_code": 23,
+      "log": "limpo.log",
+      "sha256_source": "deac66ccb79f6d31c0fa7d358de48e083c15c02ff50ec1ebd4b64314b9e6e196",
+      "sha256_binary": "df8b6db52e771ed6829974ae9aca347d7b812d9cbd0d7edfd829380587d2c9d8"
+    },
+    "vazamento": {
+      "argv_compile": [
+        "g++",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/vazamento.cpp",
+        "-o",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/vazamento"
+      ],
+      "argv": [
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/vazamento"
+      ],
+      "exit_code": 23,
+      "log": "vazamento.log",
+      "sha256_source": "3e57470193e476e8d554bf3d7739f0571118532dddb7dc2ffdb565dc6a09f7ee",
+      "sha256_binary": "b3f8f4304e18cbb4c5eefa2b89675cb8ab5efe0a3fe857e4b7c252494a0d946d"
+    }
+  },
+  "runtime_usable": false
+}

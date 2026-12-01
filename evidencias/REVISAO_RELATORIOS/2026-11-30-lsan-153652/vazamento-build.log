@@ -1,0 +1,1 @@
+["g++", "-g", "-O1", "-fsanitize=address,undefined", "-fno-omit-frame-pointer", "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento.cpp", "-o", "/tmp/cbd-lsan-entrega-ps0vpswh/vazamento"]

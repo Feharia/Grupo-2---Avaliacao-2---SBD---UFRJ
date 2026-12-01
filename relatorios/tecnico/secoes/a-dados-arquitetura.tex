@@ -38,6 +38,11 @@ um inteiro no formato AAAAMMDD, sem introduzir um tipo de data no motor.
 O endereço de Aluno é achatado em logradouro, número, CEP e cidade.
 Listas de e-mails, telefones e pré-requisitos sugeridas no enunciado não
 foram acrescentadas: a base adotada não implementa campos multivalorados.
+O recorte mantém predicados escalares comuns às organizações e exercita registros variáveis
+com os VarChar de Detalhes. Acrescentar coleções exigiria especificar sua
+codificação e semântica de acesso, sem acrescentar uma operação obrigatória
+à comparação realizada. Uma relação separada seria uma alternativa para
+coleções; sua implementação não faz parte das operações avaliadas.
 
 O orientador pode ser NULL, assim como hobby e observação de Detalhes.
 O gerador produz esses estados de forma explícita; predicados de junção
@@ -200,7 +205,10 @@ essa página; o bucket primário permanece.
 
 A função determinística \texttt{hash\_key} mistura inteiros de 64 bits;
 para strings, aplica FNV-1a antes da mistura multiplicativa e do xor final.
-O bucket é \(h(k,0)\bmod N_b\). Na carga primária, a quantidade é sugerida
+Na referência, o bucket é \(h(k,0)\bmod N_b\). No candidato do
+Capítulo~\ref{h:candidato}, Int32/Int64 usam o resto não negativo da chave
+por $N_b$; strings mantêm o cálculo anterior. A função comum
+\texttt{hash\_key} não foi alterada. Na carga primária, a quantidade é sugerida
 por uma capacidade nominal, alvo \(\alpha=0{,}8\), limite pelo número de
 valores distintos quando informado e escolha do próximo primo. A função
 é comum às organizações compatíveis; o Hash Join usa sementes próprias

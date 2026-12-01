@@ -1,5 +1,21 @@
 # Frente A e integração técnica — checkpoint
 
+Atualização final de 29/11: usuário autorizou decidir sobre hash; candidato
+com módulo nos arquivos/índices recomendado após validação. Técnico passa
+a distinguir a referência d95acc6 e o candidato hash-1fe318d6ce92. Código
+separado em fix/hash-inteiros-entrega, sem commit/tag/publicação novos.
+Ver docs/revisao-final/DECISAO_HASH_2026-11-29.md. As notas anteriores abaixo
+registram os estados de cada etapa.
+
+## Correções locais posteriores — 29/11
+
+Em `docs/revisao-relatorios`, derivada de C: completada a justificativa
+retrospectiva do recorte sem coleções e corrigido o argumento sobre hash.
+O estudo analítico identifica alternativa com melhor distribuição nesta
+base; o programa d95acc6 não foi alterado. A publicação de A descrita abaixo
+é histórica. Resposta consolidada em
+`docs/revisao-final/RESPOSTA_REVISAO_COLEGA_2026-11-29.md`.
+
 Autorização: usuário pediu assumir A, informando que ninguém a havia iniciado.
 Branch `docs/frente-a`, worktree `frente-a-arquitetura`, base B publicada
 `83cfb5b46e30483260936647cc6677ca53565449`. Programa congelado d95acc6.

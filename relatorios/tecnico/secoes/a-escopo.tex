@@ -17,10 +17,14 @@ disposição física pode favorecer um algoritmo e aumentar o trabalho de outro.
 
 \section{Versão documentada e limites do sistema}
 \label{a:versao}
-A implementação descrita é a tag \path{entrega-programa-2026-11-27},
+A referência inicial é a tag \path{entrega-programa-2026-11-27},
 commit \path{d95acc612b7885e6d35839f15c227c1cd527fca0}~\cite{b-codigo}.
-Os resultados vêm da rodada oficial dessa versão~\cite{b-dados}; commits
-posteriores de redação não identificam outro programa avaliado. A base
+Os resultados dos Capítulos~\ref{b:metodologia} a~\ref{b:conclusoes} vêm
+da rodada dessa versão e de sua sensibilidade de parâmetros~\cite{b-dados}.
+Após a revisão, o Capítulo~\ref{h:candidato} descreve a especialização de
+hash recomendada, sua identificação por base mais patch e sua rodada nova;
+essa comparação atualiza as recomendações sem apagar a referência.
+Commits de redação não identificam por si outro programa avaliado. A base
 universitária sintética exercita relações, duplicatas, nulidade e tamanhos
 distintos; não usa registros pessoais coletados.
 
@@ -43,15 +47,11 @@ dos leitores~\cite{a-views}: confrontar escolhas com requisitos e acompanhar
 uma consulta até as páginas e contagens. Não se pretende conformidade
 formal com um padrão arquitetural.
 
-O Capítulo~\ref{a:arquitetura} descreve dados, estruturas e contratos.
-O Capítulo~\ref{a:decisoes-testes} justifica as escolhas e distingue as
-evidências de testes de suas limitações. A metodologia, os modelos e os
-resultados experimentais aparecem nos Capítulos~\ref{b:metodologia}
-a~\ref{b:conclusoes}. Os apêndices preservam o dicionário dos campos e os
-quadros completos, sem substituir a discussão no corpo do relatório.
+Arquitetura, escolhas e testes estão nos Capítulos~\ref{a:arquitetura}
+e~\ref{a:decisoes-testes}; avaliação e atualização do hash, nos
+Capítulos~\ref{b:metodologia} a~\ref{h:candidato}. Os apêndices reúnem
+o dicionário dos campos e os quadros completos.
 
-Os fatos foram confrontados com a tag, sem tomar documentação histórica
-como contrato superior ao código. Motivações sem registro histórico são
-justificativas técnicas retrospectivas, sem atribuir aprovação ao grupo.
-O mapa de fontes está em \path{docs/frente-a/}; o processo assistido por IA
-pertence ao relatório específico e ao \path{POST_MORTEM.md}.
+As descrições foram confrontadas com o código versionado. O mapa de fontes
+está em \path{docs/frente-a/}; o processo de desenvolvimento assistido por IA
+e o histórico das decisões estão no relatório de IA e no \path{POST_MORTEM.md}.

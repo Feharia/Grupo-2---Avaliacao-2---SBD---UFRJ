@@ -1,0 +1,295 @@
+{
+  "scope": "Achados reconciliados; não contagem de bugs distintos. Contexto e colaborador usam números CBD diferentes.",
+  "records": [
+    {
+      "id": "A01",
+      "aliases": "P01; contexto CBD-002; colaborador CBD-003/#5",
+      "description": "Diretório e pico do ScratchSpace",
+      "status": "memória; corrigido",
+      "changes": "ffb3411; df66b5c",
+      "test": "ScratchSpaceDentroDasPaginas",
+      "source": "tests/memoria/test_scratch.cpp",
+      "evidence": "IA-06; POST_MORTEM 16/11"
+    },
+    {
+      "id": "A02",
+      "aliases": "P02; contexto CBD-003",
+      "description": "Páginas de índice dentro de M",
+      "status": "contrato; implementado",
+      "changes": "02bd998",
+      "test": "IndicesDentroDaReserva",
+      "source": "tests/test_layer3.cpp",
+      "evidence": "IA-06; E19"
+    },
+    {
+      "id": "A03",
+      "aliases": "P03; colaborador CBD-004/#6",
+      "description": "Diretório BNL retido na reserva",
+      "status": "memória; corrigido",
+      "changes": "41a402a; 37a3a1a; b1c0de5",
+      "test": "BnlRetemAsMoldurasDoDiretorio",
+      "source": "tests/test_layer2.cpp",
+      "evidence": "IA-04; E12–E14"
+    },
+    {
+      "id": "A04",
+      "aliases": "P03; colaborador CBD-005/#7",
+      "description": "Runs e temporários com memória limitada",
+      "status": "memória; corrigido",
+      "changes": "301beb6; 11de621",
+      "test": "SortMergeListaDeRunsDentroDeM",
+      "source": "tests/memoria/test_juncoes.cpp",
+      "evidence": "POST_MORTEM 16–17/11"
+    },
+    {
+      "id": "A05",
+      "aliases": "P04; contexto CBD-005",
+      "description": "Alvo de seletividade 1%",
+      "status": "requisito; corrigido",
+      "changes": "42146fa",
+      "test": "test_verificar_matriz.py",
+      "source": "tests/python/test_verificar_matriz.py",
+      "evidence": "E20; constantes.csv"
+    },
+    {
+      "id": "A06",
+      "aliases": "P05; contexto CBD-004",
+      "description": "Cobertura dos arranjos obrigatórios",
+      "status": "requisito; completado",
+      "changes": "0827d0f; cd26491",
+      "test": "test_verificar_matriz.py",
+      "source": "tests/python/test_verificar_matriz.py",
+      "evidence": "E20; matriz aprovada"
+    },
+    {
+      "id": "A07",
+      "aliases": "P06; contexto CBD-006",
+      "description": "Fetch rejeita bloco liberado",
+      "status": "correção; corrigido",
+      "changes": "2ff46c5",
+      "test": "FetchDeBlocoLivreLanca",
+      "source": "tests/test_layer4.cpp",
+      "evidence": "POST_MORTEM 16/11"
+    },
+    {
+      "id": "A08",
+      "aliases": "P07; contexto CBD-010; BENCH-007/#16",
+      "description": "Parada no teto não é convergência",
+      "status": "métrica; corrigido",
+      "changes": "f151672; d3a8b3e",
+      "test": "test_convergencia.cpp",
+      "source": "tests/test_convergencia.cpp",
+      "evidence": "E20; convergencia.csv"
+    },
+    {
+      "id": "A09",
+      "aliases": "P08; contexto CBD-012; BENCH-008/#17",
+      "description": "Estimativas e parâmetros reais",
+      "status": "modelo; corrigido em parte",
+      "changes": "bb6f5cc; 0033bb6",
+      "test": "test_estimativas.cpp",
+      "source": "tests/test_estimativas.cpp",
+      "evidence": "Erros remanescentes no técnico"
+    },
+    {
+      "id": "A10",
+      "aliases": "P09; contexto CBD-015",
+      "description": "Secundários D/E não acessados",
+      "status": "escolha; explicitada",
+      "changes": "f151672",
+      "test": "caminhos.csv",
+      "source": "tools/matriz.py",
+      "evidence": "Técnico: caminhos efetivos"
+    },
+    {
+      "id": "A11",
+      "aliases": "P10; contexto CBD-014",
+      "description": "Clustering Hash com colisões",
+      "status": "risco; teste não reproduz defeito",
+      "changes": "b9e1c1a",
+      "test": "ClusteringSobreHashComColisoesContraOraculo",
+      "source": "tests/test_layer3.cpp",
+      "evidence": "Oráculo após manutenção/reorganização"
+    },
+    {
+      "id": "A12",
+      "aliases": "P11; contexto CBD-020",
+      "description": "Casos-limite e manutenção",
+      "status": "cobertura; ampliada, finita",
+      "changes": "b1c0de5; 8569e0e",
+      "test": "ManutencaoVariavelPreservaConteudoNosCaminhos",
+      "source": "tests/test_maintenance.cpp",
+      "evidence": "IA-03/04/05; E10–E18"
+    },
+    {
+      "id": "A13",
+      "aliases": "P12; contexto CBD-016; colaborador CBD-010/#9",
+      "description": "Preparo e temporários na janela de E/S",
+      "status": "medição; corrigido e testado",
+      "changes": "b9e1c1a; 22699ca",
+      "test": "PreparoFlushEOperacaoSeparados",
+      "source": "tests/test_layer2.cpp",
+      "evidence": "SequenciaManualDeEs; E20"
+    },
+    {
+      "id": "A14",
+      "aliases": "P13; contexto CBD-018",
+      "description": "CMake, GoogleTest, sanitizers e leaks",
+      "status": "ambiente; validado na suíte",
+      "changes": "d3a7249; d95acc6",
+      "test": "119 casos C++; 69 Python",
+      "source": "CMakeLists.txt",
+      "evidence": "E21/E32–E34; E43/E44, ASan/UBSan/LSan"
+    },
+    {
+      "id": "A15",
+      "aliases": "P14; contexto CBD-017",
+      "description": "Contratos dos documentos e headers",
+      "status": "documentação; alinhada",
+      "changes": "b3826e6; 97f4903; a502a5f",
+      "test": "inventario.json",
+      "source": "src/layer2/monitor.hpp",
+      "evidence": "E21; diagrama v6"
+    },
+    {
+      "id": "A16",
+      "aliases": "P15; contexto CBD-019",
+      "description": "Não aplicáveis e semântica do join",
+      "status": "contrato; explicitado",
+      "changes": "0827d0f; cd26491",
+      "test": "test_verificar_matriz.py",
+      "source": "tests/python/test_verificar_matriz.py",
+      "evidence": "JOIN ON com as duas colunas"
+    },
+    {
+      "id": "A17",
+      "aliases": "CBD-001; IA-01",
+      "description": "Ocupação e verificador B+",
+      "status": "correção; corrigido",
+      "changes": "edb9c84",
+      "test": "test_bplus_bulk_load_integration.cpp",
+      "source": "tests/test_bplus_bulk_load_integration.cpp",
+      "evidence": "E02–E07; E22/E28"
+    },
+    {
+      "id": "A18",
+      "aliases": "CBD-007/#1",
+      "description": "Interna UNIQUE violada no Sort-Merge",
+      "status": "correção; rejeitada com erro",
+      "changes": "5fdc364",
+      "test": "SortMergeRejeitaUniqueViolado",
+      "source": "tests/test_layer2.cpp",
+      "evidence": "POST_MORTEM 16/11"
+    },
+    {
+      "id": "A19",
+      "aliases": "CBD-008/#3; IA-02",
+      "description": "Slots e limites da região de registros",
+      "status": "correção; corrigido",
+      "changes": "fdb4f5e; 2f0148c",
+      "test": "RejeitaSlotNaRegiaoLivre",
+      "source": "tests/test_layer3.cpp",
+      "evidence": "PaginaMalformadaFalhaSemAcessoInvalido; E08/E09"
+    },
+    {
+      "id": "A20",
+      "aliases": "IA-02; continuação de P06",
+      "description": "Prefetch ignora blocos não alocados",
+      "status": "correção; corrigido",
+      "changes": "2f0148c",
+      "test": "PrefetchIgnoraBlocosLivres",
+      "source": "tests/test_layer4.cpp",
+      "evidence": "E08/E09/E23"
+    },
+    {
+      "id": "A21",
+      "aliases": "IA-03; P11",
+      "description": "Capacidade de runs com VarChar",
+      "status": "planejamento; corrigido",
+      "changes": "b1c0de5",
+      "test": "SortMergeComVarCharCurtoIndependeDoMaximoDeclarado",
+      "source": "tests/test_layer2.cpp",
+      "evidence": "E10/E11/E24"
+    },
+    {
+      "id": "A22",
+      "aliases": "IA-04; P11",
+      "description": "BNL com página maior que o diretório",
+      "status": "correção; corrigido",
+      "changes": "b1c0de5",
+      "test": "BnlDividePaginaDensaComTresMolduras",
+      "source": "tests/test_layer2.cpp",
+      "evidence": "E12/E13/E25"
+    },
+    {
+      "id": "A23",
+      "aliases": "contexto CBD-011; IA-05",
+      "description": "Usados, livres e total reservado",
+      "status": "métrica; corrigido",
+      "changes": "8569e0e",
+      "test": "test_occupancy.cpp",
+      "source": "tests/test_occupancy.cpp",
+      "evidence": "E15/E16/E26"
+    },
+    {
+      "id": "A24",
+      "aliases": "contexto CBD-009; IA-05",
+      "description": "Manutenção com erro não pode dar sucesso",
+      "status": "correção; corrigido",
+      "changes": "8569e0e",
+      "test": "test_maintenance.py",
+      "source": "tests/python/test_maintenance.py",
+      "evidence": "E17/E18/E26"
+    },
+    {
+      "id": "A25",
+      "aliases": "BENCH-005/#14",
+      "description": "Matriz física com negativos",
+      "status": "validação; implementada",
+      "changes": "cd26491; a6b3d48",
+      "test": "test_verificar_matriz.py",
+      "source": "tests/python/test_verificar_matriz.py",
+      "evidence": "E20; ausências reprovam"
+    },
+    {
+      "id": "A26",
+      "aliases": "BENCH-006/#15",
+      "description": "Comparação SQLite conta ausências",
+      "status": "validação; implementada",
+      "changes": "49be2d4; a6b3d48",
+      "test": "test_compare.py",
+      "source": "tests/python/test_compare.py",
+      "evidence": "E20; dumps reduzidos"
+    },
+    {
+      "id": "A27",
+      "aliases": "BENCH-009/#18",
+      "description": "Rodada identificada e gráficos",
+      "status": "entrega; programa medido, fechamento pendente",
+      "changes": "dc1b1ea; d95acc6",
+      "test": "aceitacao.json",
+      "source": "tools/compare.py",
+      "evidence": "E20/E29; gráficos nos relatórios"
+    },
+    {
+      "id": "A28",
+      "aliases": "IA-07; revisão de eficiência",
+      "description": "Dispersão Hash em inteiros consecutivos",
+      "status": "eficiência; candidato validado",
+      "changes": "hash-1fe318d6ce92",
+      "test": "test_hash_domain.cpp",
+      "source": "tests/test_hash_domain.cpp",
+      "evidence": "E29–E38; 16 melhorias/152 empates"
+    },
+    {
+      "id": "A29",
+      "aliases": "Revisão do relatório; BNL",
+      "description": "Chunk 16 versus 26",
+      "status": "configuração; alternativa medida",
+      "changes": "d95acc6",
+      "test": "12 BNL no estudo de 48 operações",
+      "source": "src/layer2/monitor.cpp",
+      "evidence": "Estudo de sensibilidade; padrão preservado"
+    }
+  ]
+}
