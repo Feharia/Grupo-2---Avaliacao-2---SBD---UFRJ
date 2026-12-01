@@ -1,0 +1,12 @@
+{
+  "branch": "docs/revisao-relatorios",
+  "head": "a4a3ce6ccaed6961d0f13c1457e8c1145240486e",
+  "frozen": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "files": {
+    "relatorios/tecnico/relatorio-tecnico.pdf": "eede44ae05521313c4ff2e98df9982cf094e116da73050b5958f88aa8f72b4d1",
+    "relatorios/ia/relatorio-ia.pdf": "bf08b99804bdbc818acbbd871ea83213a48ccae7acfda0be504de95f12c5263d",
+    "relatorios/slides/apresentacao.pdf": "bc4b32ea0b29966beb27cf78985593524164e4d3540b14d35eda2cbc6990bf05",
+    "relatorios/folha-de-rosto.pdf": "b0ebbeb188d6923762e80c425124f099fbea94f1a13d1c921cdbee4c61801021",
+    "docs/revisao-final/ARQUIVOS.sha256": "f98d8189ae827cf67c3c87cee8c97f9e0bb6dfd5ff21326b290986008d0b1fae"
+  }
+}

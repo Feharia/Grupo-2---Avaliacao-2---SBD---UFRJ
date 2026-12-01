@@ -1,0 +1,10 @@
+{
+  "supplemental_rows": 48,
+  "groups": 16,
+  "io_controls": 18,
+  "row_checksum_matches_official": 48,
+  "tables_reconciled": 3,
+  "hash_model_reproduced": true,
+  "implementation_unchanged": true,
+  "new_motor_execution_by_this_verifier": false
+}

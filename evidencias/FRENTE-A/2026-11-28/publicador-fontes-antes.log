@@ -1,0 +1,43 @@
+test_authorized_single_push_destination_is_accepted (__main__.PublicationBoundaryTests.test_authorized_single_push_destination_is_accepted) ... ok
+test_bibliographic_proposal_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_bibliographic_proposal_changed_after_qa_is_rejected) ... FAIL
+test_diagram_source_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_diagram_source_changed_after_qa_is_rejected) ... FAIL
+test_different_push_destination_is_rejected (__main__.PublicationBoundaryTests.test_different_push_destination_is_rejected) ... ok
+test_existing_draft_pr_is_reused_for_exact_five_tasks (__main__.PublicationBoundaryTests.test_existing_draft_pr_is_reused_for_exact_five_tasks) ... ok
+test_existing_ready_pr_is_rejected_before_comments_or_status_updates (__main__.PublicationBoundaryTests.test_existing_ready_pr_is_rejected_before_comments_or_status_updates) ... ok
+test_makefile_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_makefile_changed_after_qa_is_rejected) ... FAIL
+test_multiple_push_destinations_are_rejected (__main__.PublicationBoundaryTests.test_multiple_push_destinations_are_rejected) ... ok
+
+======================================================================
+FAIL: test_bibliographic_proposal_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_bibliographic_proposal_changed_after_qa_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/scripts/testar_publicacao_frente_a.py", line 84, in test_bibliographic_proposal_changed_after_qa_is_rejected
+    self.reject_changed_source('relatorios/compartilhado/propostas-a.bib')
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/scripts/testar_publicacao_frente_a.py", line 80, in reject_changed_source
+    with self.assertRaisesRegex(ValueError, 'reprodução'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_diagram_source_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_diagram_source_changed_after_qa_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/scripts/testar_publicacao_frente_a.py", line 87, in test_diagram_source_changed_after_qa_is_rejected
+    self.reject_changed_source('relatorios/tecnico/figuras/a-camadas.dot')
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/scripts/testar_publicacao_frente_a.py", line 80, in reject_changed_source
+    with self.assertRaisesRegex(ValueError, 'reprodução'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_makefile_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_makefile_changed_after_qa_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/scripts/testar_publicacao_frente_a.py", line 90, in test_makefile_changed_after_qa_is_rejected
+    self.reject_changed_source('relatorios/Makefile')
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-a-arquitetura/scripts/testar_publicacao_frente_a.py", line 80, in reject_changed_source
+    with self.assertRaisesRegex(ValueError, 'reprodução'):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+FAILED (failures=3)

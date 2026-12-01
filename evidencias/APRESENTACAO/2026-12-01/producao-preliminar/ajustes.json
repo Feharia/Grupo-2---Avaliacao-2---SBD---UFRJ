@@ -1,0 +1,10 @@
+{
+  "latex": [
+    "Percentuais nas notas escapados como \\%; nome de pasta com underscore escapado.",
+    "Template padrão de notas substituído por cabeçalho simples: título longo da capa se sobrepunha à miniatura.",
+    "Quebras de palavras em nós TikZ eliminadas com rótulos curtos."
+  ],
+  "extracao": "Poppler extrai delimitadores matemáticos da fórmula do slide 5 como U+0016/U+0017. A saída bruta fica preservada; somente o parser de bbox troca controles por U+FFFD, sem remover as coordenadas. O PDF foi inspecionado visualmente.",
+  "semantica": "Legenda do slide 17 explicita B+ clustering sobre Hash, distinguindo acesso por faixa da função estática de dispersão.",
+  "motor": "Não alterado nem executado nesta etapa."
+}

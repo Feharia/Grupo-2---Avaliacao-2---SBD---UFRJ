@@ -1,6 +1,22 @@
 # Grupo-2---Avaliacao-2---SBD---UFRJ
 
-**Programa congelado:** tag `entrega-programa-2026-11-27`, commit
+**Entrega consolidada em 01/12/2026:** código no commit
+`3828e21c5660cb1f43c6e966d93704a84f3b9508`, com fontes idênticas ao candidato
+`d95acc6 + hash-1fe318d6ce92` medido nos relatórios. Materiais atuais:
+[relatório técnico A+B](relatorios/tecnico/relatorio-tecnico.pdf),
+[relatório de IA](relatorios/ia/relatorio-ia.pdf),
+[slides](relatorios/slides/apresentacao.pdf) e
+[folha de rosto](relatorios/folha-de-rosto.pdf).
+O [roteiro de revisão dos colegas](docs/revisao-final/README.md) identifica
+fontes, evidências e checklist de postagem. A
+[consolidação final](docs/revisao-final/FECHAMENTO_ENTREGA.md) distingue o
+commit do programa, a referência histórica e as etapas de publicação.
+
+**Produção documental por três IAs:** leia o
+[contexto e os guias das frentes A/B/C](docs/coordenacao-documental/README.md).
+O acompanhamento será feito no [Project #2](https://github.com/users/Feharia/projects/2).
+
+**Referência anterior preservada:** tag `entrega-programa-2026-11-27`, commit
 `d95acc612b7885e6d35839f15c227c1cd527fca0`. A [versão de entrega](docs/ENTREGA_PROGRAMA.md)
 identifica o código aceito e a [rodada oficial de 27/11](evidencias/CONGELAMENTO/README.md),
 com 697 medições em 168 combinações, SQLite e matriz obrigatória aprovados.
@@ -42,7 +58,7 @@ O enunciado ([PDF, versão de 04/11/2026](PrototipoIA/Avaliacao_2_v2_Indexacao_e
 
 A métrica central é o **número de blocos transferidos** entre os arquivos do motor e o buffer pool, contado em cada `pread` e `pwrite` do gerente de arquivos. Não é E/S física do SSD: o cache de páginas do sistema operacional pode atender a leitura, e os seeks são classificados (sequencial × aleatório), não observados. Por isso o tempo de relógio é registrado só como informação complementar. Cada medida tem ao lado o custo estimado pelas fórmulas dos livros-texto (Silberschatz e afins), calculado com os parâmetros medidos pela própria bancada. Cada resultado é conferido contra o SQLite, em número de linhas e checksum.
 
-O código em `PrototipoIA/Implementacao/` é um **protótipo gerado por IA (Claude)**, ainda sem revisão completa do grupo. O log de prompts está em [`PROMPTS.md`](PrototipoIA/Implementacao/PROMPTS.md). A arquitetura e as decisões que guiaram a geração estão em [`HANDOFF_ARQUITETURA_2026-11-08.md`](PrototipoIA/HANDOFF_ARQUITETURA_2026-11-08.md). As decisões 172 a 175 vêm da auditoria de 10/11/2026.
+O código em `PrototipoIA/Implementacao/` deriva de um **protótipo gerado por IA (Claude)**, posteriormente revisado e corrigido. O relatório de IA e o `POST_MORTEM.md` preservam os testes, intervenções e limites. O log histórico de prompts está em [`PROMPTS.md`](PrototipoIA/Implementacao/PROMPTS.md). A arquitetura que orientou a geração está em [`HANDOFF_ARQUITETURA_2026-11-08.md`](PrototipoIA/HANDOFF_ARQUITETURA_2026-11-08.md); a descrição atual e as recomendações estão nos relatórios acima.
 
 ## 2. Objetivo
 

@@ -1,0 +1,22 @@
+Running main() from /tmp/cbd-googletest.XZl0qX/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = HashDomain.SecundarioComBucketsFixosNaoCriaOverflowDesnecessario
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from HashDomain
+[ RUN      ] HashDomain.SecundarioComBucketsFixosNaoCriaOverflowDesnecessario
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tests/test_hash_domain.cpp:120: Failure
+Expected equality of these values:
+  index.occupancy().overflow
+    Which is: 6
+  0u
+    Which is: 0
+[  FAILED  ] HashDomain.SecundarioComBucketsFixosNaoCriaOverflowDesnecessario (2 ms)
+[----------] 1 test from HashDomain (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] HashDomain.SecundarioComBucketsFixosNaoCriaOverflowDesnecessario
+
+ 1 FAILED TEST

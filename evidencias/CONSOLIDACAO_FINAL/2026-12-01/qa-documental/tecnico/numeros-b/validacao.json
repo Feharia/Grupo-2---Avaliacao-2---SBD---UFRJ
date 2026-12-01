@@ -1,0 +1,24 @@
+{
+  "source_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "raw_rows": 697,
+  "combinations": 168,
+  "cost_rows_verified": 168,
+  "buffer_rows_verified": 168,
+  "occupancy_rows": 31,
+  "figures": 8,
+  "model_equations_recomputed": 168,
+  "max_model_rounding_error": 0.0464454976303319,
+  "references_resolved": 31,
+  "bibliographic_keys": [
+    "b-codigo",
+    "b-dados",
+    "b-fair",
+    "b-graefe",
+    "b-nist",
+    "b-shapiro",
+    "b-sigmod",
+    "b-tpch"
+  ],
+  "human_review": "pending",
+  "validation": "raw CSV table arithmetic independent of generator; model re-evaluation; prior independent SQL verification"
+}

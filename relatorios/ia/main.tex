@@ -1,0 +1,26 @@
+\documentclass[paper=a4,fontsize=11pt,oneside,open=any]{scrreprt}
+\usepackage{compartilhado/cbd-report}
+\input{compartilhado/versao-entrega.tex}
+\addbibresource{compartilhado/referencias.bib}
+\hypersetup{pdftitle={Desenvolvimento assistido por IA — Revisão crítica e post-mortem},bookmarksdepth=2}
+\title{Desenvolvimento assistido por IA}
+\subtitle{Revisão crítica e post-mortem — Avaliação 2}
+\subject{Universidade Federal do Rio de Janeiro\\ COS480 — Construção de Banco de Dados, 2026.2}
+\author{\normalsize\input{compartilhado/integrantes.tex}}
+\date{Rio de Janeiro, dezembro de 2026}
+\publishers{\small Professor: Milton R. Ramirez\\ Referência: \texttt{entrega-programa-2026-11-27}\\ Código de entrega: \texttt{\CodigoEntrega}\\ Consolidação final — 01/12/2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{ia/secoes/c-proveniencia.tex}
+\input{ia/secoes/c-metodo.tex}
+\input{ia/secoes/c-casos.tex}
+\input{ia/secoes/c-testes.tex}
+\input{ia/secoes/c-critica.tex}
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\input{ia/secoes/c-prompts.tex}
+\input{ia/secoes/c-evidencias.tex}
+\input{ia/secoes/c-catalogo.tex}
+\printbibliography[heading=bibintoc]
+\end{document}

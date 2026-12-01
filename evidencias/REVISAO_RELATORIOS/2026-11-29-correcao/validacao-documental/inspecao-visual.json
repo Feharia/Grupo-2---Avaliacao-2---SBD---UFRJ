@@ -1,0 +1,30 @@
+{
+  "contact_sheets_inspected": [
+    "tecnico1-55",
+    "ia1-21",
+    "slides1-18"
+  ],
+  "final_detailed_pages": {
+    "tecnico": [
+      17,
+      33,
+      39,
+      40,
+      41
+    ],
+    "ia": [
+      14
+    ],
+    "slides": [
+      10
+    ]
+  },
+  "other_final_pages_pixel_identical_to_contact_sheets_except": {
+    "tecnico": [
+      33
+    ]
+  },
+  "final_page_33_review": "inspecionada; legível, sem sobreposição",
+  "layout_errors": [],
+  "human_approval": "pending"
+}

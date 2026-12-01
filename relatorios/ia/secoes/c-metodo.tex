@@ -1,0 +1,78 @@
+\chapter{Como a revisão foi conduzida}\label{c:metodo}
+
+O ponto de partida foi distinguir quatro situações: defeito reproduzido,
+requisito ainda não coberto, risco não demonstrado e escolha de projeto
+defensável. A semântica de $M$ ilustra a diferença: usar um cache adicional
+fixo para índices não é, isoladamente, erro de tuplas. Torna-se uma
+inconsistência quando a comparação anuncia $M$ como orçamento da operação,
+mas permite consumir páginas adicionais sem declará-las. A solução exigia
+primeiro um contrato, depois testes e implementação coerentes.
+
+\section{Ciclo de evidência}\label{c:ciclo}
+
+Para cada defeito selecionado, a revisão ligou uma propriedade esperada a
+uma versão identificável: preservar a baseline; construir um caso que a
+reprova; registrar saída e código de retorno; fazer a alteração delimitada;
+repetir o mesmo caso; executar a suíte pertinente; e, quando cabível, medir
+o efeito sobre E/S e memória. Fontes e testes foram versionados separadamente
+no primeiro caso CBD-001. Em patches intermediários do PR 19, ainda sem
+commit próprio naquele momento, os hashes dos fontes distinguem a árvore
+efetivamente medida do SHA base. Essa ressalva evita atribuir ao mesmo commit
+duas implementações diferentes.
+
+O relatório de testes adota objetivos, procedimento, versão, resultado e
+limitações de forma proporcional à bancada, em linha com a orientação de
+relato da NASA\cite{a-nasa-testes}. A documentação de testes do SQLite
+ilustra a complementaridade entre regressões e valores de fronteira
+\cite{c-sqlite-testes}; isso não significa reproduzir sua infraestrutura ou
+alegar a cobertura que ele declara para si.
+
+Nem toda observação negativa motivou patch. Testes de overflow de hash e de
+I/O dos temporários já passavam no estado examinado; registrar essa conclusão
+impediu tratar toda suspeita de auditoria como defeito remanescente. Da mesma
+forma, um alerta de E/S exigiu investigar referência, orçamento e contadores
+antes de ser classificado como regressão evitável.
+
+\section{Independência dos oráculos}\label{c:oraculos}
+
+Os testes iniciais de CBD-001 foram escritos após consulta ao código e aos
+contratos existentes. Eles encontraram falhas reais, mas parte dos esperados
+ainda dependia das rotinas da implementação. Após questionamento do usuário,
+houve uma revisão separada a partir do enunciado e do contrato autorizado.
+O enunciado exige definir e manter ocupação mínima, mas não fixa o percentual;
+o mínimo de 50\% e sua interpretação em bytes para variáveis são decisões
+de projeto documentadas, não uma regra numérica atribuída ao professor.
+
+A fixture revisada usa apenas a biblioteca padrão, constrói bytes conhecidos
+e lê o formato declarado sem chamar \texttt{sp\_capacity},
+\texttt{internal\_capacity}, \texttt{sp\_record} ou o verificador da árvore
+para obter os esperados. Confere ordem, conteúdo, links, níveis e igualdade
+entre folhas alcançadas pela árvore e pela cadeia. Testes da fachada comparam
+as respostas com modelos lógicos \texttt{std::map}/\texttt{std::multiset}.
+O sistema sob teste continua real; a independência se aplica à construção
+do esperado.
+
+Isso não torna todos os testes do projeto independentes da implementação.
+Nos demais casos há combinação de contas manuais, modelos relacionais,
+invariantes internas e regressões dirigidas. O papel de cada oráculo é
+explicitar o que ele detecta e o que deixa de provar. Comparar apenas o
+resultado de um método com outro método do mesmo componente poderia
+reproduzir o mesmo erro em ambos.
+
+\section{Hierarquia de confiança}\label{c:confianca}
+
+Tratamos logs com versão/entradas identificáveis como evidência de execução;
+fontes de teste como evidência de um caso existente; e narrativas do
+\texttt{POST\_MORTEM} como registros atribuídos da atividade. Uma narrativa
+isolada não recebe silenciosamente o estatuto de reprodução independente.
+Os casos abaixo possuem logs antes/depois disponíveis. Para IA-01--IA-06,
+catalogar testes e conferir documentos não equivale a reexecutar as suítes
+em 29/11. IA-07 distingue a bateria e a bancada novas realizadas nessa data.
+
+Os identificadores E01--E38 levam aos arquivos primários no
+Apêndice~\ref{c:indice-evidencias}. Os fragmentos históricos são gerados
+diretamente de objetos Git, com commit, caminho, linha inicial e hash no
+manifesto. O helper de IA-07 vem da fonte não commitada preservada e conferida
+por hash, com base e patch explícitos. A revisão final deve abrir essas fontes e conferir as
+afirmações; a verificação automatizada de hashes apenas garante a identidade
+dos arquivos que a IA consultou.

@@ -1,0 +1,17 @@
+id,operacao,variante,algoritmo,n_pares,lru_mediana_pareada,mru_mediana_pareada,delta_mediana_pareada,delta_pct_sobre_lru,delta_min,delta_max
+P01,j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,bnl,3,22506,22131,-375,-1.6662223407091443,-375,-375
+P02,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),bnl,3,70171,69216,-955,-1.3609610807883599,-955,-955
+P03,j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,bnl,3,70141,69648,-493,-0.7028699334198257,-493,-493
+P04,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,bnl,3,70141,69648,-493,-0.7028699334198257,-493,-493
+P05,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,bnl,3,102652,101931,-721,-0.7023730662821962,-721,-721
+P06,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,bnl,3,102652,101931,-721,-0.7023730662821962,-721,-721
+P07,j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,bnl,3,147292,146571,-721,-0.48950384270700376,-721,-721
+P08,j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,bnl,3,147840,147168,-672,-0.45454545454545453,-672,-672
+P09,j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,bnl,3,1980,1976,-4,-0.20202020202020202,-4,-4
+P10,sel_pt_cpf,aluno_heap_sem_indices:scan,,4,321360.0,320821.0,-539.0,-0.1677246701518546,-557,-151
+P11,sel_pt_dre,aluno_heap_sem_indices:scan,,3,326680,325976,-455,-0.13928002938655565,-704,-35
+P12,sel_pt_dre,aluno_bt_dre:primary_btree,,10,3044.0,3039.5,-4.0,-0.1314060446780552,-13,-1
+P13,sel_rg_cr_alta,aluno_heap:secondary_btree,,6,9700.0,9696.0,-4.0,-0.041237113402061855,-4,-4
+P14,j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),hash,3,12035,12034,-1,-0.008309098462816784,-1,-1
+P15,sel_pt_dre,aluno_h_dre:primary_hash,,6,1008.5,1009.5,0.5,0.0495785820525533,0,2
+P16,sel_pt_cpf,aluno_heap:secondary_hash,,3,1992,1997,5,0.25100401606425704,5,10

@@ -1,0 +1,46 @@
+[  5%] Building CXX object CMakeFiles/cbd_motor.dir/src/common/common.cpp.o
+[  5%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer2/algorithms.cpp.o
+[  8%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer2/monitor.cpp.o
+[ 11%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/bplus.cpp.o
+[ 13%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/catalog.cpp.o
+[ 16%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/handles.cpp.o
+[ 19%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/page.cpp.o
+[ 22%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/record.cpp.o
+[ 25%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/storage_manager.cpp.o
+[ 27%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/structures.cpp.o
+[ 30%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/buffer_pool.cpp.o
+[ 33%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/file_manager.cpp.o
+[ 36%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/posix_io.cpp.o
+[ 38%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/replacement_policy.cpp.o
+[ 41%] Linking CXX static library libcbd_motor.a
+[ 41%] Built target cbd_motor
+[ 47%] Building CXX object CMakeFiles/bancada.dir/src/layer1/bench.cpp.o
+[ 47%] Building CXX object CMakeFiles/bancada_verify_failure.dir/tests/support/bench_verify_failure.cpp.o
+[ 50%] Linking CXX executable bancada
+[ 50%] Built target bancada
+[ 52%] Building CXX object CMakeFiles/testes.dir/tests/test_bplus_bulk_load_integration.cpp.o
+[ 55%] Linking CXX executable bancada_verify_failure
+[ 55%] Built target bancada_verify_failure
+[ 58%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/contador.cpp.o
+[ 61%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/test_bnl.cpp.o
+[ 63%] Building CXX object CMakeFiles/testes.dir/tests/test_convergencia.cpp.o
+[ 66%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/test_juncoes.cpp.o
+[ 69%] Building CXX object CMakeFiles/testes.dir/tests/test_estimativas.cpp.o
+[ 72%] Building CXX object CMakeFiles/testes.dir/tests/test_hash_domain.cpp.o
+[ 75%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/test_scratch.cpp.o
+[ 77%] Building CXX object CMakeFiles/testes_memoria.dir/tests/mini_main.cpp.o
+[ 80%] Building CXX object CMakeFiles/testes.dir/tests/test_layer2.cpp.o
+[ 83%] Linking CXX executable testes_memoria
+[ 83%] Built target testes_memoria
+[ 86%] Building CXX object CMakeFiles/testes.dir/tests/test_layer3.cpp.o
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp: In function ‘void StorageManager_BPlusUnicaContraOraculo_body()’:
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp:221:56: warning: missing initializer for member ‘cbd::KeyRange::lo’ [-Wmissing-field-initializers]
+  221 |     const auto got = keys_in_order(sm, t, 0, KeyRange{0}, PathKind::PrimaryBTree);
+      |                                                        ^
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp:221:56: warning: missing initializer for member ‘cbd::KeyRange::hi’ [-Wmissing-field-initializers]
+[ 88%] Building CXX object CMakeFiles/testes.dir/tests/test_layer4.cpp.o
+[ 91%] Building CXX object CMakeFiles/testes.dir/tests/test_maintenance.cpp.o
+[ 94%] Building CXX object CMakeFiles/testes.dir/tests/test_occupancy.cpp.o
+[ 97%] Building CXX object CMakeFiles/testes.dir/tests/mini_main.cpp.o
+[100%] Linking CXX executable testes
+[100%] Built target testes

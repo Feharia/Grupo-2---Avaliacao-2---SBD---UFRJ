@@ -1,0 +1,137 @@
+{
+  "marco": "M1",
+  "status": "Marco M1 compilado e conferido; avaliação humana pendente",
+  "slides": 20,
+  "duracao_segundos": 1680,
+  "margem_segundos": 120,
+  "aspecto": "16:9",
+  "fontes_embutidas": true,
+  "erros_de_compilacao_ou_layout_no_log": [],
+  "texto_fora_da_pagina": [],
+  "ancoras_da_referencia_conferidas": [
+    {
+      "operacao": "j_pequenas",
+      "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+      "algoritmo": "bnl",
+      "total": 19
+    },
+    {
+      "operacao": "j_pequenas",
+      "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+      "algoritmo": "sort_merge",
+      "total": 57
+    },
+    {
+      "operacao": "j_pequenas",
+      "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+      "algoritmo": "hash",
+      "total": 19
+    },
+    {
+      "operacao": "j_mestre_detalhe",
+      "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+      "algoritmo": "bnl",
+      "total": 70141
+    },
+    {
+      "operacao": "j_mestre_detalhe",
+      "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+      "algoritmo": "sort_merge",
+      "total": 11723
+    },
+    {
+      "operacao": "j_mestre_detalhe",
+      "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+      "algoritmo": "hash",
+      "total": 7075
+    },
+    {
+      "operacao": "j_mestre_detalhe",
+      "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+      "algoritmo": "bnl",
+      "total": 147292
+    },
+    {
+      "operacao": "j_mestre_detalhe",
+      "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+      "algoritmo": "sort_merge",
+      "total": 3395
+    },
+    {
+      "operacao": "j_mestre_detalhe",
+      "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+      "algoritmo": "hash",
+      "total": 8125
+    },
+    {
+      "operacao": "sel_rg_cr_baixa",
+      "variante": "aluno_heap_sem_indices:scan",
+      "algoritmo": "",
+      "total": 646
+    },
+    {
+      "operacao": "sel_rg_cr_baixa",
+      "variante": "aluno_heap:secondary_btree",
+      "algoritmo": "",
+      "total": 201
+    },
+    {
+      "operacao": "sel_rg_cr_alta",
+      "variante": "aluno_heap_sem_indices:scan",
+      "algoritmo": "",
+      "total": 646
+    },
+    {
+      "operacao": "sel_rg_cr_alta",
+      "variante": "aluno_heap:secondary_btree",
+      "algoritmo": "",
+      "total": 9700
+    }
+  ],
+  "medianas_sensibilidade_conferidas": 8,
+  "candidato_pares": 504,
+  "candidato_configuracoes": 168,
+  "congelamento_integro": true,
+  "pdf_e_fonte_anteriores_preservados": true,
+  "pdfs_relatorios_preservados": true,
+  "nova_execucao_motor": false,
+  "fontes_sha256": {
+    ".github/workflows/correcao.yml": "f34764f2c4d388d7fa2f87b93dab10e8fb9cd962414e61d5e3bd25230d678fd7",
+    "analise/entrega-2026-11-27/final-b/tabelas/custos-completos.csv": "c8f1201382c52dc27af7d7efacb6fbf9d3b7736741ab4fcbd37ac6464eda7dbf",
+    "docs/revisao-final/ROTEIRO_SLIDES.md": "fe25bde9c5d84c43964fcfc316d42c2bd1d4f709ad391d0d94f805cef8e431de",
+    "docs/revisao-final/gerado-hash/proveniencia.json": "106f7128569864bbcae3a0ef0d9051b20960d03505bda4b9c691857c621a8b67",
+    "evidencias/REVISAO_RELATORIOS/2026-11-29-correcao/sensibilidade/resultados.csv": "502ab4aefbfadbe6ed426c9f682cc8d8b947f7b872922e4d23ce7ad956c51e1c",
+    "relatorios/Makefile": "64ecd6055b673279b3a2ead631f0743546ce2b147a93a759d927d0f31b878d19",
+    "relatorios/compartilhado/integrantes.tex": "cb8826567a80aa688c95c08ffb6636badef87c84834474aa28e4fa91b66455b2",
+    "relatorios/ia/secoes/c-casos.tex": "ac31ffcfdba4c74af8652756050de1fd5e16f17f8ac0082402dc8a4fbf72c2f0",
+    "relatorios/ia/secoes/c-metodo.tex": "d05ee415bbdf1b0801e591676815c8a309815a484d401448cd7d1eb3e97a67ae",
+    "relatorios/ia/secoes/c-testes.tex": "71df1aa8cfd17df982d157c0c01506d7c49c70b1b8882860d3227f5a647d4584",
+    "relatorios/slides/esqueleto/estrutura.json": "74659db3bcf294c0bf0090c66bbfba33c92c4e4fdd4cd411cf69a946e8eda861",
+    "relatorios/slides/esqueleto/main.tex": "791e0448c0920b3c501235c78857b6c0c38926facfff73a2cb99d9bc906f7b0b",
+    "relatorios/slides/figuras/faixa.pdf": "a3a319d5a5f03e3f8b02cff88d04b4d99ff45c260028081d8d0c44ccb303e775",
+    "relatorios/slides/figuras/juncao.pdf": "bea7f5ee8785fe43ac1b12c141ca51262e224a3a46b0b6531460c5f1493269ea",
+    "relatorios/slides/figuras/proveniencia.json": "6c690d321f0109999cf3395fccbdc28a21e0615077a46becdeec74f674e3dfbb",
+    "relatorios/tecnico/secoes/a-dados-arquitetura.tex": "278ef50f38f55c91a2100e68e4c0a02467603a2126cc1fb47f97cc8cc25f1140",
+    "relatorios/tecnico/secoes/a-decisoes-testes.tex": "76b00d10b3a205cdc9824febca83d05bf58ab1e105bc9eb9c1c1edc89cc1fc9c",
+    "relatorios/tecnico/secoes/a-escopo.tex": "4f8d6011c8465aecafd59618ea5008b06c38e83296d10c434394b0c986e7dea6",
+    "relatorios/tecnico/secoes/b-conclusoes.tex": "9a2727224e1bb15f78265d0c5a231c558d3a00429b850dd0a195cdcd5bffafdb",
+    "relatorios/tecnico/secoes/b-metodologia.tex": "bdd509df660490bb8c52d9e0b104b197de52a874d76c796fd91fd46a9eb28b9d",
+    "relatorios/tecnico/secoes/b-resultados.tex": "0884e62b11f5894c6e03e0aad206008f25244188aa7d54428d054458197608bb",
+    "relatorios/tecnico/secoes/b-sensibilidade.tex": "d979cb4ee753d77dc3c7b6d9afc48858ae6ab71b2190a09f9fa3058d4575af88",
+    "relatorios/tecnico/secoes/h-candidato.tex": "57a297d078e10231307789ae12be9beb06985b04bccf2a48d88f60e687269aa6"
+  },
+  "pdf_sha256": "6e9973f1821d4f056f55d84d45fe9dcd2d4c9e93ac263608f736ae468727cf1c",
+  "inspecao_visual": {
+    "todas_as_paginas": "20 páginas inspecionadas nas três folhas de visão geral da renderização final",
+    "paginas_em_tamanho_integral": [
+      4,
+      5,
+      13,
+      20
+    ],
+    "resultado": "Sem recortes ou sobreposições identificados. Quadros de composição prevista e acabamento pendente são intencionais no esqueleto.",
+    "revisor": "assistente principal; não é aprovação humana nem revisão independente"
+  },
+  "producao_final": false,
+  "ensaio_humano": "pendente"
+}

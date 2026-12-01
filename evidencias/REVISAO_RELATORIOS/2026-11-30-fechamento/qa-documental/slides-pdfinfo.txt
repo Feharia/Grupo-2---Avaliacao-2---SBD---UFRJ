@@ -1,0 +1,22 @@
+Title:           Indexação e processamento de consultas - Bancada acadêmica — COS480/UFRJ, 2026.2
+Subject:         
+Keywords:        
+Author:          Grupo 2 — COS480/UFRJ
+Creator:         LaTeX with Beamer class
+Producer:        LuaTeX-1.17.0
+CreationDate:    Mon Nov 30 15:19:24 2026 -03
+ModDate:         Mon Nov 30 15:19:24 2026 -03
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           19
+Encrypted:       no
+Page size:       453.543 x 255.118 pts
+Page rot:        0
+File size:       90671 bytes
+Optimized:       no
+PDF version:     1.5

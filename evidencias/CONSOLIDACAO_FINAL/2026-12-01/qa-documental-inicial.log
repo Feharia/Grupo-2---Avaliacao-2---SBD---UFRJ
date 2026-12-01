@@ -1,0 +1,57 @@
+{
+  "candidate": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "base": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "patch_sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+  "source_manifest_sha256": "d327c0c84e64cadc60f88f64b4dbbc315034b4de995c1b965261290a105f0f3d",
+  "paired_rows": 504,
+  "groups": 168,
+  "io_improvements": 16,
+  "io_unchanged": 152,
+  "io_regressions": 0,
+  "models_reexpressed": 168,
+  "new_motor_execution": false,
+  "human_review": "pending",
+  "generator_sha256": "7b3b630de81fb51018e1c4c8c2b4e32c0379f1aa677c55cfd309ba91dd412feb"
+}
+{
+  "documents": {
+    "tecnico": {
+      "pages": 64,
+      "sha256": "be99fc2ca02817bd2d7630221f1498c0f9168e6a4b2f33678ce22467b32ad6d8",
+      "text_sha256": "06c705c33f16b6190a976368d2422bca81ba8f6afe2734bb715b27325a2ed20f",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "ia": {
+      "pages": 29,
+      "sha256": "5d8ea390b9494de36f39095ec8e3249185e40657b3aa614083fd436fb8a46145",
+      "text_sha256": "41f75662381963f5a8e5fe8c586c527fdffe5bd609dd5be159dc27660c86a9be",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "slides": {
+      "pages": 25,
+      "sha256": "35c30fff55330884f223ddcfca5fc819b3a22c32257df66ea19e89dafb66aff7",
+      "text_sha256": "5beabb592ad4b6ebe0a7d8bf832b81b76a8d943ff757c54347ee85c2054c9389",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "10836d7172b010921c6a996a8a679d397574831637ae4a0bc449cc445654413c",
+      "text_sha256": "ad4a4edefeff00c5e6738e30f5190ff015bbb942eaae644faa1516554a559f69",
+      "embedded_fonts": true,
+      "layout_errors": []
+    },
+    "capa": {
+      "pages": 1,
+      "sha256": "d7f7755eadabf52785632edffe31b0add52bf223fb2654cec8b47d7adca124ed",
+      "text_sha256": "77eefd0005adc0b9962c68d0b382cc080a08fd031edeea44c10994e15a56c347",
+      "embedded_fonts": true,
+      "layout_errors": []
+    }
+  },
+  "sources": 258,
+  "human_review": "pending"
+}
+Evidências: /home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/CONSOLIDACAO_FINAL/2026-12-01/qa-documental

@@ -1,0 +1,15 @@
+{
+  "candidate": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "base": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "patch_sha256": "1fe318d6ce9278c95c0a743691513b6c9dbf5742e107ab0ed244ff779d5dd66f",
+  "source_manifest_sha256": "d327c0c84e64cadc60f88f64b4dbbc315034b4de995c1b965261290a105f0f3d",
+  "paired_rows": 504,
+  "groups": 168,
+  "io_improvements": 16,
+  "io_unchanged": 152,
+  "io_regressions": 0,
+  "models_reexpressed": 168,
+  "new_motor_execution": false,
+  "human_review": "pending",
+  "generator_sha256": "7b3b630de81fb51018e1c4c8c2b4e32c0379f1aa677c55cfd309ba91dd412feb"
+}

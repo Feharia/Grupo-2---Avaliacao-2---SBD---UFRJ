@@ -1,0 +1,247 @@
+\chapter{Metodologia da avaliação experimental}
+\label{b:metodologia}
+
+\section{Versão avaliada e perguntas}
+A avaliação principal utiliza a rodada oficial de 27 de novembro de
+2026, executada sobre o commit
+\texttt{d95acc612b7885e6d35839f15c227c1cd527fca0}, identificado pela tag
+\texttt{entrega-programa-2026-11-27}~\cite{b-codigo,b-dados}.
+A análise documental não alterou o motor, as fórmulas ou os resultados brutos.
+Após a revisão dos relatórios, acrescentou-se um estudo de sensibilidade
+de chunk e memória sobre a mesma implementação, separado da rodada
+oficial na Seção~\ref{b:sensibilidade}. A comparação de funções de hash
+nessa seção é analítica, sem execução de um motor modificado.
+As perguntas são: como o porte e a organização das entradas alteram o custo
+ das junções; quando os caminhos indexados favorecem seleções; como LRU e MRU
+se comportam nas mesmas consultas; e em quais situações o modelo de custo
+se afasta da execução. Não se busca um vencedor independente da carga.
+
+A transparência das configurações e dos procedimentos evita atribuir a um
+algoritmo diferenças produzidas pelo ambiente ou pelo desenho da comparação,
+um problema discutido por Raasveldt et al.~\cite{b-fair}. Usamos também o
+princípio de disponibilizar configurações, programas e resultados para
+permitir a reconstrução do experimento, presente na seção de divulgação do
+TPC-H~\cite[\S8]{b-tpch}. A carga deste trabalho é a bancada universitária do
+enunciado; não é uma execução do TPC-H nem uma comparação entre SGBDs completos.
+
+\section{Base, configurações e cobertura}
+\label{b:configuracao}
+A base é sintética e reproduzível pela semente \num{20261122}. Na escala 1,
+Curso tem 200 registros, Disciplina 800, Turma \num{6000}, Aluno e Detalhes
+\num{20000} cada, e Inscrição \num{100000}. Cada aluno origina cinco
+inscrições. As organizações e os índices são construídos sobre a mesma base
+lógica, permitindo conferir o resultado de uma consulta independentemente
+ da sua representação física. O esquema e as escolhas de implementação
+são descritos na parte arquitetural do relatório.
+
+\begin{table}[htbp]
+\centering
+\caption{Configuração registrada na rodada oficial. M designa a reserva da operação.}
+\label{b:tab-configuracao}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Parâmetro & Valor registrado \\
+\midrule
+Bloco e extent & \num{4096} bytes; 8 blocos por extensão \\
+Áreas do buffer & Dados: 32; índices: 16; catálogo: 4; trabalho: 32 molduras \\
+Reserva M & 32 páginas nas junções; 2 nas seleções \\
+Políticas & LRU e MRU; prefetch e toss-immediate desativados \\
+Carga B+ & Fator de preenchimento solicitado de 0,7 \\
+Igualdades & Lotes de \num{1000} chaves por repetição \\
+Repetições & Mínimo 3, máximo 10; tolerância de 0,05 \\
+Ambiente registrado & Linux x86-64, kernel 7.0.0-31; GCC 13.3.0; build Release \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+M não deve ser interpretado como o consumo total de RAM do processo. É o
+orçamento de trabalho controlado pelo plano e pela reserva. Na versão
+avaliada, as páginas de índice usadas durante a operação também passam
+pela reserva: o monitor rejeita requisições de dados ou índices fora dela.
+Os diretórios de registros e descritores de runs têm cobrança específica
+nos planos. As quatro áreas configuradas não constituem uma licença para
+somar caches gratuitos ao orçamento de uma operação. Há metadados do
+processo e do gerenciador de arquivos fora desse modelo; não se mediu RSS.
+
+Nas seleções, adotou-se M=2 como orçamento comum. Duas molduras permitem
+manter uma página de índice e uma de dados. A sensibilidade a M foi avaliada
+com os mesmos três lotes em M=2, 4 e 8. Nas junções, M=32 mantém os três
+portes da carga: duas entradas pequenas, somente uma pequena ou duas
+grandes, conforme os blocos efetivos. O valor cabe na área de trabalho
+configurada e não foi escolhido por uma busca de ótimo.
+
+A referência das comparações é A/LRU/M=32 nas junções e scan/LRU/M=2 nas
+seleções. As comparações de políticas mantêm o restante da configuração;
+as de arranjos comparam organizações completas. Quando uma passagem altera
+mais de um fator, como B/D em Curso--Aluno, seu efeito é discutido em conjunto.
+
+As junções obrigatórias são Curso--Disciplina, Curso--Aluno e
+Aluno--Inscrição, representando pequeno--pequeno, pequeno--grande e
+grande--grande em relação à reserva. A classificação foi conferida pelos
+blocos efetivos, não apenas pelos nomes das tabelas. Nos Heaps sem índices,
+eles são, respectivamente, \(7+12\), \(7+646\) e \(646+1695\).
+Cada par é executado por BNL, Sort-Merge e Partition-Hash, nos arranjos da
+Tabela~\ref{b:tab-arranjos}. O caso C possui duas realizações físicas.
+Também são executados uma inversão de papéis da junção grande e os equijoins
+opcionais Aluno--Detalhes por CPF e Aluno--Turma por professor.
+
+\begin{table}[htbp]
+\centering
+\caption{Arranjos das junções obrigatórias. Os rótulos descrevem as organizações disponíveis; o caminho efetivamente usado é registrado separadamente.}
+\label{b:tab-arranjos}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Código & Organização das entradas \\
+\midrule
+A & Dois Heaps sem índices \\
+B & B+ primária e Heap sem índices \\
+\(C_B\) & Duas B+ primárias nos campos da junção \\
+\(C_H\) & Dois arquivos Hash primários nos campos da junção \\
+D & B+ primária e Heap com B+ secundária \\
+E & Heap com Hash secundário e Heap com B+ secundária \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A rodada contém 697 execuções válidas em 168 combinações de operação,
+variante, algoritmo e política. O verificador da matriz obrigatória
+registrou 108 combinações executadas e 12 situações não aplicáveis,
+sem ausência ou inviabilidade obrigatória. Esses totais não equivalem ao
+número de repetições. Há ainda 132 registros não aplicáveis no CSV de
+resultados, cobrindo o conjunto de casos declarados; não são custos zero.
+As comparações de faixa em DRE UNIQUE são opcionais. Para os campos
+NOT UNIQUE, CR e curso, os alvos são 1\% e 50\%; os números de registros
+efetivamente abrangidos são apresentados junto dos resultados.
+
+\section{Métricas e fronteiras da medição}
+\label{b:fronteiras}
+Para uma repetição \(i\), o custo principal é
+\begin{equation}
+T_i=R_i+W_i,
+\label{b:eq-transferencias}
+\end{equation}
+em que \(R_i\) e \(W_i\) são leituras e escritas de blocos entre os arquivos
+e o buffer. O sistema operacional pode atender essas transferências pelo
+seu page cache; não são acessos físicos observados no SSD. Requisições,
+acertos e faltas são indicadores distintos: nos 697 registros válidos,
+requisições correspondem a acertos mais faltas. Uma requisição atendida no
+buffer não implica leitura do arquivo.
+
+O quadro completo inclui também expulsões de páginas sujas e gravações
+forçadas, exigidas pelo enunciado. O primeiro contador registra a escrita
+de uma página atualizada ao expulsá-la; o segundo registra a descarga
+forçada de páginas sujas, como em flushes explícitos de temporários.
+Esses eventos dentro do executor integram W. Já \texttt{flush\_writes} mede
+a etapa de verificação posterior, separada da janela da operação.
+
+Antes de cada repetição, a bancada descarrega páginas sujas e invalida o
+buffer. O planejamento e o preparo antecedem a janela de contagem; o
+monitor faz um flush de preparo antes do primeiro snapshot. A diferença
+entre os snapshots anterior e posterior ao executor define os contadores
+da operação. Runs e partições temporárias entram nessa diferença.
+O flush de verificação posterior foi zero em todas as execuções válidas.
+Carga inicial e manutenção ficam fora do custo de consulta. O resultado
+é consumido por um sink que conta e calcula checksum das tuplas; o perfil
+integral não grava a resposta como relação materializada.
+
+A invalidação é do buffer do programa, sem descarte controlado do cache do
+SO. Assim, o procedimento padroniza o estado gerenciado pela bancada,
+mas não representa um ensaio de disco fisicamente frio. O tempo de parede
+inclui execução e consumo do resultado e é complementar: não substitui a
+contagem de blocos. O CSV contém estimativas de seeks; não houve observação
+instrumentada de posicionamentos físicos, e não os usamos para recomendar
+hardware ou calcular tempo de disco.
+
+A ocupação é uma medição separada, antes e depois da manutenção.
+Para cada estrutura, distinguimos blocos usados, livres já reservados e
+comprimento lógico total dos seus arquivos. Uma B+ primária soma o arquivo
+de folhas ao de nós internos; isso não é um único arquivo do SO.
+A estatística usada no custo de consulta é a do
+estado anterior à manutenção. Nem o comprimento lógico nem o tamanho do
+bloco equivalem, por si, a espaço físico efetivamente alocado no dispositivo.
+
+A manutenção posterior às consultas insere mil alunos novos em cada
+variante de Aluno, equivalentes a 5\% da cardinalidade inicial, e seleciona
+200 candidatos à remoção de DRE, o alvo nominal de 1\%. A seleção ocorre
+com reposição e elimina duplicatas antes das remoções; portanto, não se
+presume que sejam 200 DREs distintos. As variantes recebem o mesmo conjunto
+de chaves, seus índices são mantidos e o driver verifica as estruturas.
+As outras tabelas não recebem essa carga de manutenção.
+
+\section{Repetições, agregação e pareamento}
+\label{b:agregacao}
+A bancada encerra uma combinação quando as três últimas repetições apresentam
+\begin{equation}
+D(x)=\frac{\max(x)-\min(x)}{\overline{x}}<0{,}05
+\label{b:eq-convergencia}
+\end{equation}
+simultaneamente para transferências e tempo, após pelo menos três e até dez
+execuções. Para média zero, o código define dispersão zero. A regra é local
+à última janela; não é um intervalo de confiança nem assegura estabilidade
+em outras bases. As 168 combinações convergiram em E/S. Sete chegaram ao
+limite de dez sem convergir em tempo, explicitadas no apêndice. Atingir o teto
+não foi tratado como convergência.
+
+Apresentamos a mediana de \(T_i\), o número de repetições e, nos gráficos
+pertinentes, mínimo e máximo observados. A mediana é uma medida descritiva
+de localização~\cite{b-nist}; a amplitude torna visíveis extremos que ela
+não mostra. O total é agregado após somar R e W por repetição, e não obtido
+pela soma arbitrária de medianas. Taxas de acerto são calculadas por execução
+antes da mediana. Não há testes de significância: são repetições sobre uma
+base sintética fixa e uma análise descritiva de contagens.
+
+Nas igualdades, o lote de chaves muda com a repetição. Para comparar caminhos
+de uma mesma operação, usamos somente as repetições 1, 2 e 3, comuns a todos
+os caminhos e às duas políticas, com contagem/checksum iguais por lote.
+Dividir por \num{1000} fornece custo por chave dentro desses lotes. DRE e CPF
+permanecem operações diferentes; não são o mesmo conjunto de predicados.
+
+Para comparar políticas dentro de cada caminho, aproveitamos todas as
+repetições comuns a LRU e MRU: são 297 pares em 84 casos, com três a dez pares
+por caso. O estimador utilizado é
+\begin{equation}
+\Delta=\operatorname{mediana}_{i\in I}(T_{MRU,i}-T_{LRU,i}),\qquad
+\Delta_{\%}=100\frac{\Delta}{\operatorname{mediana}_{i\in I}(T_{LRU,i})}.
+\label{b:eq-pareamento}
+\end{equation}
+Um valor negativo favorece MRU. Essa expressão não é a mediana dos percentuais
+individuais nem a diferença entre medianas de amostras de tamanhos distintos.
+A comparação pontual entre caminhos e a de políticas têm coortes diferentes;
+seus valores não são intercambiáveis. O pareamento foi definido nesta
+reanálise dos artefatos, depois da coleta, e não como pré-registro experimental.
+
+\section{Validação, reprodução e limites}
+\label{b:validade}
+A aceitação oficial encontrou zero divergências e ausências na comparação
+SQLite de contagem e checksum. O perfil integral não produziu dumps completos
+de tuplas; a comparação de tuplas completas pertence ao perfil reduzido
+registrado no CI e nas revisões anteriores. Portanto, essa evidência não
+constitui prova universal de correção. O catálogo de testes da parte
+arquitetural distingue regressões, invariantes e estresse da avaliação de
+E/S apresentada aqui.
+
+As 168 medianas e os 84 deltas foram reconferidos por consultas SQL
+independentes do gerador de gráficos. Uma reexpressão documental das fórmulas
+reproduziu as 168 estimativas dentro do arredondamento a uma casa decimal
+exportado pelo motor. Isso verifica a consistência da descrição das fórmulas,
+não sua exatidão preditiva nem a correção dos algoritmos. Dados brutos,
+hashes, parâmetros e scripts permanecem vinculados aos artefatos, seguindo
+o objetivo de tornar localizáveis os meios de reproduzir as afirmações
+centrais~\cite{b-sigmod}.
+
+O apêndice apresenta custos e indicadores das 168 combinações e a ocupação
+das 31 estruturas. Os CSVs preservam cada repetição. A análise e as figuras
+podem ser regeneradas sem executar novamente o motor; os comandos e o mapa
+de evidências estão em \path{docs/frente-b/}; os artefatos regeneráveis,
+em \path{analise/entrega-2026-11-27/final-b/}. Python 3.11 com biblioteca
+padrão, GNUplot 6 e Poppler foram usados na preparação.
+
+A validade externa é restrita por uma semente, um tamanho de bloco, uma
+escala e uma implementação. Na rodada principal, M é fixo por classe de
+operação; a análise suplementar restringe-se a dois chunks e três reservas
+em operações selecionadas. A parada adaptativa
+faz o número de amostras depender também do tempo. A máquina original tem
+kernel e compilador registrados, mas não um inventário completo de CPU/RAM;
+isso limita especialmente comparações temporais. Não há carga mista com
+frequências definidas, custos de manutenção por operação ou variação
+controlada de memória suficiente para obter um ponto ótimo global.

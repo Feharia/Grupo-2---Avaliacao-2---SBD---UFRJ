@@ -1,0 +1,171 @@
+{
+  "implementation": {
+    "kind": "candidate",
+    "identifier": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+    "source_files": 30,
+    "tests_source_match": true,
+    "benchmark_tools_match": true
+  },
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "LSAN_OPTIONS": "exitcode=23"
+  },
+  "source_hashes": {
+    "PrototipoIA/Implementacao/src/common/common.cpp": "1e8f04797d7aed467fe142f2fa1b15f7fea441e1623be4276fcbf5b374112576",
+    "PrototipoIA/Implementacao/src/common/common.hpp": "c689b2468b7b89162486bd690d68db02fadee078fb30dea3ac34906e54951c0a",
+    "PrototipoIA/Implementacao/src/layer3/storage_manager.hpp": "22a86dd89b0ef75e5d44c8c1772d112d764f4e7d6e414bbc246f4a7a5cfa3822",
+    "PrototipoIA/Implementacao/src/layer3/page.cpp": "e02196d58282458fd027256a8fbfa1533af8101d1566a61bff2680ce6fae8671",
+    "PrototipoIA/Implementacao/src/layer3/handles.cpp": "c70e1f74fd97e480408f6ba1cf564fba2f5a6e321e05c86d216f80fa14ab257d",
+    "PrototipoIA/Implementacao/src/layer3/page.hpp": "67791ceb9514dc348de46192deb2ae97afcb4943e1e37effa2c383125f9789a0",
+    "PrototipoIA/Implementacao/src/layer3/storage_manager.cpp": "a84f474c5ca9b4df0744c38d8e63eeaf7345fc7ec8c1a4b8ef7b12582c06b50e",
+    "PrototipoIA/Implementacao/src/layer3/handles.hpp": "b7ecaa91693b3abe9df208495069a9093355b7d923e631188f4abb956c50957a",
+    "PrototipoIA/Implementacao/src/layer3/record.hpp": "1b1700b17c2d171e37281f593596b369cc86a4567aa1e0fe01be99eb50cdc288",
+    "PrototipoIA/Implementacao/src/layer3/record.cpp": "43394274eb46386d0e00cba6e03cc06f1c4610a3f316806faaf0f96b45b6b64a",
+    "PrototipoIA/Implementacao/src/layer3/bplus.cpp": "30a075c50289bde95e9ba300f9520ff035c97a5077496e15a5b2d24e641c2296",
+    "PrototipoIA/Implementacao/src/layer3/catalog.hpp": "793450c2061de3c9bfca5efb7e18e8e634ef58c8fce153b8ffeeeca02c931cd5",
+    "PrototipoIA/Implementacao/src/layer3/bplus.hpp": "7a7b5ae02bf96b23715442866b708f5ac13d2190a16cddba2f093acf9a125a33",
+    "PrototipoIA/Implementacao/src/layer3/catalog.cpp": "5c2b8bd64c03fa3b3d687caa05dc79cf2eb0915e61a1aa7312063f87dc49b301",
+    "PrototipoIA/Implementacao/src/layer3/structures.hpp": "a83217779b4426c44bf50febf6803721b5ee14f3218995afd3664e9f10176fd3",
+    "PrototipoIA/Implementacao/src/layer3/structures.cpp": "49344899fcb2efcc070d4b3c91fc15f642875a86cec28ac0e6e016143bb32f19",
+    "PrototipoIA/Implementacao/src/layer1/convergencia.hpp": "3b4cf3475acd3e21cdf3cfe88429787c41c85f422e792ef5dff040e94896077c",
+    "PrototipoIA/Implementacao/src/layer1/bench.cpp": "a3108d2750ed3e146f85fc8362678e614ad28bd88dd2d0d7f26274de356b681a",
+    "PrototipoIA/Implementacao/src/layer2/algorithms.hpp": "d9cf6bebc94a2e5a85fa3815d49c27991ab118202e0fbf8b1098a30ddab930eb",
+    "PrototipoIA/Implementacao/src/layer2/monitor.hpp": "5d6d949c4fd63272c763aa7f73e4c2cddbe17f5a10fb386d07ca04c61e7539fd",
+    "PrototipoIA/Implementacao/src/layer2/algorithms.cpp": "4dfcbcb0335f35b0cd251a0e3d1cb9fe7ed78cc0d573f3a96eef6c641cab878e",
+    "PrototipoIA/Implementacao/src/layer2/monitor.cpp": "8e7c788bf2ef7d81a940c5537847d25cb031a0bb3e2bd8a189435ec47924e177",
+    "PrototipoIA/Implementacao/src/layer4/posix_io.hpp": "8d97fea6a586265b72dc4802539449460387e21de9542759278e3bccad37145d",
+    "PrototipoIA/Implementacao/src/layer4/replacement_policy.cpp": "6bd7b4b3129ea456b0e067751af8a54179eb66d1bd7482becbf6f32ffc12a772",
+    "PrototipoIA/Implementacao/src/layer4/posix_io.cpp": "8d1b6c1eacc9ae3ecbdadfe720d2dc96e7069cdefdc19eafa7081e5fbd0b1c0f",
+    "PrototipoIA/Implementacao/src/layer4/file_manager.cpp": "8416ffff2da508f7578a8da70d6a1543a10913ce12bdc8dc6a6e1de97f1357fa",
+    "PrototipoIA/Implementacao/src/layer4/buffer_pool.cpp": "a1132105171b8965c938d451b27106a8822cc44adcc53e5701aa8998e1ff9252",
+    "PrototipoIA/Implementacao/src/layer4/replacement_policy.hpp": "f783be799ccab07d6125e07f18f1571edb95cc04e933c0987be0e21b1551ed5c",
+    "PrototipoIA/Implementacao/src/layer4/buffer_pool.hpp": "4e2c180a1d8aa5aca00cf8f7963b761517d0bac990c1b12883a7b5dda4e068f0",
+    "PrototipoIA/Implementacao/src/layer4/file_manager.hpp": "0ccfe5fdb0b4549b1b23f8a776920d799470e0bb52e14a3f7020d2e93a33f5a5",
+    "PrototipoIA/Implementacao/tests/test_layer3.cpp": "c81daca2fde6f28ef32dcfdebf81a8bd0573ab2a7d97b338eb95c563f57e6aca",
+    "PrototipoIA/Implementacao/tests/test_convergencia.cpp": "336c344f944a381fd522acaa4d85261ca465f0ea4063ef6e4caa90d83066171a",
+    "PrototipoIA/Implementacao/tests/test_maintenance.cpp": "1a0362048ef52a5e1a69a6f14425003e3e769f2dc8aa4306c4a25ab9b857a67f",
+    "PrototipoIA/Implementacao/tests/test_layer4.cpp": "a39798dafd4b0606d3fff20d5163a386da2b8db20c62ee812addb438c09745c6",
+    "PrototipoIA/Implementacao/tests/test_layer2.cpp": "64fd5c1139ab66be5f35046914f9c855e2ac137f0723a7ca40bb5185cc1c8ba5",
+    "PrototipoIA/Implementacao/tests/mini_test.hpp": "3a70785ad5d056debb2547d65b3056a8e4bd2c0aeb08314cfc589f9178566789",
+    "PrototipoIA/Implementacao/tests/test_occupancy.cpp": "8b7c48b2b0dcab16bdd9f9d1cb58e2f23b75f27aca0f74531d66f4ce688c22c5",
+    "PrototipoIA/Implementacao/tests/test_estimativas.cpp": "87819d81ee71e94cb236a1ed76437d2d792e2bafb873196278b92ba42d658023",
+    "PrototipoIA/Implementacao/tests/cbd001_spec_fixture.hpp": "c9010bd4a67f3aec8eda57c34137423a307073796809d4f6e225482d52449acb",
+    "PrototipoIA/Implementacao/tests/test_bplus_bulk_load_integration.cpp": "d297e151695b264ba4979a13b3de716620aa0ad804a59b48011e2462274d9984",
+    "PrototipoIA/Implementacao/tests/mini_main.cpp": "3e33bfd037efbfc1c585a1ff6465ef146f8a9640c5baa2a8828030b4e14e1ed6",
+    "PrototipoIA/Implementacao/tests/helpers.hpp": "7555d3ae267212cba3de390c81881d33321f203ac12dace5c818b243f9e0e47b",
+    "PrototipoIA/Implementacao/tests/test_hash_domain.cpp": "20b071bdc334baf673cdd707c494b68fead12b2d752b86341ee309bf311f7dcd",
+    "PrototipoIA/Implementacao/tests/support/bench_verify_failure.cpp": "40d8f36332c2df4f45deddaebe67350733625f18b46e54f51577e04f9b60d68e",
+    "PrototipoIA/Implementacao/tests/memoria/test_scratch.cpp": "126858ff4798bc13872f3dc6cd83a3146ece535cc4c916ece3007b96e88d21dc",
+    "PrototipoIA/Implementacao/tests/memoria/test_juncoes.cpp": "06b1f52725a84677c37f80bc68d589cbcf20bf74e7fa83b129f2339637b9e3a9",
+    "PrototipoIA/Implementacao/tests/memoria/contador.hpp": "a084cf3708a1247f37fef7ed69a99c8d8137e18402a4f8fdb8974f78b149fc72",
+    "PrototipoIA/Implementacao/tests/memoria/contador.cpp": "e95f64988d4d474dd7701c3d636c10bc35dbcbfd99edaf1f0d7dfe7d4537c0cf",
+    "PrototipoIA/Implementacao/tests/memoria/ambiente.hpp": "e646250c4110e61cbcfd9dd97e3d93477e7d7812cefd70cbd595eacb5c6c7c02",
+    "PrototipoIA/Implementacao/tests/memoria/test_bnl.cpp": "3d57bf418e8616d6275b8e5556ab223ce5c64df81c65ac4ae22e1d0b5ba986f4"
+  },
+  "phases": [
+    {
+      "name": "limpo-build",
+      "argv": [
+        "g++",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/limpo.cpp",
+        "-o",
+        "/tmp/cbd-lsan-entrega-ps0vpswh/limpo"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "limpo",
+      "argv": [
+        "/tmp/cbd-lsan-entrega-ps0vpswh/limpo"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "vazamento-build",
+      "argv": [
+        "g++",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento.cpp",
+        "-o",
+        "/tmp/cbd-lsan-entrega-ps0vpswh/vazamento"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "vazamento",
+      "argv": [
+        "/tmp/cbd-lsan-entrega-ps0vpswh/vazamento"
+      ],
+      "returncode": 23
+    },
+    {
+      "name": "configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao",
+        "-B",
+        "/tmp/cbd-lsan-entrega-ps0vpswh/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCBD_SANITIZE=ON",
+        "-DCMAKE_REQUIRE_FIND_PACKAGE_GTest=TRUE",
+        "-DCMAKE_PREFIX_PATH=/home/carlos/.local/cbd-deps/googletest-03597a01ee50ed33e9dfd640b249b4be3799d395"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/tmp/cbd-lsan-entrega-ps0vpswh/build",
+        "--target",
+        "testes",
+        "testes_memoria",
+        "--parallel",
+        "2"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "testes",
+      "argv": [
+        "/tmp/cbd-lsan-entrega-ps0vpswh/build/testes",
+        "--gtest_output=xml:/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes.xml"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "testes_memoria",
+      "argv": [
+        "/tmp/cbd-lsan-entrega-ps0vpswh/build/testes_memoria",
+        "--gtest_output=xml:/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/testes_memoria.xml"
+      ],
+      "returncode": 0
+    }
+  ],
+  "status": "passed",
+  "evidence_dir": "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652",
+  "runtime_validated": true,
+  "suites": {
+    "testes": {
+      "cases": 108,
+      "returncode": 0,
+      "binary_sha256": "2fc30791ca627998448b86e5198314f4e92dd251418835d4202db3b23bae75c9"
+    },
+    "testes_memoria": {
+      "cases": 11,
+      "returncode": 0,
+      "binary_sha256": "a148095e72e36e063283bf60eb6523ee630b9cb705e27de1f2f925e3fac99efd"
+    }
+  }
+}

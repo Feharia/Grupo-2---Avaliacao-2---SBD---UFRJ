@@ -1,0 +1,29 @@
+{
+  "sources_identical": true,
+  "source_count": 112,
+  "extracted_text_identical": true,
+  "pages": {
+    "tecnico": 52,
+    "ia": 19,
+    "slides": 17,
+    "exemplo": 8,
+    "capa": 1
+  },
+  "first_pdf_sha256": {
+    "tecnico": "eede44ae05521313c4ff2e98df9982cf094e116da73050b5958f88aa8f72b4d1",
+    "ia": "0388cd5faf1d64fdd40c0335a79cb3330b5babf489cda640fc8898297af51215",
+    "slides": "bc4b32ea0b29966beb27cf78985593524164e4d3540b14d35eda2cbc6990bf05",
+    "exemplo": "3445adcd80f84eeeda7da96bf9545be36540c322521de36c3bffb6f1e3a4f956",
+    "capa": "b0ebbeb188d6923762e80c425124f099fbea94f1a13d1c921cdbee4c61801021"
+  },
+  "second_pdf_sha256": {
+    "tecnico": "28117230f37df2055699399d14d6bc56519a1445fae7f4a53ff765bb00b7478f",
+    "ia": "8f3cb961a7537a8236873954d49083e66bad229f3c1ca41eaf4d825556870c4c",
+    "slides": "44694face398857457c8105b99aee3c7e0683a2f13f19e68dd6edf92baebf41e",
+    "exemplo": "7ae7d69f84e2970efbff4ffd053e84cf989964881e59438ed409079dd47a4e52",
+    "capa": "ec14f2cf3ff4de86db7655890b5f2247637c1ec613fd371d93c0164453a1996b"
+  },
+  "different_pdf_metadata_allowed": true,
+  "human_review": "pending",
+  "submission_approved": false
+}

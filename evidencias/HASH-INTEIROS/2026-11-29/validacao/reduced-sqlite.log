@@ -1,0 +1,14 @@
+["python3", "-I", "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/reference.py", "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido", "--tuplas"]
+referência: sel_pt_dre
+referência: sel_pt_cpf
+referência: sel_rg_dre_baixa
+referência: sel_rg_cr_baixa
+referência: sel_rg_curso_baixa
+referência: sel_rg_dre_alta
+referência: sel_rg_cr_alta
+referência: sel_rg_curso_alta
+referência: j_mestre_detalhe
+referência: j_pequenas
+referência: j_grande_pequena
+referência: j_unique
+referência: j_not_unique

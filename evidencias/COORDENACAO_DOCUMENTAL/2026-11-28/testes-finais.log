@@ -1,0 +1,18 @@
+test_branch_push_does_not_publish_reachable_tags_with_follow_tags_enabled (__main__.PublicationTests.test_branch_push_does_not_publish_reachable_tags_with_follow_tags_enabled) ... To /tmp/tmpsahof4qx/destination.git
+ * [new branch]      52015a0af91fcbb6db07d50154b5d6bf0b0cba09 -> docs/coordenacao-relatorios
+ok
+test_closed_project_is_rejected_before_push (__main__.PublicationTests.test_closed_project_is_rejected_before_push) ... ok
+test_conflicting_body_marker_and_title_cannot_share_one_issue (__main__.PublicationTests.test_conflicting_body_marker_and_title_cannot_share_one_issue) ... ok
+test_duplicate_remote_identifier_aborts_before_push (__main__.PublicationTests.test_duplicate_remote_identifier_aborts_before_push) ... ok
+test_existing_issue_body_and_progress_are_preserved (__main__.PublicationTests.test_existing_issue_body_and_progress_are_preserved) ... ok
+test_invalid_dependency_and_cycle_are_rejected (__main__.PublicationTests.test_invalid_dependency_and_cycle_are_rejected) ... ok
+test_missing_project_association_cannot_report_success (__main__.PublicationTests.test_missing_project_association_cannot_report_success) ... ok
+test_partial_failure_can_resume_without_duplicates (__main__.PublicationTests.test_partial_failure_can_resume_without_duplicates) ... ok
+test_repeat_publish_has_one_issue_and_item_per_task (__main__.PublicationTests.test_repeat_publish_has_one_issue_and_item_per_task) ... ok
+test_resume_preserves_original_before_snapshot (__main__.PublicationTests.test_resume_preserves_original_before_snapshot) ... ok
+test_wrong_project_is_rejected_before_any_mutation (__main__.PublicationTests.test_wrong_project_is_rejected_before_any_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.099s
+
+OK

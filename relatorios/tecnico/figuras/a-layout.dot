@@ -1,0 +1,17 @@
+digraph layout {
+  graph [margin=0,rankdir=TB, bgcolor="white", pad=0.10, ranksep=0.55];
+  node [shape=plain, fontname="Latin Modern Sans", fontsize=12];
+  edge [fontname="Latin Modern Sans", fontsize=11, color="#34495E", arrowsize=0.7];
+  page [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8">
+    <TR><TD COLSPAN="4" BGCOLOR="#E9EFF4"><B>SlottedPage — 4096 bytes</B></TD></TR>
+    <TR><TD>PageHeader<BR/>24 bytes</TD><TD>Slots<BR/>4 bytes cada</TD><TD>Região<BR/>livre</TD><TD PORT="records">Registros<BR/>vivos/removidos</TD></TR>
+    <TR><TD>[0, 24)</TD><TD>[24, free_lo)</TD><TD>[free_lo, free_hi)</TD><TD>[free_hi, 4096)</TD></TR>
+    <TR><TD COLSPAN="2">Diretório cresce →</TD><TD COLSPAN="2">← Payloads crescem</TD></TR>
+  </TABLE>>];
+  record [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8">
+    <TR><TD COLSPAN="4" BGCOLOR="#E9EFF4"><B>Um registro, sem ultrapassar a página</B></TD></TR>
+    <TR><TD>Bitmap<BR/>de NULL</TD><TD>Campos<BR/>fixos</TD><TD>Términos<BR/>u16 por VarChar</TD><TD>Bytes efetivos<BR/>dos VarChar</TD></TR>
+    <TR><TD COLSPAN="4">Detalhes: máximo 256 bytes; Aluno: 127 bytes fixos</TD></TR>
+  </TABLE>>];
+  page:s -> record:n [label="Slot vivo: offset + comprimento"];
+}

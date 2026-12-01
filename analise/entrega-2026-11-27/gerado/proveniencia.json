@@ -1,0 +1,91 @@
+{
+  "program_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "measured_rows": 697,
+  "groups": 168,
+  "policy_pairs": 297,
+  "policy_groups": 84,
+  "policy_ever_changed": 16,
+  "policy_nonzero_median": 16,
+  "time_not_converged": 7,
+  "figures": [
+    {
+      "id": "01_j_pequenas",
+      "title": "Curso ⋈ Disciplina — menor × menor",
+      "panels": 2
+    },
+    {
+      "id": "02_j_grande_pequena",
+      "title": "Curso ⋈ Aluno — menor × maior",
+      "panels": 2
+    },
+    {
+      "id": "03_j_mestre_detalhe",
+      "title": "Aluno ⋈ Inscrição — maior × maior",
+      "panels": 2
+    },
+    {
+      "id": "04_leituras_escritas",
+      "title": "Aluno ⋈ Inscrição — leituras e escritas (LRU)",
+      "panels": 1
+    },
+    {
+      "id": "05_igualdade",
+      "title": "Seleção pontual UNIQUE — caminhos sobre os mesmos lotes",
+      "panels": 2
+    },
+    {
+      "id": "06_faixas",
+      "title": "Faixas em NOT UNIQUE — baixa e alta seletividade",
+      "panels": 4
+    },
+    {
+      "id": "07_politicas_pareadas",
+      "title": "LRU × MRU — diferenças nas mesmas repetições",
+      "panels": 1
+    },
+    {
+      "id": "08_estimado_medido",
+      "title": "Estimado × medido — todas as 168 combinações",
+      "panels": 1
+    },
+    {
+      "id": "09_erros_estimativa",
+      "title": "Maiores desvios do modelo — casos para discutir",
+      "panels": 1
+    },
+    {
+      "id": "10_ocupacao",
+      "title": "Ocupação das organizações primárias de Aluno",
+      "panels": 1
+    },
+    {
+      "id": "11_juncoes_opcionais",
+      "title": "Junções opcionais — escopo separado (LRU)",
+      "panels": 2
+    },
+    {
+      "id": "12_papeis",
+      "title": "Aluno ⋈ Inscrição em Heap — inversão de papéis",
+      "panels": 2
+    }
+  ],
+  "input_sha256": {
+    "caminhos.csv": "8a1f2d79b1436ad41977bff5593b29cc41fc2b28e210a8b734d40bd69f29a826",
+    "configuracoes.csv": "217a6751dcf67fa9c47330ec7441b1933d0bce4238d7f61c29247567d658f6d9",
+    "constantes.csv": "d45240b39af4c1c59e0798137d5acd2f4bc1cc0ff9e3da53170569a38d97c7e5",
+    "convergencia.csv": "a7ce633177199c618bd0341b883f3ebf7eb37365370af91f9a77aaf23ac20779",
+    "esquema.csv": "c5509d81e1196a86d6795a842f103324c5b02950daa7783bcc454f1f5299e520",
+    "estatisticas.csv": "9abc30eb1223d86632cf5a7d9e971c31417d210c37d0faf1a4d925933eb19a60",
+    "fases.csv": "bbda59829b1ef8d899143049817808d233f6c3583c12d265e09d22b5bbb4e112",
+    "metodos.csv": "24a5e2447d82b5671b4d4a68bf3ed0cc98ce75e1ac3b4b59b8b8c06c9050d5d9",
+    "ocupacao.csv": "759c7d150280d8d7e1982c055b53c3eacbbb92adad9370253bb0e31a937eaffa",
+    "operacoes.csv": "9dec7904bbce0ffe9402a47ec56156e21a751e9108dd927d7989c3fecf41a1c9",
+    "parametros.csv": "06439f93052b2f062c987ef7085fb085421154416a100f246db83e92a10f1edc",
+    "referencia.csv": "c12cf532880cb633867afa884681b3373d696895016b11f48bfeb1cf6e3ff9fa",
+    "resultados.csv": "8a7349846ab26a57bf9a70a8e1cf4072838e811c62dc2b4fb14645d6c894b537",
+    "manifesto.txt": "90b474d45652f9e2bfb6d1b88007c1af107cc3b46733fa5cababc6f286b55f0b"
+  },
+  "python": "3.11.14 (main, Oct 15 2025, 20:40:44) [GCC 13.3.0]",
+  "gnuplot": "gnuplot 6.0 patchlevel 0",
+  "script_sha256": "6a7d87f146edf2038cdf5ca88e24243d38967ceda8bdb3cae91c2bb99f08fc58"
+}

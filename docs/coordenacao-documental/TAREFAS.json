@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "repository": "Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ",
+  "branch": "docs/coordenacao-relatorios",
+  "project": {
+    "owner": "Feharia",
+    "number": 2,
+    "url": "https://github.com/users/Feharia/projects/2"
+  },
+  "frozen_commit": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "context": "docs/coordenacao-documental/README.md",
+  "tasks": [
+    {
+      "id": "DOC-00",
+      "front": "Comum",
+      "title": "Disponibilizar contexto e coordenar as três frentes",
+      "depends_on": [],
+      "goal": "Manter contrato comum, tomada das tarefas, decisões e bloqueios pelo GitHub.",
+      "outputs": [
+        "docs/coordenacao-documental/README.md",
+        "Project #2 e issues documentais"
+      ],
+      "acceptance": [
+        "Guias A/B/C e referências acessíveis pela branch publicada",
+        "Todas as tarefas vinculadas ao Project, com dependências e aceite",
+        "B reservada ao Codex; A/C assumidas explicitamente, sem autoria inventada"
+      ]
+    },
+    {
+      "id": "DOC-01",
+      "front": "Comum",
+      "title": "Preparar estilo LaTeX e amostra mínima",
+      "depends_on": [
+        "DOC-00"
+      ],
+      "goal": "Criar infraestrutura comum pequena e validar internamente sem bloquear a redação.",
+      "outputs": [
+        "relatorios/compartilhado/cbd-report.sty",
+        "relatorios/exemplo/main.tex",
+        "relatorios/Makefile",
+        "relatorios/README.md"
+      ],
+      "acceptance": [
+        "scrreprt A4/uma coluna/11 pt e compilação independente dos relatórios",
+        "Amostra cobre elementos editoriais relevantes, referências e tabela multipágina",
+        "Compilação e render conferidos; piloto até 60 minutos; dependências limitadas ao necessário"
+      ]
+    },
+    {
+      "id": "DOC-A1",
+      "front": "A",
+      "title": "Conferir arquitetura, contratos e decisões na tag",
+      "depends_on": [
+        "DOC-00"
+      ],
+      "goal": "Ler seletivamente código/headers e registrar descrição factual, opções adotadas e limites.",
+      "outputs": [
+        "Mapa de evidências por arquivo/símbolo para os capítulos A"
+      ],
+      "acceptance": [
+        "Quatro camadas, M/caches, ownership, índices e estatísticas conferidos",
+        "Documentação histórica distinguida da implementação e aprovações comprovadas",
+        "Definições relevantes compartilhadas com B/C nas issues"
+      ]
+    },
+    {
+      "id": "DOC-A2",
+      "front": "A",
+      "title": "Produzir diagramas e descrição física verificáveis",
+      "depends_on": [
+        "DOC-A1"
+      ],
+      "goal": "Selecionar vistas úteis e documentar esquema/layout sem recursos fictícios.",
+      "outputs": [
+        "relatorios/tecnico/figuras/a-*",
+        "Fontes editáveis dos diagramas"
+      ],
+      "acceptance": [
+        "Vistas respondem a perguntas e correspondem à tag",
+        "Esquema/arquivos/páginas/índices descritos no nível necessário",
+        "Legendas e fontes legíveis no tamanho final"
+      ]
+    },
+    {
+      "id": "DOC-A3",
+      "front": "A",
+      "title": "Redigir arquitetura, opções e validação funcional",
+      "depends_on": [
+        "DOC-A1",
+        "DOC-A2"
+      ],
+      "goal": "Entregar parte A completa do relatório técnico, incluindo síntese dos testes.",
+      "outputs": [
+        "relatorios/tecnico/secoes/a-escopo.tex",
+        "relatorios/tecnico/secoes/a-dados-arquitetura.tex",
+        "relatorios/tecnico/secoes/a-decisoes-testes.tex"
+      ],
+      "acceptance": [
+        "Todas as opções exigidas justificadas no texto, sem depender só de links",
+        "Testes/oráculos/estresse e limitações descritos com evidência",
+        "Conteúdo pronto para inclusão, sem capítulos por redigir"
+      ]
+    },
+    {
+      "id": "DOC-B1",
+      "front": "B",
+      "title": "Consolidar método e validade dos resultados existentes",
+      "depends_on": [
+        "DOC-00"
+      ],
+      "goal": "Aproveitar rodada oficial e análise preservada; explicitar métricas, coortes e limites.",
+      "outputs": [
+        "relatorios/tecnico/secoes/b-metodologia.tex",
+        "Dicionário necessário dos dados e localizadores de reprodução"
+      ],
+      "acceptance": [
+        "Tag/configuração/carga, fronteiras, repetições e SQLite identificados",
+        "Pareamento LRU/MRU e lotes pontuais explicitados",
+        "Nenhum resultado antigo ou N/A usado como medição comparável indevidamente"
+      ]
+    },
+    {
+      "id": "DOC-B2",
+      "front": "B",
+      "title": "Validar modelos e produzir tabelas/gráficos finais",
+      "depends_on": [
+        "DOC-B1"
+      ],
+      "goal": "Conferir estimativas, hipóteses e medições; selecionar figuras por pergunta.",
+      "outputs": [
+        "relatorios/tecnico/secoes/b-modelos.tex",
+        "Figuras vetoriais, tabelas e scripts em analise/"
+      ],
+      "acceptance": [
+        "Parâmetros efetivos documentados e desvios explicados sem calibrar fórmulas",
+        "Dados brutos e figuras provisórias preservados",
+        "Números reproduzíveis, unidades corretas e render legível em A4"
+      ]
+    },
+    {
+      "id": "DOC-B3",
+      "front": "B",
+      "title": "Redigir resultados, discussão e recomendações",
+      "depends_on": [
+        "DOC-B1",
+        "DOC-B2"
+      ],
+      "goal": "Entregar parte B completa, com conclusões limitadas aos cenários avaliados.",
+      "outputs": [
+        "relatorios/tecnico/secoes/b-resultados.tex",
+        "relatorios/tecnico/secoes/b-conclusoes.tex"
+      ],
+      "acceptance": [
+        "Junções, seleções, políticas e estimado/medido tratados conforme requisitos",
+        "Interpretação vai além de repetir tabelas e separa hipótese de evidência",
+        "LaTeX/figuras/referências prontos para integração com A"
+      ]
+    },
+    {
+      "id": "DOC-C1",
+      "front": "C",
+      "title": "Mapear prompts, versões e intervenções comprovadas",
+      "depends_on": [
+        "DOC-00"
+      ],
+      "goal": "Conferir materiais e histórico realmente preservados, registrando ausências.",
+      "outputs": [
+        "Mapa de proveniência e evidências dos casos do relatório de IA"
+      ],
+      "acceptance": [
+        "PROMPTS/POST_MORTEM e histórico consultados por tópico",
+        "Primeiro snapshot não chamado de primeira saída literal sem prova",
+        "Autoria/modelos/participação humana não inferidos só por squash"
+      ]
+    },
+    {
+      "id": "DOC-C2",
+      "front": "C",
+      "title": "Documentar casos de revisão, testes e refatorações",
+      "depends_on": [
+        "DOC-C1"
+      ],
+      "goal": "Selecionar casos representativos com baseline, intervenção e resultados antes/depois.",
+      "outputs": [
+        "relatorios/ia/secoes/c-casos.tex",
+        "Localizadores de diffs/logs/testes e estresse"
+      ],
+      "acceptance": [
+        "Caso liga requisito/oráculo, defeito, intervenção e evidência antes/depois",
+        "Execução comprovada distinguida de teste apenas existente",
+        "Trade-offs conferidos com A/B; sem afirmar redução universal de E/S"
+      ]
+    },
+    {
+      "id": "DOC-C3",
+      "front": "C",
+      "title": "Produzir relatório de IA completo e síntese crítica",
+      "depends_on": [
+        "DOC-C1",
+        "DOC-C2",
+        "DOC-01"
+      ],
+      "goal": "Integrar proveniência, método de revisão, casos, resultados, limites e lições.",
+      "outputs": [
+        "relatorios/ia/main.tex",
+        "relatorios/ia/secoes/c-*.tex",
+        "Acréscimos aditivos ao POST_MORTEM.md"
+      ],
+      "acceptance": [
+        "Todos os requisitos de IA presentes e narrativa crítica baseada em evidências",
+        "Bibliografia/links resolvidos e limites históricos explícitos",
+        "PDF completo compilado/inspecionado usando o estilo comum quando disponível"
+      ]
+    },
+    {
+      "id": "DOC-I1",
+      "front": "Integração",
+      "title": "Integrar técnico A+B e bibliografia comum",
+      "depends_on": [
+        "DOC-01",
+        "DOC-A3",
+        "DOC-B3"
+      ],
+      "goal": "Montar relatório técnico completo e reconciliar definições compartilhadas.",
+      "outputs": [
+        "relatorios/tecnico/main.tex",
+        "relatorios/compartilhado/referencias.bib",
+        "PDF técnico completo"
+      ],
+      "acceptance": [
+        "A/B integradas sem duplicação nem contradição de contratos/métricas",
+        "Citações/labels resolvidos, requisitos cobertos e justificativas no corpo",
+        "Fontes e figuras compilam sem depender de caminhos pessoais"
+      ]
+    },
+    {
+      "id": "DOC-I2",
+      "front": "Integração",
+      "title": "Conferir os dois relatórios e artefatos reproduzíveis",
+      "depends_on": [
+        "DOC-I1",
+        "DOC-C3"
+      ],
+      "goal": "Verificação técnica, numérica, editorial e visual interna antes da revisão humana.",
+      "outputs": [
+        "Dois PDFs completos e checklist de conferência interna"
+      ],
+      "acceptance": [
+        "Números/fórmulas/citações/histórico conferidos contra fontes",
+        "Render de todas as páginas inspecionado; sem cortes, placeholders ou conteúdo essencial faltante",
+        "Comandos/versões/fontes editáveis/evidências localizáveis"
+      ]
+    },
+    {
+      "id": "DOC-I3",
+      "front": "Integração",
+      "title": "Preparar slides coerentes com os relatórios",
+      "depends_on": [
+        "DOC-I1",
+        "DOC-C3"
+      ],
+      "goal": "Derivar apresentação dos resultados e decisões já fundamentados.",
+      "outputs": [
+        "Fontes e PDF dos slides"
+      ],
+      "acceptance": [
+        "Legibilidade em projeção e conteúdo compatível com ambos os relatórios",
+        "Nenhum fato novo sem evidência",
+        "Versão entregável preparada antes da revisão final"
+      ]
+    },
+    {
+      "id": "DOC-R1",
+      "front": "Revisão",
+      "title": "Revisão final do conjunto pelos seis integrantes",
+      "depends_on": [
+        "DOC-I2",
+        "DOC-I3"
+      ],
+      "goal": "Dividir revisão de documentos completos em R1–R6; não atribuir produção ao grupo.",
+      "outputs": [
+        "Apontamentos por página/figura/afirmação com responsável pela conferência"
+      ],
+      "acceptance": [
+        "R1 editorial, R2 arquitetura, R3 método/modelos, R4 resultados, R5 testes, R6 IA",
+        "Ambos os relatórios, slides e evidências disponíveis antes de começar",
+        "Apontamentos classificados para correção ou justificativa, sem aprovação fictícia"
+      ]
+    },
+    {
+      "id": "DOC-F1",
+      "front": "Integração",
+      "title": "Incorporar correções e preparar entrega aprovada",
+      "depends_on": [
+        "DOC-R1"
+      ],
+      "goal": "As IAs tratam apontamentos e reapresentam arquivos finais para aprovação e postagem humana.",
+      "outputs": [
+        "PDFs/fontes finais, índices e checklist do AVA"
+      ],
+      "acceptance": [
+        "Correções incorporadas e verificações afetadas repetidas",
+        "Nomes/DREs/arquivos e exigências de postagem conferidos",
+        "Aprovação/envio humanos registrados; tag e implementação preservadas"
+      ]
+    }
+  ]
+}

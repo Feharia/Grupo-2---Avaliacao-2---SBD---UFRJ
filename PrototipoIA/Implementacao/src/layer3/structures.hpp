@@ -14,6 +14,11 @@
 
 namespace cbd {
 
+namespace detail {
+// Arquivos estáticos: módulo euclidiano para inteiros; strings mantêm FNV/mistura.
+std::uint32_t static_hash_bucket(const Key&, std::uint32_t buckets);
+}
+
 using MoveFn = BPlusEngine::MoveFn;
 
 // ======================================================================= organizações primárias
@@ -80,7 +85,7 @@ public:
     std::uint32_t data_blocks() override;
     FieldId key_field() const override { return key_; }
     std::uint32_t buckets() const { return nbuckets_; }
-    std::uint32_t bucket_of(const Key& k) const { return static_cast<std::uint32_t>(hash_key(k, 0) % nbuckets_); }
+    std::uint32_t bucket_of(const Key& k) const { return detail::static_hash_bucket(k, nbuckets_); }
 private:
     Key key_of(std::span<const std::byte> r) const { return detail::make_view(r, schema_.get()).key(key_); }
     BufferPool& pool_;
@@ -149,7 +154,7 @@ public:
     std::uint32_t buckets() const { return nbuckets_; }
 private:
     friend class HashIndexRids;
-    std::uint32_t bucket_of(const Key& k) const { return static_cast<std::uint32_t>(hash_key(k, 0) % nbuckets_); }
+    std::uint32_t bucket_of(const Key& k) const { return detail::static_hash_bucket(k, nbuckets_); }
     BufferPool& pool_;
     FileId file_;
     KeyCodec codec_;

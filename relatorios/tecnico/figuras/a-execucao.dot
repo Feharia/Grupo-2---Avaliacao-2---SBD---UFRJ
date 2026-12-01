@@ -1,0 +1,21 @@
+digraph execution {
+  graph [margin=0,rankdir=TB, bgcolor="white", pad=0.1, ranksep=0.25];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F7F9", color="#34495E", fontname="Latin Modern Sans", fontsize=12, width=5.5, margin="0.12,0.08"];
+  edge [color="#34495E", arrowsize=0.7];
+  plan [label="Bancada escolhe consulta, caminho e parâmetros\nMonitor valida plano e obtém Reservation"];
+  prep [label="Preparo e flush anterior\nFora da janela de contagem", fillcolor="white"];
+  subgraph cluster_measured {
+    label="Janela medida: diferença entre snapshots";
+    fontname="Latin Modern Sans"; fontsize=12; color="#0072B2"; style=rounded;
+    before [label="Snapshot inicial dos contadores", fillcolor="white"];
+    probe [label="StorageManager::probe → RidCursor\nPáginas do índice obtidas pela reserva"];
+    fetch [label="StorageManager::fetch(tabela, RID, reserva)\nBufferPool encontra ou carrega a página de dados"];
+    view [label="PinnedRecord: PageGuard + RecordView\nSink consome os campos antes de liberar o guard"];
+    after [label="Executor termina; temporários/guards liberados\nSnapshot final e resultado da operação", fillcolor="white"];
+    before -> probe -> fetch -> view -> after;
+  }
+  flush [label="Flush posterior de verificação\nContador separado; zero na rodada aceita", fillcolor="white"];
+  plan -> prep;
+  prep -> before [tailport=w, headport=w];
+  after -> flush;
+}

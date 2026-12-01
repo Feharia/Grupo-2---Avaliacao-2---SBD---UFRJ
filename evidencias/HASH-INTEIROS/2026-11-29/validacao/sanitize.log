@@ -1,0 +1,11 @@
+["ctest", "--test-dir", "/tmp/cbd-hash-inteiros-sanitize", "--output-on-failure"]
+Internal ctest changing into directory: /tmp/cbd-hash-inteiros-sanitize
+Test project /tmp/cbd-hash-inteiros-sanitize
+    Start 1: testes
+1/2 Test #1: testes ...........................   Passed  138.09 sec
+    Start 2: testes_memoria
+2/2 Test #2: testes_memoria ...................   Passed   90.71 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) = 228.80 sec

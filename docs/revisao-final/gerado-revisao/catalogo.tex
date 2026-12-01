@@ -1,0 +1,36 @@
+\begingroup\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{.10\linewidth}p{.25\linewidth}p{.24\linewidth}p{.33\linewidth}@{}}
+\caption{Achados reconciliados. Aliases, natureza e limites constam no catálogo JSON; linhas não são uma contagem de defeitos distintos.}\label{c:catalogo}\\
+\toprule ID & Achado e situação & Mudança & Teste e evidência \\ \midrule\endfirsthead
+\toprule ID & Achado e situação & Mudança & Teste e evidência \\ \midrule\endhead
+\bottomrule\endlastfoot
+A01 & Diretório e pico do ScratchSpace\par memória; corrigido & \path{ffb3411}\par \path{df66b5c}\par P01; contexto CBD-002; colaborador CBD-003/\#5 & \path{ScratchSpaceDentroDasPaginas}\par IA-06; POST\_MORTEM 16/11 \\[.4em]
+A02 & Páginas de índice dentro de M\par contrato; implementado & \path{02bd998}\par P02; contexto CBD-003 & \path{IndicesDentroDaReserva}\par IA-06; E19 \\[.4em]
+A03 & Diretório BNL retido na reserva\par memória; corrigido & \path{41a402a}\par \path{37a3a1a}\par \path{b1c0de5}\par P03; colaborador CBD-004/\#6 & \path{BnlRetemAsMoldurasDoDiretorio}\par IA-04; E12–E14 \\[.4em]
+A04 & Runs e temporários com memória limitada\par memória; corrigido & \path{301beb6}\par \path{11de621}\par P03; colaborador CBD-005/\#7 & \path{SortMergeListaDeRunsDentroDeM}\par POST\_MORTEM 16–17/11 \\[.4em]
+A05 & Alvo de seletividade 1\%\par requisito; corrigido & \path{42146fa}\par P04; contexto CBD-005 & \path{test_verificar_matriz.py}\par E20; constantes.csv \\[.4em]
+A06 & Cobertura dos arranjos obrigatórios\par requisito; completado & \path{0827d0f}\par \path{cd26491}\par P05; contexto CBD-004 & \path{test_verificar_matriz.py}\par E20; matriz aprovada \\[.4em]
+A07 & Fetch rejeita bloco liberado\par correção; corrigido & \path{2ff46c5}\par P06; contexto CBD-006 & \path{FetchDeBlocoLivreLanca}\par POST\_MORTEM 16/11 \\[.4em]
+A08 & Parada no teto não é convergência\par métrica; corrigido & \path{f151672}\par \path{d3a8b3e}\par P07; contexto CBD-010; BENCH-007/\#16 & \path{test_convergencia.cpp}\par E20; convergencia.csv \\[.4em]
+A09 & Estimativas e parâmetros reais\par modelo; corrigido em parte & \path{bb6f5cc}\par \path{0033bb6}\par P08; contexto CBD-012; BENCH-008/\#17 & \path{test_estimativas.cpp}\par Erros remanescentes no técnico \\[.4em]
+A10 & Secundários D/E não acessados\par escolha; explicitada & \path{f151672}\par P09; contexto CBD-015 & \path{caminhos.csv}\par Técnico: caminhos efetivos \\[.4em]
+A11 & Clustering Hash com colisões\par risco; teste não reproduz defeito & \path{b9e1c1a}\par P10; contexto CBD-014 & \path{ClusteringSobreHashComColisoesContraOraculo}\par Oráculo após manutenção/reorganização \\[.4em]
+A12 & Casos-limite e manutenção\par cobertura; ampliada, finita & \path{b1c0de5}\par \path{8569e0e}\par P11; contexto CBD-020 & \path{ManutencaoVariavelPreservaConteudoNosCaminhos}\par IA-03/04/05; E10–E18 \\[.4em]
+A13 & Preparo e temporários na janela de E/S\par medição; corrigido e testado & \path{b9e1c1a}\par \path{22699ca}\par P12; contexto CBD-016; colaborador CBD-010/\#9 & \path{PreparoFlushEOperacaoSeparados}\par SequenciaManualDeEs; E20 \\[.4em]
+A14 & CMake, GoogleTest, sanitizers e leaks\par ambiente; validado na suíte & \path{d3a7249}\par \path{d95acc6}\par P13; contexto CBD-018 & 119 casos C++; 69 Python\par E21/E32–E34; E43/E44, ASan/UBSan/LSan \\[.4em]
+A15 & Contratos dos documentos e headers\par documentação; alinhada & \path{b3826e6}\par \path{97f4903}\par \path{a502a5f}\par P14; contexto CBD-017 & \path{inventario.json}\par E21; diagrama v6 \\[.4em]
+A16 & Não aplicáveis e semântica do join\par contrato; explicitado & \path{0827d0f}\par \path{cd26491}\par P15; contexto CBD-019 & \path{test_verificar_matriz.py}\par JOIN ON com as duas colunas \\[.4em]
+A17 & Ocupação e verificador B+\par correção; corrigido & \path{edb9c84}\par CBD-001; IA-01 & \path{test_bplus_bulk_load_integration.cpp}\par E02–E07; E22/E28 \\[.4em]
+A18 & Interna UNIQUE violada no Sort-Merge\par correção; rejeitada com erro & \path{5fdc364}\par CBD-007/\#1 & \path{SortMergeRejeitaUniqueViolado}\par POST\_MORTEM 16/11 \\[.4em]
+A19 & Slots e limites da região de registros\par correção; corrigido & \path{fdb4f5e}\par \path{2f0148c}\par CBD-008/\#3; IA-02 & \path{RejeitaSlotNaRegiaoLivre}\par PaginaMalformadaFalhaSemAcessoInvalido; E08/E09 \\[.4em]
+A20 & Prefetch ignora blocos não alocados\par correção; corrigido & \path{2f0148c}\par IA-02; continuação de P06 & \path{PrefetchIgnoraBlocosLivres}\par E08/E09/E23 \\[.4em]
+A21 & Capacidade de runs com VarChar\par planejamento; corrigido & \path{b1c0de5}\par IA-03; P11 & \path{SortMergeComVarCharCurtoIndependeDoMaximoDeclarado}\par E10/E11/E24 \\[.4em]
+A22 & BNL com página maior que o diretório\par correção; corrigido & \path{b1c0de5}\par IA-04; P11 & \path{BnlDividePaginaDensaComTresMolduras}\par E12/E13/E25 \\[.4em]
+A23 & Usados, livres e total reservado\par métrica; corrigido & \path{8569e0e}\par contexto CBD-011; IA-05 & \path{test_occupancy.cpp}\par E15/E16/E26 \\[.4em]
+A24 & Manutenção com erro não pode dar sucesso\par correção; corrigido & \path{8569e0e}\par contexto CBD-009; IA-05 & \path{test_maintenance.py}\par E17/E18/E26 \\[.4em]
+A25 & Matriz física com negativos\par validação; implementada & \path{cd26491}\par \path{a6b3d48}\par BENCH-005/\#14 & \path{test_verificar_matriz.py}\par E20; ausências reprovam \\[.4em]
+A26 & Comparação SQLite conta ausências\par validação; implementada & \path{49be2d4}\par \path{a6b3d48}\par BENCH-006/\#15 & \path{test_compare.py}\par E20; dumps reduzidos \\[.4em]
+A27 & Rodada identificada e gráficos\par entrega; programa medido, fechamento pendente & \path{dc1b1ea}\par \path{d95acc6}\par BENCH-009/\#18 & \path{aceitacao.json}\par E20/E29; gráficos nos relatórios \\[.4em]
+A28 & Dispersão Hash em inteiros consecutivos\par eficiência; candidato validado & \path{hash-1fe318d6ce92}\par IA-07; revisão de eficiência & \path{test_hash_domain.cpp}\par E29–E38; 16 melhorias/152 empates \\[.4em]
+A29 & Chunk 16 versus 26\par configuração; alternativa medida & \path{d95acc6}\par Revisão do relatório; BNL & 12 BNL no estudo de 48 operações\par Estudo de sensibilidade; padrão preservado \\[.4em]
+\end{longtable}\endgroup

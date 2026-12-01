@@ -1,0 +1,20 @@
+{
+  "decision": "adotar a especialização no candidato recomendado para a próxima entrega",
+  "identifier": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+  "authorization": "Usuário delegou a decisão em 29/11/2026",
+  "reason": "Correção preservada, melhoria de dispersão/E/S no domínio medido e nenhuma regressão nas 168 configurações pareadas",
+  "io_improvements": 16,
+  "io_unchanged": 152,
+  "io_regressions": 0,
+  "paired_operations": 504,
+  "implementation_scope": "somente structures.cpp/hpp; hash_key e sementes temporárias preservados",
+  "tag_old_preserved": true,
+  "new_commit_created": false,
+  "published": false,
+  "human_document_review": "pending",
+  "limits": [
+    "uma semente/escala/tamanho de bloco",
+    "37 grupos sem convergência temporal",
+    "módulo pode colidir em outros domínios periódicos"
+  ]
+}

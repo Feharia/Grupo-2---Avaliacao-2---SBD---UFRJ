@@ -1,0 +1,80 @@
+\chapter{Quadros completos da avaliação experimental}
+\label{b:apendice}
+
+Este apêndice permite consultar todas as combinações sem restringir a
+avaliação aos exemplos do corpo. Os dados vêm da rodada congelada e das
+mesmas agregações da Seção~\ref{b:agregacao}; cada repetição permanece nos
+CSVs originais. As tabelas seguintes não misturam estados antes/depois da
+manutenção nem somam políticas.
+
+\section{Chaves de leitura}
+PP, PG e GG indicam Curso--Disciplina, Curso--Aluno e Aluno--Inscrição.
+GGi é a variante solicitada com papéis invertidos; a orientação efetiva
+por algoritmo está em \path{configuracoes.csv}. JU é Aluno--Detalhes por CPF,
+e JN é Aluno--Turma por professor. A/B/\(C_B\)/\(C_H\)/D/E seguem a
+Tabela~\ref{b:tab-arranjos}. Nos opcionais, HH indica dois Heaps e SS os
+Heaps com secundários B+ nos campos declarados. Disponibilidade de um
+índice não significa uso pelo executor.
+
+Nas seleções, Heap, B+ e Hash são acessos primários. H+Hash e H+B+ são
+secundários sobre Heap; Cl.B+ e Cl.Hash são clustering sobre B+ e Hash.
+O símbolo de igualdade indica lote pontual de mil chaves; 1\%/50\% são
+alvos de faixa, com seletividades efetivas apresentadas no corpo.
+Algoritmos: SM é Sort-Merge; PH, Partition-Hash. Políticas: L é LRU e M é MRU.
+
+\(n\) é o número de repetições da combinação; R/W são medianas de leituras e
+escritas, \(\widetilde T\) é a mediana do total por repetição, \(\widehat T\) o
+estimado exportado, e e o erro da Equação~\ref{b:eq-erro}. Aqui cada caminho
+usa todas as suas repetições válidas. A coorte comum da comparação pontual
+entre caminhos é mais restrita; por isso seus números podem diferir da
+Figura~\ref{b:fig-pontuais}, sem que uma das tabelas substitua a outra.
+
+\input{../analise/entrega-2026-11-27/final-b/tabelas/b-custos.tex}
+
+\section{Indicadores de buffer}
+Requisições, acertos e faltas são medianas por combinação. A taxa de acerto
+é a mediana das razões por repetição, não a razão entre medianas. Os custos
+pontuais continuam sendo por lote, e as demais operações, por consulta/junção.
+Sujas são as escritas na expulsão de páginas atualizadas; Forç.\ são
+gravações forçadas dentro da janela medida. O flush final de verificação
+é registrado à parte e foi zero. Cada um dos dois contadores de escrita
+apresentou valores não nulos em 201 das 697 execuções; não são custos
+adicionais a somar novamente a W.
+
+\input{../analise/entrega-2026-11-27/final-b/tabelas/b-buffer.tex}
+
+\section{Ocupação de todas as estruturas}
+U, L e T são usados, livres reservados e comprimento lógico total, com
+\(T=U+L\). Os subscritos a/d indicam antes/depois da manutenção. Os
+nomes de estrutura são os identificadores exportados pelo programa.
+Os usados incluem os componentes registrados de dados, overflow, cabeçalhos,
+diretórios e níveis internos. LRU e MRU têm ocupação idêntica nas 31
+estruturas e são apresentados uma só vez. Blocos de dados usados para o
+custo da consulta não devem ser substituídos por T.
+
+\input{../analise/entrega-2026-11-27/final-b/tabelas/b-ocupacao.tex}
+
+\section{Combinações sem convergência temporal}
+Todos os grupos abaixo passaram no critério de E/S, mas não no de tempo
+na última janela de três ao atingir dez repetições. A dispersão é a
+Equação~\ref{b:eq-convergencia}, em porcentagem. Esses tempos não fundamentam
+as recomendações de desempenho do relatório.
+
+\begin{table}[htbp]
+\centering
+\caption{Sete combinações sem convergência temporal.}
+\label{b:tab-tempo}
+\begin{tabularx}{\linewidth}{@{}llXr@{}}
+\toprule
+Pol. & Operação & Caminho/algoritmo & Dispersão (\%) \\
+\midrule
+LRU & DRE = & B+ primária & \num{8.49} \\
+LRU & PP & B+/Heap, Partition-Hash & \num{54.32} \\
+MRU & DRE = & B+ primária & \num{13.49} \\
+MRU & DRE 50\% & Heap scan & \num{30.65} \\
+MRU & curso 50\% & Clustering sobre B+ & \num{12.36} \\
+MRU & curso 50\% & Clustering sobre Hash & \num{10.67} \\
+MRU & PP & Heap/Heap, Sort-Merge & \num{30.71} \\
+\bottomrule
+\end{tabularx}
+\end{table}

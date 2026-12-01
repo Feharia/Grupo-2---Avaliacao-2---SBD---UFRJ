@@ -1,0 +1,14 @@
+["/tmp/cbd-lsan-entrega-ps0vpswh/vazamento"]
+
+=================================================================
+==1330390==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1337 byte(s) in 1 object(s) allocated from:
+    #0 0x733b0f4fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x5706a9c4519a in leak() /home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento.cpp:2
+    #2 0x5706a9c451a9 in main /home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/vazamento.cpp:3
+    #3 0x733b0e42a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x733b0e42a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5706a9c450c4 in _start (/tmp/cbd-lsan-entrega-ps0vpswh/vazamento+0x10c4) (BuildId: 08308906d856d35086dcc034fc08ae9d406cb189)
+
+SUMMARY: AddressSanitizer: 1337 byte(s) leaked in 1 allocation(s).

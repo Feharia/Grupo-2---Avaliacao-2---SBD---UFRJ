@@ -1,0 +1,30 @@
+{
+  "qa": "qa-documental/validacao.json",
+  "visual_scope": "Contatos de todas as páginas técnico/IA/slides; páginas novas em tamanho integral; revisão independente adicional de sete páginas antes dos últimos ajustes de legibilidade.",
+  "documents": {
+    "tecnico": {
+      "pages": 64,
+      "sha256": "68d6a730602bc7440ac61a37228ec12ffcde791e6d3faa3fa3e4b0b75793c181"
+    },
+    "ia": {
+      "pages": 27,
+      "sha256": "1a135798f330a4ad66c0ccd2e75582fe74a4f30cd4ddcffe4aa5dd899ea60fec"
+    },
+    "slides": {
+      "pages": 19,
+      "sha256": "ed1e89cacac4cc5328a53e00c830aef95fe8625cd840c9c2c7b17ab1b47037e0"
+    },
+    "exemplo": {
+      "pages": 8,
+      "sha256": "344976cc2dd0f3c7f76ffadbf0c4981c9ca8aebd408cc7621b2b880c33035438"
+    },
+    "capa": {
+      "pages": 1,
+      "sha256": "7c33c611cd44a236c585919268085034240ca0b3e8890d980e3668dd21db250b"
+    }
+  },
+  "canonical_pdfs_match": true,
+  "lsan": "pending_external_run",
+  "human_review": "pending",
+  "commit_push_merge": false
+}

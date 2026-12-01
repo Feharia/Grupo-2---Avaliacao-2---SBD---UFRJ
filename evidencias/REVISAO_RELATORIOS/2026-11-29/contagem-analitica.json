@@ -1,0 +1,81 @@
+{
+  "input_archive_sha256": "a65f643d2300285eed825d21ea025c3e441a2156025fdeea4a93f8918671b6e9",
+  "stats_sha256": "9abc30eb1223d86632cf5a7d9e971c31417d210c37d0faf1a4d925933eb19a60",
+  "method": "Contagem analítica de chaves preservadas e empacotamento de registros fixos; sem execução do motor.",
+  "hash_distributions": [
+    {
+      "structure": "aluno_h_dre",
+      "records": 20000,
+      "distinct": 20000,
+      "buckets": 809,
+      "capacity": 31,
+      "current_function": {
+        "overflow_pages": 87,
+        "empty_buckets": 0,
+        "max_chain_pages_including_primary": 2,
+        "data_pages_including_empty_buckets": 896
+      },
+      "integer_modulo": {
+        "overflow_pages": 0,
+        "empty_buckets": 0,
+        "max_chain_pages_including_primary": 1,
+        "data_pages_including_empty_buckets": 809
+      }
+    },
+    {
+      "structure": "inscricao_h_dre",
+      "records": 100000,
+      "distinct": 20000,
+      "buckets": 2129,
+      "capacity": 59,
+      "current_function": {
+        "overflow_pages": 495,
+        "empty_buckets": 2,
+        "max_chain_pages_including_primary": 2,
+        "data_pages_including_empty_buckets": 2624
+      },
+      "integer_modulo": {
+        "overflow_pages": 0,
+        "empty_buckets": 0,
+        "max_chain_pages_including_primary": 1,
+        "data_pages_including_empty_buckets": 2129
+      }
+    },
+    {
+      "structure": "aluno_h_curso",
+      "records": 20000,
+      "distinct": 200,
+      "buckets": 211,
+      "capacity": 31,
+      "current_function": {
+        "overflow_pages": 580,
+        "empty_buckets": 80,
+        "max_chain_pages_including_primary": 14,
+        "data_pages_including_empty_buckets": 791
+      },
+      "integer_modulo": {
+        "overflow_pages": 549,
+        "empty_buckets": 11,
+        "max_chain_pages_including_primary": 5,
+        "data_pages_including_empty_buckets": 760
+      }
+    }
+  ],
+  "bnl_formula_only": [
+    {
+      "chunk": 16,
+      "directory_frames": 3,
+      "reserved_frames": 20,
+      "full_pass_rounds": 41,
+      "formula_transfers_no_cache": 70141
+    },
+    {
+      "chunk": 26,
+      "directory_frames": 5,
+      "reserved_frames": 32,
+      "full_pass_rounds": 25,
+      "formula_transfers_no_cache": 43021
+    }
+  ],
+  "new_dbms_run": false
+}

@@ -1,0 +1,27 @@
+{
+  "data": "2026-12-01",
+  "estado": "versão preliminar completa para entrega; refinável até 09/12",
+  "branch": "docs/revisao-relatorios",
+  "head": "a4a3ce6ccaed6961d0f13c1457e8c1145240486e",
+  "arquivos_locais_nao_commitados": true,
+  "slides": {
+    "pdf": "relatorios/slides/apresentacao.pdf",
+    "sha256": "2926cbc7d3c81b6f9222b010e5e1ca92d0ead98e3d27995d8074e505e4fa80f0",
+    "principais": 20,
+    "apoios": 5,
+    "minutos_previstos": 28,
+    "minutos_margem": 2
+  },
+  "notas": {
+    "pdf": "relatorios/slides/notas-apresentadores.pdf",
+    "sha256": "5b1f5ee623895fa72c0d96996c2d1559e8b4e2cc4fb12281095e3ba02d9fee77",
+    "paginas": 25
+  },
+  "roteiro": "docs/revisao-final/ROTEIRO_SLIDES.md",
+  "retorno_m1": "evidencias/APRESENTACAO/2026-12-01/PONTO_DE_RETORNO_M1.json",
+  "validacao": "evidencias/APRESENTACAO/2026-12-01/qa-preliminar-completa/validacao.json",
+  "inspecao": "evidencias/APRESENTACAO/2026-12-01/qa-preliminar-completa/inspecao-visual.json",
+  "nova_execucao_motor": false,
+  "commit_push_ou_merge": false,
+  "ensaio_humano": "não realizado; não altera completude da produção preliminar"
+}

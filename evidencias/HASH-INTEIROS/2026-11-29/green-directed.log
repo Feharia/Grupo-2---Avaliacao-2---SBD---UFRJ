@@ -1,0 +1,18 @@
+Running main() from /tmp/cbd-googletest.XZl0qX/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = HashDomain.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from HashDomain
+[ RUN      ] HashDomain.InteirosConsecutivosNaoExigemOverflow
+[       OK ] HashDomain.InteirosConsecutivosNaoExigemOverflow (1 ms)
+[ RUN      ] HashDomain.GruposRepetidosNaoColidemArtificialmente
+[       OK ] HashDomain.GruposRepetidosNaoColidemArtificialmente (0 ms)
+[ RUN      ] HashDomain.SecundarioInteiroDispersaEBuscaAposManutencao
+[       OK ] HashDomain.SecundarioInteiroDispersaEBuscaAposManutencao (25 ms)
+[ RUN      ] HashDomain.ExtremosInt64PreservamBuscaERemocao
+[       OK ] HashDomain.ExtremosInt64PreservamBuscaERemocao (0 ms)
+[----------] 4 tests from HashDomain (27 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (27 ms total)
+[  PASSED  ] 4 tests.

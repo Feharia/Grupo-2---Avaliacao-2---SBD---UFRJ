@@ -1,0 +1,7 @@
+{
+  "candidato": "reconhecido",
+  "src/layer3/structures.cpp": "alteração rejeitada",
+  "tests/test_hash_domain.cpp": "alteração rejeitada",
+  "tools/compare.py": "alteração rejeitada",
+  "referencia": "reconhecida"
+}

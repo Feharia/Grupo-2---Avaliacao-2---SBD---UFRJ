@@ -1,0 +1,18 @@
+{
+  "source": "user terminal output and saved local publication artifacts",
+  "published_sha": "22ca90b41ee428e115664eed49059a6c97f1478f",
+  "project_url": "https://github.com/users/Feharia/projects/2",
+  "items_in_initial_snapshot": 18,
+  "completed_steps": {
+    "DOC-00": {
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/23",
+      "item_id": "PVTI_lAHOCXbNF84BrgQJzhMsR9A"
+    },
+    "DOC-01": {
+      "url": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/24",
+      "item_id": "PVTI_lAHOCXbNF84BrgQJzhMsSBU"
+    }
+  },
+  "error": "gh project item-add 2: GraphQL: Content already exists in this project (addProjectV2ItemById)",
+  "publication_complete": false
+}

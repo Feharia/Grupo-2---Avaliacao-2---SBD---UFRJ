@@ -1,0 +1,22 @@
+Title:           Desenvolvimento assistido por IA — Revisão crítica e post-mortem
+Subject:         
+Keywords:        
+Author:          Grupo 2 — COS480/UFRJ
+Creator:         LuaLaTeX + latexmk
+Producer:        LuaTeX-1.17.0
+CreationDate:    Sun Nov 29 14:03:22 2026 -03
+ModDate:         Sun Nov 29 14:03:22 2026 -03
+Custom Metadata: yes
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           19
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       138450 bytes
+Optimized:       no
+PDF version:     1.7

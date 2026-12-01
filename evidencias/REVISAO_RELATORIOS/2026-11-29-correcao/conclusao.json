@@ -1,0 +1,28 @@
+{
+  "branch": "docs/revisao-relatorios",
+  "frozen": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "implementation_unchanged": true,
+  "official_results_unchanged": true,
+  "canonical_pdfs_match_verified_build": true,
+  "sources_checked": 126,
+  "pages": {
+    "tecnico": 55,
+    "ia": 21,
+    "slides": 18,
+    "exemplo": 8,
+    "capa": 1
+  },
+  "supplement": {
+    "supplemental_rows": 48,
+    "groups": 16,
+    "io_controls": 18,
+    "row_checksum_matches_official": 48,
+    "tables_reconciled": 3,
+    "hash_model_reproduced": true,
+    "implementation_unchanged": true,
+    "new_motor_execution_by_this_verifier": false
+  },
+  "human_approval": "pending",
+  "commit_push_merge": false,
+  "hash_decision": "pending user response"
+}

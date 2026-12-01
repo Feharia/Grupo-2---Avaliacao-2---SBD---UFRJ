@@ -1,0 +1,298 @@
+operacao,variante,algoritmo,rep,lru_total,mru_total,delta_mru_menos_lru,linhas,checksum
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,bnl,1,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,bnl,2,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,bnl,3,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,1,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,2,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,3,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,4,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,5,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,hash,6,961,961,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,sort_merge,1,964,964,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,sort_merge,2,964,964,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree,sort_merge,3,964,964,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,bnl,1,655,655,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,bnl,2,655,655,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,bnl,3,655,655,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,hash,1,655,655,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,hash,2,655,655,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,hash,3,655,655,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,sort_merge,1,1968,1968,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,sort_merge,2,1968,1968,0,20000,8274322309823293374
+j_grande_pequena,curso_bt_codigo:primary_btree x aluno_heap:secondary_btree,sort_merge,3,1968,1968,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,bnl,1,802,802,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,bnl,2,802,802,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,bnl,3,802,802,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,hash,1,802,802,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,hash,2,802,802,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,hash,3,802,802,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,sort_merge,1,2128,2128,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,sort_merge,2,2128,2128,0,20000,8274322309823293374
+j_grande_pequena,curso_h_codigo:primary_hash x aluno_h_curso:primary_hash,sort_merge,3,2128,2128,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,bnl,1,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,bnl,2,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,bnl,3,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,hash,1,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,hash,2,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,hash,3,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,sort_merge,1,1979,1979,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,sort_merge,2,1979,1979,0,20000,8274322309823293374
+j_grande_pequena,curso_heap:secondary_hash x aluno_heap:secondary_btree,sort_merge,3,1979,1979,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,bnl,1,959,959,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,bnl,2,959,959,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,bnl,3,959,959,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,hash,1,959,959,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,hash,2,959,959,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,hash,3,959,959,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,sort_merge,1,975,975,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,sort_merge,2,975,975,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree,sort_merge,3,975,975,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,bnl,1,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,bnl,2,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,bnl,3,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,hash,1,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,hash,2,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,hash,3,653,653,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,sort_merge,1,1979,1979,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,sort_merge,2,1979,1979,0,20000,8274322309823293374
+j_grande_pequena,curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan,sort_merge,3,1979,1979,0,20000,8274322309823293374
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,bnl,1,147292,146571,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,bnl,2,147292,146571,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,bnl,3,147292,146571,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,hash,1,8125,8125,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,hash,2,8125,8125,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,hash,3,8125,8125,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,sort_merge,1,3395,3395,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,sort_merge,2,3395,3395,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree,sort_merge,3,3395,3395,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,bnl,1,102652,101931,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,bnl,2,102652,101931,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,bnl,3,102652,101931,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,hash,1,7381,7381,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,hash,2,7381,7381,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,hash,3,7381,7381,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,sort_merge,1,9447,9447,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,sort_merge,2,9447,9447,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree,sort_merge,3,9447,9447,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,bnl,1,102652,101931,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,bnl,2,102652,101931,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,bnl,3,102652,101931,-721,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,hash,1,7381,7381,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,hash,2,7381,7381,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,hash,3,7381,7381,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,sort_merge,1,9447,9447,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,sort_merge,2,9447,9447,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan,sort_merge,3,9447,9447,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,bnl,1,147840,147168,-672,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,bnl,2,147840,147168,-672,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,bnl,3,147840,147168,-672,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,hash,1,4840,4840,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,hash,2,4840,4840,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,hash,3,4840,4840,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,sort_merge,1,12902,12902,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,sort_merge,2,12902,12902,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash,sort_merge,3,12902,12902,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,bnl,1,70141,69648,-493,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,bnl,2,70141,69648,-493,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,bnl,3,70141,69648,-493,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,hash,1,7075,7075,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,hash,2,7075,7075,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,hash,3,7075,7075,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,sort_merge,1,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,sort_merge,2,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap:secondary_hash x inscricao_heap:secondary_btree,sort_merge,3,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,bnl,1,70141,69648,-493,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,bnl,2,70141,69648,-493,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,bnl,3,70141,69648,-493,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,hash,1,7075,7075,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,hash,2,7075,7075,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,hash,3,7075,7075,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,sort_merge,1,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,sort_merge,2,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan,sort_merge,3,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),bnl,1,70171,69216,-955,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),bnl,2,70171,69216,-955,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),bnl,3,70171,69216,-955,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),hash,1,12035,12034,-1,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),hash,2,12035,12034,-1,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),hash,3,12035,12034,-1,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),sort_merge,1,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),sort_merge,2,11723,11723,0,100000,2668811852334829362
+j_mestre_detalhe,aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados),sort_merge,3,11723,11723,0,100000,2668811852334829362
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,bnl,1,1980,1976,-4,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,bnl,2,1980,1976,-4,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,bnl,3,1980,1976,-4,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,hash,1,1940,1940,0,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,hash,2,1940,1940,0,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,hash,3,1940,1940,0,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,sort_merge,1,1950,1950,0,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,sort_merge,2,1950,1950,0,215328,1737943142516204851
+j_not_unique,aluno_heap:secondary_btree x turma_heap:secondary_btree,sort_merge,3,1950,1950,0,215328,1737943142516204851
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,bnl,1,25,25,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,bnl,2,25,25,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,bnl,3,25,25,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,hash,1,25,25,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,hash,2,25,25,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,hash,3,25,25,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,sort_merge,1,27,27,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,sort_merge,2,27,27,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree,sort_merge,3,27,27,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,bnl,1,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,bnl,2,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,bnl,3,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,hash,1,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,hash,2,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,hash,3,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,1,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,2,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,3,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,4,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,5,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,6,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree,sort_merge,7,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,bnl,1,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,bnl,2,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,bnl,3,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,1,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,2,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,3,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,4,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,hash,5,21,21,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,sort_merge,1,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,sort_merge,2,46,46,0,800,15130584342103336206
+j_pequenas,curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan,sort_merge,3,46,46,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,bnl,1,28,28,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,bnl,2,28,28,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,bnl,3,28,28,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,hash,1,28,28,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,hash,2,28,28,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,hash,3,28,28,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,sort_merge,1,66,66,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,sort_merge,2,66,66,0,800,15130584342103336206
+j_pequenas,curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash,sort_merge,3,66,66,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,bnl,1,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,bnl,2,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,bnl,3,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,hash,1,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,hash,2,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,hash,3,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,sort_merge,1,57,57,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,sort_merge,2,57,57,0,800,15130584342103336206
+j_pequenas,curso_heap:secondary_hash x disciplina_heap:secondary_btree,sort_merge,3,57,57,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,bnl,1,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,bnl,2,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,bnl,3,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,hash,1,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,hash,2,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,hash,3,19,19,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,sort_merge,1,57,57,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,sort_merge,2,57,57,0,800,15130584342103336206
+j_pequenas,curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan,sort_merge,3,57,57,0,800,15130584342103336206
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,bnl,1,22506,22131,-375,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,bnl,2,22506,22131,-375,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,bnl,3,22506,22131,-375,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,hash,1,3624,3624,0,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,hash,2,3624,3624,0,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,hash,3,3624,3624,0,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,sort_merge,1,4880,4880,0,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,sort_merge,2,4880,4880,0,20000,2075530064255956740
+j_unique,aluno_heap_sem_indices:scan x detalhes_heap:scan,sort_merge,3,4880,4880,0,20000,2075530064255956740
+sel_pt_cpf,aluno_heap:secondary_hash,,1,1993,1998,5,1000,13543534687954576670
+sel_pt_cpf,aluno_heap:secondary_hash,,2,1992,1997,5,1000,10435193814889952247
+sel_pt_cpf,aluno_heap:secondary_hash,,3,1987,1997,10,1000,8914356130257271632
+sel_pt_cpf,aluno_heap_sem_indices:scan,,1,312002,311445,-557,1000,13543534687954576670
+sel_pt_cpf,aluno_heap_sem_indices:scan,,2,328990,328839,-151,1000,10435193814889952247
+sel_pt_cpf,aluno_heap_sem_indices:scan,,3,319669,319141,-528,1000,8914356130257271632
+sel_pt_cpf,aluno_heap_sem_indices:scan,,4,323051,322501,-550,1000,16217919381213116147
+sel_pt_dre,aluno_bt_dre:primary_btree,,1,3041,3037,-4,1000,5811134063099986827
+sel_pt_dre,aluno_bt_dre:primary_btree,,2,3051,3047,-4,1000,12432522217060694761
+sel_pt_dre,aluno_bt_dre:primary_btree,,3,3036,3035,-1,1000,5709716530013397981
+sel_pt_dre,aluno_bt_dre:primary_btree,,4,3046,3042,-4,1000,6919515591721269356
+sel_pt_dre,aluno_bt_dre:primary_btree,,5,3042,3038,-4,1000,9217135481613026412
+sel_pt_dre,aluno_bt_dre:primary_btree,,6,3049,3048,-1,1000,12142868145515863088
+sel_pt_dre,aluno_bt_dre:primary_btree,,7,3054,3041,-13,1000,2277161949920700117
+sel_pt_dre,aluno_bt_dre:primary_btree,,8,3042,3032,-10,1000,11402556758911522438
+sel_pt_dre,aluno_bt_dre:primary_btree,,9,3038,3037,-1,1000,1641960639889304547
+sel_pt_dre,aluno_bt_dre:primary_btree,,10,3047,3043,-4,1000,18118681103433466925
+sel_pt_dre,aluno_h_dre:primary_hash,,1,1007,1009,2,1000,5811134063099986827
+sel_pt_dre,aluno_h_dre:primary_hash,,2,1004,1004,0,1000,12432522217060694761
+sel_pt_dre,aluno_h_dre:primary_hash,,3,1010,1012,2,1000,5709716530013397981
+sel_pt_dre,aluno_h_dre:primary_hash,,4,1010,1010,0,1000,6919515591721269356
+sel_pt_dre,aluno_h_dre:primary_hash,,5,1017,1017,0,1000,9217135481613026412
+sel_pt_dre,aluno_h_dre:primary_hash,,6,1007,1008,1,1000,12142868145515863088
+sel_pt_dre,aluno_heap_sem_indices:scan,,1,326680,325976,-704,1000,5811134063099986827
+sel_pt_dre,aluno_heap_sem_indices:scan,,2,317772,317317,-455,1000,12432522217060694761
+sel_pt_dre,aluno_heap_sem_indices:scan,,3,327435,327400,-35,1000,5709716530013397981
+sel_rg_cr_alta,aluno_heap:secondary_btree,,1,9700,9696,-4,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap:secondary_btree,,2,9700,9696,-4,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap:secondary_btree,,3,9700,9696,-4,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap:secondary_btree,,4,9700,9696,-4,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap:secondary_btree,,5,9700,9696,-4,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap:secondary_btree,,6,9700,9696,-4,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap_sem_indices:scan,,1,646,646,0,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap_sem_indices:scan,,2,646,646,0,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap_sem_indices:scan,,3,646,646,0,9976,6708974876221231385
+sel_rg_cr_alta,aluno_heap_sem_indices:scan,,4,646,646,0,9976,6708974876221231385
+sel_rg_cr_baixa,aluno_heap:secondary_btree,,1,201,201,0,199,12003885530566310400
+sel_rg_cr_baixa,aluno_heap:secondary_btree,,2,201,201,0,199,12003885530566310400
+sel_rg_cr_baixa,aluno_heap:secondary_btree,,3,201,201,0,199,12003885530566310400
+sel_rg_cr_baixa,aluno_heap:secondary_btree,,4,201,201,0,199,12003885530566310400
+sel_rg_cr_baixa,aluno_heap_sem_indices:scan,,1,646,646,0,199,12003885530566310400
+sel_rg_cr_baixa,aluno_heap_sem_indices:scan,,2,646,646,0,199,12003885530566310400
+sel_rg_cr_baixa,aluno_heap_sem_indices:scan,,3,646,646,0,199,12003885530566310400
+sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,1,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,2,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,3,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,4,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:clustering_btree,,5,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:primary_btree,,1,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:primary_btree,,2,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_bt_curso:primary_btree,,3,477,477,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,1,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,2,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,3,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,4,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,5,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,6,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,7,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,8,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_h_curso:clustering_btree,,9,668,668,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_heap_sem_indices:scan,,1,646,646,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_heap_sem_indices:scan,,2,646,646,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_heap_sem_indices:scan,,3,646,646,0,9967,13893556359021609015
+sel_rg_curso_alta,aluno_heap_sem_indices:scan,,4,646,646,0,9967,13893556359021609015
+sel_rg_curso_baixa,aluno_bt_curso:clustering_btree,,1,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_bt_curso:clustering_btree,,2,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_bt_curso:clustering_btree,,3,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_bt_curso:primary_btree,,1,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_bt_curso:primary_btree,,2,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_bt_curso:primary_btree,,3,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_bt_curso:primary_btree,,4,13,13,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_h_curso:clustering_btree,,1,10,10,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_h_curso:clustering_btree,,2,10,10,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_h_curso:clustering_btree,,3,10,10,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_h_curso:clustering_btree,,4,10,10,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,1,646,646,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,2,646,646,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,3,646,646,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,4,646,646,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,5,646,646,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,6,646,646,0,207,7960273119208841436
+sel_rg_curso_baixa,aluno_heap_sem_indices:scan,,7,646,646,0,207,7960273119208841436
+sel_rg_dre_alta,aluno_bt_dre:primary_btree,,1,479,479,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_bt_dre:primary_btree,,2,479,479,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_bt_dre:primary_btree,,3,479,479,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_bt_dre:primary_btree,,4,479,479,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_heap_sem_indices:scan,,1,646,646,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_heap_sem_indices:scan,,2,646,646,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_heap_sem_indices:scan,,3,646,646,0,10000,2669962545232820412
+sel_rg_dre_alta,aluno_heap_sem_indices:scan,,4,646,646,0,10000,2669962545232820412
+sel_rg_dre_baixa,aluno_bt_dre:primary_btree,,1,12,12,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_bt_dre:primary_btree,,2,12,12,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_bt_dre:primary_btree,,3,12,12,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_bt_dre:primary_btree,,4,12,12,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,1,646,646,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,2,646,646,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,3,646,646,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,4,646,646,0,200,5318633208413556986
+sel_rg_dre_baixa,aluno_heap_sem_indices:scan,,5,646,646,0,200,5318633208413556986

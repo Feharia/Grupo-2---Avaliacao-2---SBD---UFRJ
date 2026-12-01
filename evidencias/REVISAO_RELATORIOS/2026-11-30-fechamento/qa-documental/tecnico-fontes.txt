@@ -1,0 +1,38 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+AEESUG+LMRoman12-Bold                CID Type 0C       Identity-H       yes yes yes      8  0
+KMPQBH+LMSans10-Bold                 CID Type 0C       Identity-H       yes yes yes      9  0
+UOURFN+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     10  0
+VAKYOE+LMRoman17-Regular             CID Type 0C       Identity-H       yes yes yes     11  0
+IVVPKP+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     12  0
+BNNTDX+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes    120  0
+XGTEMT+LMSans10-Bold                 Type 1C           WinAnsi          yes yes yes    181  0
+KILQMO+LMSans10-Regular              Type 1C           WinAnsi          yes yes yes    182  0
+OVUMPI+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes    183  0
+YBZGDV+LMSans10-Regular              Type 1C           WinAnsi          yes yes yes    210  0
+TCDHSQ+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes    211  0
+NZFAEI+CMR10                         Type 1            Builtin          yes yes no     228  0
+BSVSIY+CMSY10                        Type 1            Builtin          yes yes no     229  0
+EPOXFS+LMSans10-Bold                 Type 1C           WinAnsi          yes yes yes    231  0
+QCTRPQ+LMSans10-Regular              Type 1C           WinAnsi          yes yes yes    232  0
+QIBZQA+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes    233  0
+SQKMPO+CMMI10                        Type 1            Builtin          yes yes no     254  0
+JOVICJ+CMEX10                        Type 1            Builtin          yes yes no     256  0
+QWXCUW+CMMI8                         Type 1            Builtin          yes yes no     263  0
+WRXMXZ+LMSans10-Regular              Type 1C           WinAnsi          yes yes yes    284  0
+OYFGFE+LMSans10-Regular              CID Type 0C       Identity-H       yes yes yes    285  0
+CQECYJ+CMSY8                         Type 1            Builtin          yes yes no     392  0
+FHOZWE+LMRoman8-Regular              CID Type 0C       Identity-H       yes yes yes    393  0
+PVPDHM+CMR8                          Type 1            Builtin          yes yes no     424  0
+HQXWCD+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    459  0
+YRNIVD+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    472  0
+DQEHAA+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    483  0
+TAFAIL+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    502  0
+XIUYEP+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    526  0
+YAGWRA+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    536  0
+EIQOIO+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    551  0
+RZZXYE+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    581  0
+CTAUIJ+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes    610  0
+NGUJSL+CMR7                          Type 1            Builtin          yes yes no     618  0
+KCEYOI+CMMI7                         Type 1            Builtin          yes yes no     619  0
+NGSHZC+LMRoman10-Regular             Type 1C           WinAnsi          yes yes yes    621  0

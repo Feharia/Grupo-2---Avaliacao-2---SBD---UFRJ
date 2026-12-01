@@ -1,0 +1,196 @@
+[
+  {
+    "phase": "release-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/cbd-hash-inteiros-release",
+      "--parallel",
+      "2"
+    ],
+    "seconds": 6.976
+  },
+  {
+    "phase": "directed",
+    "argv": [
+      "/tmp/cbd-hash-inteiros-release/testes",
+      "--gtest_filter=HashDomain.*"
+    ],
+    "seconds": 0.03
+  },
+  {
+    "phase": "normal",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/cbd-hash-inteiros-release",
+      "--output-on-failure"
+    ],
+    "seconds": 2.545
+  },
+  {
+    "phase": "python",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/python",
+      "-v"
+    ],
+    "seconds": 2.082
+  },
+  {
+    "phase": "sanitize-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao",
+      "-B",
+      "/tmp/cbd-hash-inteiros-sanitize",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCBD_SANITIZE=ON",
+      "-DCMAKE_REQUIRE_FIND_PACKAGE_GTest=TRUE",
+      "-DCMAKE_PREFIX_PATH=/home/carlos/.local/cbd-deps/googletest-03597a01ee50ed33e9dfd640b249b4be3799d395"
+    ],
+    "seconds": 0.355
+  },
+  {
+    "phase": "sanitize-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/tmp/cbd-hash-inteiros-sanitize",
+      "--target",
+      "testes",
+      "testes_memoria",
+      "--parallel",
+      "2"
+    ],
+    "seconds": 47.699
+  },
+  {
+    "phase": "sanitize",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/tmp/cbd-hash-inteiros-sanitize",
+      "--output-on-failure"
+    ],
+    "seconds": 228.809
+  },
+  {
+    "phase": "bancada",
+    "argv": [
+      "/tmp/cbd-hash-inteiros-release/bancada",
+      "--escala",
+      "1",
+      "--politicas",
+      "lru,mru",
+      "--reps-min",
+      "3",
+      "--reps-max",
+      "10",
+      "--tolerancia",
+      "0.05",
+      "--m-juncao",
+      "32",
+      "--m-selecao",
+      "2",
+      "--lote",
+      "1000",
+      "--saida",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+    ],
+    "seconds": 131.712
+  },
+  {
+    "phase": "sqlite",
+    "argv": [
+      "python3",
+      "-I",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/reference.py",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+    ],
+    "seconds": 16.88
+  },
+  {
+    "phase": "compare",
+    "argv": [
+      "python3",
+      "-I",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/compare.py",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+    ],
+    "seconds": 0.037
+  },
+  {
+    "phase": "matrix",
+    "argv": [
+      "python3",
+      "-I",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/verificar_matriz.py",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+    ],
+    "seconds": 0.074
+  },
+  {
+    "phase": "tables",
+    "argv": [
+      "python3",
+      "-I",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/tabelas.py",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/full"
+    ],
+    "seconds": 0.114
+  },
+  {
+    "phase": "reduced-tuples",
+    "argv": [
+      "/tmp/cbd-hash-inteiros-release/bancada",
+      "--rapido",
+      "--tuplas",
+      "--saida",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido"
+    ],
+    "seconds": 6.208
+  },
+  {
+    "phase": "reduced-sqlite",
+    "argv": [
+      "python3",
+      "-I",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/reference.py",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido",
+      "--tuplas"
+    ],
+    "seconds": 0.923
+  },
+  {
+    "phase": "reduced-compare",
+    "argv": [
+      "python3",
+      "-I",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tools/compare.py",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/evidencias/HASH-INTEIROS/2026-11-29/validacao/tuplas-reduzido",
+      "--tuplas"
+    ],
+    "seconds": 1.014
+  },
+  {
+    "phase": "release-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao",
+      "-B",
+      "/tmp/cbd-hash-inteiros-release",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_REQUIRE_FIND_PACKAGE_GTest=TRUE",
+      "-DCMAKE_PREFIX_PATH=/home/carlos/.local/cbd-deps/googletest-03597a01ee50ed33e9dfd640b249b4be3799d395"
+    ],
+    "seconds": 0.034
+  }
+]

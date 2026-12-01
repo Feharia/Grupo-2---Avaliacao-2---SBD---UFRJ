@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/scripts/verificar_relatorio_tecnico.py", line 129, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/scripts/verificar_relatorio_tecnico.py", line 32, in main
+    fresh = inventory()
+            ^^^^^^^^^^^
+  File "/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/scripts/inventariar_frente_a.py", line 68, in inventory
+    assert len(cpp) == 114
+           ^^^^^^^^^^^^^^^
+AssertionError

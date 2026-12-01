@@ -1,0 +1,3 @@
+[  6%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/bplus.cpp.o
+[ 13%] Linking CXX static library libcbd_motor.a
+[100%] Built target cbd_motor

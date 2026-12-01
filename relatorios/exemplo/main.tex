@@ -1,0 +1,74 @@
+\documentclass[paper=a4,fontsize=11pt,oneside,open=any]{scrreprt}
+\usepackage{compartilhado/cbd-report}
+\addbibresource{compartilhado/referencias.bib}
+\graphicspath{{tecnico/figuras/}{../analise/entrega-2026-11-27/final-b/figuras/}}
+\title{Amostra do padrão editorial}
+\subtitle{Documento interno de validação visual}
+\author{Grupo 2 — COS480/UFRJ}
+\date{Novembro de 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\chapter{Texto, hierarquia e referências}
+Esta amostra permite conferir o estilo antes da revisão dos relatórios.
+Os conteúdos didáticos desta amostra não acrescentam resultados à rodada.
+As vistas arquiteturais selecionam elementos pertinentes à pergunta do
+leitor~\cite{a-views}; a aplicação concreta está no relatório técnico.
+\section{Texto e unidades}
+Um bloco tem \num{4096} bytes. A Tabela~\ref{ex:tab} e a
+Equação~\ref{ex:eq} demonstram numeração e referências automáticas.
+\subsection{Detalhe consultável}
+Abreviações, unidades e indicadores precisam de um significado estável.
+\begin{table}[htbp]
+\centering
+\caption{Exemplo de apresentação numérica, sem constituir uma medição nova.}
+\label{ex:tab}
+\begin{tabular}{@{}lr@{}}\toprule
+Parâmetro & Valor \\\midrule
+Bloco (bytes) & \num{4096} \\
+M nas junções & 32 \\
+M nas seleções & 2 \\\bottomrule
+\end{tabular}
+\end{table}
+\begin{equation}
+T_i=R_i+W_i.\label{ex:eq}
+\end{equation}
+\begin{algorithm}[htbp]
+\caption{Procedimento didático para consumo de registros}
+\begin{algorithmic}[1]
+\Require Cursor válido e consumidor de tuplas
+\While{existe próximo registro}
+  \State Obter visão com a página fixada
+  \State Consumir campos antes de avançar o cursor
+\EndWhile
+\Ensure Todas as visões consumidas dentro do seu lifetime
+\end{algorithmic}
+\end{algorithm}
+\begin{lstlisting}[caption={Fragmento ilustrativo da interface, sem nova implementação.}]
+auto reserva = storage.reserve(2);
+auto registro = storage.fetch(tabela, rid, kRandomOnce, reserva);
+sink.emit(registro.view);
+\end{lstlisting}
+\chapter{Figuras vetoriais}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{a-layout.pdf}
+\caption{Formato físico com texto vetorial, apresentado no tamanho de inclusão.}
+\end{figure}
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{b-juncao-gg.pdf}
+\caption{Gráfico da rodada oficial para conferir fonte, símbolos e escala. A análise está no relatório técnico.}
+\end{figure}
+\chapter{Tabela multipágina e bibliografia}
+As linhas seguintes são exclusivamente uma massa de layout, sem dados experimentais.
+\begin{longtable}{@{}rl@{}}
+\caption{Linhas didáticas de demonstração do mecanismo multipágina.}\\
+\toprule Linha & Texto de demonstração \\\midrule\endfirsthead
+\toprule Linha & Texto de demonstração (continuação) \\\midrule\endhead
+\midrule\multicolumn{2}{r}{Continua.}\\\endfoot
+\bottomrule\endlastfoot
+\ExplSyntaxOn
+\int_step_inline:nn {55} {#1 & Linha~didática~para~conferência~de~quebra.\\}
+\ExplSyntaxOff
+\end{longtable}
+\printbibliography
+\end{document}

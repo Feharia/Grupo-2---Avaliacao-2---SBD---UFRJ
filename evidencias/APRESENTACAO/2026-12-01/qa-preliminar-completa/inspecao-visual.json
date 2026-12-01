@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-01",
+  "revisor": "assistente principal; não é revisão independente ou aprovação humana",
+  "pdfs_sha256": {
+    "slides": "2926cbc7d3c81b6f9222b010e5e1ca92d0ead98e3d27995d8074e505e4fa80f0",
+    "slides-notas": "5b1f5ee623895fa72c0d96996c2d1559e8b4e2cc4fb12281095e3ba02d9fee77"
+  },
+  "paginas_projecao": 25,
+  "paginas_notas": 25,
+  "inspecao": "Todas as páginas em cinco folhas de contato por PDF; projeção final conferida novamente após ajuste da legenda de clustering.",
+  "ampliadas_projecao": [
+    5,
+    8,
+    11,
+    13,
+    17,
+    21
+  ],
+  "ampliadas_notas": [
+    1,
+    11
+  ],
+  "notas_apos_ultimo_ajuste": "25 páginas finais com pixels idênticos à renderização inspecionada antes do ajuste de legenda do slide 17.",
+  "resultado": "Sem recortes ou sobreposições identificados. Diagramas e rótulos cabem; hierarquia e paleta consistentes.",
+  "ressalvas": [
+    "Tempo de 28 minutos é previsto; não houve ensaio humano.",
+    "Legibilidade no projetor e distribuição nominal das falas serão conferidas pelo grupo.",
+    "Fontes do rodapé são referências de consulta, não conteúdo essencial a ler em voz alta."
+  ]
+}

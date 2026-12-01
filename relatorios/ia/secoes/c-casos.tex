@@ -1,0 +1,246 @@
+\chapter{Casos de revisão e refatoração}\label{c:casos}
+
+\section{IA-01 — a suíte passava, mas a B+ estava subocupada}\label{c:bplus}
+
+\textbf{Propriedade e falha.} Com bloco de 4096 bytes, cabeçalho de 24 e
+slot de quatro, um registro fixo de 127 bytes permite 31 registros por folha.
+O contrato exige pelo menos 16 em folha não raiz. A carga de 22 registros
+com preenchimento alvo de 70\% gerava folhas com 21 e um registro. O
+multiconjunto podia continuar correto, embora a estrutura violasse seu
+contrato. Além disso, o verificador ignorava a última folha não raiz.
+O fragmento anterior, obtido de \texttt{b61b87b}, explicita essa exclusão:
+\lstinputlisting[float=htbp,caption={Verificador anterior: a condição sobre next excluía a cauda.}]{ia/fragmentos/bplus-antes.cpp}
+
+\textbf{Intervenção.} A correção funde ou redistribui a cauda de folhas,
+reconstrói separadores e links e distribui internos respeitando seus mínimos.
+Para variáveis, o reparo pode repartir um sufixo por custos em bytes; uma
+partição ordenada realmente impossível é rejeitada. Uma raiz folha conserva
+sua exceção de ocupação. A condição de verificação passa a alcançar toda
+folha não raiz:
+\lstinputlisting[float=htbp,caption={Condição no programa congelado: a cauda também é validada.}]{ia/fragmentos/bplus-depois.cpp}
+\FloatBarrier
+
+\textbf{Evidência.} Os 40 testes iniciais passavam. Os primeiros sete novos
+casos tiveram cinco falhas na baseline. Após a revisão normativa dos oráculos,
+os mesmos 19 testes revisados foram ligados à biblioteca original: 13
+falharam e seis controles passaram (E03). Na biblioteca corrigida, os 59
+casos totais passaram em Release e com ASan/UBSan (E04/E05). Cargas vizinhas,
+três níveis, variáveis de tamanhos desiguais e comportamento público ampliaram
+o que a primeira correção cobria. Um revisor encontrou dois casos variáveis
+que a tentativa inicial não resolvia; não se encerrou a tarefa na primeira
+suíte verde.
+
+\textbf{Consequência.} Corrigir a ocupação melhora a validade estrutural,
+mas pode aumentar o trabalho de redistribuição e de planejamento do sufixo.
+O reparo não materializa todos os payloads em RAM; seus metadados crescem
+com o sufixo afetado. Essa operação de carga não é confundida com o orçamento
+$M$ dos operadores de consulta. A comparação de desempenho da
+Seção~\ref{c:desempenho} conserva os custos desfavoráveis.
+
+\section{IA-02 — validar o bloco não bastava para validar o registro}\label{c:paginas}
+
+\textbf{Propriedade e falha.} A região de registros da SlottedPage começa
+em \texttt{free\_hi}. Um slot cujo offset está depois do diretório, porém
+antes dessa fronteira, ainda aponta para espaço livre. A revisão do PR 19
+encontrou uma validação que usava \texttt{free\_lo}. O fragmento anterior é
+uma transcrição da base \texttt{f817771}:
+\lstinputlisting[float=htbp,caption={Baseline da revisão: o limite inferior não representa a região de registros.}]{ia/fragmentos/slot-antes.cpp}
+No candidato \texttt{2f0148c}, somente o limite e o diagnóstico mudam:
+\lstinputlisting[float=htbp,caption={Validação corrigida do slot vivo.}]{ia/fragmentos/slot-depois.cpp}
+\FloatBarrier
+
+O teste unitário \texttt{RejeitaSlotNaRegiaoLivre} constrói a página segundo
+o layout público. A fronteira exata deve funcionar; offsets no início ou no
+último byte da região livre devem ser recusados em leitura, compactação e
+inserção, preservando a página quando a operação falha. É uma regressão funcional do formato de armazenamento.
+
+\textbf{Falha de alocação correlata.} O prefetch podia trazer ao pool um
+bloco numericamente existente no extent, mas livre no bitmap. Uma alocação
+posterior falhava porque o bloco novo já estava em cache. A correção acrescenta
+\texttt{if (files\_.is\_free(b.file, b.block)) continue;} antes da antecipação.
+O teste de integração confere lacunas nunca alocadas e liberadas, conteúdo,
+leituras manuais e a continuação até um bloco alocado depois da lacuna.
+
+\textbf{Evidência.} Duas falhas antes, duas aprovações depois (E08/E09).
+O prefetch fazia oito leituras onde bastavam uma ou duas e desencadeava
+o erro de alocação. A suíte daquela etapa passou com 89 testes principais
+e 11 de memória, também com ASan/UBSan. O patch completo, preservado junto
+aos fragmentos, permite distinguir essas duas correções da validação anterior
+de cabeçalhos malformados feita por outro conjunto de commits.
+
+\section{IA-03 — o máximo do esquema tornava uma junção viável em inviável}\label{c:sort}
+
+O planejamento de runs do sort-merge usava o tamanho máximo declarado do
+registro. Um VarChar grande no esquema não implica registros efetivamente
+grandes. A combinação de registros curtos e $M$ limitado era rejeitada apesar
+de os dados caberem no orçamento. Não se corrigiu o caso atribuindo memória
+extra ao executor nem alterando o arquivo de entrada.
+
+A estatística \texttt{max\_record\_bytes} passou a registrar o máximo
+codificado observado nas cargas existentes, a ser atualizada por inserção e
+recalculada na reorganização. Depois de remoções conserva um limite superior
+até reorganizar. O máximo do esquema continua disponível em \texttt{r}; o
+planejamento usa o limite observado para runs, cobrando diretórios e descritores.
+Capacidade zero para entrada não vazia torna o plano explicitamente inviável.
+
+Três testes de integração cobrem limites declarados 24/1000/4050, memória
+de cinco ou 16 páginas, manutenção que muda comprimentos e um registro
+realmente grande. Todos falharam antes e passaram depois (E10/E11). Os pares
+esperados decorrem das chaves de entrada, não da capacidade calculada pelo
+planejador. A etapa passou 103 casos C++ com sanitizers; o perfil reduzido
+pareado de 168 cenários não mudou leituras, escritas ou flush (E24).
+
+Essa equivalência é limitada ao perfil comum. Os novos casos viabilizados
+pelas regressões não existiam naquele inventário, e não podem ser anunciados
+como uma aceleração de consultas que a baseline executava. A estatística
+permanece conservadora e não prevê exatamente qualquer distribuição de
+tamanhos. Houve um campo constante adicional por tabela, sem nova varredura
+de planejamento.
+
+\section{IA-04 — cobrar o diretório e respeitar seus limites no BNL}\label{c:bnl}
+
+Limitar o tamanho de um vetor não basta se suas molduras continuam disponíveis
+como cache ao mesmo tempo. A revisão do orçamento passou a reter as molduras
+correspondentes ao diretório de \texttt{RecordView}; a condição operacional é
+$\mathit{chunk}+1+\mathit{dir\_frames}\le M$. O restante do heap de controle
+fica declarado e é observado separadamente do diretório.
+
+Depois, uma página externa densa ainda podia ser recusada pelo plano apesar
+de o executor poder processá-la em parcelas. A correção preserva o cursor e
+os guards da página parcialmente consumida, limita o diretório às molduras
+disponíveis e permite $M=3$. Se a retomada de página produz uma rodada vazia,
+a interna não é varrida novamente. O teste de estimativa foi ajustado
+separadamente para considerar também o número de entradas do diretório.
+
+\begin{table}[htbp]\centering
+\caption{Fronteira dirigida do BNL: mesmas entradas e contagens manuais (E25).}\label{c:bnl-tabela}
+\begin{tabular}{@{}rll@{}}\toprule
+Linhas externas & Antes & Depois \\\midrule
+169 & 169 pares; 3 leituras & 169 pares; 3 leituras \\
+170 & 170 pares; 5 leituras & 170 pares; 3 leituras \\
+171 & inviável & 171 pares; 5 leituras \\\bottomrule
+\end{tabular}\end{table}
+
+As duas novas regressões falharam antes (E12). O log final (E13) tem três
+aprovações porque inclui também o teste unitário da estimativa; não são três
+regressões de integração. O teste de memória com $M=3$ observou diretório
+de 4080 bytes e pico de heap de 4860 bytes com registros densos e 5002 com
+variáveis: 780/922 bytes de controle, dentro do limite declarado de 1408
+(E14). Isso não é RSS nem soma de todas as alocações ao longo da execução.
+
+O perfil comum de 168 cenários manteve a E/S. A contagem de páginas por
+rodadas continua um modelo aproximado: arredondamentos por fronteiras de
+página e cache podem fazer a execução diferir do limite global. A alteração
+não foi calibrada para fazer estimativa e medida coincidirem.
+
+\section{IA-05 — uma rodada não pode declarar sucesso após falhar}\label{c:manutencao}
+
+O diagnóstico para congelamento separou duas lacunas. A ocupação exportada
+confundia blocos usados com o comprimento lógico reservado por extents.
+Foram acrescentados \texttt{file\_total} e \texttt{reserved\_free}, reconciliados
+com bitmap e tamanhos dos arquivos. Seis regressões de integração falharam
+antes e passaram depois (E15/E16). O $b$ usado no custo das consultas não
+foi substituído pelo número de blocos reservados: são conceitos distintos.
+
+No caminho de manutenção, o processo podia retornar zero mesmo depois de
+uma verificação estrutural reprovar. O teste da CLI injeta uma falha no
+executável de teste, após chamar a verificação real; não introduz uma opção
+de falha no programa normal. Antes, o teste reprovava porque a CLI anunciava
+sucesso; depois, ela retorna um e não anuncia conclusão (E17/E18). Um oráculo
+de multiconjunto com variáveis e duplicatas, antes/depois de manutenção e
+reorganização, já passava: foi ampliação de cobertura, sem novo defeito de
+tuplas demonstrado.
+
+A revisão independente ainda encontrou o executável injetor ausente do
+Makefile. Incluí-lo foi necessário para que a verificação não dependesse
+somente do CMake. A etapa final registrou 103 testes principais, 11 de memória
+e 69 Python aprovados, além do caminho Make com o substituto local (E26).
+
+\section{IA-06 — aumento de E/S não é automaticamente falha da correção}\label{c:memoria-io}
+
+O PR 19 mudou o contrato efetivamente aplicado: índices passaram a consumir
+as páginas da reserva da operação. Na referência, um cache de índices de
+16 molduras coexistia com $M=2$ na seleção; no candidato, dados e índices
+disputam essas duas molduras. A comparação reduzida entre \texttt{4091762}
+e \texttt{a6b3d48} teve 168 cenários pareados, 29 alertas de aumento e quatro
+reduções, com ambos os lados conferidos por tuplas completas no SQLite (E27).
+
+\begin{table}[htbp]\centering\small
+\caption{Decomposição de leituras no lote reduzido de 100 pontos, não na rodada oficial (E19).}\label{c:io-tabela}
+\begin{tabular}{@{}llrr@{}}\toprule
+Caminho & Política & Total antes $\to$ depois & Índice antes $\to$ depois \\\midrule
+CPF, Hash secundário & LRU & $116\to195$ & $19\to96$ \\
+CPF, Hash secundário & MRU & $119\to195$ & $22\to97$ \\
+DRE, B+ primária & LRU & $103\to108$ & $1\to6$ \\
+DRE, B+ primária & MRU & $102\to202$ & $1\to98$ \\\bottomrule
+\end{tabular}\end{table}
+
+O maior aumento de escritas foi de dois blocos por cenário; não houve aumento
+do flush final. O resultado é consistente com a menor memória efetivamente
+disponível para cache e auxiliares. Não é uma ablação que isole causalmente
+cada mudança do PR, nem uma comparação de otimizações sob o mesmo orçamento
+efetivo. Também não é o número de operações físicas do SSD: são transferências
+arquivo--buffer.
+
+O gate continua emitindo alertas para investigação, mas não reprova toda
+elevação de E/S. Rejeitar aumentos sem considerar o contrato incentivaria
+preservar uma implementação que usa memória além de $M$. O critério adotado
+foi manter resultados corretos, comparação válida e recursos explicitados,
+sem ocultar o custo que a correção trouxe.
+
+\section{IA-07 — especializar o hash depois de confrontar o domínio}
+\label{c:hash-inteiro}
+\textbf{Natureza.} Revisão de eficiência e escolha de projeto. A função
+anterior não foi demonstrada como causadora de perda de tuplas; sua dispersão
+criava overflow evitável nos inteiros da carga. Após a crítica e a análise
+inicial, o usuário autorizou decidir pela alternativa apropriada (E38). A mudança
+foi isolada em candidato identificado por base d95acc6 mais patch
+\texttt{hash-1fe318d6ce92}, sem inventar novo SHA ou alterar a tag anterior.
+O código foi registrado depois no commit \texttt{\CodigoEntregaCurto},
+conferido contra as fontes medidas. Essa otimização parte de uma referência já revisada, distinta do primeiro
+snapshot b61b87b. Seus ganhos não são apresentados como uma comparação
+integral com a primeira geração.
+
+\textbf{Esperado independente.} Com 17 buckets, 51 inteiros consecutivos
+distribuem três registros por bucket. Os registros dirigidos cabem quatro
+por página; zero overflow é suficiente. O secundário foi exercitado também
+diretamente com 3400 chaves, 200 entradas por bucket e capacidade 203.
+Essa carga dirigida é aproximadamente 0,985, distinta do alvo automático
+0,8 da bancada. Resíduos de negativos/extremos foram fixados por cálculo
+modular, sem usar o helper para definir o esperado.
+
+\textbf{Antes/depois.} Na biblioteca original, a bateria final reprovou
+quatro dos cinco testes (E30); o controle de manutenção passou. O candidato
+aprovou os cinco (E31). Uma primeira versão tinha somente quatro casos;
+a revisão independente pediu reforçar o contrato dos extremos e o consumidor
+secundário. O novo caso também rejeitou um mutante que mantinha só o
+secundário na função antiga, com seis páginas de overflow. Não se apresenta
+esse refinamento como cobertura já existente na primeira tentativa.
+
+Antes, ambos os arquivos calculavam \texttt{hash\_key(k,0) \% buckets}.
+Depois, ambos usam o helper interno abaixo, transcrito da fonte preservada:
+\lstinputlisting[language=C++]{../docs/revisao-final/gerado-hash/h-helper.cpp}
+
+A mudança evita \texttt{abs(INT64\_MIN)} e o cast unsigned de negativos;
+strings mantêm o cálculo anterior. A rotina comum com seed e os temporários
+do Hash Join permanecem intactos. O outro lado de uma junção pré-particionada
+é roteado pelo cálculo do arquivo, preservando a compatibilidade. O diff
+completo é E36.
+
+\textbf{Efeito medido.} A suíte completa aprovou 108+11 casos C++ normais e
+com ASan/UBSan (E32/E33), e 69 Python sem skips (E34). A execução posterior
+com LSan aprovou os 119 casos C++, sem diagnósticos nas suítes (E43/E44).
+A nova bancada e a
+referência SQLite aprovaram as 168 configurações e as tuplas do perfil
+reduzido. Os 26 arquivos de entrada coincidem com os arquivados (E37).
+Nas 504 operações pareadas, 16 combinações reduziram E/S e 152 empataram,
+sem aumento de leituras/escritas (E29/E35). A faixa alta de curso em Hash
+com clustering caiu de 668 para 375, mudando a recomendação frente à B+
+de 477 nesse domínio, com fill 0,7 na B+. Essa comparação entre organizações
+também inclui a diferença de densidade das páginas; não invalida a redução
+668 para 375 obtida mantendo os demais parâmetros. O técnico apresenta
+todos os resultados e estimativas.
+
+\textbf{Limite.} Domínios periódicos podem colidir. A evidência de uma
+base/semente não demonstra ótimo global nem aceleração temporal: 37 grupos
+não convergiram em tempo, embora E/S sim.

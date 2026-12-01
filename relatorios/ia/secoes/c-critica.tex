@@ -1,0 +1,141 @@
+\chapter{Análise crítica e post-mortem}\label{c:critica}
+
+\section{O que a primeira geração não garantiu}\label{c:licoes}
+
+O protótipo preservado já tinha quatro camadas, algoritmos, testes e bancada.
+Ainda assim, uma suíte verde coexistia com ocupação B+ inválida e orçamento
+auxiliar insuficientemente explicitado. A capacidade de produzir as partes
+do programa não garantiu os contratos entre elas. Os defeitos mais importantes
+apareceram quando o caso foi escolhido pelo limite estrutural ou pelo recurso
+efetivo, e não pela mesma base pequena com que a geração havia sido validada.
+
+O caso da B+ mostrou que confiar no \texttt{verify} para testar o próprio
+\texttt{verify} mantém um ponto cego compartilhado. A revisão dos oráculos
+mudou o objeto de confiança: de resultados calculados pelo motor para
+propriedades derivadas do contrato e bytes conhecidos. O caso do prefetch
+mostrou outro tipo de falha: existência numérica de uma página e posse de
+alocação são propriedades diferentes. A correção foi pequena porque a
+reprodução isolou essa distinção antes de alterar o componente inteiro.
+
+A memória revelou uma diferença entre intenção e mecanismo: documentar
+que um vetor cabe em $M$ não impede o pool de reutilizar as mesmas molduras
+como cache. Foi necessário reter os recursos e medir alocações vivas. A
+estatística máxima observada no sort-merge, por sua vez, corrigiu a premissa
+de um plano sem mudar os dados para facilitar a aprovação. Esses casos
+reforçam que contrato, estimativa, execução e métrica precisam ser conferidos
+como partes distintas.
+
+\section{O próprio processo assistido precisou de revisão}\label{c:processo}
+
+Os registros contêm erros dos testes e da infraestrutura, além dos do motor.
+O primeiro oráculo CBD-001 incorporava conhecimento da implementação e foi
+revisto. Em testes de memória do colaborador, uma alocação não usada foi
+eliminada pelo compilador; exigir que aquela alocação fosse observada tornava
+o teste inadequado. Um limite absoluto também dependia da biblioteca padrão.
+Esses episódios estão narrados no \texttt{POST\_MORTEM}, mas não recebem
+aqui o mesmo nível de reconstrução de baseline que os casos históricos IA-01--IA-06.
+
+No CI, a expressão \texttt{runner.temp} em um contexto de workflow inadequado
+impediu até iniciar os jobs. Em outra etapa, o driver de E/S do candidato
+acessava campos que ainda não existiam nos headers da referência. Corrigir
+o driver exigiu compatibilidade de compilação entre versões, sem preencher
+com zero as métricas indisponíveis. Mais tarde, o auxiliar da rodada oficial
+contou todas as linhas de convergência como medidas, ignorando oito grupos
+legitimamente não executados. A correção filtrou as chaves medidas e
+aproveitou os resultados existentes, sem repetir a bancada ou modificar o
+programa para satisfazer a asserção.
+
+A documentação também foi assistida e revisada. A geração de tabelas de B
+perdeu precisão numa mediana com meia unidade; um teste revelou a falha.
+O publicador de A inicialmente conferia somente fontes registradas pelo TeX;
+três regressões mostraram que mudanças em Bib/DOT/Makefile podiam passar
+sem um novo PDF. Foram acrescentados hashes desses insumos. Esses são
+defeitos dos auxiliares documentais novos, não do motor congelado, e não
+devem ser usados para inflar o número de defeitos corrigidos do SBD.
+
+\section{Decisões que preservaram a validade}\label{c:decisoes-validade}
+
+Mantiveram-se snapshots e evidências RED mesmo depois dos resultados GREEN.
+Uma falha em log antigo não é, portanto, falha atual; apagá-la destruiria a
+comparação que o professor pede. Patches corrigidos por uma segunda revisão
+não foram apresentados como se a primeira tentativa tivesse sido suficiente.
+Justificativas reconstruídas na documentação foram identificadas como tal,
+sem atribuição retroativa de decisões ao grupo.
+
+O orçamento $M$ foi preservado mesmo quando isso elevou leituras, e o programa
+foi congelado antes da produção textual. Não se ajustaram fórmulas apenas
+para coincidir com os resultados; diferenças de cache, arredondamento,
+ocupação e dispersão continuaram documentadas. Também permaneceu explícita
+a interpretação de \texttt{natural\_join}: campos PK/FK fornecidos e
+concatenação dos dois operandos, comparada com \texttt{JOIN ON} no SQLite,
+sem resolução automática do \texttt{NATURAL JOIN} SQL por nomes comuns.
+
+\section{A revisão dos relatórios também encontrou limites}\label{c:revisao-relatorios}
+
+Depois da redação, uma revisão assistida trazida por um integrante apontou
+justificativas insuficientes. O texto atribuía o chunk 16 do BNL à cobrança
+de memória auxiliar, mas 26 páginas externas, cinco de diretório e uma
+interna cabem em M=32. O handoff registra outra intenção: deixar cache para
+observar diferenças entre políticas. Uma explicação plausível do mecanismo
+não substitui a razão da escolha experimental.
+
+Um estudo suplementar executou a mesma implementação com parâmetros públicos,
+sem substituir o programa ou a rodada oficial. Nas 48 execuções, contagem e
+checksum coincidiram com a referência oficial já validada em SQLite; os
+18 controles reproduziram também a E/S original. Em Heap/LRU, chunk 26
+reduziu o BNL de \num{70141} a \num{43021} leituras. Na busca por DRE/LRU,
+elevar M de 2 a 8 reduziu a B+ de \num{3041} a \num{1242}, enquanto o Hash
+passou de \num{1007} a 995. São comparações de configuração, não novos
+exemplos de refatoração antes/depois. Os resultados completos e a política
+MRU estão no estudo suplementar do relatório técnico.
+
+Uma contagem analítica sobre as chaves oficiais também encontrou menos
+overflow com módulo inteiro que com a mistura congelada: 87 e 495 páginas
+de overflow nos arquivos por DRE passariam a zero. Nessa etapa não se executou
+um motor com outra função, portanto ainda não havia ganho de consultas medido. A justificativa
+anterior sobre usar toda a chave foi retirada: módulo por primo não equivale
+a selecionar apenas seu sufixo. Permanecia uma limitação da escolha de hash,
+sem alegar que já estivesse corrigida naquela etapa. Depois da autorização
+do usuário, IA-07 implementou e validou um candidato com especialização,
+com resultados próprios separados da versão congelada anterior.
+
+A revisão ainda levou a explicitar que os secundários não clustering de
+D/E não são usados nas junções e que B/D em Curso--Aluno mudam dois fatores.
+Driver, resultados, resposta aos apontamentos e cálculo analítico foram
+preservados em \path{evidencias/REVISAO_RELATORIOS/}. Os testes de estresse
+adicionais relatados pelo colega não vieram acompanhados de fontes ou logs;
+não foram incorporados como execuções reproduzíveis do grupo. Essa revisão
+mostra por que texto gerado, mesmo com fontes localizáveis, também exige
+conferir a suficiência de cada justificativa e o alcance das conclusões.
+
+As duas escolhas afetam mecanismos distintos de custo. Aumentar o chunk
+reduz as passagens do BNL pela interna; não muda seu caráter de varreduras
+repetidas quando a externa excede a reserva. Especializar o hash reduz
+cadeias na distribuição avaliada, mas preserva o pior caso de colisões.
+O ganho medido não demonstra uma mudança de complexidade assintótica.
+
+\section{Limitações e responsabilidade final}\label{c:limites}
+
+A principal lacuna histórica é a ausência da resposta literal inicial e
+de uma exportação integral de todas as conversas. A transcrição de prompts
+e o primeiro snapshot são úteis, mas não tornam a trajetória completamente
+observável. Autocorreções relatadas pelo gerador não são atribuídas a uma
+revisão humana posterior. Não há desenho experimental para medir a eficácia
+de Claude, Codex ou de cada skill, nem esforço humano em horas registrado
+de forma adequada para uma comparação de produtividade.
+
+Os resultados de estresse e a comparação SQLite têm escopo declarado.
+Na execução com LSan, não foram detectados vazamentos nos caminhos da suíte.
+Não se mediu cobertura percentual nem ausência de erro em todo caminho. O
+programa é uma bancada acadêmica, sem transações, concorrência ou recuperação
+de um catálogo completo em outro processo. Não se extrapola a avaliação para
+uso de produção.
+
+O material está completo para revisão: código e logs localizáveis, casos
+críticos no corpo, prompts transcritos, fragmentos anteriores e posteriores,
+testes de estresse e efeitos favoráveis e desfavoráveis. A aprovação para
+entrega depende dos integrantes abrirem as evidências, compreenderem as
+decisões e corrigirem o que a revisão encontrar. A conclusão sustentada é
+que o controle de qualidade precisou de contratos explícitos, testes capazes
+de reprovar e comparação entre versões; a geração automática, isoladamente,
+não forneceu essas garantias.

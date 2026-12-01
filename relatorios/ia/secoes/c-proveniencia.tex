@@ -1,0 +1,106 @@
+\chapter{Escopo e proveniência}\label{c:proveniencia}
+
+Este relatório examina como a geração assistida por IA foi transformada em
+uma bancada de banco de dados verificável. Seu objeto é o processo de revisão:
+o que os testes iniciais deixaram passar, como os defeitos foram reproduzidos,
+quais intervenções alteraram o código e quais resultados sustentam o estado
+congelado. A arquitetura e a avaliação comparativa completas estão no
+\emph{Relatório técnico}; aqui, os custos aparecem quando esclarecem uma
+correção ou seu efeito adverso. Essa separação atende aos dois produtos
+exigidos pelo enunciado, sem tomar volume de código ou fluência da IA como
+evidência de autoria e correção\cite{a-enunciado}.
+
+O programa de referência é o commit
+\path{d95acc612b7885e6d35839f15c227c1cd527fca0}, marcado por
+\texttt{entrega-programa-2026-11-27}. A produção deste relatório, em
+29/11/2026, inicialmente usou as evidências históricas. A revisão posterior
+acrescentou sensibilidade de parâmetros e um candidato de hash identificado
+por \texttt{d95acc6 + hash-1fe318d6ce92}, com testes e bancada novos,
+sem substituir a tag anterior. Os seis primeiros casos são históricos;
+IA-07 e o estudo posterior têm registros próprios. Seus logs, entradas e versões são
+identificados ao longo do texto e no Apêndice~\ref{c:indice-evidencias}.
+O \path{POST_MORTEM.md} da raiz preserva os registros cronológicos; este
+documento faz sua síntese crítica, sem substituir os registros originais.
+
+\section{O que realmente foi preservado}\label{c:limite-bruto}
+
+O primeiro snapshot Git disponível é
+\path{b61b87b4c3363e84eb199a21afaaee063a74e775}, de 08/11/2026.
+Sua mensagem o identifica como protótipo gerado por IA. O arquivo
+\path{PrototipoIA/Implementacao/PROMPTS.md} transcreve oito prompts e atribui
+a sessão a \emph{Claude Opus 5.5, no Claude Code}. Essa identificação é uma
+declaração histórica do documento, não uma verificação independente de
+versão por metadados do provedor. O registro também descreve autocorreções
+e alterações feitas a pedido do usuário antes da preservação disponível.
+
+\textbf{Não dispomos da primeira resposta literal e integral da IA antes
+dessas iterações.} Tampouco existe, no conjunto de tags consultado, a tag
+\texttt{ia-bruto-v1} sugerida por aquele documento. Não a criamos
+retrospectivamente. Para permitir consulta offline, incluímos
+\path{docs/frente-c/bruto/snapshot-b61b87b-implementacao.tar.gz}, extraído
+diretamente do Git, com hash em \path{docs/frente-c/gerado/proveniencia.json}.
+Ele é o \emph{código do primeiro snapshot preservado}, não uma exportação da
+primeira geração. Os fragmentos anteriores às correções apresentados nos
+casos são transcrições dessas revisões identificadas.
+
+Isso constitui uma limitação de atendimento histórico do requisito de
+``código bruto'': oferecemos o material disponível e sua origem, sem afirmar
+que recuperamos um registro ausente. Em particular, as autocorreções iniciais
+descritas apenas em \texttt{PROMPTS.md} não têm uma execução antes/depois
+equivalente à dos casos com logs preservados. Elas são relatos, não resultados
+reproduzidos neste relatório. O usuário orientou prosseguir sem aguardar
+eventuais exportações em poder de terceiros.
+
+\section{Ferramentas e intervenção humana}\label{c:ferramentas}
+
+Os registros identificam duas famílias de assistência: Claude Code na geração
+e em correções do colaborador, e Codex nos testes, revisões, correções locais,
+infraestrutura e documentação. Não se deduz a contribuição individual dos
+seis integrantes pelo autor de um squash, por uma assinatura
+\texttt{Co-Authored-By} ou por estatísticas de linhas. As versões exatas de
+todos os modelos Codex históricos não estão registradas de forma uniforme;
+não as completamos por inferência.
+
+A intervenção humana verificável inclui delimitar o escopo, escolher a
+semântica de memória, exigir regressões antes de editar a implementação,
+questionar a independência dos testes e autorizar publicação, integração e
+congelamento. As alterações de código foram também assistidas por IA;
+``correção do grupo'' não significa que todo patch tenha sido digitado
+manualmente. Os prompts-chave e as decisões documentadas permitem examinar
+essa direção humana. A responsabilidade final pelo entendimento e pela
+entrega continua sendo dos integrantes, cuja revisão deste conjunto está
+pendente.
+
+As skills foram instrumentos de execução. Nos testes de CBD-001 há uso
+registrado de \texttt{cpp-testing}\footnote{Fonte: \url{https://github.com/affaan-m/ECC/blob/main/skills/cpp-testing/SKILL.md}.}.
+Na documentação, \texttt{scientific-writing}\footnote{Fonte: \url{https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/scientific-writing/SKILL.md}.}
+orientou a redação ligada às evidências, e
+\texttt{scientific-visualization}\footnote{Fonte: \url{https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/scientific-visualization/SKILL.md}.}
+apoiou a apresentação dos dados. A skill
+\texttt{pdf}\footnote{Fonte: \url{https://github.com/openai/skills/blob/main/skills/.curated/pdf/SKILL.md}.}
+orientou a inspeção das páginas;
+\texttt{requesting-code-review}\footnote{Fonte: \url{https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md}.}
+e \texttt{verification-before-completion}\footnote{Fonte: \url{https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md}.}
+apoiaram a revisão independente e a conferência dos artefatos.
+Os links identificam as fontes; os hashes das cópias locais estão nos
+registros de proveniência. A referência da biblioteca é mantida\cite{b-skills}.
+Não foi medido o efeito de cada skill sobre a qualidade ou a produtividade.
+
+\section{Linha de evolução}\label{c:linha-tempo}
+\begin{table}[htbp]\centering\small
+\caption{Marcos de evidência, sem equiparar commits a contribuições individuais.}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Marco & Referência & Significado \\\midrule
+08/11 & \texttt{b61b87b} & Primeiro snapshot preservado; 40 testes iniciais.\\
+12/11 & \texttt{4d5f1b6} & Regressões CBD-001 antes da alteração do motor.\\
+12/11 & evidências CBD-001 & Correção, desempenho e revisão normativa dos oráculos.\\
+16--17/11 & histórico P/CBD/BENCH & Memória, matriz, indicadores e verificadores.\\
+22--23/11 & \texttt{2f0148c}, \texttt{b1c0de5} & Revisão local do PR 19 e testes adicionais.\\
+23/11 & \texttt{8569e0e} & Ocupação e falha de manutenção impedindo sucesso falso.\\
+27/11 & \texttt{d95acc6} & Manifesto, integração, rodada oficial e congelamento.\\
+28--29/11 & branches documentais & Primeira versão dos relatórios sobre a referência congelada.\\
+29--30/11 & \texttt{hash-1fe318d6ce92} & Candidato especializado, nova rodada e revisão dos relatórios.\\
+01/12 & \texttt{\CodigoEntregaCurto} & Código versionado; ligação por hashes ao candidato medido.\\
+\bottomrule\end{tabularx}
+\end{table}
+

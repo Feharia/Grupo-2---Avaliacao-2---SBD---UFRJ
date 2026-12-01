@@ -1,0 +1,6 @@
+acesso	y	mediana	minimo	maximo	n
+DRE: Heap	4.91	326.68	317.772	327.435	3
+DRE: B+ primária	3.91	3.041	3.036	3.051	3
+DRE: Hash primário	2.91	1.007	1.004	1.01	3
+CPF: Heap	1.91	319.669	312.002	328.99	3
+CPF: Hash secundário	0.91	1.992	1.987	1.993	3

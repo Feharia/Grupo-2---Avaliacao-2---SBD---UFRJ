@@ -1,0 +1,116 @@
+\section{Sensibilidade após a revisão dos relatórios}
+\label{b:sensibilidade}
+
+Os experimentos desta seção foram definidos depois da análise principal,
+em resposta à revisão de um integrante, e executados em 29/11. Não são
+hipóteses pré-registradas nem substituem a rodada oficial de 27/11. O motor
+permaneceu em d95acc6. Um driver auxiliar reutilizou a geração e a carga
+da bancada, construiu somente as quatro organizações necessárias e chamou
+as interfaces públicas de seleção e junção. Os seis CSVs gerados são
+idênticos aos dados oficiais; as buscas usam os mesmos lotes 1, 2 e 3.
+
+Variou-se apenas o chunk na junção Heap Aluno--Inscrição, com M=32, ou M na
+igualdade por DRE, com mil chaves por lote. Cada condição foi executada três
+vezes, com LRU e MRU, buffer invalidado antes de cada operação, prefetch e
+toss-immediate desligados. A ordem dos valores foi invertida na segunda
+repetição. São repetições na mesma base, não bases independentes. O estudo
+tem número fixo de repetições e não avalia convergência de tempo.
+
+As 48 execuções concordaram em contagem e checksum com os resultados
+oficiais já validados em SQLite. Os 18 controles com chunk 16 ou M=2
+reproduziram também as leituras e escritas originais. Todas tiveram zero
+escritas e zero flush final. As tabelas mostram medianas de leituras; não
+se extrai inferência sobre tempo de parede. Driver, comandos, hashes e
+resultados estão em
+\path{evidencias/REVISAO_RELATORIOS/2026-11-29-correcao/sensibilidade/}.
+
+\subsection{O chunk altera o custo e a diferença entre políticas}
+\label{b:sensibilidade-bnl}
+\begin{table}[htbp]
+\centering
+\caption{BNL em Heap, M=32. Medianas de três repetições; os valores não variaram entre elas. O diretório é cobrado na reserva.}
+\label{b:tab-sensibilidade-bnl}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Chunk & Diretório & Reserva ocupada & Cache livre & LRU & MRU \\
+\midrule
+16 & 3 & 20 & 12 & \num{70141} & \num{69648} \\
+26 & 5 & 32 & 0 & \num{43021} & \num{43020} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Em LRU, passar de 16 a 26 reduz leituras em 38,7\%, pelas 25 passagens da
+interna em vez de 41. A diferença LRU--MRU passa de 493 leituras a uma
+(0,0023\%), um empate prático.
+Logo, o pequeno ganho de MRU da rodada principal depende da configuração
+com cache livre; não é uma vantagem independente da divisão de M.
+BNL ainda custa mais que Sort-Merge (\num{11723}) e Partition-Hash
+(\num{7075}) nesse par em Heap. O ensaio corrige a interpretação do seu
+custo, sem inverter esse ranking e sem demonstrar um chunk ótimo para
+todas as entradas ou distribuições.
+
+\subsection{A vantagem pontual depende do orçamento e da política}
+\label{b:sensibilidade-m}
+\begin{table}[htbp]
+\centering
+\caption{Igualdade por DRE: mediana de leituras por lote de mil chaves, nos mesmos três lotes. Nenhuma escrita.}
+\label{b:tab-sensibilidade-m}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+M & B+ LRU & Hash LRU & B+ MRU & Hash MRU \\
+\midrule
+2 & \num{3041} & \num{1007} & \num{3037} & \num{1009} \\
+4 & \num{1715} & \num{1005} & \num{3025} & \num{1007} \\
+8 & \num{1242} & \num{995} & \num{3007} & \num{1003} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Em LRU, a razão B+/Hash diminui de cerca de 3,02 para 1,25. Com M=8, os
+lotes B+ variaram de \num{1234} a \num{1243} leituras e os lotes Hash de
+991 a \num{1001}. O aumento de M favorece a retenção dos caminhos da árvore;
+não é correto explicar M=2 dizendo que uma página de raiz não cabe em
+duas molduras. A B+ tem altura três e quatro páginas internas no total.
+Em MRU, a B+ melhora pouco: orçamento e política atuam em conjunto.
+Hash permanece mais barato nos valores testados, mas a magnitude da
+vantagem não deve ser extrapolada a qualquer memória ou política.
+
+\subsection{Dispersão: alternativa melhor nos inteiros desta base}
+\label{b:sensibilidade-hash}
+Uma análise separada aplicou a função congelada, com seed zero, às chaves
+dos CSVs oficiais e comparou com módulo inteiro pelo mesmo número de
+buckets. Para os registros fixos sem remoções, contou-se o preenchimento
+das páginas até sua capacidade, incluindo uma página primária mesmo nos
+buckets vazios. A contagem reproduziu o overflow e a cadeia máxima das
+estatísticas atuais antes de calcular a alternativa.
+
+\begin{table}[htbp]
+\centering
+\caption{Distribuição calculada, função atual $\to$ módulo inteiro. Cadeia inclui a página primária. Não são medições de consultas com um motor alterado.}
+\label{b:tab-sensibilidade-hash}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Organização & Overflow & Vazios & Cadeia máxima \\
+\midrule
+Aluno por DRE & $87\to0$ & $0\to0$ & $2\to1$ \\
+Inscrição por DRE & $495\to0$ & $2\to0$ & $2\to1$ \\
+Aluno por curso & $580\to549$ & $80\to11$ & $14\to5$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os DREs sequenciais e sua repetição em Inscrição favorecem o módulo nesta
+carga. Em curso, separar melhor as chaves reduz colisões entre grupos,
+mas não elimina o overflow causado pela repetição de cada chave.
+Contar somente páginas de overflow daria 13 e 4 para as cadeias de curso,
+em vez de 14 e 5; a convenção precisa acompanhar os números.
+
+A comparação mostra uma fraqueza da escolha congelada, não um ganho medido
+de E/S de consultas ou superioridade universal do módulo. A rotina atual é
+compartilhada por arquivos, índices e particionamento com seeds; substituí-la
+exigiria revisar esses consumidores e repetir as operações afetadas.
+Nessa etapa analítica não se alterou a implementação. O candidato executado
+posteriormente é descrito no Capítulo~\ref{h:candidato}. O script
+\path{contagem_hash.py} e seus resultados estão no diretório de evidências
+\path{REVISAO_RELATORIOS/2026-11-29/}.

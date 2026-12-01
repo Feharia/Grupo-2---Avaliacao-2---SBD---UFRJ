@@ -1,0 +1,14 @@
+test_authorized_single_push_destination_is_accepted (__main__.PublicationBoundaryTests.test_authorized_single_push_destination_is_accepted) ... ok
+test_bibliographic_proposal_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_bibliographic_proposal_changed_after_qa_is_rejected) ... ok
+test_diagram_source_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_diagram_source_changed_after_qa_is_rejected) ... ok
+test_different_push_destination_is_rejected (__main__.PublicationBoundaryTests.test_different_push_destination_is_rejected) ... ok
+test_existing_draft_pr_is_reused_for_exact_five_tasks (__main__.PublicationBoundaryTests.test_existing_draft_pr_is_reused_for_exact_five_tasks) ... ok
+test_existing_ready_pr_is_rejected_before_comments_or_status_updates (__main__.PublicationBoundaryTests.test_existing_ready_pr_is_rejected_before_comments_or_status_updates) ... ok
+test_historical_sources_are_bound_in_the_qa (__main__.PublicationBoundaryTests.test_historical_sources_are_bound_in_the_qa) ... ok
+test_makefile_changed_after_qa_is_rejected (__main__.PublicationBoundaryTests.test_makefile_changed_after_qa_is_rejected) ... ok
+test_multiple_push_destinations_are_rejected (__main__.PublicationBoundaryTests.test_multiple_push_destinations_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.016s
+
+OK

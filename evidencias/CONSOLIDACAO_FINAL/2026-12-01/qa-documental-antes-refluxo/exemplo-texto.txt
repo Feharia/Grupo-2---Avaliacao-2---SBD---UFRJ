@@ -1,0 +1,205 @@
+Amostra do padrão editorial
+  Documento interno de validação visual
+
+
+      Grupo 2 — COS480/UFRJ
+
+           Novembro de 2026
+Sumário
+
+1 Texto, hierarquia e referências                                                                3
+  1.1 Texto e unidades . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   3
+      1.1.1 Detalhe consultável . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3
+
+2 Figuras vetoriais                                                                              4
+
+3 Tabela multipágina e bibliografia                                                              6
+1 Texto, hierarquia e referências
+
+  Esta amostra permite conferir o estilo antes da revisão dos relatórios. Os conteúdos didáticos
+desta amostra não acrescentam resultados à rodada. As vistas arquiteturais selecionam elementos
+pertinentes à pergunta do leitor [1]; a aplicação concreta está no relatório técnico.
+
+1.1 Texto e unidades
+
+Um bloco tem 4 096 bytes. A Tabela 1.1 e a Equação 1.1 demonstram numeração e referências
+automáticas.
+
+1.1.1 Detalhe consultável
+Abreviações, unidades e indicadores precisam de um significado estável.
+
+
+      Tabela 1.1: Exemplo de apresentação numérica, sem constituir uma medição nova.
+                                    Parâmetro        Valor
+                                    Bloco (bytes)     4 096
+                                    M nas junções        32
+                                    M nas seleções        2
+
+
+                                         Ti = Ri + Wi .                                    (1.1)
+
+
+
+Algoritmo 1.1 Procedimento didático para consumo de registros
+Entrada: Cursor válido e consumidor de tuplas
+ 1: while existe próximo registro do
+ 2:    Obter visão com a página fixada
+ 3:    Consumir campos antes de avançar o cursor
+ 4: end while
+Saída: Todas as visões consumidas dentro do seu lifetime
+
+
+auto reserva = storage.reserve(2);
+auto registro = storage.fetch(tabela, rid, kRandomOnce, reserva);
+sink.emit(registro.view);
+
+           Listing 1.1: Fragmento ilustrativo da interface, sem nova implementação.
+2 Figuras vetoriais
+
+
+
+                          SlottedPage — 4096 bytes
+
+   PageHeader            Slots                  Região                  Registros
+    24 bytes         4 bytes cada                livre              vivos/removidos
+
+     [0, 24)         [24, free_lo)        [free_lo, free_hi)        [free_hi, 4096)
+
+        Diretório cresce →                          ← Payloads crescem
+
+
+                                             Slot vivo: offset + comprimento
+
+
+                   Um registro, sem ultrapassar a página
+
+         Bitmap         Campos            Términos              Bytes efetivos
+        de NULL          fixos         u16 por VarChar           dos VarChar
+
+            Detalhes: máximo 256 bytes; Aluno: 127 bytes fixos
+
+
+    Figura 2.1: Formato físico com texto vetorial, apresentado no tamanho de inclusão.
+COS480 — Construção de Banco de Dados                                                             UFRJ · Grupo 2
+
+
+
+
+                       Heap/Heap
+
+
+
+                        B+/Heap
+
+
+
+                          B+/B+
+
+
+
+                       Hash/Hash
+
+
+
+                      B+/sec. B+
+
+
+
+                 sec. Hash/sec. B+
+
+
+
+                                 103                          104                                    105
+
+                                               Transferências de blocos por junção (escala log)
+
+                                       BNL   Sort-Merge         Partition-Hash
+
+
+
+Figura 2.2: Gráfico da rodada oficial para conferir fonte, símbolos e escala. A análise está no
+            relatório técnico.
+
+
+
+
+                                                5
+3 Tabela multipágina e bibliografia
+
+ As linhas seguintes são exclusivamente uma massa de layout, sem dados experimentais.
+
+
+         Tabela 3.1: Linhas didáticas de demonstração do mecanismo multipágina.
+                   Linha    Texto de demonstração
+                        1   Linha didática para conferência de quebra.
+                        2   Linha didática para conferência de quebra.
+                        3   Linha didática para conferência de quebra.
+                        4   Linha didática para conferência de quebra.
+                        5   Linha didática para conferência de quebra.
+                        6   Linha didática para conferência de quebra.
+                        7   Linha didática para conferência de quebra.
+                        8   Linha didática para conferência de quebra.
+                        9   Linha didática para conferência de quebra.
+                       10   Linha didática para conferência de quebra.
+                       11   Linha didática para conferência de quebra.
+                       12   Linha didática para conferência de quebra.
+                       13   Linha didática para conferência de quebra.
+                       14   Linha didática para conferência de quebra.
+                       15   Linha didática para conferência de quebra.
+                       16   Linha didática para conferência de quebra.
+                       17   Linha didática para conferência de quebra.
+                       18   Linha didática para conferência de quebra.
+                       19   Linha didática para conferência de quebra.
+                       20   Linha didática para conferência de quebra.
+                       21   Linha didática para conferência de quebra.
+                       22   Linha didática para conferência de quebra.
+                       23   Linha didática para conferência de quebra.
+                       24   Linha didática para conferência de quebra.
+                       25   Linha didática para conferência de quebra.
+                       26   Linha didática para conferência de quebra.
+                       27   Linha didática para conferência de quebra.
+                       28   Linha didática para conferência de quebra.
+                       29   Linha didática para conferência de quebra.
+                       30   Linha didática para conferência de quebra.
+                       31   Linha didática para conferência de quebra.
+                       32   Linha didática para conferência de quebra.
+                       33   Linha didática para conferência de quebra.
+                       34   Linha didática para conferência de quebra.
+                       35   Linha didática para conferência de quebra.
+                                                           Continua.
+COS480 — Construção de Banco de Dados                                    UFRJ · Grupo 2
+
+
+                    Linha   Texto de demonstração (continuação)
+                       36   Linha didática para conferência de quebra.
+                       37   Linha didática para conferência de quebra.
+                       38   Linha didática para conferência de quebra.
+                       39   Linha didática para conferência de quebra.
+                       40   Linha didática para conferência de quebra.
+                       41   Linha didática para conferência de quebra.
+                       42   Linha didática para conferência de quebra.
+                       43   Linha didática para conferência de quebra.
+                       44   Linha didática para conferência de quebra.
+                       45   Linha didática para conferência de quebra.
+                       46   Linha didática para conferência de quebra.
+                       47   Linha didática para conferência de quebra.
+                       48   Linha didática para conferência de quebra.
+                       49   Linha didática para conferência de quebra.
+                       50   Linha didática para conferência de quebra.
+                       51   Linha didática para conferência de quebra.
+                       52   Linha didática para conferência de quebra.
+                       53   Linha didática para conferência de quebra.
+                       54   Linha didática para conferência de quebra.
+                       55   Linha didática para conferência de quebra.
+
+
+
+
+                                            7
+Bibliografia
+
+[1] Paul C. Clements et al. Documenting Software Architectures: Views and Beyond. 2ª ed.
+    Addison-Wesley Professional, 2010. ISBN: 9780321552686. URL: https://www.sei.cmu.
+    edu / library / documenting - software - architectures - views - and - beyond - second -
+    edition/ (acesso em 28/11/2026).
+

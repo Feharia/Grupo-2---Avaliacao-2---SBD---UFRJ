@@ -1,0 +1,28 @@
+{
+  "branch": "docs/frente-b",
+  "headSha": "83cfb5b46e30483260936647cc6677ca53565449",
+  "pr": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/pull/39",
+  "base": "docs/coordenacao-relatorios",
+  "tasks": [
+    {
+      "task": "DOC-B1",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/28",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdIs"
+    },
+    {
+      "task": "DOC-B2",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/29",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdNE"
+    },
+    {
+      "task": "DOC-B3",
+      "issue": "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/issues/30",
+      "item": "PVTI_lAHOCXbNF84BrgQJzhMsdR8"
+    }
+  ],
+  "projectStatus": "Done",
+  "frozenProgram": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "merged": false,
+  "humanReview": "pending",
+  "ci": "not checked by this publisher"
+}

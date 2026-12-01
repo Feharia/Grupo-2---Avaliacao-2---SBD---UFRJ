@@ -1,0 +1,53 @@
+Running main() from /tmp/cbd-googletest.XZl0qX/googletest/googletest/src/gtest_main.cc
+Note: Google Test filter = HashDomain.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from HashDomain
+[ RUN      ] HashDomain.InteirosConsecutivosNaoExigemOverflow
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tests/test_hash_domain.cpp:40: Failure
+Expected equality of these values:
+  sm.occupancy(sm.structures(table).front()).overflow
+    Which is: 2
+  0u
+    Which is: 0
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tests/test_hash_domain.cpp:40: Failure
+Expected equality of these values:
+  sm.occupancy(sm.structures(table).front()).overflow
+    Which is: 3
+  0u
+    Which is: 0
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tests/test_hash_domain.cpp:40: Failure
+Expected equality of these values:
+  sm.occupancy(sm.structures(table).front()).overflow
+    Which is: 2
+  0u
+    Which is: 0
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tests/test_hash_domain.cpp:40: Failure
+Expected equality of these values:
+  sm.occupancy(sm.structures(table).front()).overflow
+    Which is: 3
+  0u
+    Which is: 0
+[  FAILED  ] HashDomain.InteirosConsecutivosNaoExigemOverflow (2 ms)
+[ RUN      ] HashDomain.GruposRepetidosNaoColidemArtificialmente
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/candidato-hash-entrega/PrototipoIA/Implementacao/tests/test_hash_domain.cpp:57: Failure
+Expected equality of these values:
+  sm.occupancy(sm.structures(table).front()).overflow
+    Which is: 5
+  0u
+    Which is: 0
+[  FAILED  ] HashDomain.GruposRepetidosNaoColidemArtificialmente (0 ms)
+[ RUN      ] HashDomain.SecundarioInteiroDispersaEBuscaAposManutencao
+[       OK ] HashDomain.SecundarioInteiroDispersaEBuscaAposManutencao (10 ms)
+[ RUN      ] HashDomain.ExtremosInt64PreservamBuscaERemocao
+[       OK ] HashDomain.ExtremosInt64PreservamBuscaERemocao (0 ms)
+[----------] 4 tests from HashDomain (13 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (13 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] HashDomain.InteirosConsecutivosNaoExigemOverflow
+[  FAILED  ] HashDomain.GruposRepetidosNaoColidemArtificialmente
+
+ 2 FAILED TESTS

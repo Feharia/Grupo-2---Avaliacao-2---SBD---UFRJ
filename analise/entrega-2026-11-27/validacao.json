@@ -1,0 +1,21 @@
+{
+  "frozen_program": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "base_records": "ef8a4e780f3982231a7a7b68d0cfdb74aedb5737",
+  "sql_medians_checked": 168,
+  "sql_paired_deltas_checked": 84,
+  "matching_policy_repetitions": 297,
+  "figures": 12,
+  "figure_formats": [
+    "PDF",
+    "SVG",
+    "PNG"
+  ],
+  "pdf_pages": 12,
+  "numeric_csv_reproduction_equal": 16,
+  "negative_existing_output": "rejected",
+  "negative_nonzero_flush": "rejected",
+  "new_document_links": "passed",
+  "independent_methodology_review": "no actionable findings",
+  "program_and_original_evidence_changed": false,
+  "new_benchmark_run": false
+}

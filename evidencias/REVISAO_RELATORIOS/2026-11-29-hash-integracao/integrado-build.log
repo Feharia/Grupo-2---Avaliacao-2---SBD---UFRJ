@@ -1,0 +1,52 @@
+[  2%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer2/algorithms.cpp.o
+[  5%] Building CXX object CMakeFiles/cbd_motor.dir/src/common/common.cpp.o
+[  8%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer2/monitor.cpp.o
+[ 11%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/bplus.cpp.o
+[ 14%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/catalog.cpp.o
+[ 17%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/handles.cpp.o
+[ 20%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/page.cpp.o
+[ 23%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/record.cpp.o
+[ 26%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/storage_manager.cpp.o
+[ 29%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer3/structures.cpp.o
+[ 32%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/buffer_pool.cpp.o
+[ 35%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/file_manager.cpp.o
+[ 38%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/posix_io.cpp.o
+[ 41%] Building CXX object CMakeFiles/cbd_motor.dir/src/layer4/replacement_policy.cpp.o
+[ 44%] Linking CXX static library libcbd_motor.a
+[ 44%] Built target cbd_motor
+[ 50%] Building CXX object CMakeFiles/bancada.dir/src/layer1/bench.cpp.o
+[ 50%] Building CXX object CMakeFiles/bancada_verify_failure.dir/tests/support/bench_verify_failure.cpp.o
+[ 52%] Linking CXX executable bancada
+[ 52%] Built target bancada
+[ 55%] Building CXX object CMakeFiles/testes.dir/tests/test_bplus_bulk_load_integration.cpp.o
+[ 58%] Linking CXX executable bancada_verify_failure
+[ 58%] Built target bancada_verify_failure
+[ 61%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/contador.cpp.o
+[ 64%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/test_bnl.cpp.o
+[ 67%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/test_juncoes.cpp.o
+[ 70%] Building CXX object CMakeFiles/testes.dir/tests/test_convergencia.cpp.o
+[ 73%] Building CXX object CMakeFiles/testes.dir/tests/test_estimativas.cpp.o
+[ 76%] Building CXX object CMakeFiles/testes_memoria.dir/tests/memoria/test_scratch.cpp.o
+[ 79%] Building CXX object CMakeFiles/testes.dir/tests/test_hash_domain.cpp.o
+[ 82%] Linking CXX executable testes_memoria
+[ 82%] Built target testes_memoria
+[ 85%] Building CXX object CMakeFiles/testes.dir/tests/test_layer2.cpp.o
+[ 88%] Building CXX object CMakeFiles/testes.dir/tests/test_layer3.cpp.o
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer2.cpp: In member function ‘virtual void Monitor_SelecaoComIndicesDentroDeM_Test::TestBody()’:
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer2.cpp:376:8: warning: suggest explicit braces to avoid ambiguous ‘else’ [-Wdangling-else]
+  376 |     if (*st.height > 1)   // cada descida pede a raiz pela reserva (pode ser acerto, se ela ainda estiver lá)
+      |        ^
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp: In member function ‘virtual void SlottedPage_PaginaMalformadaFalhaSemAcessoInvalido_Test::TestBody()’:
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp:124:12: warning: suggest explicit braces to avoid ambiguous ‘else’ [-Wdangling-else]
+  124 |         if (!slot_case) EXPECT_THROW(sp_nslots(p), std::out_of_range);
+      |            ^
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp: In member function ‘virtual void StorageManager_BPlusUnicaContraOraculo_Test::TestBody()’:
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp:221:56: warning: missing initializer for member ‘cbd::KeyRange::lo’ [-Wmissing-field-initializers]
+  221 |     const auto got = keys_in_order(sm, t, 0, KeyRange{0}, PathKind::PrimaryBTree);
+      |                                                        ^
+/home/carlos/Documentos/UFRJ/cbd/sistema-banco-dados/frente-c-relatorio-ia/PrototipoIA/Implementacao/tests/test_layer3.cpp:221:56: warning: missing initializer for member ‘cbd::KeyRange::hi’ [-Wmissing-field-initializers]
+[ 91%] Building CXX object CMakeFiles/testes.dir/tests/test_layer4.cpp.o
+[ 94%] Building CXX object CMakeFiles/testes.dir/tests/test_maintenance.cpp.o
+[ 97%] Building CXX object CMakeFiles/testes.dir/tests/test_occupancy.cpp.o
+[100%] Linking CXX executable testes
+[100%] Built target testes
