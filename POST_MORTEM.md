@@ -2714,3 +2714,21 @@ Preservado na consolidação, sem atribuir execução nova ao diagnóstico.
   usuário. Scripts/publicar_consolidacao.py está preparado para preflight,
   CI do SHA exato, integração, CI da main e tag nova preservando a antiga.
   Este registro não declara que a publicação remota já ocorreu.
+
+
+### Integração local concluída; publicação depende do terminal — 01/12/2026
+
+- Após o commit documental9fd0f800b83335f87cc83a1d3e78013ff67af97a,
+  a main local avançou por fast-forward e passou a conter código3828e21,
+  documentos e evidências completos. Registro em
+  evidencias/CONSOLIDACAO_FINAL/2026-12-01/integracao-local.json.
+- Antes disso, apenas POST_MORTEM.md e evidencias/CBD-002 do checkout
+  antigo foram guardados no stash de99c9b718fbc9d18e3d980fff850add396db114.
+  Seus conteúdos já estão na consolidação; o stash foi preservado. Os91
+  arquivos das skills e skills-lock foram conferidos e permaneceram intactos.
+- Preflight do publicador aprovado. A tentativa real parou em gh pr list
+  com erro de conexão a api.github.com, antes de push/PR/merge/tag remotos.
+  O log foi preservado. O helper /tmp/publicar-consolidacao-final.sh permite
+  executar no terminal do usuário o fluxo autorizado, com SHA fixo e CI.
+- Este commit acrescenta apenas os registros dessa integração/limitação;
+  não altera o programa medido ou os PDFs e será incorporado por fast-forward.
