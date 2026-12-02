@@ -2732,3 +2732,31 @@ Preservado na consolidação, sem atribuir execução nova ao diagnóstico.
   executar no terminal do usuário o fluxo autorizado, com SHA fixo e CI.
 - Este commit acrescenta apenas os registros dessa integração/limitação;
   não altera o programa medido ou os PDFs e será incorporado por fast-forward.
+
+
+### Publicação confirmada e links nas capas — 01/12/2026
+
+- Após o relato de desligamento, conferidos os comprovantes preservados e
+  a API GitHub: PR42 integrado em3ee3a011e9b4fe010d2890396c4f71936038095d;
+  CIs push46758876676,PR46758892091 e main46760040790 concluídos com sucesso.
+  A tag entrega-programa-2026-12-01 (objeto0e97cf782a171193e0320dd66dec37833a3ce31f)
+  aponta ao merge. Tag anterior51ce612a7bbfe53e7c94e9852476c6b0470a8ba9
+  preservada. O script já havia concluído; nenhum merge/tag foi repetido.
+  Comprovantes copiados de/tmp para comprovantes-entrega, fora do checkout.
+- O usuário pediu facilitar acesso ao código porque o AVA aceita arquivos,
+  sem espaço para link avulso. Branch documental docs/link-repositorio-capas
+  criada a partir da main publicada. Incluídos na capa do técnico e do IA
+  o endereço clicável do repositório e a tag final. Trecho LaTeX compartilhado
+  em relatorios/compartilhado/link-repositorio.tex. Folha de rosto extraída
+  do técnico também preserva os dois links.
+- LuaLaTeX/latexmk aprovados,64p/27p e sem overflows. pdfinfo-url confirmou
+  as duas anotações URI em cada capa/folha. Texto extraído de todas as páginas
+  após a capa permanece idêntico ao commit3ee3a01. Renderizações das duas
+  capas inspecionadas; PDFs canônicos sincronizados e gates documentais
+  aprovados. Nenhum teste do motor foi repetido para esta alteração editorial.
+- Revisão independente somente leitura do compartilhamento/inclusões/links
+  sem achados. Verificação e imagens em
+  evidencias/CONSOLIDACAO_FINAL/2026-12-01-link-capas/.
+- A atualização é exclusivamente documental: código3828e21,slides,dados,
+  resultados e tags publicados preservados. A tag final identifica o
+  programa entregue; a inclusão posterior de links nas capas não a move.

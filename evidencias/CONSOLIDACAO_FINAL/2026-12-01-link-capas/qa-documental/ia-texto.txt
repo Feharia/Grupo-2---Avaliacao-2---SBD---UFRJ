@@ -1,0 +1,1188 @@
+      Universidade Federal do Rio de Janeiro
+  COS480 — Construção de Banco de Dados, 2026.2
+
+
+
+      Desenvolvimento assistido por IA
+            Revisão crítica e post-mortem — Avaliação 2
+
+
+             Felipe Martins Figueira           DRE 124286043
+             Abraão Carvalho Gomes             DRE 121066101
+             Gabriel Lopes Lima                DRE 125104870
+             Nycolas Silva Feliz               DRE 121054887
+             Carlos Henrique de Almeida Leal   DRE 118159880
+             Ezequiel Santos                   DRE 121056350
+
+                  Rio de Janeiro, dezembro de 2026
+
+
+
+
+                          Professor: Milton R. Ramirez
+                   Referência: entrega-programa-2026-11-27
+        Código de entrega: 3828e21c5660cb1f43c6e966d93704a84f3b9508
+                        Consolidação final — 01/12/2026
+Repositório: https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ
+                 Versão de entrega: entrega-programa-2026-12-01
+Sumário
+
+1. Escopo e proveniência                                                                            3
+   1.1. O que realmente foi preservado . . . . . . . . . . . . . . . . . . . . . . . . . . . .      3
+   1.2. Ferramentas e intervenção humana . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+   1.3. Linha de evolução . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     4
+
+2. Como a revisão foi conduzida                                                                     5
+   2.1. Ciclo de evidência . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+   2.2. Independência dos oráculos . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      5
+   2.3. Hierarquia de confiança . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     6
+
+3. Casos de revisão e refatoração                                                                   7
+   3.1. IA-01 — a suíte passava, mas a B+ estava subocupada . . . . . . . . . . . . . . .           7
+   3.2. IA-02 — validar o bloco não bastava para validar o registro . . . . . . . . . . . .         7
+   3.3. IA-03 — o máximo do esquema tornava uma junção viável em inviável . . . . . .               8
+   3.4. IA-04 — cobrar o diretório e respeitar seus limites no BNL . . . . . . . . . . . .          9
+   3.5. IA-05 — uma rodada não pode declarar sucesso após falhar . . . . . . . . . . . .            9
+   3.6. IA-06 — aumento de E/S não é automaticamente falha da correção . . . . . . . .             10
+   3.7. IA-07 — especializar o hash depois de confrontar o domínio . . . . . . . . . . . .         10
+
+4. Bateria de testes e efeitos observados                                                          12
+   4.1. Camadas de validação . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     12
+   4.2. Conferência dos pontos de atenção do enunciado . . . . . . . . . . . . . . . . . .         12
+   4.3. Antes e depois por dimensão de qualidade . . . . . . . . . . . . . . . . . . . . . .       12
+   4.4. Estresse com evidência preservada . . . . . . . . . . . . . . . . . . . . . . . . . .      14
+   4.5. Comparação quantitativa do CBD-001 . . . . . . . . . . . . . . . . . . . . . . . .         14
+   4.6. Validação de vazamentos e condição de execução . . . . . . . . . . . . . . . . . .         15
+   4.7. Aceitação do programa congelado . . . . . . . . . . . . . . . . . . . . . . . . . . .      15
+
+5. Análise crítica e post-mortem                                                                   16
+   5.1. O que a primeira geração não garantiu . . . . . . . . . . . . . . . . . . . . . . . .      16
+   5.2. O próprio processo assistido precisou de revisão . . . . . . . . . . . . . . . . . . .     16
+   5.3. Decisões que preservaram a validade . . . . . . . . . . . . . . . . . . . . . . . . .      17
+   5.4. A revisão dos relatórios também encontrou limites . . . . . . . . . . . . . . . . .        17
+   5.5. Limitações e responsabilidade final . . . . . . . . . . . . . . . . . . . . . . . . . .    18
+
+A. Prompts preservados e limites do log                                                            19
+
+B. Índice de evidências e reprodução                                                               22
+
+C. Catálogo reconciliado de achados                                                                24
+
+Bibliografia                                                                                       27
+1. Escopo e proveniência
+
+   Este relatório examina como a geração assistida por IA foi transformada em uma bancada de
+banco de dados verificável. Seu objeto é o processo de revisão: o que os testes iniciais deixaram
+passar, como os defeitos foram reproduzidos, quais intervenções alteraram o código e quais
+resultados sustentam o estado congelado. A arquitetura e a avaliação comparativa completas
+estão no Relatório técnico; aqui, os custos aparecem quando esclarecem uma correção ou seu
+efeito adverso. Essa separação atende aos dois produtos exigidos pelo enunciado, sem tomar
+volume de código ou fluência da IA como evidência de autoria e correção[1].
+   O programa de referência é o commit d95acc612b7885e6d35839f15c227c1cd527fca0,
+marcado por entrega-programa-2026-11-27. A produção deste relatório, em 29/11/2026,
+inicialmente usou as evidências históricas. A revisão posterior acrescentou sensibilidade de
+parâmetros e um candidato de hash identificado por d95acc6 + hash-1fe318d6ce92, com testes
+e bancada novos, sem substituir a tag anterior. Os seis primeiros casos são históricos; IA-07 e o
+estudo posterior têm registros próprios. Seus logs, entradas e versões são identificados ao longo
+do texto e no Apêndice B. O POST_MORTEM.md da raiz preserva os registros cronológicos; este
+documento faz sua síntese crítica, sem substituir os registros originais.
+
+1.1. O que realmente foi preservado
+
+O primeiro snapshot Git disponível é b61b87b4c3363e84eb199a21afaaee063a74e775, de
+08/11/2026. Sua mensagem o identifica como protótipo gerado por IA. O arquivo PrototipoIA/
+Implementacao/PROMPTS.md transcreve oito prompts e atribui a sessão a Claude Opus 5.5, no
+Claude Code. Essa identificação é uma declaração histórica do documento, não uma verificação
+independente de versão por metadados do provedor. O registro também descreve autocorreções e
+alterações feitas a pedido do usuário antes da preservação disponível.
+   Não dispomos da primeira resposta literal e integral da IA antes dessas iterações.
+Tampouco existe, no conjunto de tags consultado, a tag ia-bruto-v1 sugerida por aquele
+documento. Não a criamos retrospectivamente. Para permitir consulta offline, incluímos
+docs/frente-c/bruto/snapshot-b61b87b-implementacao.tar.gz, extraído diretamente do
+Git, com hash em docs/frente-c/gerado/proveniencia.json. Ele é o código do primeiro
+snapshot preservado, não uma exportação da primeira geração. Os fragmentos anteriores às
+correções apresentados nos casos são transcrições dessas revisões identificadas.
+   Isso constitui uma limitação de atendimento histórico do requisito de “código bruto”: oferecemos
+o material disponível e sua origem, sem afirmar que recuperamos um registro ausente. Em
+particular, as autocorreções iniciais descritas apenas em PROMPTS.md não têm uma execução
+antes/depois equivalente à dos casos com logs preservados. Elas são relatos, não resultados
+reproduzidos neste relatório. O usuário orientou prosseguir sem aguardar eventuais exportações
+em poder de terceiros.
+
+1.2. Ferramentas e intervenção humana
+
+Os registros identificam duas famílias de assistência: Claude Code na geração e em correções
+do colaborador, e Codex nos testes, revisões, correções locais, infraestrutura e documentação.
+COS480 — Construção de Banco de Dados                                               UFRJ · Grupo 2
+
+
+Não se deduz a contribuição individual dos seis integrantes pelo autor de um squash, por uma
+assinatura Co-Authored-By ou por estatísticas de linhas. As versões exatas de todos os modelos
+Codex históricos não estão registradas de forma uniforme; não as completamos por inferência.
+   A intervenção humana verificável inclui delimitar o escopo, escolher a semântica de memória,
+exigir regressões antes de editar a implementação, questionar a independência dos testes e autorizar
+publicação, integração e congelamento. As alterações de código foram também assistidas por IA;
+“correção do grupo” não significa que todo patch tenha sido digitado manualmente. Os prompts-
+chave e as decisões documentadas permitem examinar essa direção humana. A responsabilidade
+final pelo entendimento e pela entrega continua sendo dos integrantes, cuja revisão deste conjunto
+está pendente.
+   As skills foram instrumentos de execução. Nos testes de CBD-001 há uso registrado de cpp-
+testing1 . Na documentação, scientific-writing2 orientou a redação ligada às evidências, e
+scientific-visualization3 apoiou a apresentação dos dados. A skill pdf4 orientou a inspe-
+ção das páginas; requesting-code-review5 e verification-before-completion6 apoiaram a
+revisão independente e a conferência dos artefatos. Os links identificam as fontes; os hashes das
+cópias locais estão nos registros de proveniência. A referência da biblioteca é mantida[2]. Não foi
+medido o efeito de cada skill sobre a qualidade ou a produtividade.
+
+1.3. Linha de evolução
+
+
+     Tabela 1.1.: Marcos de evidência, sem equiparar commits a contribuições individuais.
+Marco      Referência                  Significado
+08/11      b61b87b                     Primeiro snapshot preservado; 40 testes iniciais.
+12/11      4d5f1b6                     Regressões CBD-001 antes da alteração do motor.
+12/11      evidências CBD-001          Correção, desempenho e revisão normativa dos oráculos.
+16–17/11   histórico P/CBD/BENCH       Memória, matriz, indicadores e verificadores.
+22–23/11   2f0148c, b1c0de5            Revisão local do PR 19 e testes adicionais.
+23/11      8569e0e                     Ocupação e falha de manutenção impedindo sucesso falso.
+27/11      d95acc6                     Manifesto, integração, rodada oficial e congelamento.
+28–29/11   branches documentais        Primeira versão dos relatórios sobre a referência congelada.
+29–30/11   hash-1fe318d6ce92           Candidato especializado, nova rodada e revisão dos relatórios.
+01/12      3828e21                     Código versionado; ligação por hashes ao candidato medido.
+
+
+
+
+ 1
+   Fonte: https://github.com/affaan-m/ECC/blob/main/skills/cpp-testing/SKILL.md.
+ 2
+   Fonte: https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a
+    53281acb9200e/skills/scientific-writing/SKILL.md.
+ 3
+   Fonte: https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a
+    53281acb9200e/skills/scientific-visualization/SKILL.md.
+ 4
+   Fonte: https://github.com/openai/skills/blob/main/skills/.curated/pdf/SKILL.md.
+ 5
+   Fonte: https://github.com/obra/superpowers/blob/main/skills/requesting-code-review/SKILL.md.
+ 6
+   Fonte: https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKIL
+    L.md.
+
+
+
+                                                 4
+2. Como a revisão foi conduzida
+
+   O ponto de partida foi distinguir quatro situações: defeito reproduzido, requisito ainda não
+coberto, risco não demonstrado e escolha de projeto defensável. A semântica de M ilustra a
+diferença: usar um cache adicional fixo para índices não é, isoladamente, erro de tuplas. Torna-se
+uma inconsistência quando a comparação anuncia M como orçamento da operação, mas permite
+consumir páginas adicionais sem declará-las. A solução exigia primeiro um contrato, depois
+testes e implementação coerentes.
+
+2.1. Ciclo de evidência
+
+Para cada defeito selecionado, a revisão ligou uma propriedade esperada a uma versão identificável:
+preservar a baseline; construir um caso que a reprova; registrar saída e código de retorno; fazer a
+alteração delimitada; repetir o mesmo caso; executar a suíte pertinente; e, quando cabível, medir
+o efeito sobre E/S e memória. Fontes e testes foram versionados separadamente no primeiro caso
+CBD-001. Em patches intermediários do PR 19, ainda sem commit próprio naquele momento, os
+hashes dos fontes distinguem a árvore efetivamente medida do SHA base. Essa ressalva evita
+atribuir ao mesmo commit duas implementações diferentes.
+   O relatório de testes adota objetivos, procedimento, versão, resultado e limitações de forma
+proporcional à bancada, em linha com a orientação de relato da NASA[3]. A documentação de
+testes do SQLite ilustra a complementaridade entre regressões e valores de fronteira [4]; isso não
+significa reproduzir sua infraestrutura ou alegar a cobertura que ele declara para si.
+   Nem toda observação negativa motivou patch. Testes de overflow de hash e de I/O dos
+temporários já passavam no estado examinado; registrar essa conclusão impediu tratar toda
+suspeita de auditoria como defeito remanescente. Da mesma forma, um alerta de E/S exigiu
+investigar referência, orçamento e contadores antes de ser classificado como regressão evitável.
+
+2.2. Independência dos oráculos
+
+Os testes iniciais de CBD-001 foram escritos após consulta ao código e aos contratos existentes.
+Eles encontraram falhas reais, mas parte dos esperados ainda dependia das rotinas da implemen-
+tação. Após questionamento do usuário, houve uma revisão separada a partir do enunciado e
+do contrato autorizado. O enunciado exige definir e manter ocupação mínima, mas não fixa o
+percentual; o mínimo de 50% e sua interpretação em bytes para variáveis são decisões de projeto
+documentadas, não uma regra numérica atribuída ao professor.
+  A fixture revisada usa apenas a biblioteca padrão, constrói bytes conhecidos e lê o formato
+declarado sem chamar sp_capacity, internal_capacity, sp_record ou o verificador da árvore
+para obter os esperados. Confere ordem, conteúdo, links, níveis e igualdade entre folhas alcançadas
+pela árvore e pela cadeia. Testes da fachada comparam as respostas com modelos lógicos
+std::map/std::multiset. O sistema sob teste continua real; a independência se aplica à
+construção do esperado.
+  Isso não torna todos os testes do projeto independentes da implementação. Nos demais casos
+há combinação de contas manuais, modelos relacionais, invariantes internas e regressões dirigidas.
+O papel de cada oráculo é explicitar o que ele detecta e o que deixa de provar. Comparar apenas
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+o resultado de um método com outro método do mesmo componente poderia reproduzir o mesmo
+erro em ambos.
+
+2.3. Hierarquia de confiança
+
+Tratamos logs com versão/entradas identificáveis como evidência de execução; fontes de teste
+como evidência de um caso existente; e narrativas do POST_MORTEM como registros atribuídos
+da atividade. Uma narrativa isolada não recebe silenciosamente o estatuto de reprodução
+independente. Os casos abaixo possuem logs antes/depois disponíveis. Para IA-01–IA-06,
+catalogar testes e conferir documentos não equivale a reexecutar as suítes em 29/11. IA-07
+distingue a bateria e a bancada novas realizadas nessa data.
+  Os identificadores E01–E38 levam aos arquivos primários no Apêndice B. Os fragmentos
+históricos são gerados diretamente de objetos Git, com commit, caminho, linha inicial e hash
+no manifesto. O helper de IA-07 vem da fonte não commitada preservada e conferida por hash,
+com base e patch explícitos. A revisão final deve abrir essas fontes e conferir as afirmações; a
+verificação automatizada de hashes apenas garante a identidade dos arquivos que a IA consultou.
+
+
+
+
+                                               6
+3. Casos de revisão e refatoração
+
+3.1. IA-01 — a suíte passava, mas a B+ estava subocupada
+
+Propriedade e falha. Com bloco de 4096 bytes, cabeçalho de 24 e slot de quatro, um registro
+fixo de 127 bytes permite 31 registros por folha. O contrato exige pelo menos 16 em folha não
+raiz. A carga de 22 registros com preenchimento alvo de 70% gerava folhas com 21 e um registro.
+O multiconjunto podia continuar correto, embora a estrutura violasse seu contrato. Além disso, o
+verificador ignorava a última folha não raiz. O fragmento anterior, obtido de b61b87b, explicita
+essa exclusão:
+
+         if (check_occupancy && !meta_.root_is_leaf && h.next != 0 && !leaf_ok(b))
+             return "folha " + std::to_string(b) + " abaixo da ocupação mínima";
+
+            Listing 3.1: Verificador anterior: a condição sobre next excluía a cauda.
+
+
+   Intervenção. A correção funde ou redistribui a cauda de folhas, reconstrói separadores e
+links e distribui internos respeitando seus mínimos. Para variáveis, o reparo pode repartir um
+sufixo por custos em bytes; uma partição ordenada realmente impossível é rejeitada. Uma raiz
+folha conserva sua exceção de ocupação. A condição de verificação passa a alcançar toda folha
+não raiz:
+
+         if (check_occupancy && !meta_.root_is_leaf && !leaf_ok(b))
+             return "folha " + std::to_string(b) + " abaixo da ocupação mínima";
+
+          Listing 3.2: Condição no programa congelado: a cauda também é validada.
+
+
+  Evidência. Os 40 testes iniciais passavam. Os primeiros sete novos casos tiveram cinco falhas
+na baseline. Após a revisão normativa dos oráculos, os mesmos 19 testes revisados foram ligados
+à biblioteca original: 13 falharam e seis controles passaram (E03). Na biblioteca corrigida, os 59
+casos totais passaram em Release e com ASan/UBSan (E04/E05). Cargas vizinhas, três níveis,
+variáveis de tamanhos desiguais e comportamento público ampliaram o que a primeira correção
+cobria. Um revisor encontrou dois casos variáveis que a tentativa inicial não resolvia; não se
+encerrou a tarefa na primeira suíte verde.
+  Consequência. Corrigir a ocupação melhora a validade estrutural, mas pode aumentar o
+trabalho de redistribuição e de planejamento do sufixo. O reparo não materializa todos os
+payloads em RAM; seus metadados crescem com o sufixo afetado. Essa operação de carga não é
+confundida com o orçamento M dos operadores de consulta. A comparação de desempenho da
+Seção 4.5 conserva os custos desfavoráveis.
+
+3.2. IA-02 — validar o bloco não bastava para validar o registro
+
+Propriedade e falha. A região de registros da SlottedPage começa em free_hi. Um slot cujo
+offset está depois do diretório, porém antes dessa fronteira, ainda aponta para espaço livre. A
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+revisão do PR 19 encontrou uma validação que usava free_lo. O fragmento anterior é uma
+transcrição da base f817771: No candidato 2f0148c, somente o limite e o diagnóstico mudam:
+
+    const Slot s = slot_at(p, i);
+    if (s.len != 0 && (s.off < h.free_lo || static_cast<std::uint32_t>(s.off) + s.len
+    > page_size(p)))
+        malformed("slot com offset fora do bloco");
+    return s;
+
+     Listing 3.3: Baseline da revisão: o limite inferior não representa a região de registros.
+
+
+
+    const Slot s = slot_at(p, i);
+    if (s.len != 0 && (s.off < h.free_hi || static_cast<std::uint32_t>(s.off) + s.len
+    > page_size(p)))
+        malformed("slot fora da área de registros");
+    return s;
+
+                          Listing 3.4: Validação corrigida do slot vivo.
+
+
+   O teste unitário RejeitaSlotNaRegiaoLivre constrói a página segundo o layout público. A
+fronteira exata deve funcionar; offsets no início ou no último byte da região livre devem ser
+recusados em leitura, compactação e inserção, preservando a página quando a operação falha. É
+uma regressão funcional do formato de armazenamento.
+   Falha de alocação correlata. O prefetch podia trazer ao pool um bloco numericamente
+existente no extent, mas livre no bitmap. Uma alocação posterior falhava porque o bloco novo já
+estava em cache. A correção acrescenta if (files_.is_free(b.file, b.block)) continue;
+antes da antecipação. O teste de integração confere lacunas nunca alocadas e liberadas, conteúdo,
+leituras manuais e a continuação até um bloco alocado depois da lacuna.
+   Evidência. Duas falhas antes, duas aprovações depois (E08/E09). O prefetch fazia oito
+leituras onde bastavam uma ou duas e desencadeava o erro de alocação. A suíte daquela etapa
+passou com 89 testes principais e 11 de memória, também com ASan/UBSan. O patch completo,
+preservado junto aos fragmentos, permite distinguir essas duas correções da validação anterior de
+cabeçalhos malformados feita por outro conjunto de commits.
+
+3.3. IA-03 — o máximo do esquema tornava uma junção viável em inviável
+
+O planejamento de runs do sort-merge usava o tamanho máximo declarado do registro. Um
+VarChar grande no esquema não implica registros efetivamente grandes. A combinação de
+registros curtos e M limitado era rejeitada apesar de os dados caberem no orçamento. Não se
+corrigiu o caso atribuindo memória extra ao executor nem alterando o arquivo de entrada.
+  A estatística max_record_bytes passou a registrar o máximo codificado observado nas cargas
+existentes, a ser atualizada por inserção e recalculada na reorganização. Depois de remoções
+conserva um limite superior até reorganizar. O máximo do esquema continua disponível em r; o
+planejamento usa o limite observado para runs, cobrando diretórios e descritores. Capacidade
+zero para entrada não vazia torna o plano explicitamente inviável.
+
+
+
+                                                8
+COS480 — Construção de Banco de Dados                                              UFRJ · Grupo 2
+
+
+  Três testes de integração cobrem limites declarados 24/1000/4050, memória de cinco ou 16
+páginas, manutenção que muda comprimentos e um registro realmente grande. Todos falharam
+antes e passaram depois (E10/E11). Os pares esperados decorrem das chaves de entrada, não da
+capacidade calculada pelo planejador. A etapa passou 103 casos C++ com sanitizers; o perfil
+reduzido pareado de 168 cenários não mudou leituras, escritas ou flush (E24).
+  Essa equivalência é limitada ao perfil comum. Os novos casos viabilizados pelas regressões não
+existiam naquele inventário, e não podem ser anunciados como uma aceleração de consultas que
+a baseline executava. A estatística permanece conservadora e não prevê exatamente qualquer
+distribuição de tamanhos. Houve um campo constante adicional por tabela, sem nova varredura
+de planejamento.
+
+3.4. IA-04 — cobrar o diretório e respeitar seus limites no BNL
+
+Limitar o tamanho de um vetor não basta se suas molduras continuam disponíveis como cache ao
+mesmo tempo. A revisão do orçamento passou a reter as molduras correspondentes ao diretório
+de RecordView; a condição operacional é chunk + 1 + dir_frames ≤ M . O restante do heap de
+controle fica declarado e é observado separadamente do diretório.
+  Depois, uma página externa densa ainda podia ser recusada pelo plano apesar de o executor
+poder processá-la em parcelas. A correção preserva o cursor e os guards da página parcialmente
+consumida, limita o diretório às molduras disponíveis e permite M = 3. Se a retomada de página
+produz uma rodada vazia, a interna não é varrida novamente. O teste de estimativa foi ajustado
+separadamente para considerar também o número de entradas do diretório.
+
+
+    Tabela 3.1.: Fronteira dirigida do BNL: mesmas entradas e contagens manuais (E25).
+                 Linhas externas   Antes                   Depois
+                             169   169 pares; 3 leituras   169 pares; 3 leituras
+                             170   170 pares; 5 leituras   170 pares; 3 leituras
+                             171   inviável                171 pares; 5 leituras
+
+   As duas novas regressões falharam antes (E12). O log final (E13) tem três aprovações porque
+inclui também o teste unitário da estimativa; não são três regressões de integração. O teste de
+memória com M = 3 observou diretório de 4080 bytes e pico de heap de 4860 bytes com registros
+densos e 5002 com variáveis: 780/922 bytes de controle, dentro do limite declarado de 1408 (E14).
+Isso não é RSS nem soma de todas as alocações ao longo da execução.
+   O perfil comum de 168 cenários manteve a E/S. A contagem de páginas por rodadas continua
+um modelo aproximado: arredondamentos por fronteiras de página e cache podem fazer a
+execução diferir do limite global. A alteração não foi calibrada para fazer estimativa e medida
+coincidirem.
+
+3.5. IA-05 — uma rodada não pode declarar sucesso após falhar
+
+O diagnóstico para congelamento separou duas lacunas. A ocupação exportada confundia blocos
+usados com o comprimento lógico reservado por extents. Foram acrescentados file_total e
+reserved_free, reconciliados com bitmap e tamanhos dos arquivos. Seis regressões de integração
+
+
+
+                                               9
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+falharam antes e passaram depois (E15/E16). O b usado no custo das consultas não foi substituído
+pelo número de blocos reservados: são conceitos distintos.
+   No caminho de manutenção, o processo podia retornar zero mesmo depois de uma verificação
+estrutural reprovar. O teste da CLI injeta uma falha no executável de teste, após chamar a
+verificação real; não introduz uma opção de falha no programa normal. Antes, o teste reprovava
+porque a CLI anunciava sucesso; depois, ela retorna um e não anuncia conclusão (E17/E18). Um
+oráculo de multiconjunto com variáveis e duplicatas, antes/depois de manutenção e reorganização,
+já passava: foi ampliação de cobertura, sem novo defeito de tuplas demonstrado.
+   A revisão independente ainda encontrou o executável injetor ausente do Makefile. Incluí-lo foi
+necessário para que a verificação não dependesse somente do CMake. A etapa final registrou 103
+testes principais, 11 de memória e 69 Python aprovados, além do caminho Make com o substituto
+local (E26).
+
+3.6. IA-06 — aumento de E/S não é automaticamente falha da correção
+
+O PR 19 mudou o contrato efetivamente aplicado: índices passaram a consumir as páginas da
+reserva da operação. Na referência, um cache de índices de 16 molduras coexistia com M = 2 na
+seleção; no candidato, dados e índices disputam essas duas molduras. A comparação reduzida
+entre 4091762 e a6b3d48 teve 168 cenários pareados, 29 alertas de aumento e quatro reduções,
+com ambos os lados conferidos por tuplas completas no SQLite (E27).
+
+
+Tabela 3.2.: Decomposição de leituras no lote reduzido de 100 pontos, não na rodada oficial
+             (E19).
+          Caminho                 Política   Total antes → depois   Índice antes → depois
+          CPF, Hash secundário    LRU                  116 → 195                 19 → 96
+          CPF, Hash secundário    MRU                  119 → 195                 22 → 97
+          DRE, B+ primária        LRU                  103 → 108                   1→6
+          DRE, B+ primária        MRU                  102 → 202                  1 → 98
+
+   O maior aumento de escritas foi de dois blocos por cenário; não houve aumento do flush
+final. O resultado é consistente com a menor memória efetivamente disponível para cache e
+auxiliares. Não é uma ablação que isole causalmente cada mudança do PR, nem uma comparação
+de otimizações sob o mesmo orçamento efetivo. Também não é o número de operações físicas do
+SSD: são transferências arquivo–buffer.
+   O gate continua emitindo alertas para investigação, mas não reprova toda elevação de E/S.
+Rejeitar aumentos sem considerar o contrato incentivaria preservar uma implementação que usa
+memória além de M . O critério adotado foi manter resultados corretos, comparação válida e
+recursos explicitados, sem ocultar o custo que a correção trouxe.
+
+3.7. IA-07 — especializar o hash depois de confrontar o domínio
+
+Natureza. Revisão de eficiência e escolha de projeto. A função anterior não foi demonstrada
+como causadora de perda de tuplas; sua dispersão criava overflow evitável nos inteiros da carga.
+Após a crítica e a análise inicial, o usuário autorizou decidir pela alternativa apropriada (E38). A
+
+
+
+                                                10
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+mudança foi isolada em candidato identificado por base d95acc6 mais patch hash-1fe318d6ce92,
+sem inventar novo SHA ou alterar a tag anterior. O código foi registrado depois no commit
+3828e21, conferido contra as fontes medidas. Essa otimização parte de uma referência já revisada,
+distinta do primeiro snapshot b61b87b. Seus ganhos não são apresentados como uma comparação
+integral com a primeira geração.
+   Esperado independente. Com 17 buckets, 51 inteiros consecutivos distribuem três registros
+por bucket. Os registros dirigidos cabem quatro por página; zero overflow é suficiente. O
+secundário foi exercitado também diretamente com 3400 chaves, 200 entradas por bucket e
+capacidade 203. Essa carga dirigida é aproximadamente 0,985, distinta do alvo automático 0,8
+da bancada. Resíduos de negativos/extremos foram fixados por cálculo modular, sem usar o
+helper para definir o esperado.
+   Antes/depois. Na biblioteca original, a bateria final reprovou quatro dos cinco testes (E30);
+o controle de manutenção passou. O candidato aprovou os cinco (E31). Uma primeira versão
+tinha somente quatro casos; a revisão independente pediu reforçar o contrato dos extremos e o
+consumidor secundário. O novo caso também rejeitou um mutante que mantinha só o secundário
+na função antiga, com seis páginas de overflow. Não se apresenta esse refinamento como cobertura
+já existente na primeira tentativa.
+   Antes, ambos os arquivos calculavam hash_key(k,0) % buckets. Depois, ambos usam o
+helper interno abaixo, transcrito da fonte preservada:
+std::uint32_t detail::static_hash_bucket(const Key& key, std::uint32_t buckets) {
+    // Os construtores de HashFile/HashIndex garantem buckets > 0.
+    std::int64_t value;
+    if (const auto p = std::get_if<std::int32_t>(&key)) value = *p;
+    else if (const auto q = std::get_if<std::int64_t>(&key)) value = *q;
+    else return static_cast<std::uint32_t>(hash_key(key, 0) % buckets);
+    const auto remainder = value % static_cast<std::int64_t>(buckets);
+    return static_cast<std::uint32_t>(remainder < 0 ? remainder + buckets : remainder);
+
+}
+
+  A mudança evita abs(INT64_MIN) e o cast unsigned de negativos; strings mantêm o cálculo
+anterior. A rotina comum com seed e os temporários do Hash Join permanecem intactos. O
+outro lado de uma junção pré-particionada é roteado pelo cálculo do arquivo, preservando a
+compatibilidade. O diff completo é E36.
+  Efeito medido. A suíte completa aprovou 108+11 casos C++ normais e com ASan/UBSan
+(E32/E33), e 69 Python sem skips (E34). A execução posterior com LSan aprovou os 119 casos
+C++, sem diagnósticos nas suítes (E43/E44). A nova bancada e a referência SQLite aprovaram
+as 168 configurações e as tuplas do perfil reduzido. Os 26 arquivos de entrada coincidem com os
+arquivados (E37). Nas 504 operações pareadas, 16 combinações reduziram E/S e 152 empataram,
+sem aumento de leituras/escritas (E29/E35). A faixa alta de curso em Hash com clustering caiu
+de 668 para 375, mudando a recomendação frente à B+ de 477 nesse domínio, com fill 0,7 na B+.
+Essa comparação entre organizações também inclui a diferença de densidade das páginas; não
+invalida a redução 668 para 375 obtida mantendo os demais parâmetros. O técnico apresenta
+todos os resultados e estimativas.
+  Limite. Domínios periódicos podem colidir. A evidência de uma base/semente não demonstra
+ótimo global nem aceleração temporal: 37 grupos não convergiram em tempo, embora E/S sim.
+
+
+
+                                               11
+4. Bateria de testes e efeitos observados
+
+4.1. Camadas de validação
+
+O substituto mini_test.hpp é um harness local feito para o projeto, não uma implementação
+completa do GoogleTest. Ele permitiu executar casos no build direto. O CMake local permite
+esse substituto; o CI usa CMake com GoogleTest real obrigatório, evitando anunciar suporte a
+filtros/XML/sanitizers por mera compatibilidade de macros. Um teste no resumo do CTest pode
+representar um executável com dezenas de casos; por isso distinguimos casos C++ de registros
+de execução do CTest.
+
+
+     Tabela 4.1.: Propósito de cada família; as quantidades não são métricas de cobertura.
+Família                 O que verifica                             Limite
+Unitários               Formato de página, estimadores e con-      Não demonstram a composição entre
+                        vergência com entradas pequenas.           camadas.
+Integração              B+, buffers, arquivos, cursores, índices   Invariantes internas não substituem orá-
+                        e manutenção com dados conhecidos.         culos independentes.
+Estresse dirigido       Crescimento da árvore, registros variá-    Não é uma campanha de longa duração
+                        veis, fronteiras, muitas distribuições e   ou todos os tamanhos possíveis.
+                        pressão de memória.
+Memória instrumen-      Bytes vivos/pico nas chamadas observa-     Não mede RSS, nem comprova ausência
+tada                    das; retenção de molduras.                 de vazamentos.
+Referência relacional   Contagens/checksums; tuplas completas      Não prova ocupação ou orçamento de
+                        em perfis reduzidos.                       memória.
+CI e ferramentas        Build, suítes, smoke, metadados e pare-    Checks verdes não aprovam o texto nem
+                        amento da comparação.                      todos os requisitos.
+
+
+
+4.2. Conferência dos pontos de atenção do enunciado
+
+A Tabela 4.2 relaciona os sete pontos do §7.1 às verificações preservadas. O catálogo do
+Apêndice C amplia essa visão e distingue defeitos confirmados de riscos e escolhas de projeto.
+
+4.3. Antes e depois por dimensão de qualidade
+
+As baselines diferem por caso: a primeira biblioteca preservada, revisões intermediárias e a
+referência d95acc6 não são a mesma implementação. A tabela reúne ganhos observados sem
+somar testes de versões diferentes.
+  No estresse dirigido, a refatoração passou a respeitar invariantes, aceitar casos antes recusados
+indevidamente e limitar estruturas auxiliares. Em eficiência, IA-07 reduz a E/S para a distribuição
+avaliada. Tempos que pioraram no CBD-001 permanecem na comparação seguinte; a superioridade
+nessas dimensões não significa aceleração de toda consulta.
+COS480 — Construção de Banco de Dados                                                     UFRJ · Grupo 2
+
+
+
+
+                      Tabela 4.2.: Pontos de atenção, verificações e alcance.
+Ponto do §7.1                   Evidência e resultado
+Blocos obtidos fora do bufferChamadas das camadas superiores e contadores conferidos; SequenciaM
+                             anualDeEs e PreparoFlushEOperacaoSeparados. Testes e revisão não
+                             substituem análise de todos os caminhos possíveis.
+Pins e dirty bit             RAII e testes de liberação, reserva, expulsão e flush em test_layer4.cpp;
+                             páginas fixadas não podem ser vítimas.
+Busca sobre registros em vez B+ navega entre páginas e procura separadores/registros na página car-
+de blocos                    regada. BPlusUnicaContraOraculo e contagens dos probes verificam
+                             resultado e custo no escopo exercitado.
+B+ mínima, folhas e propaga- IA-01: fixture independente confere ocupação, ordem, cadeia e folhas
+ção                          alcançadas em três níveis; 13 regressões reprovam a biblioteca anterior
+                             (E03–E05).
+Cadeia de overflow Hash      OverflowDoHashESeguidoELiberado e ClusteringSobreHashComColi
+                             soesContraOraculo conferem busca, remoção e manutenção com colisões.
+Auxiliares maiores que a re- ScratchSpace, BNL e lista de runs debitados de M; 11 casos de memória
+serva                        medem bytes vivos/pico e limites declarados. Overhead limitado e RSS
+                             são grandezas distintas (IA-04/06).
+Campos variáveis fora da pá- Cabeçalhos e slots malformados rejeitados; fronteira da região livre cor-
+gina                         rigida em IA-02. NuloVarCharEVerificacaoSempreLigada cobre
+                             registro/nulidade.
+
+
+
+
+                Tabela 4.3.: Comparações preservadas: correção, recursos e E/S.
+Caso        Antes                            Depois                            Dimensão/evidência
+IA-01       13 dos 19 casos revisados fa-    Os 19 passam, dentro da suíte     Ocupação       e    estrutura;
+            lham em b61b87b                  de 59                             E03–E05.
+IA-02       Dois casos falham em f817771     Dois aprovados em 2f0148c         Região de registros e aloca-
+                                                                               ção; E08/E09.
+IA-03       Três integrações falham em       Três aprovadas em b1c0de5         Junções viáveis com VarChar
+            2f0148c                                                            curto; E10/E11.
+IA-04       171 linhas externas: inviável    171 pares, cinco leituras; con-   Correção e memória limitada,
+                                             troles preservados                M=3; E12–E14/E25.
+IA-05       Seis falhas de ocupação; ma-     Seis aprovadas; erro passa a      Indicadores e validade da ban-
+            nutenção falha com sucesso       reprovar a execução               cada; E15–E18.
+            aparente
+IA-06       Índices ou auxiliares podiam     Cobrança/ retenção e testes       Validade da comparação;
+            usar recursos não cobrados       de quota; pode haver mais         E19/E21 e commits do
+                                             E/S                               catálogo.
+IA-07       Quatro dos cinco casos de dis-   Cinco passam; 16 reduções de      Eficiência, sem perda de
+            persão falham em d95acc6         E/S e 152 empates                 tuplas demonstrada antes;
+                                                                               E29–E38.
+
+
+
+
+                                                      13
+COS480 — Construção de Banco de Dados                                                  UFRJ · Grupo 2
+
+
+4.4. Estresse com evidência preservada
+
+No CBD-001, a revisão normativa usa cargas adjacentes a transições de páginas e internos e 15 811
+registros para exigir três níveis: em dois níveis a fixture comporta no máximo 31 × 510 = 15 810.
+Aumentar arbitrariamente o número de linhas não substitui atingir a fronteira que se pretende
+testar. Dados variáveis também exercitam uma ocupação em bytes que contagem de registros
+sozinha não detecta. O caso negativo de 20 registros de custo 100 bytes tem 2000 bytes, abaixo
+do mínimo de 2036, embora a quantidade de registros seja maior que 16 (E22).
+  Antes dessa revisão, um oráculo exploratório percorreu 2500 casos: 1045 repartições válidas e
+1455 impossíveis, todos aceitos/rejeitados corretamente na versão corrigida (E06). Esse resultado
+pertence à revisão exploratória anterior, não transforma seu algoritmo de atingibilidade em
+oráculo normativo independente. O leitor deve distinguir a evidência de estresse do fundamento
+do contrato.
+  Os experimentos CBD-001 ainda carregaram 20 000 registros e executaram lotes de mil buscas,
+com duas rodadas de confirmação, dez repetições pareadas por cenário e ordem alternada. São
+sete cenários por rodada, totalizando 280 execuções do driver, não 280 bases independentes. Na
+pressão de memória do BNL, registros densos/variáveis e M = 3, 7, 32 verificaram limites que o
+caso confortável de M = 32 não revelava. O exercício não se resume à escala integral da base
+acadêmica.
+
+4.5. Comparação quantitativa do CBD-001
+
+O protocolo preservado (E28) compara a biblioteca anterior e a corrigida em Release, com mesmo
+driver, entradas, 4 KiB e LRU. A carga inclui bulk_load e flush; inicialização dos arquivos fica
+fora. O pool é invalidado antes de pontos e scan, mas o page cache do SO não é esvaziado. Os
+tempos de scan incluem a validação comum do conteúdo. A baseline é estruturalmente inválida,
+mesmo quando retorna as mesmas tuplas.
+
+
+     Tabela 4.4.: Exemplos da segunda confirmação CBD-001, medianas históricas (E07).
+Cenário/fase                   Antes    Depois    Interpretação
+22 fixos, escritas da carga         5         2   Uma folha raiz válida em vez de duas folhas.
+22 fixos, leituras do scan          2         1   Menos folhas visitadas.
+32 fixos, carga (µs)            20,56     34,96   Redistribuição tem custo; cinco escritas nos dois lados.
+7518 fixos, mil pontos (µs)   4251,41   5861,18   Menos níveis não garantiram menor tempo.
+64 variáveis, carga (µs)        34,20     67,08   A repartição passou a cumprir ocupação.
+
+   O lote de pontos de 7518 registros aumentou em tempo nas duas rodadas (28,9% e 37,9%),
+apesar de leituras de 1051 para 1049 e altura de três para dois. A raiz mais larga e a busca
+linear em separadores são uma hipótese de explicação, não um resultado de profiling. Não houve
+otimização adicional para ocultar esse efeito. Algumas séries curtas ultrapassaram CV de 5%;
+pequenas diferenças de tempo não sustentam alegação de significância ou convergência. As
+contagens e a forma das árvores foram determinísticas nesses cenários.
+   Assim, a evidência de que a refatoração supera a versão ingênua é localizada: passa os contratos
+antes violados, rejeita casos impossíveis e elimina trabalho evitável em cenários específicos. Não
+significa que toda consulta ficou mais rápida ou que todo custo foi reduzido. A comparação
+
+
+
+                                                  14
+COS480 — Construção de Banco de Dados                                         UFRJ · Grupo 2
+
+
+oficial entre configurações do programa congelado está no técnico, com outra finalidade e outro
+conjunto de medições.
+
+4.6. Validação de vazamentos e condição de execução
+
+O runtime falhou inicialmente até no programa vazio, com mensagem de incompatibilidade
+com ptrace (E39). A execução seguinte, no terminal do usuário em 30/11, validou os controles:
+programa limpo com retorno zero e vazamento conhecido de 1337 bytes detectado com retorno
+23. Com detect_leaks=1, os 108 casos principais e 11 de memória passaram, sem falhas, skips
+ou diagnósticos de ASan/UBSan/LSan nas suítes (E43/E44).
+  O auxiliar scripts/validar_lsan_entrega.py preservou comandos, ambiente, fontes, hashes
+dos binários, logs e XMLs. Os 50 arquivos de fontes e testes correspondem ao candidato. O
+verificador documental reconcilia esses registros sem executar novamente o motor. O resultado é
+ausência de vazamentos detectados nos caminhos executados, não cobertura universal.
+
+4.7. Aceitação do programa congelado
+
+O catálogo consultado na entrega registra 114 casos C++ (103 principais e 11 de memória) e 69
+Python. As fontes e os XMLs históricos foram confrontados pela Frente A; não se somam esses
+casos aos de versões anteriores como se fossem testes distintos executados na mesma revisão.
+ASan/UBSan passaram nas etapas documentadas e no CI. LeakSanitizer estava desativado nessa
+aceitação histórica; a validação posterior do candidato é descrita na Seção 4.6. Não foi medida
+cobertura percentual de código.
+  E20 registra 697 medições em 168 combinações, 108 células obrigatórias executadas e 12 não
+aplicáveis, sem ausentes ou inviáveis. Na integral, SQLite conferiu contagem/checksum sem
+ausências ou divergências; as tuplas completas foram conferidas nos perfis reduzidos. Os 168
+grupos convergiram em E/S; sete não convergiram em tempo. A concordância de checksums
+nessas consultas não prova igualdade de todas as respostas possíveis.
+
+
+
+
+                                              15
+5. Análise crítica e post-mortem
+
+5.1. O que a primeira geração não garantiu
+
+O protótipo preservado já tinha quatro camadas, algoritmos, testes e bancada. Ainda assim,
+uma suíte verde coexistia com ocupação B+ inválida e orçamento auxiliar insuficientemente
+explicitado. A capacidade de produzir as partes do programa não garantiu os contratos entre
+elas. Os defeitos mais importantes apareceram quando o caso foi escolhido pelo limite estrutural
+ou pelo recurso efetivo, e não pela mesma base pequena com que a geração havia sido validada.
+   O caso da B+ mostrou que confiar no verify para testar o próprio verify mantém um
+ponto cego compartilhado. A revisão dos oráculos mudou o objeto de confiança: de resultados
+calculados pelo motor para propriedades derivadas do contrato e bytes conhecidos. O caso do
+prefetch mostrou outro tipo de falha: existência numérica de uma página e posse de alocação são
+propriedades diferentes. A correção foi pequena porque a reprodução isolou essa distinção antes
+de alterar o componente inteiro.
+   A memória revelou uma diferença entre intenção e mecanismo: documentar que um vetor
+cabe em M não impede o pool de reutilizar as mesmas molduras como cache. Foi necessário
+reter os recursos e medir alocações vivas. A estatística máxima observada no sort-merge, por
+sua vez, corrigiu a premissa de um plano sem mudar os dados para facilitar a aprovação. Esses
+casos reforçam que contrato, estimativa, execução e métrica precisam ser conferidos como partes
+distintas.
+
+5.2. O próprio processo assistido precisou de revisão
+
+Os registros contêm erros dos testes e da infraestrutura, além dos do motor. O primeiro oráculo
+CBD-001 incorporava conhecimento da implementação e foi revisto. Em testes de memória do
+colaborador, uma alocação não usada foi eliminada pelo compilador; exigir que aquela alocação
+fosse observada tornava o teste inadequado. Um limite absoluto também dependia da biblioteca
+padrão. Esses episódios estão narrados no POST_MORTEM, mas não recebem aqui o mesmo nível
+de reconstrução de baseline que os casos históricos IA-01–IA-06.
+   No CI, a expressão runner.temp em um contexto de workflow inadequado impediu até iniciar
+os jobs. Em outra etapa, o driver de E/S do candidato acessava campos que ainda não existiam
+nos headers da referência. Corrigir o driver exigiu compatibilidade de compilação entre versões,
+sem preencher com zero as métricas indisponíveis. Mais tarde, o auxiliar da rodada oficial
+contou todas as linhas de convergência como medidas, ignorando oito grupos legitimamente não
+executados. A correção filtrou as chaves medidas e aproveitou os resultados existentes, sem
+repetir a bancada ou modificar o programa para satisfazer a asserção.
+   A documentação também foi assistida e revisada. A geração de tabelas de B perdeu precisão
+numa mediana com meia unidade; um teste revelou a falha. O publicador de A inicialmente
+conferia somente fontes registradas pelo TeX; três regressões mostraram que mudanças em
+Bib/DOT/Makefile podiam passar sem um novo PDF. Foram acrescentados hashes desses
+insumos. Esses são defeitos dos auxiliares documentais novos, não do motor congelado, e não
+devem ser usados para inflar o número de defeitos corrigidos do SBD.
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+5.3. Decisões que preservaram a validade
+
+Mantiveram-se snapshots e evidências RED mesmo depois dos resultados GREEN. Uma falha
+em log antigo não é, portanto, falha atual; apagá-la destruiria a comparação que o professor
+pede. Patches corrigidos por uma segunda revisão não foram apresentados como se a primeira
+tentativa tivesse sido suficiente. Justificativas reconstruídas na documentação foram identificadas
+como tal, sem atribuição retroativa de decisões ao grupo.
+  O orçamento M foi preservado mesmo quando isso elevou leituras, e o programa foi congelado
+antes da produção textual. Não se ajustaram fórmulas apenas para coincidir com os resulta-
+dos; diferenças de cache, arredondamento, ocupação e dispersão continuaram documentadas.
+Também permaneceu explícita a interpretação de natural_join: campos PK/FK fornecidos e
+concatenação dos dois operandos, comparada com JOIN ON no SQLite, sem resolução automática
+do NATURAL JOIN SQL por nomes comuns.
+
+5.4. A revisão dos relatórios também encontrou limites
+
+Depois da redação, uma revisão assistida trazida por um integrante apontou justificativas
+insuficientes. O texto atribuía o chunk 16 do BNL à cobrança de memória auxiliar, mas 26
+páginas externas, cinco de diretório e uma interna cabem em M=32. O handoff registra outra
+intenção: deixar cache para observar diferenças entre políticas. Uma explicação plausível do
+mecanismo não substitui a razão da escolha experimental.
+  Um estudo suplementar executou a mesma implementação com parâmetros públicos, sem
+substituir o programa ou a rodada oficial. Nas 48 execuções, contagem e checksum coincidiram
+com a referência oficial já validada em SQLite; os 18 controles reproduziram também a E/S
+original. Em Heap/LRU, chunk 26 reduziu o BNL de 70 141 a 43 021 leituras. Na busca por
+DRE/LRU, elevar M de 2 a 8 reduziu a B+ de 3 041 a 1 242, enquanto o Hash passou de 1 007
+a 995. São comparações de configuração, não novos exemplos de refatoração antes/depois. Os
+resultados completos e a política MRU estão no estudo suplementar do relatório técnico.
+  Uma contagem analítica sobre as chaves oficiais também encontrou menos overflow com
+módulo inteiro que com a mistura congelada: 87 e 495 páginas de overflow nos arquivos por DRE
+passariam a zero. Nessa etapa não se executou um motor com outra função, portanto ainda não
+havia ganho de consultas medido. A justificativa anterior sobre usar toda a chave foi retirada:
+módulo por primo não equivale a selecionar apenas seu sufixo. Permanecia uma limitação da
+escolha de hash, sem alegar que já estivesse corrigida naquela etapa. Depois da autorização do
+usuário, IA-07 implementou e validou um candidato com especialização, com resultados próprios
+separados da versão congelada anterior.
+  A revisão ainda levou a explicitar que os secundários não clustering de D/E não são usados
+nas junções e que B/D em Curso–Aluno mudam dois fatores. Driver, resultados, resposta aos
+apontamentos e cálculo analítico foram preservados em evidencias/REVISAO_RELATORIOS/.
+Os testes de estresse adicionais relatados pelo colega não vieram acompanhados de fontes ou
+logs; não foram incorporados como execuções reproduzíveis do grupo. Essa revisão mostra por
+que texto gerado, mesmo com fontes localizáveis, também exige conferir a suficiência de cada
+justificativa e o alcance das conclusões.
+  As duas escolhas afetam mecanismos distintos de custo. Aumentar o chunk reduz as passagens
+do BNL pela interna; não muda seu caráter de varreduras repetidas quando a externa excede a
+
+
+
+
+                                                17
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+reserva. Especializar o hash reduz cadeias na distribuição avaliada, mas preserva o pior caso de
+colisões. O ganho medido não demonstra uma mudança de complexidade assintótica.
+
+5.5. Limitações e responsabilidade final
+
+A principal lacuna histórica é a ausência da resposta literal inicial e de uma exportação integral
+de todas as conversas. A transcrição de prompts e o primeiro snapshot são úteis, mas não tornam
+a trajetória completamente observável. Autocorreções relatadas pelo gerador não são atribuídas
+a uma revisão humana posterior. Não há desenho experimental para medir a eficácia de Claude,
+Codex ou de cada skill, nem esforço humano em horas registrado de forma adequada para uma
+comparação de produtividade.
+  Os resultados de estresse e a comparação SQLite têm escopo declarado. Na execução com LSan,
+não foram detectados vazamentos nos caminhos da suíte. Não se mediu cobertura percentual
+nem ausência de erro em todo caminho. O programa é uma bancada acadêmica, sem transações,
+concorrência ou recuperação de um catálogo completo em outro processo. Não se extrapola a
+avaliação para uso de produção.
+  O material está completo para revisão: código e logs localizáveis, casos críticos no corpo,
+prompts transcritos, fragmentos anteriores e posteriores, testes de estresse e efeitos favoráveis
+e desfavoráveis. A aprovação para entrega depende dos integrantes abrirem as evidências,
+compreenderem as decisões e corrigirem o que a revisão encontrar. A conclusão sustentada é que
+o controle de qualidade precisou de contratos explícitos, testes capazes de reprovar e comparação
+entre versões; a geração automática, isoladamente, não forneceu essas garantias.
+
+
+
+
+                                               18
+A. Prompts preservados e limites do log
+
+  Os exemplos a seguir destacam critérios de revisão, delimitação de escopo e exigência de
+evidências. Cada pedido é relacionado ao seu contexto e ao resultado documentado. As citações
+são literais; [...] indica um início omitido. Os textos completos disponíveis permanecem nos
+arquivos de origem. A Seção A.2 apresenta também os oito prompts da sessão histórica, com o
+contexto registrado em E01.
+
+A.1. Solicitações com escopo e critérios de validação
+
+Diagnóstico antes de alterar o repositório. Na abertura da revisão, o usuário forneceu o
+contexto e delimitou a primeira entrega. A solicitação completa foi:
+
+     Estou continuando a Avaliação 2 de Construção de Banco de Dados (COS480/UFRJ)
+     sobre o protótipo existente, gerado pelo Claude. Você está na raiz do repositório
+     Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ.
+     Extraia o zip presente no diretório, e leia AGENTS.md, codex_context/00_COMECE_AQ
+     UI.md, 01_ESTADO_E_FONTES.md, 02_REQUISITOS_E_ESCOPO.md e 03_PENDENCIAS_
+     PRIORIZADAS.md. Não leia por enquanto os documentos e ZIPs extensos de referência.
+     Confira HEAD, working tree, ambiente e os testes existentes. Não presuma que todos
+     os problemas de 09/11 continuem presentes.
+     Primeiro me devolva um diagnóstico breve e factual: SHA atual, build/testes dispo-
+     níveis, três correções mais urgentes que ainda sejam reproduzíveis e quais arquivos
+     serão afetados. Não modifique código ainda; eu vou escolher a primeira tarefa. Não
+     faça push, PR nem commits sem autorização.
+
+Esse pedido separa o backlog histórico do diagnóstico da versão realmente presente e reserva a
+escolha de escopo ao usuário. O registro inicial de POST_MORTEM.md descreve a conferência da
+baseline e os defeitos reproduzidos antes das alterações.
+
+Regressões antes do patch, com intervenção delimitada. Na revisão dos defeitos de Slot-
+tedPage e prefetch do PR 19, o pedido especificou procedimento, preservação das evidências e
+limites de atuação. O trecho de instruções foi:
+
+     Execute exclusivamente a seguinte tarefa:
+       • Leia as implementações e os testes já existentes.
+       • Adicione testes de regressão para esses dois casos.
+       • Execute os testes antes de modificar a implementação, registrando o resultado.
+       • Corrija os defeitos com alterações mínimas.
+       • Reexecute os testes e registre os resultados.
+     Salve os testes e as evidências no repositório, em uma branch de correção. Não altere
+     a main, não faça push e não realize outras auditorias.
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+     Ao concluir, apresente um resumo curto com arquivos alterados, testes executados e
+     resultados. Não investigue outras questões nesta etapa.
+
+Os dois testes falhando antes e aprovados depois estão em E08/E09, com análise na Seção 3.2. A
+relação entre pedido, execução e resultado torna o exemplo verificável.
+
+Independência dos esperados. Durante a revisão dos testes de CBD-001, o usuário questionou
+se a implementação havia sido usada para construir o esperado. O critério explicitado foi:
+
+     [...] testes devem ser produzidos com base na especificação, não da implementação
+
+O questionamento levou à revisão normativa dos oráculos, à fixture independente das rotinas do
+motor e à conferência dos esperados contra o contrato autorizado. Esse resultado é verificável
+em E02/E22 e na Seção 2.2; o exemplo não se limita à formulação de uma intenção.
+
+Validação e comparação de desempenho. Ao autorizar a correção de CBD-001, o usuário
+vinculou a mudança a uma baseline versionada com os novos testes e pediu medição comparativa:
+
+     [...] execute os testes ao final para validar sua solução; Registre valores de desempenho
+     para efeitos de comparação.
+
+O protocolo e os resultados preservados em E07/E28 permitem verificar a comparação. A
+Seção 4.5 apresenta tanto reduções de E/S quanto aumentos de tempo, em vez de pressupor
+melhora uniforme.
+   A solicitação de manter o registro em POST_MORTEM.md, também preservada na fonte, comple-
+menta a rastreabilidade das intervenções.
+   Estes são recortes literais selecionados da conversa fornecida ao Codex, registrados em
+29/11/2026 em docs/frente-c/PROMPTS_COMPLEMENTARES.md. Não afirmamos que cons-
+tituam um log completo nem atribuímos metadados de sessão ausentes.
+
+A.2. Registro cronológico da sessão histórica
+
+Os oito prompts abaixo mantêm a ordem e a redação da transcrição de PROMPTS.md (E01).
+A coluna de contexto resume o que o próprio arquivo registra; não acrescenta mensagens aos
+interlocutores. As respostas de continuidade integram essa sequência de etapas. Quando a
+pergunta anterior não está transcrita, essa ausência é indicada.
+  E01 distingue o pedido de geração do protótipo (etapa 4) das solicitações posteriores (etapas 5
+a 8). O documento registra como anexos iniciais o enunciado, o handoff arquitetural e a revisão
+de interfaces de 06/11. Os anexos orientavam a geração. A transcrição não equivale a uma
+exportação integral autenticada da sessão e não supre a ausência da primeira resposta literal.
+
+
+
+
+                                                20
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+
+    Tabela A.1.: Registro cronológico da sessão histórica, com contexto resumido de E01.
+Etapa    Contexto e registro preservado
+1        Análise de três documentos anexados: enunciado, handoff arquitetural e revisão de
+         interfaces. O pedido solicita examinar a validade da revisão antes de incorporar
+         mudanças.
+         Registro literal: “Leia documentos 1 e 2, absorva esse contexto. Leia documento 3 de
+         revisão. Analise o que do documento 3 é válido.”
+2        Resposta de continuidade à análise anterior. E01 registra como resultado a incorpora-
+         ção das decisões 157 a 169 ao handoff. A pergunta imediatamente anterior não foi
+         transcrita; não a reconstruímos como citação.
+         Registro literal: “Sim, incorporar”
+3        Atualização de um diagrama, usando como anexo o diagrama de entidades por camada
+         da versão anterior. O pedido pressupõe esse material visual e a revisão já incorporada.
+         Registro literal: “Faça novo diagrama atualizado no mesmo estilo do anexado.”
+4        Geração de um protótipo apoiado no handoff com decisões 1 a 169 e nas interfaces
+         revisadas. E01 registra que a IA interpretou o escopo como camadas 1 a 4, tipos
+         comuns, build, testes e bancada.
+         Registro literal: “Após, faça um prototipo com tudo que temos dentro da pasta
+         /PrototipoIA”
+5        Tratamento explícito de casos não aplicáveis e registro das decisões no documento de
+         projeto. E01 associa o pedido à decisão 170 e à distinção de estados exportados pela
+         bancada.
+         Registro literal: “Para os casos 1, 2 e 3 use algo como ‘nao aplicavel‘ para eles nos
+         resultados. Registre casos 1 a 4 no .md existente que contém o projeto.”
+6        Resposta à proposta de implementar particionamento recursivo com parada para
+         grupos indivisíveis, identificada em E01. O registro associa a implementação à decisão
+         171 e descreve os testes e o ajuste posterior da estimativa de passes.
+         Registro literal: “Sim, implementar”
+7        Solicitação de uma nova análise da arquitetura. E01 informa que essa etapa produziu
+         somente análise, sem mudança de código.
+         Registro literal: “Reavalie a arquitetura, buscando erros”
+8        Otimização sob restrição de mudanças no conjunto de decisões. E01 registra emendas
+         às decisões 108, 132, 143 e 146, sem criar decisões novas, e relaciona os efeitos no
+         executor e na bancada.
+         Registro literal: “otimize com o menor numero de decisoes que nao compromete o
+         resultado do trabalho.”
+
+
+
+
+                                              21
+B. Índice de evidências e reprodução
+
+  Os caminhos da Tabela B.1 são relativos à raiz do checkout documental. E01–E28 na Tabela B.1
+são históricos; E29–E38 registram o candidato de hash e sua validação nova; E39–E42 identificam
+o controle do runtime LSan, catálogo, tabelas e fontes das skills. E43/E44 registram a execução
+externa com LSan e a conferência dos seus resultados. O estudo suplementar da Seção 5.4 tem
+execuções novas e manifesto próprio, sem alterar essa evidência histórica. Os READMEs dos
+casos contêm comandos, filtros, versões e condições originais; caminhos temporários históricos
+devem ser substituídos por diretórios novos ao reproduzir. O manifesto JSON registra hashes de
+cada evidência, dos fragmentos e do arquivo do snapshot. A revisão humana ainda está pendente.
+
+
+Tabela B.1.: Localizadores: E01–E28 históricas, E29–E38 do candidato de hash e E39–E44 do
+             fechamento e validação de LSan.
+ID      Caminho relativo à raiz do repositório
+E01     PrototipoIA/Implementacao/PROMPTS.md
+E02     docs/cbd001/CONTRATO_E_RASTREABILIDADE.md
+E03     evidencias/CBD-001/2026-11-12-normativa-AqCN94/final-red-baseline.log
+E04     evidencias/CBD-001/2026-11-12-normativa-AqCN94/full-release-cases.log
+E05     evidencias/CBD-001/2026-11-12-normativa-AqCN94/full-sanitizers-cases.l
+        og
+E06     evidencias/CBD-001/2026-11-12-green-voCJqx/validated-review-oracle.log
+E07     evidencias/CBD-001/2026-11-12-green-voCJqx/confirmacao/resumo.json
+E08     evidencias/PR-19/2026-11-22-slot-prefetch/red.log
+E09     evidencias/PR-19/2026-11-22-slot-prefetch/green.log
+E10     evidencias/PR-19/2026-11-22-sort-merge-variavel/red.log
+E11     evidencias/PR-19/2026-11-22-sort-merge-variavel/green.log
+E12     evidencias/PR-19/2026-11-22-bnl/red.log
+E13     evidencias/PR-19/2026-11-22-bnl/green.log
+E14     evidencias/PR-19/2026-11-22-bnl/green-memory.log
+E15     evidencias/CONGELAMENTO/2026-11-23-correcoes/ocupacao-cpp-red.log
+E16     evidencias/CONGELAMENTO/2026-11-23-correcoes/ocupacao-cpp-green.log
+E17     evidencias/CONGELAMENTO/2026-11-23-correcoes/manutencao-red.log
+E18     evidencias/CONGELAMENTO/2026-11-23-correcoes/make-maintenance.log
+E19     evidencias/PR-19/2026-11-22-io-main/decomposicao-pontuais.csv
+E20     evidencias/CONGELAMENTO/2026-11-27-entrega/aceitacao.json
+E21     docs/frente-a/gerado/inventario.json
+E22     evidencias/CBD-001/2026-11-12-normativa-AqCN94/README.md
+E23     evidencias/PR-19/2026-11-22-slot-prefetch/README.md
+E24     evidencias/PR-19/2026-11-22-sort-merge-variavel/README.md
+E25     evidencias/PR-19/2026-11-22-bnl/README.md
+E26     evidencias/CONGELAMENTO/2026-11-23-correcoes/README.md
+E27     evidencias/PR-19/2026-11-22-io-main/README.md
+E28     evidencias/CBD-001/2026-11-12-green-voCJqx/README.md
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+ID      Caminho
+E29     evidencias/HASH-INTEIROS/2026-11-29/validacao/aceitacao.json
+E30     evidencias/HASH-INTEIROS/2026-11-29/final-tests-original-red.log
+E31     evidencias/HASH-INTEIROS/2026-11-29/validacao/directed.log
+E32     evidencias/HASH-INTEIROS/2026-11-29/normal-casos.log
+E33     evidencias/HASH-INTEIROS/2026-11-29/sanitizers-casos.log
+E34     evidencias/HASH-INTEIROS/2026-11-29/validacao/python.log
+E35     evidencias/HASH-INTEIROS/2026-11-29/validacao/comparacao.csv
+E36     evidencias/HASH-INTEIROS/2026-11-29/validacao/implementacao.patch
+E37     evidencias/HASH-INTEIROS/2026-11-29/validacao/insumos.json
+E38     evidencias/HASH-INTEIROS/2026-11-29/decisao.json
+E39     evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/lsan/controles.json
+E40     docs/revisao-final/catalogo-achados.json
+E41     docs/revisao-final/gerado-revisao/proveniencia.json
+E42     docs/revisao-final/skills-utilizadas.json
+E43     evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/resultado.json
+E44     evidencias/REVISAO_RELATORIOS/2026-11-30-fechamento/conferencia-lsan.
+        json
+
+
+B.1. Reproduzir os artefatos deste relatório
+
+make -C relatorios tecnico ia slides exemplo
+python3 -B scripts/verificar_entrega_documental.py
+
+Esses comandos compilam e verificam documentos, não o motor. O extrator inventariar_fr
+ente_c.py, com --saidaDIRETORIO_NOVO, regenera o manifesto, o snapshot e os fragmentos
+consultando Git e logs existentes. Não altera HEAD ou a tag. As instruções de reprodução do
+motor estão nos READMEs históricos, separadas das ferramentas documentais.
+  O pacote de revisão final identifica os dois PDFs, os slides, a folha de rosto e os responsáveis
+por tipos de revisão, sem presumir sua aprovação. O envio dos produtos e a postagem individual
+da folha de rosto seguem as exigências do enunciado; nenhuma postagem é realizada por estes
+scripts.
+
+
+
+
+                                               23
+C. Catálogo reconciliado de achados
+
+   O catálogo amplia os casos discutidos no corpo e reúne defeitos, requisitos, modelagem, riscos
+e escolhas. P01–P15 identificam a auditoria de 10/11; os IDs CBD do contexto inicial e do
+colaborador são namespaces distintos. O arquivo docs/revisao-final/catalogo-achados
+.json registra os aliases, a fonte do teste e a situação de cada item. Commits intermediários
+continuam consultáveis nas branches preservadas; os PRs 19/20/21 integram o histórico anterior
+ao candidato de hash.
+   As situações se referem ao código e às evidências locais, sem certificar o estado atual de
+fechamento das issues no GitHub. O §7.1 é confrontado no quadro da Seção 4.2. A presença de
+teste é evidência delimitada, não demonstra ausência de todos os defeitos da categoria.
+   As siglas das auditorias não são uma numeração global: CBD-001 designa a ocupação da B+
+nesta conversa, enquanto P01 do colaborador tratava memória auxiliar. Usamos IA-01 a IA-07
+para os casos deste relatório, associados às fontes e não apenas ao número de uma issue.
+
+Tabela C.1.: Achados reconciliados. Aliases, natureza e limites constam no catálogo JSON; linhas não são
+             uma contagem de defeitos distintos.
+  ID         Achado e situação           Mudança                   Teste e evidência
+  A01        Diretório e pico do Scrat- ffb3411                 ScratchSpaceDentroDasPaginas
+             chSpace                     df66b5c                IA-06; POST_MORTEM 16/11
+             memória; corrigido          P01; contexto CBD-002;
+                                         colaborador      CBD-
+                                         003/#5
+  A02        Páginas de índice dentro 02bd998                   IndicesDentroDaReserva
+             de M                        P02; contexto CBD-003 IA-06; E19
+             contrato; implementado
+  A03        Diretório BNL retido na re- 41a402a                BnlRetemAsMoldurasDoDiretori
+             serva                       37a3a1a                o
+             memória; corrigido          b1c0de5                IA-04; E12–E14
+                                         P03; colaborador CBD-
+                                         004/#6
+  A04        Runs e temporários com 301beb6                     SortMergeListaDeRunsDentroDe
+             memória limitada            11de621                M
+             memória; corrigido          P03; colaborador CBD- POST_MORTEM 16–17/11
+                                         005/#7
+  A05        Alvo de seletividade 1%     42146fa                test_verificar_matriz.py
+             requisito; corrigido        P04; contexto CBD-005 E20; constantes.csv
+  A06        Cobertura dos arranjos 0827d0f                     test_verificar_matriz.py
+             obrigatórios                cd26491                E20; matriz aprovada
+             requisito; completado       P05; contexto CBD-004
+  A07        Fetch rejeita bloco libe- 2ff46c5                  FetchDeBlocoLivreLanca
+             rado                        P06; contexto CBD-006 POST_MORTEM 16/11
+             correção; corrigido
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+ ID        Achado e situação         Mudança                  Teste e evidência
+ A08       Parada no teto não é con- f151672                   test_convergencia.cpp
+           vergência                    d3a8b3e                E20; convergencia.csv
+           métrica; corrigido           P07; contexto CBD-010;
+                                        BENCH-007/#16
+ A09       Estimativas e parâmetros bb6f5cc                    test_estimativas.cpp
+           reais                        0033bb6                Erros remanescentes no técnico
+           modelo; corrigido em parte P08; contexto CBD-012;
+                                        BENCH-008/#17
+ A10       Secundários D/E não aces- f151672                   caminhos.csv
+           sados                        P09; contexto CBD-015 Técnico: caminhos efetivos
+           escolha; explicitada
+ A11       Clustering Hash com coli- b9e1c1a                   ClusteringSobreHashComColiso
+           sões                         P10; contexto CBD-014 esContraOraculo
+           risco; teste não reproduz                           Oráculo após manutenção/reorga-
+           defeito                                             nização
+ A12       Casos-limite e manutenção b1c0de5                   ManutencaoVariavelPreservaCo
+           cobertura; ampliada, finita 8569e0e                 nteudoNosCaminhos
+                                        P11; contexto CBD-020 IA-03/04/05; E10–E18
+ A13       Preparo e temporários na b9e1c1a                    PreparoFlushEOperacaoSeparad
+           janela de E/S                22699ca                os
+           medição; corrigido e tes- P12; contexto CBD-016; SequenciaManualDeEs; E20
+           tado                         colaborador      CBD-
+                                        010/#9
+ A14       CMake, GoogleTest, sani- d3a7249                    119 casos C++; 69 Python
+           tizers e leaks               d95acc6                E21/E32–E34;            E43/E44,
+           ambiente; validado na P13; contexto CBD-018 ASan/UBSan/LSan
+           suíte
+ A15       Contratos dos documentos b3826e6                    inventario.json
+           e headers                    97f4903                E21; diagrama v6
+           documentação; alinhada a502a5f
+                                        P14; contexto CBD-017
+ A16       Não aplicáveis e semântica 0827d0f                  test_verificar_matriz.py
+           do join                      cd26491                JOIN ON com as duas colunas
+           contrato; explicitado        P15; contexto CBD-019
+ A17       Ocupação e verificador B+ edb9c84                   test_bplus_bulk_load_integra
+           correção; corrigido          CBD-001; IA-01         tion.cpp
+                                                               E02–E07; E22/E28
+ A18       Interna UNIQUE violada 5fdc364                      SortMergeRejeitaUniqueViolad
+           no Sort-Merge                CBD-007/#1             o
+           correção; rejeitada com                             POST_MORTEM 16/11
+           erro
+ A19       Slots e limites da região de fdb4f5e                RejeitaSlotNaRegiaoLivre
+           registros                    2f0148c                PaginaMalformadaFalhaSemAces-
+           correção; corrigido          CBD-008/#3; IA-02      soInvalido; E08/E09
+ A20       Prefetch ignora blocos não 2f0148c                  PrefetchIgnoraBlocosLivres
+           alocados                     IA-02; continuação de E08/E09/E23
+           correção; corrigido          P06
+ A21       Capacidade de runs com b1c0de5                      SortMergeComVarCharCurtoInde
+           VarChar                      IA-03; P11             pendeDoMaximoDeclarado
+           planejamento; corrigido                             E10/E11/E24
+
+
+
+                                               25
+COS480 — Construção de Banco de Dados                                                UFRJ · Grupo 2
+
+
+ ID        Achado e situação          Mudança                    Teste e evidência
+ A22       BNL com página maior b1c0de5                             BnlDividePaginaDensaComTresM
+           que o diretório               IA-04; P11                 olduras
+           correção; corrigido                                      E12/E13/E25
+ A23       Usados, livres e total reser- 8569e0e                    test_occupancy.cpp
+           vado                          contexto CBD-011; IA-05 E15/E16/E26
+           métrica; corrigido
+ A24       Manutenção com erro não 8569e0e                          test_maintenance.py
+           pode dar sucesso              contexto CBD-009; IA-05 E17/E18/E26
+           correção; corrigido
+ A25       Matriz física com negati- cd26491                        test_verificar_matriz.py
+           vos                           a6b3d48                    E20; ausências reprovam
+           validação; implementada BENCH-005/#14
+ A26       Comparação SQLite conta 49be2d4                          test_compare.py
+           ausências                     a6b3d48                    E20; dumps reduzidos
+           validação; implementada BENCH-006/#15
+ A27       Rodada identificada e grá- dc1b1ea                       aceitacao.json
+           ficos                         d95acc6                    E20/E29; gráficos nos relatórios
+           entrega; programa medido, BENCH-009/#18
+           fechamento pendente
+ A28       Dispersão Hash em inteiros hash-1fe318d6ce92             test_hash_domain.cpp
+           consecutivos                  IA-07; revisão de eficiên- E29–E38; 16 melhorias/152 empa-
+           eficiência; candidato vali- cia                          tes
+           dado
+ A29       Chunk 16 versus 26            d95acc6                    12 BNL no estudo de 48 operações
+           configuração; alternativa Revisão do relatório; Estudo de sensibilidade; padrão
+           medida                        BNL                        preservado
+
+
+
+
+                                                26
+Bibliografia
+
+[1] COS480/UFRJ. Avaliação 2 — Indexação e Processamento de Consultas. Versão revi-
+    sada; a data de entrega impressa foi substituída pela confirmação do grupo. 4 de nov. de
+    2026. URL: https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/
+    blob / d95acc612b7885e6d35839f15c227c1cd527fca0 / PrototipoIA / Avaliacao _ 2 _ v2 _
+    Indexacao_e_Processamento_de_Consultas.pdf (acesso em 28/11/2026).
+[2] Timothy Kassis et al. Scientific Agent Skills: A Library of Procedural Knowledge for Research
+    Agents. Metadados conferidos no registro primário; apoio de ferramentas, sem validação de
+    eficácia neste projeto. 2026. DOI: 10.48550/arXiv.2609.00065. arXiv: 2609.00065. URL:
+    https://arxiv.org/abs/2609.00065 (acesso em 28/11/2026).
+[3] NASA. Software Engineering Handbook — Software Test Report. Modelo consultado seleti-
+    vamente para objetivos, resultados e evidências de teste. URL: https://swehb.nasa.gov/
+    spaces/SWEHBVD/pages/140640609/STR%2B-%2BSoftware%2BTest%2BReport (acesso em
+    28/11/2026).
+[4] SQLite Project. How SQLite Is Tested. Regressões e valores de fronteira como orientação;
+    sem alegação de cobertura equivalente. URL: https://www.sqlite.org/testing.html
+    (acesso em 29/11/2026).
+

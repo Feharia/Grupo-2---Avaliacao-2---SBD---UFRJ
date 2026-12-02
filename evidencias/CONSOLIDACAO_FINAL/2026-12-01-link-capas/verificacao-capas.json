@@ -1,0 +1,24 @@
+{
+  "tecnico": {
+    "paginas": 64,
+    "corpo_apos_capa_identico": true,
+    "links_clicaveis": [
+      "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ",
+      "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/tree/entrega-programa-2026-12-01"
+    ],
+    "sha256": "22e89da71efe1cd981635e0fb9e442172c62f33bb25f5971cef6a3dc76dbddea"
+  },
+  "ia": {
+    "paginas": 27,
+    "corpo_apos_capa_identico": true,
+    "links_clicaveis": [
+      "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ",
+      "https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/tree/entrega-programa-2026-12-01"
+    ],
+    "sha256": "911688616e1fec3af05b4350cc863facd48b5d96526215fa7461ca3fb3c9500e"
+  },
+  "folha_de_rosto": {
+    "link_preservado": true,
+    "sha256": "47aa303c5dce0d9ec8f779b1f6203bb05c8907e4bd0fad337b2291e01ad0854d"
+  }
+}

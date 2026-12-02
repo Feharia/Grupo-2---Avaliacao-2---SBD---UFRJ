@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SLIDES = ROOT / 'relatorios/slides'
 FROZEN = 'd95acc612b7885e6d35839f15c227c1cd527fca0'
 REPORTS = {
-    'relatorios/tecnico/relatorio-tecnico.pdf': 'abf50bab0b4aa0f512e6c7b51a6ee46a3774f833831970fa004b4d350a5dd9f6',
-    'relatorios/ia/relatorio-ia.pdf': 'e6abf0de322e5d30c19a8717d5a9276bb17c325658eb4af44f8142bfb3a188c9',
-    'relatorios/folha-de-rosto.pdf': 'a72dc754235baaa172dee22a38751ee93ec87a9174c9be42d87761bc1778732a',
+    'relatorios/tecnico/relatorio-tecnico.pdf': '22e89da71efe1cd981635e0fb9e442172c62f33bb25f5971cef6a3dc76dbddea',
+    'relatorios/ia/relatorio-ia.pdf': '911688616e1fec3af05b4350cc863facd48b5d96526215fa7461ca3fb3c9500e',
+    'relatorios/folha-de-rosto.pdf': '47aa303c5dce0d9ec8f779b1f6203bb05c8907e4bd0fad337b2291e01ad0854d',
 }
 
 

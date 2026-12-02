@@ -1,0 +1,40 @@
+{
+  "source": "analise/entrega-2026-11-27/final-b/tabelas/custos-completos.csv",
+  "source_sha256": "c8f1201382c52dc27af7d7efacb6fbf9d3b7736741ab4fcbd37ac6464eda7dbf",
+  "policy": "LRU",
+  "statistic": "mediana",
+  "metric": "leituras+gravacoes antes do flush final",
+  "join_rows": [
+    [
+      1,
+      70141.0,
+      11723.0,
+      7075.0
+    ],
+    [
+      2,
+      147292.0,
+      3395.0,
+      8125.0
+    ],
+    [
+      3,
+      147840.0,
+      12902.0,
+      4840.0
+    ]
+  ],
+  "range_rows": [
+    [
+      1,
+      646.0,
+      201.0
+    ],
+    [
+      2,
+      646.0,
+      9700.0
+    ]
+  ],
+  "new_motor_execution": false
+}

@@ -48,6 +48,11 @@ versões examinadas nas revisões anteriores:
   medido `d95acc6 + hash-1fe318d6ce92`. Publicação e integração seguem o
   fechamento em `docs/revisao-final/FECHAMENTO_ENTREGA.md`; a tag antiga é preservada.
 
+## Acesso ao repositório
+
+As capas dos dois relatórios e a folha de rosto contêm links clicáveis
+para o repositório e para a versão final `entrega-programa-2026-12-01`.
+
 ## Ajustes após a última revisão
 
 Ressalva de densidade/fill 0,7 na comparação B+/Hash, descrição do bucket
