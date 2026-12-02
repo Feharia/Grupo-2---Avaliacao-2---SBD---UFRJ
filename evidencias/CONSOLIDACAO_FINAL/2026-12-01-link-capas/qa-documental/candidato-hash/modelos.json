@@ -1,0 +1,1514 @@
+[
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 961.0,
+    "exportado": 961.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 961.0,
+    "exportado": 961.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 961.0,
+    "exportado": 961.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 655.0,
+    "exportado": 655.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 655.0,
+    "exportado": 655.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 1947.0,
+    "exportado": 1947.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_h_codigo:primary_hash x aluno_h_curso:primary_hash",
+    "algoritmo": "bnl",
+    "recalculado": 771.0,
+    "exportado": 771.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_h_codigo:primary_hash x aluno_h_curso:primary_hash",
+    "algoritmo": "hash",
+    "recalculado": 771.0,
+    "exportado": 771.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_h_codigo:primary_hash x aluno_h_curso:primary_hash",
+    "algoritmo": "sort_merge",
+    "recalculado": 2077.0,
+    "exportado": 2077.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap:secondary_hash x aluno_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap:secondary_hash x aluno_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap:secondary_hash x aluno_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 1959.0,
+    "exportado": 1959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 959.0,
+    "exportado": 959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 959.0,
+    "exportado": 959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 973.0,
+    "exportado": 973.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 1959.0,
+    "exportado": 1959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 147292.0,
+    "exportado": 147292.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 8185.0,
+    "exportado": 8185.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 3391.0,
+    "exportado": 3391.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 102652.0,
+    "exportado": 102652.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 7441.0,
+    "exportado": 7441.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 9427.0,
+    "exportado": 9427.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 102652.0,
+    "exportado": 102652.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 7441.0,
+    "exportado": 7441.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 9427.0,
+    "exportado": 9427.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash",
+    "algoritmo": "bnl",
+    "recalculado": 109388.0,
+    "exportado": 109388.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash",
+    "algoritmo": "hash",
+    "recalculado": 4342.0,
+    "exportado": 4342.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash",
+    "algoritmo": "sort_merge",
+    "recalculado": 12302.0,
+    "exportado": 12302.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap:secondary_hash x inscricao_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 70141.0,
+    "exportado": 70141.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap:secondary_hash x inscricao_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 7135.0,
+    "exportado": 7135.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap:secondary_hash x inscricao_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 11705.0,
+    "exportado": 11705.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 70141.0,
+    "exportado": 70141.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 7135.0,
+    "exportado": 7135.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 11705.0,
+    "exportado": 11705.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados)",
+    "algoritmo": "bnl",
+    "recalculado": 70171.0,
+    "exportado": 70171.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados)",
+    "algoritmo": "hash",
+    "recalculado": 15549.0,
+    "exportado": 15549.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados)",
+    "algoritmo": "sort_merge",
+    "recalculado": 11705.0,
+    "exportado": 11705.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_not_unique",
+    "variante": "aluno_heap:secondary_btree x turma_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 1980.0,
+    "exportado": 1980.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_not_unique",
+    "variante": "aluno_heap:secondary_btree x turma_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 2076.0,
+    "exportado": 2076.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_not_unique",
+    "variante": "aluno_heap:secondary_btree x turma_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 2064.0,
+    "exportado": 2064.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 25.0,
+    "exportado": 25.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 25.0,
+    "exportado": 25.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 25.0,
+    "exportado": 25.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 45.0,
+    "exportado": 45.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 45.0,
+    "exportado": 45.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash",
+    "algoritmo": "bnl",
+    "recalculado": 28.0,
+    "exportado": 28.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash",
+    "algoritmo": "hash",
+    "recalculado": 28.0,
+    "exportado": 28.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash",
+    "algoritmo": "sort_merge",
+    "recalculado": 66.0,
+    "exportado": 66.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap:secondary_hash x disciplina_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap:secondary_hash x disciplina_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap:secondary_hash x disciplina_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 57.0,
+    "exportado": 57.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 57.0,
+    "exportado": 57.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_unique",
+    "variante": "aluno_heap_sem_indices:scan x detalhes_heap:scan",
+    "algoritmo": "bnl",
+    "recalculado": 22506.0,
+    "exportado": 22506.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_unique",
+    "variante": "aluno_heap_sem_indices:scan x detalhes_heap:scan",
+    "algoritmo": "hash",
+    "recalculado": 3686.0,
+    "exportado": 3686.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "j_unique",
+    "variante": "aluno_heap_sem_indices:scan x detalhes_heap:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 4644.0,
+    "exportado": 4644.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_pt_cpf",
+    "variante": "aluno_heap:secondary_hash",
+    "algoritmo": "",
+    "recalculado": 2000.0,
+    "exportado": 2000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_pt_cpf",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 323000.0,
+    "exportado": 323000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_pt_dre",
+    "variante": "aluno_bt_dre:primary_btree",
+    "algoritmo": "",
+    "recalculado": 3000.0,
+    "exportado": 3000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_pt_dre",
+    "variante": "aluno_h_dre:primary_hash",
+    "algoritmo": "",
+    "recalculado": 1000.0,
+    "exportado": 1000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_pt_dre",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 323000.0,
+    "exportado": 323000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_cr_alta",
+    "variante": "aluno_heap:secondary_btree",
+    "algoritmo": "",
+    "recalculado": 9978.0,
+    "exportado": 9978.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_cr_alta",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_cr_baixa",
+    "variante": "aluno_heap:secondary_btree",
+    "algoritmo": "",
+    "recalculado": 201.0,
+    "exportado": 201.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_cr_baixa",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_bt_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 476,
+    "exportado": 476.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_bt_curso:primary_btree",
+    "algoritmo": "",
+    "recalculado": 477,
+    "exportado": 477.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_h_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 361.18957345971563,
+    "exportado": 361.2,
+    "diferenca_arredondamento": -0.010426540284356633
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_bt_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 11,
+    "exportado": 11.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_bt_curso:primary_btree",
+    "algoritmo": "",
+    "recalculado": 12,
+    "exportado": 12.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_h_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 11.805687203791468,
+    "exportado": 11.8,
+    "diferenca_arredondamento": 0.005687203791467255
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_dre_alta",
+    "variante": "aluno_bt_dre:primary_btree",
+    "algoritmo": "",
+    "recalculado": 478,
+    "exportado": 478.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_dre_alta",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_dre_baixa",
+    "variante": "aluno_bt_dre:primary_btree",
+    "algoritmo": "",
+    "recalculado": 12,
+    "exportado": 12.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "LRU",
+    "operacao": "sel_rg_dre_baixa",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 961.0,
+    "exportado": 961.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 961.0,
+    "exportado": 961.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_bt_curso:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 961.0,
+    "exportado": 961.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 655.0,
+    "exportado": 655.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 655.0,
+    "exportado": 655.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_bt_codigo:primary_btree x aluno_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 1947.0,
+    "exportado": 1947.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_h_codigo:primary_hash x aluno_h_curso:primary_hash",
+    "algoritmo": "bnl",
+    "recalculado": 771.0,
+    "exportado": 771.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_h_codigo:primary_hash x aluno_h_curso:primary_hash",
+    "algoritmo": "hash",
+    "recalculado": 771.0,
+    "exportado": 771.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_h_codigo:primary_hash x aluno_h_curso:primary_hash",
+    "algoritmo": "sort_merge",
+    "recalculado": 2077.0,
+    "exportado": 2077.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap:secondary_hash x aluno_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap:secondary_hash x aluno_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap:secondary_hash x aluno_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 1959.0,
+    "exportado": 1959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 959.0,
+    "exportado": 959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 959.0,
+    "exportado": 959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_bt_curso:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 973.0,
+    "exportado": 973.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 653.0,
+    "exportado": 653.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_grande_pequena",
+    "variante": "curso_heap_sem_indices:scan x aluno_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 1959.0,
+    "exportado": 1959.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 147292.0,
+    "exportado": 147292.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 8185.0,
+    "exportado": 8185.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_bt_dre:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 3391.0,
+    "exportado": 3391.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 102652.0,
+    "exportado": 102652.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 7441.0,
+    "exportado": 7441.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 9427.0,
+    "exportado": 9427.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 102652.0,
+    "exportado": 102652.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 7441.0,
+    "exportado": 7441.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_bt_dre:primary_btree x inscricao_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 9427.0,
+    "exportado": 9427.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash",
+    "algoritmo": "bnl",
+    "recalculado": 109388.0,
+    "exportado": 109388.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash",
+    "algoritmo": "hash",
+    "recalculado": 4342.0,
+    "exportado": 4342.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_h_dre:primary_hash x inscricao_h_dre:primary_hash",
+    "algoritmo": "sort_merge",
+    "recalculado": 12302.0,
+    "exportado": 12302.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap:secondary_hash x inscricao_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 70141.0,
+    "exportado": 70141.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap:secondary_hash x inscricao_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 7135.0,
+    "exportado": 7135.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap:secondary_hash x inscricao_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 11705.0,
+    "exportado": 11705.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 70141.0,
+    "exportado": 70141.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 7135.0,
+    "exportado": 7135.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 11705.0,
+    "exportado": 11705.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados)",
+    "algoritmo": "bnl",
+    "recalculado": 70171.0,
+    "exportado": 70171.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados)",
+    "algoritmo": "hash",
+    "recalculado": 15549.0,
+    "exportado": 15549.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_mestre_detalhe",
+    "variante": "aluno_heap_sem_indices:scan x inscricao_heap_sem_indices:scan (papeis trocados)",
+    "algoritmo": "sort_merge",
+    "recalculado": 11705.0,
+    "exportado": 11705.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_not_unique",
+    "variante": "aluno_heap:secondary_btree x turma_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 1980.0,
+    "exportado": 1980.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_not_unique",
+    "variante": "aluno_heap:secondary_btree x turma_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 2076.0,
+    "exportado": 2076.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_not_unique",
+    "variante": "aluno_heap:secondary_btree x turma_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 2064.0,
+    "exportado": 2064.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 25.0,
+    "exportado": 25.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree",
+    "algoritmo": "hash",
+    "recalculado": 25.0,
+    "exportado": 25.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_bt_curso:primary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 25.0,
+    "exportado": 25.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 45.0,
+    "exportado": 45.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 21.0,
+    "exportado": 21.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_bt_codigo:primary_btree x disciplina_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 45.0,
+    "exportado": 45.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash",
+    "algoritmo": "bnl",
+    "recalculado": 28.0,
+    "exportado": 28.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash",
+    "algoritmo": "hash",
+    "recalculado": 28.0,
+    "exportado": 28.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_h_codigo:primary_hash x disciplina_h_curso:primary_hash",
+    "algoritmo": "sort_merge",
+    "recalculado": 66.0,
+    "exportado": 66.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap:secondary_hash x disciplina_heap:secondary_btree",
+    "algoritmo": "bnl",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap:secondary_hash x disciplina_heap:secondary_btree",
+    "algoritmo": "hash",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap:secondary_hash x disciplina_heap:secondary_btree",
+    "algoritmo": "sort_merge",
+    "recalculado": 57.0,
+    "exportado": 57.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+    "algoritmo": "bnl",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+    "algoritmo": "hash",
+    "recalculado": 19.0,
+    "exportado": 19.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_pequenas",
+    "variante": "curso_heap_sem_indices:scan x disciplina_heap_sem_indices:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 57.0,
+    "exportado": 57.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_unique",
+    "variante": "aluno_heap_sem_indices:scan x detalhes_heap:scan",
+    "algoritmo": "bnl",
+    "recalculado": 22506.0,
+    "exportado": 22506.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_unique",
+    "variante": "aluno_heap_sem_indices:scan x detalhes_heap:scan",
+    "algoritmo": "hash",
+    "recalculado": 3686.0,
+    "exportado": 3686.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "j_unique",
+    "variante": "aluno_heap_sem_indices:scan x detalhes_heap:scan",
+    "algoritmo": "sort_merge",
+    "recalculado": 4644.0,
+    "exportado": 4644.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_pt_cpf",
+    "variante": "aluno_heap:secondary_hash",
+    "algoritmo": "",
+    "recalculado": 2000.0,
+    "exportado": 2000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_pt_cpf",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 323000.0,
+    "exportado": 323000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_pt_dre",
+    "variante": "aluno_bt_dre:primary_btree",
+    "algoritmo": "",
+    "recalculado": 3000.0,
+    "exportado": 3000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_pt_dre",
+    "variante": "aluno_h_dre:primary_hash",
+    "algoritmo": "",
+    "recalculado": 1000.0,
+    "exportado": 1000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_pt_dre",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 323000.0,
+    "exportado": 323000.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_cr_alta",
+    "variante": "aluno_heap:secondary_btree",
+    "algoritmo": "",
+    "recalculado": 9978.0,
+    "exportado": 9978.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_cr_alta",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_cr_baixa",
+    "variante": "aluno_heap:secondary_btree",
+    "algoritmo": "",
+    "recalculado": 201.0,
+    "exportado": 201.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_cr_baixa",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_bt_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 476,
+    "exportado": 476.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_bt_curso:primary_btree",
+    "algoritmo": "",
+    "recalculado": 477,
+    "exportado": 477.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_h_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 361.18957345971563,
+    "exportado": 361.2,
+    "diferenca_arredondamento": -0.010426540284356633
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_alta",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_bt_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 11,
+    "exportado": 11.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_bt_curso:primary_btree",
+    "algoritmo": "",
+    "recalculado": 12,
+    "exportado": 12.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_h_curso:clustering_btree",
+    "algoritmo": "",
+    "recalculado": 11.805687203791468,
+    "exportado": 11.8,
+    "diferenca_arredondamento": 0.005687203791467255
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_curso_baixa",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_dre_alta",
+    "variante": "aluno_bt_dre:primary_btree",
+    "algoritmo": "",
+    "recalculado": 478,
+    "exportado": 478.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_dre_alta",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_dre_baixa",
+    "variante": "aluno_bt_dre:primary_btree",
+    "algoritmo": "",
+    "recalculado": 12,
+    "exportado": 12.0,
+    "diferenca_arredondamento": 0.0
+  },
+  {
+    "politica": "MRU",
+    "operacao": "sel_rg_dre_baixa",
+    "variante": "aluno_heap_sem_indices:scan",
+    "algoritmo": "",
+    "recalculado": 646.0,
+    "exportado": 646.0,
+    "diferenca_arredondamento": 0.0
+  }
+]

@@ -1,0 +1,29 @@
+       Universidade Federal do Rio de Janeiro
+   COS480 — Construção de Banco de Dados, 2026.2
+
+
+
+Bancada de indexação e processamento de
+               consultas
+                    Relatório técnico — Avaliação 2
+
+
+              Felipe Martins Figueira           DRE 124286043
+              Abraão Carvalho Gomes             DRE 121066101
+              Gabriel Lopes Lima                DRE 125104870
+              Nycolas Silva Feliz               DRE 121054887
+              Carlos Henrique de Almeida Leal   DRE 118159880
+              Ezequiel Santos                   DRE 121056350
+
+                   Rio de Janeiro, dezembro de 2026
+
+
+
+
+                           Professor: Milton R. Ramirez
+                    Referência: entrega-programa-2026-11-27
+         Código de entrega: 3828e21c5660cb1f43c6e966d93704a84f3b9508
+                         Consolidação final — 01/12/2026
+ Repositório: https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ
+                  Versão de entrega: entrega-programa-2026-12-01
+

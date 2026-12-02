@@ -1,0 +1,2973 @@
+       Universidade Federal do Rio de Janeiro
+   COS480 — Construção de Banco de Dados, 2026.2
+
+
+
+Bancada de indexação e processamento de
+               consultas
+                    Relatório técnico — Avaliação 2
+
+
+              Felipe Martins Figueira           DRE 124286043
+              Abraão Carvalho Gomes             DRE 121066101
+              Gabriel Lopes Lima                DRE 125104870
+              Nycolas Silva Feliz               DRE 121054887
+              Carlos Henrique de Almeida Leal   DRE 118159880
+              Ezequiel Santos                   DRE 121056350
+
+                   Rio de Janeiro, dezembro de 2026
+
+
+
+
+                           Professor: Milton R. Ramirez
+                    Referência: entrega-programa-2026-11-27
+         Código de entrega: 3828e21c5660cb1f43c6e966d93704a84f3b9508
+                         Consolidação final — 01/12/2026
+ Repositório: https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ
+                  Versão de entrega: entrega-programa-2026-12-01
+Sumário
+
+1. Objetivo, escopo e organização do relatório                                                        4
+   1.1. Versão documentada e limites do sistema . . . . . . . . . . . . . . . . . . . . . .           4
+   1.2. Como ler e verificar a descrição . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4
+
+2. Dados, arquitetura e estruturas de armazenamento                                                   5
+   2.1. Dados e chaves da bancada . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         5
+   2.2. Quatro camadas e interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       7
+   2.3. Blocos, cabeçalhos e registros . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      9
+   2.4. Organizações primárias e índices . . . . . . . . . . . . . . . . . . . . . . . . . . .       10
+        2.4.1. Heap . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    10
+        2.4.2. Árvore B+ primária . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        10
+        2.4.3. Hash estático . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11
+        2.4.4. Secundários e manutenção dos RIDs . . . . . . . . . . . . . . . . . . . . .           11
+   2.5. Buffer, ownership e memória de trabalho . . . . . . . . . . . . . . . . . . . . . . .        12
+   2.6. Execução, catálogo e contadores . . . . . . . . . . . . . . . . . . . . . . . . . . . .      12
+
+3. Justificativas de projeto e validação funcional                                                   15
+   3.1. Opções adotadas e alternativas . . . . . . . . . . . . . . . . . . . . . . . . . . . .       15
+   3.2. Estratégia e oráculos dos testes . . . . . . . . . . . . . . . . . . . . . . . . . . . .     17
+   3.3. Resultados preservados e alcance da validação . . . . . . . . . . . . . . . . . . . .        19
+
+4. Metodologia da avaliação experimental                                                             21
+   4.1. Versão avaliada e perguntas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      21
+   4.2. Base, configurações e cobertura . . . . . . . . . . . . . . . . . . . . . . . . . . . .      21
+   4.3. Métricas e fronteiras da medição . . . . . . . . . . . . . . . . . . . . . . . . . . .       22
+   4.4. Repetições, agregação e pareamento . . . . . . . . . . . . . . . . . . . . . . . . .         23
+   4.5. Validação, reprodução e limites . . . . . . . . . . . . . . . . . . . . . . . . . . . .      24
+
+5. Modelos de custo e parâmetros efetivos                                                            26
+   5.1. Notação e hipóteses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      26
+   5.2. Block Nested Loop . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      26
+   5.3. Sort-Merge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     27
+   5.4. Partition-Hash . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     27
+   5.5. Seleções . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   28
+
+6. Resultados da referência e discussão                                                              29
+   6.1. Junções: memória e organização mudam a escolha . . . . . . . . . . . . . . . . .             29
+        6.1.1. Papéis das entradas e equijoins opcionais . . . . . . . . . . . . . . . . . .         33
+   6.2. Seleções: o campo e a seletividade importam . . . . . . . . . . . . . . . . . . . .          33
+        6.2.1. Igualdade em campos UNIQUE . . . . . . . . . . . . . . . . . . . . . . . .            33
+        6.2.2. Faixas em NOT UNIQUE . . . . . . . . . . . . . . . . . . . . . . . . . . .            35
+   6.3. LRU e MRU sobre repetições comuns . . . . . . . . . . . . . . . . . . . . . . . .            35
+   6.4. Estimativa e medição: aproximações e desvios . . . . . . . . . . . . . . . . . . . .         38
+COS480 — Construção de Banco de Dados                                               UFRJ · Grupo 2
+
+
+   6.5. Ocupação antes e depois da manutenção . . . . . . . . . . . . . . . . . . . . . . .         39
+   6.6. Sensibilidade após a revisão dos relatórios . . . . . . . . . . . . . . . . . . . . . .     41
+        6.6.1. O chunk altera o custo e a diferença entre políticas . . . . . . . . . . . . .       41
+        6.6.2. A vantagem pontual depende do orçamento e da política . . . . . . . . . .            41
+        6.6.3. Dispersão: alternativa melhor nos inteiros desta base . . . . . . . . . . . .        42
+
+7. Escolha de hash após a revisão                                                                   43
+   7.1. Decisão e identificação da versão . . . . . . . . . . . . . . . . . . . . . . . . . . .     43
+   7.2. Alteração restrita e validação . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    43
+   7.3. Efeitos e recomendações atualizadas . . . . . . . . . . . . . . . . . . . . . . . . .       44
+   7.4. Sequencialidade das transferências . . . . . . . . . . . . . . . . . . . . . . . . . .      45
+
+8. Recomendações de configuração e limites                                                          46
+   8.1. Síntese por perfil de carga . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   46
+
+A. Dicionário físico da base                                                                        48
+
+B. Quadros completos da avaliação experimental                                                      49
+   B.1. Chaves de leitura . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   49
+   B.2. Indicadores de buffer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   53
+   B.3. Ocupação de todas as estruturas . . . . . . . . . . . . . . . . . . . . . . . . . . .       57
+   B.4. Combinações sem convergência temporal . . . . . . . . . . . . . . . . . . . . . . .         58
+
+C. Comparação completa do candidato Hash                                                            59
+
+Bibliografia                                                                                        63
+
+
+
+
+                                                  3
+1. Objetivo, escopo e organização do relatório
+
+  Esta bancada compara configurações de armazenamento e algoritmos de consulta pelo número
+de blocos transferidos entre arquivos e buffer pool. A pergunta do trabalho é qual combinação
+de organização primária, índices e gerência de buffer favorece uma carga de trabalho conhecida,
+sobre uma mesma base lógica [1]. O programa permite escolher explicitamente o caminho de
+acesso e o algoritmo; a avaliação não envolve um otimizador decidindo por eles.
+  As junções comparam Nested-loop em blocos (BNL), Sort-Merge e Partition-Hash em portes e
+organizações diferentes. As seleções contrastam igualdade UNIQUE e faixas NOT UNIQUE, por
+varredura, organização primária ou índice secundário. As recomendações são condicionadas aos
+casos medidos, pois uma disposição física pode favorecer um algoritmo e aumentar o trabalho de
+outro.
+
+1.1. Versão documentada e limites do sistema
+
+A referência inicial é a tag entrega-programa-2026-11-27, commit d95acc612b7885e6d35839
+f15c227c1cd527fca0 [2]. Os resultados dos Capítulos 4 a 8 vêm da rodada dessa versão e de
+sua sensibilidade de parâmetros [3]. Após a revisão, o Capítulo 7 descreve a especialização de
+hash recomendada, sua identificação por base mais patch e sua rodada nova; essa comparação
+atualiza as recomendações sem apagar a referência. Commits de redação não identificam por si
+outro programa avaliado. A base universitária sintética exercita relações, duplicatas, nulidade e
+tamanhos distintos; não usa registros pessoais coletados.
+  O executável C++20, de processo único para Linux/WSL2 e E/S POSIX, não inclui parser
+SQL, otimizador, transações, recuperação ou concorrência. SQLite é a referência externa de
+resultados. Sua arquitetura inclui compilação SQL e máquina virtual [4]; a nossa invoca primitivas
+diretamente.
+  A palavra plano designa a preparação determinística dos parâmetros do algoritmo escolhido:
+reserva, capacidade de diretório, runs, grupos e partições. O monitor não pesquisa alternativas
+de execução por custo. O sink consome os registros para contar linhas e calcular checksum; a
+rodada integral não materializa uma relação de saída em arquivo.
+
+1.2. Como ler e verificar a descrição
+
+Adotamos vistas selecionadas de módulos, dados, formato físico e execução. A seleção relaciona
+elementos, interfaces e justificativas às perguntas dos leitores [5]: confrontar escolhas com
+requisitos e acompanhar uma consulta até as páginas e contagens. Não se pretende conformidade
+formal com um padrão arquitetural.
+   Arquitetura, escolhas e testes estão nos Capítulos 2 e 3; avaliação e atualização do hash, nos
+Capítulos 4 a 7. Os apêndices reúnem o dicionário dos campos e os quadros completos.
+   As descrições foram confrontadas com o código versionado. O mapa de fontes está em
+docs/frente-a/; o processo de desenvolvimento assistido por IA e o histórico das decisões estão
+no relatório de IA e no POST_MORTEM.md.
+2. Dados, arquitetura e estruturas de armazenamento
+
+2.1. Dados e chaves da bancada
+
+O gerador define seis tabelas lógicas e 36 campos. A Tabela 2.1 resume seus papéis; o dicionário
+completo, com tipos, comprimentos e indicadores, está na Tabela A.1. As variantes físicas copiam
+a mesma relação lógica, permitindo comparar Heaps, B+ e Hash sem mudar as tuplas de entrada.
+Os volumes da rodada oficial e a classificação por porte estão em 4.2.
+
+
+Tabela 2.1.: Esquema lógico usado na escala oficial. UNIQUE é um indicador do esquema; as
+             referências são estabelecidas pelo gerador.
+Tabela       Chaves e finalidade
+Curso        codigo UNIQUE; mestre de Disciplina e Aluno.
+Disciplina   codigo UNIQUE; curso referencia Curso.
+Turma        numero UNIQUE; referência à disciplina e professor para equijoin opcional.
+Aluno        dre e cpf UNIQUE; curso e cr para faixas; orientador anulável.
+Inscrição    dre e turma podem repetir. Não se declara chave composta.
+Detalhes     cpf UNIQUE; dois VarChar anuláveis exercitam tamanhos efetivos diferentes.
+
+  DRE, códigos, semestre e datas usam Int32; CPF usa Char(11), preservando zeros iniciais.
+CR e média são inteiros em centésimos, evitando comparação aproximada de ponto flutuante nos
+predicados. O CR é gerado como valor escalar; não é recalculado a partir das notas de Inscrição.
+Nascimento é representado por um inteiro no formato AAAAMMDD, sem introduzir um tipo
+de data no motor. O endereço de Aluno é achatado em logradouro, número, CEP e cidade.
+Listas de e-mails, telefones e pré-requisitos sugeridas no enunciado não foram acrescentadas: a
+base adotada não implementa campos multivalorados. O recorte mantém predicados escalares
+comuns às organizações e exercita registros variáveis com os VarChar de Detalhes. Acrescentar
+coleções exigiria especificar sua codificação e semântica de acesso, sem acrescentar uma operação
+obrigatória à comparação realizada. Uma relação separada seria uma alternativa para coleções;
+sua implementação não faz parte das operações avaliadas.
+  O orientador pode ser NULL, assim como hobby e observação de Detalhes. O gerador produz
+esses estados de forma explícita; predicados de junção ignoram chaves NULL. Professores são
+identificadores usados nos campos de Turma e Aluno, sem uma tabela Professor. As referências
+entre tabelas decorrem dos valores gerados; o catálogo não implementa integridade referencial
+geral. A ausência de uma chave UNIQUE em Inscrição permite duplicatas e impede presumir
+uma combinação de colunas como chave.
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+
+
+                                   Curso
+
+                            codigo (UNIQUE)
+
+
+                              curso → codigo       curso → codigo
+                                   N:1                  N:1
+
+
+                                                     Aluno
+               Disciplina
+                                       dre, cpf (UNIQUE)
+           codigo (UNIQUE)             curso
+                 curso                 professor_orientador (anulável)
+
+
+                     disciplina → codigo                cpf → cpf
+                             N:1                           1:1
+
+
+                 Turma
+                                                   Detalhes
+                                                                            dre → dre
+          numero (UNIQUE)
+          disciplina                    cpf (UNIQUE)                           N:1
+                professor               hobby, observacao (anulável)
+
+
+                                      turma → numero
+                                           N:1
+
+
+                                              Inscrição
+
+                                   dre
+                                   turma
+                                   sem chave UNIQUE declarada
+
+
+Figura 2.1.: Relações estabelecidas na geração da base. As setas indicam a referência do detalhe
+             ao mestre; não representam um subsistema de restrições FK no catálogo. A relação
+             CPF entre Aluno e Detalhes é um para um na base gerada. Campos não mostrados
+             estão no dicionário completo.
+
+
+
+
+                                               6
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+2.2. Quatro camadas e interfaces
+
+A bancada, em src/layer1/bench.cpp, gera dados, declara variantes e consultas, escolhe
+algoritmos e políticas, solicita medições e escreve CSVs. Ela também escolhe os papéis das
+entradas: BNL e Hash começam pela menor organização por blocos; Sort-Merge privilegia uma
+interna UNIQUE quando apenas um lado tem essa propriedade. O monitor registra os papéis
+efetivos; o rótulo de uma variante não substitui essa informação.
+   O mini monitor, em src/layer2/, oferece join, select_points e select_range. Valida
+o caminho escolhido, prepara um JoinPlan ou SelectPlan, reserva as molduras, executa o
+algoritmo e retorna medição ou motivo de não execução. Planos e estimativas são expostos para
+teste; o custo teórico não escolhe qual algoritmo será executado.
+   O StorageManager, em src/layer3/, é a fachada de acesso, carga e manutenção. Coordena
+organizações primárias, índices, catálogo, cursores, temporários e ScratchSpace. A camada 2
+usa essa fachada e os handles; a obtenção das páginas é delegada ao buffer. Tipos de guarda
+aparecem nos handles C++ entregues pela camada 3, mas isso não dá ao algoritmo uma rota
+alternativa de leitura por arquivo do SO.
+   Na camada 4, BufferPool controla molduras, fixação e substituição; FileManager administra
+arquivos, blocos e contagem de transferências. posix_io.* encapsula descritores e leituras/escri-
+tas completas. Campos e identificadores comuns ficam em src/common/. As quatro camadas são
+módulos do mesmo processo, sem comunicação por rede.
+
+
+
+
+                                               7
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+
+
+                             1 · Bancada — bench.cpp
+                   Gera base, declara variantes e escolhe operações
+                    Escreve CSVs e coordena a referência externa
+
+                                              join / select + caminho explícito
+
+                     2 · Mini monitor — Monitor / algorithms
+                   Valida e prepara parâmetros; executa a primitiva
+                        Registra fases, resultado e estimativa
+
+                                              scan / find / probe / fetch + reserva
+
+                           3 · StorageManager — fachada
+                   Primárias e secundários · catálogo e estatísticas
+                        Cursores · TempFile · ScratchSpace
+
+                                              páginas, guards, temporários e controle
+
+                           4 · BufferPool + FileManager
+                         Reservas, guards, pins e substituição
+                     Alocação e transferências contadas por bloco
+
+                                              E/S POSIX; o SO mantém seu próprio cache
+
+                            Arquivos do sistema operacional
+                         pread / pwrite · blocos de 4096 bytes
+
+
+Figura 2.2.: Vista dos módulos de execução. Setas verticais indicam invocação da camada inferior;
+             os tipos comuns transportam identificadores, esquemas, planos e contadores. O
+             SQLite recebe os dados e a especificação da consulta pelo verificador externo, sem
+             servir páginas ao motor.
+
+
+
+
+                                               8
+COS480 — Construção de Banco de Dados                                        UFRJ · Grupo 2
+
+
+2.3. Blocos, cabeçalhos e registros
+
+Uma página do buffer contém um bloco de 4 096 bytes. O gerenciador estende arquivos em
+grupos de oito blocos; o bitmap marca quais posições estão em uso. O bloco zero é reservado ao
+descritor. Sua parte fixa tem 24 bytes, contendo identificação CBD1, versão, tipo, tamanho de
+bloco, tamanho de extent e quantidade de blocos; o restante guarda o mapa de alocação. O bit
+persistido 1 significa ocupado, enquanto o espelho free_map em memória usa true para livre.
+   O descritor de um bloco limita a capacidade do bitmap a (4096 − 24) · 8 = 32 576 posições.
+Esse limite é suficiente para os arquivos da bancada, mas não é um formato de crescimento
+ilimitado. Temporários reservam a posição zero sem gravar um descritor persistente e não são
+reabertos. A alocação reutiliza posições livres antes de estender o arquivo. Extensão lógica
+reservada não equivale a blocos efetivamente alocados no SSD.
+
+
+
+                            SlottedPage — 4096 bytes
+
+    PageHeader             Slots                  Região                 Registros
+     24 bytes          4 bytes cada                livre             vivos/removidos
+
+       [0, 24)         [24, free_lo)       [free_lo, free_hi)         [free_hi, 4096)
+
+          Diretório cresce →                         ← Payloads crescem
+
+
+                                              Slot vivo: offset + comprimento
+
+
+                    Um registro, sem ultrapassar a página
+
+           Bitmap         Campos            Términos              Bytes efetivos
+          de NULL          fixos         u16 por VarChar           dos VarChar
+
+              Detalhes: máximo 256 bytes; Aluno: 127 bytes fixos
+
+
+Figura 2.3.: Formato de uma SlottedPage e de um registro variável, sem escala. O diretório
+             cresce desde o cabeçalho e os registros desde o fim do bloco. O bitmap de NULL
+             e a tabela de términos dos VarChar pertencem ao registro; o bitmap de alocação
+             pertence ao descritor do arquivo, não à página de dados.
+
+
+
+                                              9
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+  O PageHeader de páginas de dados/índice também tem 24 bytes, mas é outro formato: tipo,
+quantidade de slots, limites da região livre, próximo/anterior, campo auxiliar, registros vivos
+e nível. Cada slot ocupa quatro bytes, com offset e comprimento de 16 bits. Comprimento
+zero marca exclusão. Slots não são renumerados; a compactação muda os offsets dos payloads,
+preservando o número do slot. Na inserção, um slot removido é reaproveitado quando disponível.
+A página é compactada quando o espaço total recuperável basta, mas a região livre contígua
+ainda não comporta a inserção; substituição também compacta se precisa desse espaço. Não há
+compactação global de todas as páginas após cada remoção.
+  O registro contém bitmap de NULL quando necessário, campos fixos, um término de 16 bits
+por VarChar e seus bytes. Para Int32, Int64 e offsets, o código usa cópia de bytes e o formato
+nativo little-endian; essa restrição é verificada em compilação. Char tem comprimento fixo e
+preenchimento com zeros; VarChar armazena apenas os bytes efetivos, respeitando o máximo.
+Não há transbordamento de um registro entre páginas. Comprimentos e offsets são conferidos
+antes de formar uma visão dos bytes.
+  Com registro fixo de tamanho r, a capacidade nominal de uma página é
+                                                          
+                                                 4096 − 24
+                                      bfr(r) =               .                             (2.1)
+                                                   r+4
+
+Aluno ocupa 127 bytes, incluindo o byte de nulidade: cabem 31 registros. Curso ocupa 122,
+Disciplina 52, Turma 24 e Inscrição 64 bytes. Detalhes tem máximo de 256 bytes, incluindo um
+byte de nulidade, CPF e quatro bytes de términos; seu tamanho médio depende da carga. Por
+isso a estatística de blocagem média é separada da capacidade pelo máximo declarado.
+   Um RID tem oito bytes: bloco de 32 bits, slot de 16 e 16 bits reservados. Não inclui FileId,
+portanto deve ser interpretado no contexto da tabela. É estável diante da compactação de uma
+mesma página, mas pode mudar quando registros migram entre folhas ou quando a organização é
+reconstruída. O chamador não deve tratar um RID antigo como identificador lógico permanente
+após reorganização.
+
+2.4. Organizações primárias e índices
+
+2.4.1. Heap
+O Heap insere na última página e cria outra quando necessário. Mantém um mapa de espaço livre
+em bytes por página, mas não o usa para procurar qualquer página antiga durante a inserção.
+Excluir marca o slot e atualiza esse mapa, sem liberar a página. A própria inserção na página
+final pode reaproveitar seu espaço; a recuperação global de lacunas depende de reorganize.
+Uma varredura percorre as páginas na ordem física.
+
+2.4.2. Árvore B+ primária
+As folhas contêm registros completos, em um arquivo de dados; os nós internos ficam em
+outro arquivo, do tipo Index. Folhas são duplamente encadeadas. O motor reutiliza a mesma
+implementação B+ para os índices secundários, nos quais folhas e nós ficam em um arquivo
+Index.
+  O nó interno guarda o primeiro filho no campo aux do cabeçalho, seguido dos pares chave/-
+separador e filho. Com chave Int32, cabem b(4096 − 24)/(4 + 4)c = 509 chaves e 510 filhos; a
+
+
+
+                                              10
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+capacidade é recalculada para outros comprimentos de chave. A separadora é a menor chave do
+filho à direita. Na primária NOT UNIQUE, registros com a mesma chave podem ocupar mais de
+uma folha, e a busca deve continuar pela cadeia.
+   O contrato das folhas não raiz exige pelo menos metade da capacidade em registros fixos,
+arredondada para cima; para variáveis, exige metade dos bytes úteis, incluindo slots vivos. Nós
+internos não raiz exigem bK/2c chaves, para capacidade K. A raiz tem exceção de ocupação. O
+bulk load recebe fluxo ordenado, usa meta de preenchimento 0,7 e corrige caudas subocupadas.
+Para variáveis, pode reparticionar um sufixo de várias folhas; se registros indivisíveis impedirem
+uma partição válida, a carga é rejeitada. Inserções dividem páginas cheias; remoções tentam
+redistribuir antes da fusão e ajustam a raiz quando necessário.
+
+2.4.3. Hash estático
+O arquivo Hash fixa seu número de buckets na criação. Cada bucket primário começa em uma
+página; colisões e grupos maiores continuam por next em páginas de overflow. Busca percorre
+a cadeia e filtra a chave, sem presumir que todos os registros do bucket pertençam ao mesmo
+valor. Remover o último registro de uma página de overflow desliga e libera essa página; o bucket
+primário permanece.
+   A função determinística hash_key mistura inteiros de 64 bits; para strings, aplica FNV-1a
+antes da mistura multiplicativa e do xor final. Na referência, o bucket é h(k, 0) mod Nb . No
+candidato do Capítulo 7, Int32/Int64 usam o resto não negativo da chave por Nb ; strings mantêm
+o cálculo anterior. A função comum hash_key não foi alterada. Na carga primária, a quantidade
+é sugerida por uma capacidade nominal, alvo α = 0,8, limite pelo número de valores distintos
+quando informado e escolha do próximo primo. A função é comum às organizações compatíveis;
+o Hash Join usa sementes próprias para reparticionamento e tabela em memória. Não existe
+crescimento por hashing extensível ou linear, nem garantia de ausência de skew.
+
+2.4.4. Secundários e manutenção dos RIDs
+Na matriz da bancada, campos UNIQUE sobre Heap usam índice Hash com pares chave/RID.
+Campos NOT UNIQUE usam B+ com uma entrada por chave: contador, até 64 RIDs inline e
+cadeia de páginas de posting para o restante. Não se repetem as chaves nas folhas dessa B+. No
+modo clustering, a entrada aponta apenas o primeiro RID de cada valor, e não uma posting list
+completa.
+  Na configuração exigida e medida, clustering usa campo NOT UNIQUE no campo organizador
+de uma B+ ou Hash primária. A API verifica a organização e a coincidência do campo, mas
+também aceita o caso UNIQUE, exercitado em testes; NOT UNIQUE não é uma restrição geral
+dessa API. Sobre B+, o primeiro RID permite iniciar a cadeia de folhas. Sobre Hash, a busca
+parte do RID indicado, percorre a cadeia e filtra o valor: isso não torna globalmente contíguos os
+registros de uma chave em meio a colisões. Disponibilidade de índice e uso efetivo por um JOIN
+são propriedades distintas, discutidas em 6.1.
+  O StorageManager mantém os secundários após insert/delete. Movimentos de registros na B+
+acionam set_on_move/ on_moved; reorganização reconstrói a primária e os secundários. Essa
+coordenação pertence ao gerente de armazenamento, sem uma classe IndexMaintainer separada.
+Consistência dos RIDs deve ser conferida pelas buscas, e não inferida apenas da ordem ou da
+ocupação da árvore.
+
+
+
+                                               11
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+2.5. Buffer, ownership e memória de trabalho
+
+A configuração declarada contém 84 molduras: 32 de dados, 16 de índices, quatro de catálogo
+e 32 de trabalho. A arena dessas páginas soma 336 KiB; esse valor exclui descritores e demais
+alocações do processo. As áreas são fixas; uma Reservation retira molduras da área de trabalho
+e cria um subpool exclusivo com a política selecionada. Páginas de dados, índices, temporários
+e scratch usadas pela operação disputam esse orçamento. O significado de M e a configuração
+medida estão em 4.2.
+   PageGuard é uma guarda móvel, não copiável: fixa a moldura e libera o pin no destrutor.
+read() entrega bytes constantes; write() marca a página persistente como suja. Só páginas
+sem pins podem ser vítimas. Nas políticas implementadas, a recência dos candidatos é atualizada
+quando o último pin é liberado: LRU escolhe o início da lista, MRU o fim. Ao fixar novamente a
+página, ela sai da lista de candidatos.
+   Toss-immediate, quando habilitado e combinado com intenção sem reutilização, prioriza a
+página como próxima vítima. Prefetch, quando habilitado e indicado por acesso sequencial,
+antecipa páginas alocadas até o fim do extent. Ambos estão desativados na rodada oficial. Não
+há prioridade adicional dinâmica entre tipos: a separação de áreas protege suas capacidades.
+Gravação forçada descarrega páginas sujas; expulsão também as grava. flush é uma operação
+do buffer, sem promessa de durabilidade transacional ou de esvaziamento do cache de páginas do
+SO.
+   RecordView não possui os bytes do registro. Um BlockCursor mantém seu guard; uma visão
+obtida por busca só vale até a próxima chamada do cursor. PinnedRecord reúne guard e visão;
+o esquema é mantido por ponteiro compartilhado constante nos handles. Destruir ou avançar o
+dono antes de usar a visão viola esse contrato. Para reter registros além desse prazo, o operador
+copia-os ao ScratchSpace ou mantém as páginas necessárias fixadas, cobrando-as na reserva.
+   ScratchSpace armazena registros em páginas anônimas. Os bytes/capacidades dos seus vetores
+auxiliares são cobrados no mesmo limite, mesmo quando alocados no heap. BNL retém molduras
+equivalentes ao diretório de visões; Sort-Merge retém as equivalentes aos descritores de runs. Essa
+retenção impede usar simultaneamente o mesmo espaço como metadados e cache. Há controles
+de processo, esquemas e metadados de arquivos fora desse modelo; M não é um limite de toda a
+RAM nem uma medição de RSS.
+
+2.6. Execução, catálogo e contadores
+
+BNL fixa um chunk de páginas externas, constrói um diretório de visões e varre a interna para
+cada rodada. Sort-Merge gera runs em scratch quando a entrada não fornece ordem utilizável,
+intercala-as e trata o grupo de duplicatas com orçamento próprio. Grupo indivisível que exceda o
+espaço disponível torna a operação inviável; não se aceita uma resposta truncada. Partition-Hash
+tenta construir a tabela da externa em scratch; quando necessário, usa partições temporárias e
+reparticionamento adaptativo. Grupos que não diminuem têm fallback em blocos, preservando
+os pares. O pré-particionamento só é reaproveitado quando compatível com o plano.
+   Seleção por scan filtra na camada 2. Acesso primário usa o cursor da organização. Secundário
+não clustering produz RIDs e busca os registros; a ordenação opcional de RIDs exige scratch e
+não é a variante medida com M=2. Os modelos e as restrições de cada caminho são detalhados
+no Capítulo 5.
+
+
+
+
+                                                12
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+  Os casos chamados natural_join pela bancada representam as associações mestre–detalhe
+PK/FK escolhidas no enunciado. A API recebe os campos explicitamente; a saída concatena os
+dois operandos, incluindo as duas colunas do predicado. A referência SQLite usa JOIN ON com
+a mesma forma. Portanto, o programa compara a junção por essas chaves, sem implementar
+a identificação automática de todos os nomes comuns e a eliminação da coluna repetida de
+um NATURAL JOIN SQL literal. Essa convenção de saída deve ser distinguida da correção do
+predicado e da multiplicidade de pares.
+  O catálogo mantém em memória esquemas, organização, índices, cardinalidade e estatísticas.
+Uma página de catálogo fica fixada e recebe um resumo textual; ela não serializa um catálogo
+completo para recuperação em outro processo. Estatísticas são atualizadas/invalidadas pela
+manutenção e consultadas pelo plano sem E/S adicional. O gerenciador de arquivos lê e grava
+seus descritores na camada 4; isso não é uma leitura de dados fora do buffer pelas camadas
+superiores.
+  Cada transferência bem-sucedida é contada globalmente e por tipo de arquivo; arquivos
+persistentes têm também contadores individuais. Temporários são agregados por tipo/global
+para não manter um mapa que cresça com todas as runs já removidas. A classificação sequencial
+compara com a transferência imediatamente anterior global: exige o mesmo arquivo e o bloco
+sucessor, sem separar um histórico de leituras de outro de escritas. Intercalar outro arquivo
+rompe essa consecutividade; hits no buffer não são transferências. Os demais acessos transferidos
+são classificados como aleatórios. É uma classificação do traço de transferências, não observação
+do cabeçote de um disco. Requisições, acertos, faltas, expulsões sujas e gravações forçadas ficam
+no buffer. As fronteiras quantitativas estão em 4.3.
+
+
+
+
+                                               13
+COS480 — Construção de Banco de Dados                                       UFRJ · Grupo 2
+
+
+
+
+                      Bancada escolhe consulta, caminho e parâmetros
+                         Monitor valida plano e obtém Reservation
+
+
+                                   Preparo e flush anterior
+                                 Fora da janela de contagem
+
+                          Janela medida: diferença entre snapshots
+
+                               Snapshot inicial dos contadores
+
+
+
+                           StorageManager::probe → RidCursor
+                           Páginas do índice obtidas pela reserva
+
+
+                       StorageManager::fetch(tabela, RID, reserva)
+                     BufferPool encontra ou carrega a página de dados
+
+
+                          PinnedRecord: PageGuard + RecordView
+                      Sink consome os campos antes de liberar o guard
+
+
+                      Executor termina; temporários/guards liberados
+                          Snapshot final e resultado da operação
+
+
+                              Flush posterior de verificação
+                         Contador separado; zero na rodada aceita
+
+
+Figura 2.4.: Fluxo de uma operação indexada. O plano e o preparo precedem a janela medida;
+             o executor obtém índices e dados pela reserva. O guard sustenta a visão até seu
+             consumo. O flush posterior é verificação separada. O mesmo caminho de obtenção
+             de páginas atende runs e partições dos JOINs.
+
+
+
+
+                                            14
+3. Justificativas de projeto e validação funcional
+
+3.1. Opções adotadas e alternativas
+
+Esta seção justifica as opções adotadas e seus custos. As comparações analíticas de layout são
+separadas das medições da bancada.
+
+Bloco de 4 KiB e alocação por extents. O tamanho intermediário entre as sugestões de 2, 4 e 8
+KiB permite páginas com vários registros e árvores de alto fan-out, mantendo uma unidade única
+para dados, índices e trabalho. Usar a mesma unidade simplifica reservas e contadores. Extents
+de oito blocos reduzem a frequência de extensão do arquivo em relação ao crescimento posição a
+posição, em troca de folga lógica reservada. Não foram medidas outras combinações para afirmar
+que 4 KiB ou oito blocos seriam ótimos. A separação entre páginas usadas e reservadas evita
+ocultar esse custo de espaço.
+
+       Tabela 3.1.: Projeção analítica de layout; não são execuções com outros blocos.
+              Bloco (KiB)    Alunos/página    Chaves/nó interno    Páginas Heap
+                         2               15                  253           1 334
+                         4               31                  509             646
+                         8               62                1 021             323
+
+  Essa projeção mantém o registro de Aluno com 127 bytes, slot de quatro bytes, cabeçalho
+de 24 bytes e chave interna Int32. As páginas do Heap pressupõem empacotamento denso; não
+representam folhas B+ carregadas a 70%. Aumentar o bloco reduz sua quantidade e amplia o
+fan-out, mas transfere mais bytes em cada falta. Não foram executadas versões com 2 ou 8 KiB.
+
+Descritor e bitmap de um bloco. Um mapa de alocação por arquivo permite validar blocos
+livres e reutilizar overflow removido sem percorrer cadeias de blocos livres no disco. Mantê-lo
+espelhado em memória simplifica a gerência desta carga. A contrapartida é o limite de posições
+descrito em 2.3; não há bitmap multinível ou crescimento ilimitado de metadados. A versão
+e a identificação do formato permitem rejeitar arquivos incompatíveis. Não equivalem a um
+mecanismo de recuperação após interrupção.
+
+SlottedPage, nulidade e registros unspanned. Um mesmo diretório suporta registros fixos/va-
+riáveis e exclusões sem renumerar slots. Há custo de quatro bytes por slot e fragmentação até
+a compactação. VarChar economiza o espaço não utilizado pelo valor, mas introduz términos,
+tamanhos variáveis e cuidados adicionais na ocupação da B+. Char foi mantido nos campos de
+tamanho declarado para tornar sua representação simples e sua capacidade calculável. O custo
+de espaço é explícito; não se presume que seja a melhor codificação de texto. Não dividir um
+registro entre blocos evita uma segunda estrutura de recomposição e estabelece um limite que o
+codec/página devem rejeitar. NULL possui bitmap próprio; não é confundido com zero ou string
+vazia. O formato nativo little-endian reduz conversões neste ambiente homogêneo, ao custo de
+portabilidade binária para outra ordem de bytes.
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+Heap por apêndice e reorganização explícita. A inserção no fim torna previsível a ordem de
+varredura e mantém RIDs locais estáveis diante de exclusões. Não procurar todas as páginas com
+espaço evita uma política adicional de colocação, mas deixa lacunas antigas até reorganização e
+pode aumentar o número de páginas lidas. O mapa de espaço livre não deve ser apresentado
+como uma política de best-fit que o código não executa. Reorganizar copia registros vivos e
+reconstrói índices; essa operação tem custo próprio, fora da comparação de consultas.
+
+B+ única/não única, ordem e bulk load. DRE/códigos sustentam buscas UNIQUE; curso
+e DRE em Inscrição sustentam grupos NOT UNIQUE e as junções mestre–detalhe. A ordem
+usa um campo por organização; não se implementou uma chave composta genérica. O fan-out
+é derivado do comprimento da chave e do layout, sem assumir uma ordem fixa independente
+do tipo. Separar folhas de dados e nós internos permite identificar seu papel nos contadores,
+embora a operação medida cobre ambos na reserva. O mínimo contratual e a correção da cauda
+impedem que o fill pretendido de 0,7 legitime páginas subocupadas.
+  Bulk load recebe registros ordenados para montar a estrutura inicial; inserções posteriores
+exercitam divisão e manutenção. A folga de carga acomoda crescimento, mas aumenta as páginas
+de uma varredura em relação a uma cópia densa. O trade-off aparece nos blocos reais e nos
+modelos; não foi comparada uma grade de fatores de preenchimento. Rejeitar uma carga variável
+sem partição válida preserva o contrato, em vez de aceitar silenciosamente uma árvore fora das
+invariantes.
+
+Hash estático, função e controle de carga. A organização estática atende ao escopo do
+enunciado e mantém o diretório de buckets estável. O alvo de carga 0,8, o arredondamento para
+primo e a função de mistura são parâmetros concretos, não prova da melhor dispersão para todo
+domínio. Overflow encadeado permite armazenar colisões; sua desvantagem são cadeias maiores
+e acesso disperso. Concentração de chaves NOT UNIQUE não desaparece por aumentar apenas a
+quantidade de buckets. Uma reorganização pode reconstruir o arquivo; o código não implementa
+split de buckets durante cada inserção. O código usa uma mistura determinística de inteiros
+e FNV seguido dessa mistura para strings, permitindo repetir a partição entre organizações
+compatíveis. Essa descrição não demonstra boa dispersão para a carga. Em particular, o módulo
+por primo também é uma alternativa que utiliza o valor inteiro: a escolha não pode ser justificada
+apenas por evitar selecionar o sufixo da chave. A revisão posterior encontrou distribuição melhor
+com módulo inteiro nos domínios avaliados (Seção 6.6.3). Portanto, não se demonstrou que
+a função congelada seja a melhor opção para esses campos; essa é uma limitação da escolha
+frente ao critério de dispersão do enunciado. O candidato do Capítulo 7 trata essa limitação
+com uma especialização nos arquivos/índices, preservando a mistura dos temporários. O primo
+é uma precaução contra periodicidades simples no módulo, sem garantia de uniformidade. O
+alvo 0,8 deixa folga nominal de capacidade, quando não prevalece o limite por distintos, em
+troca de mais buckets. Limitar a quantidade pelo número de valores evita ampliar esse diretório
+apenas por repetição da mesma chave; em curso, essa escolha também deixa grupos grandes nas
+cadeias. Nenhum desses argumentos substitui uma comparação de funções, alvos de carga ou
+distribuições alternativas. O estudo suplementar compara a distribuição de duas funções, sem
+medir consultas com outra implementação nessa etapa; a execução posterior do candidato está
+separada no Capítulo 7. A comparação de igualdade e faixa em 6.2 mostra os efeitos observados
+dessas propriedades.
+
+
+
+                                               16
+COS480 — Construção de Banco de Dados                                              UFRJ · Grupo 2
+
+
+Secundários com uma entrada por chave. Hash sobre UNIQUE evita uma posting list sem
+utilidade para aquele contrato. B+ sobre NOT UNIQUE mantém a chave uma vez e associa todos
+os RIDs, com limite inline 64 e overflow. A escolha inline reduz indirection para listas pequenas,
+mas amplia as entradas e o trabalho de manutenção; não se mediram valores alternativos de 64.
+Clustering mantém o primeiro RID porque a organização primária permite continuar a busca.
+Em Hash, essa continuação precisa filtrar colisões, não equivale a uma faixa física contígua.
+Índices extras também ocupam espaço; as recomendações de consulta não incluem um custo
+comparativo de sua manutenção.
+
+Áreas fixas, reservas, políticas e opções do buffer. Áreas por tipo isolam capacidades fora da
+operação; a reserva por operador torna explícita a concorrência entre dados, índices e estruturas
+auxiliares dentro de M. O plano retém o espaço cobrado para impedir contagem dupla. Isso é
+mais fácil de inspecionar nesta bancada que áreas autoajustáveis; não demonstra que a partição
+fixa maximize o aproveitamento de RAM. O catálogo fixado protege seu único resumo durante
+a execução; não há política dinâmica de prioridade adicional para índices e metadados. As 32
+molduras de trabalho comportam a maior reserva da rodada, M=32. As áreas de dados (32) e
+índices (16) atendem aos acessos fora das consultas medidas, como carga e manutenção; durante
+a consulta, ambos disputam M. As quatro molduras de catálogo comportam o resumo fixado
+e folga constante. Esses tamanhos foram mantidos fixos entre cenários, sem uma busca por
+dimensionamento ótimo. A comparação de consultas não mede a eficiência da partição 32/16/4
+durante a carga ou a manutenção.
+   LRU e MRU permitem contrastar retenção nas passagens repetidas de BNL. FIFO e Clock
+não foram acrescentadas, pois as políticas do enunciado são alternativas para escolha do grupo.
+Toss-immediate e prefetch possuem implementação e testes dirigidos, mas foram desligados para
+não introduzir dois fatores adicionais na comparação principal. Pins por RAII e marcação dirty
+por write() reduzem o número de caminhos manuais de liberação/atualização que o chamador
+precisa coordenar; não dispensam testes de lifetime, erro e quota.
+
+Medição por transferências e papéis explícitos. Centralizar os dados no buffer permite
+confrontar os custos com uma unidade controlada pelo programa. Usar contagem de bytes
+físicos do dispositivo misturaria efeitos do SO fora desse controle. A fronteira snapshot/execução
+evita incluir carga e preparo, incluindo os temporários do algoritmo. Resultado consumido sem
+materialização torna a fronteira comparável entre os três JOINs; acrescentar custo de uma relação
+de saída apenas à fórmula mudaria a comparação. O monitor prepara parâmetros, e a bancada
+escolhe os papéis, preservando a decisão experimental explícita.
+
+3.2. Estratégia e oráculos dos testes
+
+Documentamos objetivo, condição exercitada, oráculo, resultado registrado e limitação. Essa
+organização retém os elementos úteis de um relatório de testes [6], sem reproduzir um plano
+institucional completo ou alegar conformidade com ISO 29119. Correção funcional, invariantes,
+estresse de recursos e experimento de desempenho são evidências diferentes.
+  Os testes de página e registro exercitam nulidade, VarChar, slots removidos e limites malforma-
+dos. O caso de offset dentro da região livre deve falhar antes de formar uma visão; registros válidos
+de limite continuam aceitos. Na camada 4, os testes distinguem hits/misses de transferências,
+
+
+
+                                                 17
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+
+
+Tabela 3.2.: Casos C++ presentes na versão congelada. Os números são casos GoogleTest, não
+             quantidade de executáveis CTest.
+Grupo/arquivo                           Casos    Natureza e foco
+test_layer4                                17    Unidade/integração local: descritores, bitmap,
+                                                 políticas, pins e contadores.
+test_layer3                                20    Unidade de página/registro e integração de
+                                                 organizações, índices e cursores.
+test_bplus_bulk_load_integration           19    Integração de contrato B+, limites, registros
+                                                 variáveis e reorganização.
+test_layer2                                26    Integração de consultas, duplicatas, quotas, fa-
+                                                 ses e caminhos.
+test_convergencia                           6    Unidade: critério de parada com séries deter-
+                                                 minísticas.
+test_estimativas                            8    Unidade: expressões e parâmetros com resulta-
+                                                 dos esperados explícitos.
+test_occupancy                              6    Integração: usados, livres reservados, cabeça-
+                                                 lhos e overflow.
+test_maintenance                            1    Integração: conteúdo/índices após inserir, re-
+                                                 mover e reorganizar.
+tests/memoria/                             11    Integração e estresse dirigido de memória auxi-
+                                                 liar.
+Total                                     114    103 casos em testes; 11 em testes_memoria.
+
+
+
+
+                                            18
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+verificam reserva liberada, expulsão de páginas fixadas e leitura de bloco livre. Prefetch deve
+ignorar blocos livres sem impedir sua alocação posterior. São testes locais de invariantes e
+tratamento de erros, não avaliação de segurança de um serviço.
+   A bateria de B+ inclui casos com 22 registros, limites adjacentes de folhas/nós, três níveis,
+raiz excepcional e tamanhos variáveis desiguais. A fixture tests/cbd001_spec_fixture.hpp
+fixa o contrato físico independentemente dos headers do motor: bloco 4096, cabeçalho 24, slot 4,
+capacidade fixa 31/mínimo 16 e mínimo variável 2036 bytes úteis. O observador da fixture lê os
+bytes por esse contrato, em vez de chamar o codec do produto para decidir o resultado esperado.
+Outros testes usam o verificador da própria estrutura como checagem adicional; esse segundo
+mecanismo não é um oráculo independente e não substitui o primeiro.
+   Nos testes de consulta, concordância entre algoritmos é combinada com cardinalidades conhe-
+cidas, conjuntos/multiconjuntos esperados e a referência SQLite. Apenas fazer três algoritmos
+concordarem não excluiria um erro compartilhado. Casos de duplicatas verificam multiplicidade,
+e não só presença de uma chave. A manutenção compara registros lógicos com modelo em
+memória e refaz buscas por caminhos primários/secundários depois das alterações; assim, mede
+a consistência dos RIDs mantidos pelo sistema.
+   O executável separado testes_memoria intercepta new/delete e mede o pico de bytes vivos
+alocados dentro de um escopo. Seus casos pressionam diretórios BNL, ScratchSpace, descritores
+de runs/partições e reutilização da tabela de temporários. Não é medição de RSS, stack, cache
+do SO ou de todo custo constante do processo. Os limites exercitados são os contratos explícitos
+de memória auxiliar, além da verificação das molduras simultaneamente fixadas.
+   Os 69 testes Python do motor cobrem consumidores e comandos: matriz obrigatória, dumps/-
+contagem/checksum, comparação de I/O, ocupação, convergência, filtros da bancada e workflow.
+Incluem entradas incompletas e falha de verificação induzida para impedir falso sucesso. Esse
+total exclui os scripts documentais produzidos depois do congelamento.
+
+3.3. Resultados preservados e alcance da validação
+
+Os XMLs da revisão do PR 21 registram 103 casos no executável testes e 11 em testes_memoria,
+com zero falhas, erros ou desativados. O log Python registra 69 testes aprovados. Essa execução
+ocorreu no candidato a502a5f573626623b6fd2b71195902aeceeadb24; a árvore de PrototipoI
+A/Implementacao/ é idêntica à da tag final. A comparação Git e a correspondência dos nomes
+dos 114 casos com os XMLs foram reconferidas para este relatório, sem executar novamente o
+motor.
+   O CI da integração da tag final foi aprovado em normal e ASan/UBSan [7]; sua execução é
+46085054328. O candidato de hash possui validação local própria, no Capítulo 7. Na referência,
+LeakSanitizer não foi executado. No candidato, a execução externa de 30/11 aprovou os 119
+casos C++ com ASan/UBSan/LSan, sem diagnósticos de vazamento nas suítes. Essa evidência
+cobre os caminhos executados; não foi coletado percentual de cobertura de linhas ou ramos.
+   A rodada integral confrontou contagem e checksum com SQLite; o perfil reduzido também
+comparou tuplas completas. A diferença de oráculo entre os perfis é mantida em 4.5. Checksum
+e cardinalidade são evidências úteis, mas não uma prova universal de igualdade de relações. Os
+experimentos de E/S descrevem eficiência e qualidade do modelo; não substituem esses testes de
+correção.
+   O catálogo completo de casos, os XMLs/logs e o mapa de fontes permanecem localizáveis no
+
+
+
+                                              19
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+repositório. Casos históricos de falha/correção e o material bruto de IA são tratados no relatório
+específico, sem inventar uma versão inicial ou uma medição antes/depois que não tenha sido
+preservada.
+
+
+
+
+                                               20
+4. Metodologia da avaliação experimental
+
+4.1. Versão avaliada e perguntas
+
+A avaliação principal utiliza a rodada oficial de 27 de novembro de 2026, executada sobre o commit
+d95acc612b7885e6d35839f15c227c1cd527fca0, identificado pela tag entrega-programa-2026-
+11-27 [2, 3]. A análise documental não alterou o motor, as fórmulas ou os resultados brutos.
+Após a revisão dos relatórios, acrescentou-se um estudo de sensibilidade de chunk e memória
+sobre a mesma implementação, separado da rodada oficial na Seção 6.6. A comparação de funções
+de hash nessa seção é analítica, sem execução de um motor modificado. As perguntas são: como
+o porte e a organização das entradas alteram o custo das junções; quando os caminhos indexados
+favorecem seleções; como LRU e MRU se comportam nas mesmas consultas; e em quais situações
+o modelo de custo se afasta da execução. Não se busca um vencedor independente da carga.
+  A transparência das configurações e dos procedimentos evita atribuir a um algoritmo diferenças
+produzidas pelo ambiente ou pelo desenho da comparação, um problema discutido por Raasveldt
+et al. [8]. Usamos também o princípio de disponibilizar configurações, programas e resultados
+para permitir a reconstrução do experimento, presente na seção de divulgação do TPC-H [9, §8].
+A carga deste trabalho é a bancada universitária do enunciado; não é uma execução do TPC-H
+nem uma comparação entre SGBDs completos.
+
+4.2. Base, configurações e cobertura
+
+A base é sintética e reproduzível pela semente 20 261 122. Na escala 1, Curso tem 200 registros,
+Disciplina 800, Turma 6 000, Aluno e Detalhes 20 000 cada, e Inscrição 100 000. Cada aluno
+origina cinco inscrições. As organizações e os índices são construídos sobre a mesma base lógica,
+permitindo conferir o resultado de uma consulta independentemente da sua representação física.
+O esquema e as escolhas de implementação são descritos na parte arquitetural do relatório.
+
+
+   Tabela 4.1.: Configuração registrada na rodada oficial. M designa a reserva da operação.
+Parâmetro              Valor registrado
+Bloco e extent         4 096 bytes; 8 blocos por extensão
+Áreas do buffer        Dados: 32; índices: 16; catálogo: 4; trabalho: 32 molduras
+Reserva M              32 páginas nas junções; 2 nas seleções
+Políticas              LRU e MRU; prefetch e toss-immediate desativados
+Carga B+               Fator de preenchimento solicitado de 0,7
+Igualdades             Lotes de 1 000 chaves por repetição
+Repetições             Mínimo 3, máximo 10; tolerância de 0,05
+Ambiente registrado    Linux x86-64, kernel 7.0.0-31; GCC 13.3.0; build Release
+
+  M não deve ser interpretado como o consumo total de RAM do processo. É o orçamento de
+trabalho controlado pelo plano e pela reserva. Na versão avaliada, as páginas de índice usadas
+durante a operação também passam pela reserva: o monitor rejeita requisições de dados ou
+índices fora dela. Os diretórios de registros e descritores de runs têm cobrança específica nos
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+planos. As quatro áreas configuradas não constituem uma licença para somar caches gratuitos
+ao orçamento de uma operação. Há metadados do processo e do gerenciador de arquivos fora
+desse modelo; não se mediu RSS.
+  Nas seleções, adotou-se M=2 como orçamento comum. Duas molduras permitem manter uma
+página de índice e uma de dados. A sensibilidade a M foi avaliada com os mesmos três lotes
+em M=2, 4 e 8. Nas junções, M=32 mantém os três portes da carga: duas entradas pequenas,
+somente uma pequena ou duas grandes, conforme os blocos efetivos. O valor cabe na área de
+trabalho configurada e não foi escolhido por uma busca de ótimo.
+  A referência das comparações é A/LRU/M=32 nas junções e scan/LRU/M=2 nas seleções.
+As comparações de políticas mantêm o restante da configuração; as de arranjos comparam
+organizações completas. Quando uma passagem altera mais de um fator, como B/D em Curso–
+Aluno, seu efeito é discutido em conjunto.
+  As junções obrigatórias são Curso–Disciplina, Curso–Aluno e Aluno–Inscrição, representando
+pequeno–pequeno, pequeno–grande e grande–grande em relação à reserva. A classificação foi
+conferida pelos blocos efetivos, não apenas pelos nomes das tabelas. Nos Heaps sem índices, eles
+são, respectivamente, 7 + 12, 7 + 646 e 646 + 1695. Cada par é executado por BNL, Sort-Merge
+e Partition-Hash, nos arranjos da Tabela 4.2. O caso C possui duas realizações físicas. Também
+são executados uma inversão de papéis da junção grande e os equijoins opcionais Aluno–Detalhes
+por CPF e Aluno–Turma por professor.
+
+
+Tabela 4.2.: Arranjos das junções obrigatórias. Os rótulos descrevem as organizações disponíveis;
+             o caminho efetivamente usado é registrado separadamente.
+Código   Organização das entradas
+A        Dois Heaps sem índices
+B        B+ primária e Heap sem índices
+CB       Duas B+ primárias nos campos da junção
+CH       Dois arquivos Hash primários nos campos da junção
+D        B+ primária e Heap com B+ secundária
+E        Heap com Hash secundário e Heap com B+ secundária
+
+   A rodada contém 697 execuções válidas em 168 combinações de operação, variante, algoritmo e
+política. O verificador da matriz obrigatória registrou 108 combinações executadas e 12 situações
+não aplicáveis, sem ausência ou inviabilidade obrigatória. Esses totais não equivalem ao número
+de repetições. Há ainda 132 registros não aplicáveis no CSV de resultados, cobrindo o conjunto de
+casos declarados; não são custos zero. As comparações de faixa em DRE UNIQUE são opcionais.
+Para os campos NOT UNIQUE, CR e curso, os alvos são 1% e 50%; os números de registros
+efetivamente abrangidos são apresentados junto dos resultados.
+
+4.3. Métricas e fronteiras da medição
+
+Para uma repetição i, o custo principal é
+
+                                         Ti = Ri + Wi ,                                     (4.1)
+
+
+
+
+                                               22
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+em que Ri e Wi são leituras e escritas de blocos entre os arquivos e o buffer. O sistema operacional
+pode atender essas transferências pelo seu page cache; não são acessos físicos observados no
+SSD. Requisições, acertos e faltas são indicadores distintos: nos 697 registros válidos, requisições
+correspondem a acertos mais faltas. Uma requisição atendida no buffer não implica leitura do
+arquivo.
+   O quadro completo inclui também expulsões de páginas sujas e gravações forçadas, exigidas
+pelo enunciado. O primeiro contador registra a escrita de uma página atualizada ao expulsá-la; o
+segundo registra a descarga forçada de páginas sujas, como em flushes explícitos de temporários.
+Esses eventos dentro do executor integram W. Já flush_writes mede a etapa de verificação
+posterior, separada da janela da operação.
+   Antes de cada repetição, a bancada descarrega páginas sujas e invalida o buffer. O planejamento
+e o preparo antecedem a janela de contagem; o monitor faz um flush de preparo antes do primeiro
+snapshot. A diferença entre os snapshots anterior e posterior ao executor define os contadores da
+operação. Runs e partições temporárias entram nessa diferença. O flush de verificação posterior
+foi zero em todas as execuções válidas. Carga inicial e manutenção ficam fora do custo de
+consulta. O resultado é consumido por um sink que conta e calcula checksum das tuplas; o perfil
+integral não grava a resposta como relação materializada.
+   A invalidação é do buffer do programa, sem descarte controlado do cache do SO. Assim, o
+procedimento padroniza o estado gerenciado pela bancada, mas não representa um ensaio de disco
+fisicamente frio. O tempo de parede inclui execução e consumo do resultado e é complementar:
+não substitui a contagem de blocos. O CSV contém estimativas de seeks; não houve observação
+instrumentada de posicionamentos físicos, e não os usamos para recomendar hardware ou calcular
+tempo de disco.
+   A ocupação é uma medição separada, antes e depois da manutenção. Para cada estrutura,
+distinguimos blocos usados, livres já reservados e comprimento lógico total dos seus arquivos.
+Uma B+ primária soma o arquivo de folhas ao de nós internos; isso não é um único arquivo
+do SO. A estatística usada no custo de consulta é a do estado anterior à manutenção. Nem
+o comprimento lógico nem o tamanho do bloco equivalem, por si, a espaço físico efetivamente
+alocado no dispositivo.
+   A manutenção posterior às consultas insere mil alunos novos em cada variante de Aluno,
+equivalentes a 5% da cardinalidade inicial, e seleciona 200 candidatos à remoção de DRE, o
+alvo nominal de 1%. A seleção ocorre com reposição e elimina duplicatas antes das remoções;
+portanto, não se presume que sejam 200 DREs distintos. As variantes recebem o mesmo conjunto
+de chaves, seus índices são mantidos e o driver verifica as estruturas. As outras tabelas não
+recebem essa carga de manutenção.
+
+4.4. Repetições, agregação e pareamento
+
+A bancada encerra uma combinação quando as três últimas repetições apresentam
+
+                                         max(x) − min(x)
+                                D(x) =                   < 0,05                               (4.2)
+                                                x
+simultaneamente para transferências e tempo, após pelo menos três e até dez execuções. Para
+média zero, o código define dispersão zero. A regra é local à última janela; não é um intervalo de
+confiança nem assegura estabilidade em outras bases. As 168 combinações convergiram em E/S.
+
+
+
+                                                23
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+Sete chegaram ao limite de dez sem convergir em tempo, explicitadas no apêndice. Atingir o
+teto não foi tratado como convergência.
+   Apresentamos a mediana de Ti , o número de repetições e, nos gráficos pertinentes, mínimo e
+máximo observados. A mediana é uma medida descritiva de localização [10]; a amplitude torna
+visíveis extremos que ela não mostra. O total é agregado após somar R e W por repetição, e não
+obtido pela soma arbitrária de medianas. Taxas de acerto são calculadas por execução antes
+da mediana. Não há testes de significância: são repetições sobre uma base sintética fixa e uma
+análise descritiva de contagens.
+   Nas igualdades, o lote de chaves muda com a repetição. Para comparar caminhos de uma
+mesma operação, usamos somente as repetições 1, 2 e 3, comuns a todos os caminhos e às duas
+políticas, com contagem/checksum iguais por lote. Dividir por 1 000 fornece custo por chave
+dentro desses lotes. DRE e CPF permanecem operações diferentes; não são o mesmo conjunto de
+predicados.
+   Para comparar políticas dentro de cada caminho, aproveitamos todas as repetições comuns a
+LRU e MRU: são 297 pares em 84 casos, com três a dez pares por caso. O estimador utilizado é
+                                                                        ∆
+            ∆ = medianai∈I (TM RU,i − TLRU,i ),     ∆% = 100                          .    (4.3)
+                                                               medianai∈I (TLRU,i )
+
+Um valor negativo favorece MRU. Essa expressão não é a mediana dos percentuais individuais
+nem a diferença entre medianas de amostras de tamanhos distintos. A comparação pontual
+entre caminhos e a de políticas têm coortes diferentes; seus valores não são intercambiáveis. O
+pareamento foi definido nesta reanálise dos artefatos, depois da coleta, e não como pré-registro
+experimental.
+
+4.5. Validação, reprodução e limites
+
+A aceitação oficial encontrou zero divergências e ausências na comparação SQLite de contagem e
+checksum. O perfil integral não produziu dumps completos de tuplas; a comparação de tuplas
+completas pertence ao perfil reduzido registrado no CI e nas revisões anteriores. Portanto, essa
+evidência não constitui prova universal de correção. O catálogo de testes da parte arquitetural
+distingue regressões, invariantes e estresse da avaliação de E/S apresentada aqui.
+  As 168 medianas e os 84 deltas foram reconferidos por consultas SQL independentes do gerador
+de gráficos. Uma reexpressão documental das fórmulas reproduziu as 168 estimativas dentro
+do arredondamento a uma casa decimal exportado pelo motor. Isso verifica a consistência da
+descrição das fórmulas, não sua exatidão preditiva nem a correção dos algoritmos. Dados brutos,
+hashes, parâmetros e scripts permanecem vinculados aos artefatos, seguindo o objetivo de tornar
+localizáveis os meios de reproduzir as afirmações centrais [11].
+  O apêndice apresenta custos e indicadores das 168 combinações e a ocupação das 31 estruturas.
+Os CSVs preservam cada repetição. A análise e as figuras podem ser regeneradas sem executar
+novamente o motor; os comandos e o mapa de evidências estão em docs/frente-b/; os artefatos
+regeneráveis, em analise/entrega-2026-11-27/final-b/. Python 3.11 com biblioteca padrão,
+GNUplot 6 e Poppler foram usados na preparação.
+  A validade externa é restrita por uma semente, um tamanho de bloco, uma escala e uma
+implementação. Na rodada principal, M é fixo por classe de operação; a análise suplementar
+restringe-se a dois chunks e três reservas em operações selecionadas. A parada adaptativa
+
+
+
+                                              24
+COS480 — Construção de Banco de Dados                                       UFRJ · Grupo 2
+
+
+faz o número de amostras depender também do tempo. A máquina original tem kernel e
+compilador registrados, mas não um inventário completo de CPU/RAM; isso limita especialmente
+comparações temporais. Não há carga mista com frequências definidas, custos de manutenção
+por operação ou variação controlada de memória suficiente para obter um ponto ótimo global.
+
+
+
+
+                                            25
+5. Modelos de custo e parâmetros efetivos
+
+  Os modelos estimam transferências de blocos na fronteira da Seção 4.3. A implementação
+congelada é a fonte das expressões exatamente utilizadas [2]; a literatura orienta a interpretação
+das passagens de ordenação, particionamento e junção [12, 13]. Não equiparamos automaticamente
+a execução a uma fórmula idealizada que ignore ocupação, diretórios, arquivos temporários ou
+ordenação disponível. As estimativas foram mantidas, inclusive quando divergem da observação.
+
+5.1. Notação e hipóteses
+
+Denotamos as entradas por R e S. bX é a quantidade de blocos de dados da estatística primária:
+páginas do Heap, folhas da B+ ou buckets mais overflow do Hash. Não é o total reservado de
+todos os arquivos da estrutura, nem enumera cada acesso a nós internos. nX é seu número de
+registros. dX aproxima os blocos de uma cópia densa em arquivo temporário:
+                                                      
+                                               nX
+                                     dX =                .                               (5.1)
+                                            bfrX,médio
+
+O código usa a blocagem média real quando disponível e a nominal como alternativa. Para
+registros variáveis, o máximo declarado não é a ocupação média observada. Para uma B+
+carregada com fill solicitado 0,7, bX pode ser maior que dX : a leitura da entrada e a escrita
+densa são grandezas diferentes. Cabeçalhos, divisões finais de páginas, cache e distribuição de
+chaves também impedem tomar uma expressão agregada como uma sequência exata de acessos.
+  Os parâmetros de cada combinação estão em parametros.csv, incluindo chunk, diretório,
+runs, fan-in, passes, partições, níveis e pré-particionamento. configuracoes.csv identifica as
+entradas e campos efetivos. O número de níveis internos do índice é h = max(0, H − 1), sendo H
+sua altura. A cadeia média Hash c̄ vem de suas estatísticas; para conferir o valor sem perder
+precisão no texto exportado, usamos (buckets + overflow)/buckets.
+
+5.2. Block Nested Loop
+
+O plano reserva C páginas para o chunk externo e fD molduras para seu diretório de RecordViews.
+No ABI registrado, cada view ocupa 24 bytes, de modo que o diretório comporta E = bfD 4096/24c
+entradas. A estimativa é
+                                  l m
+                                   bR     nR
+                      Q = max          ,         ,    TbBN L = bR + QbS .                 (5.2)
+                                    C      E
+
+O segundo termo em Q importa quando o diretório limita uma rodada antes de todas as páginas
+externas previstas serem consumidas. O modelo soma uma leitura externa e Q passagens
+completas pela interna; não modela a reutilização que pode ocorrer entre essas passagens.
+  Na junção grande em Heap, o plano usa C = 16, e não M − 2 = 30. Com bR = 646, bS = 1695,
+nR = 20000 e fD = 3, o termo de páginas produz 41 rodadas e o de registros, 40. Assim,
+
+                               TbBN L = 646 + 41 · 1695 = 70 141.                            (5.3)
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+Usar C=30 sem contabilizar o diretório ultrapassaria M=32, mas isso não justifica escolher 16
+em vez de outro chunk viável. O handoff registra que o padrão de metade de M deixa cache livre
+para observar diferenças entre LRU e MRU. Com C=16, diretório de três páginas e uma página
+interna, restam 12 molduras; trata-se de uma configuração experimental, não de uma regra que
+minimize as passagens. C=26 exige cinco molduras de diretório e cabe exatamente nas 32. A
+Seção 6.6 mede os dois valores pela interface existente, sem alterar o programa. A comparação
+entre políticas deve ser interpretada condicionada a essa divisão do orçamento.
+
+5.3. Sort-Merge
+
+Para cada lado X, pX é o número de passes intermediários de intercalação registrado pelo plano.
+Se a entrada precisa ser ordenada, o modelo inclui ler a organização original, escrever runs densas,
+ler/escrever cada passe e ler a entrada ordenada na junção:
+
+              bX + 2(pX + 1)dX , se há ordenação,
+            (
+      TbX =                                                             TbSM = TbR + TbS .     (5.4)
+              bX ,                  se a ordem já está disponível.
+
+A lista de runs consome molduras e reduz os valores disponíveis para geração e fan-in; por isso
+os passes são os do plano efetivo, e não uma função de M que ignore descritores. As páginas
+de grupo para duplicatas também afetam a intercalação final. O sink não materializa a relação
+resultante em disco; acrescentar esse custo ao estimado, sem equivalente medido, mudaria a
+fronteira.
+   A ordenação prévia de uma B+ pode evitar temporários. A literatura distingue essas condições
+de entrada ao comparar ordenação e hashing [13]. Uma B+ secundária disponível, contudo, não
+garante que o caminho do executor esteja ordenado: a comparação precisa usar caminhos.csv e
+os indicadores ordena_ext/ordena_int do plano.
+
+5.4. Partition-Hash
+
+Com uma partição, a estimativa é bR + bS . Caso contrário, sejam L ≥ 1 os níveis planejados, P
+as partições iniciais e uX ∈ {0, 1} o indicador de reaproveitamento de pré-particionamento na
+entrada X. A implementação calcula
+
+                       NH = P (M − 1)L−1 ,                                                    (5.5)
+                                                                                              (5.6)
+                                                                 
+                     TbP H = bR + bS + 2 (L − uR )dR + (L − uS )dS + 4NH .
+
+Ler e regravar partições explica o termo proporcional a d; 4NH é o termo de cabeçalhos adotado
+pelo modelo para as duas entradas. As relações entre memória, partição e múltiplas passagens
+são centrais na análise de junções Hash [12]; a expressão acima descreve este protótipo, não todos
+os algoritmos estudados na literatura.
+  Há uma diferença deliberadamente visível entre aproximação e execução: NH representa uma
+árvore completa com fator M − 1, enquanto o executor ajusta a quantidade de subpartições ao
+tamanho de cada partição e pode acionar um tratamento alternativo para grupos indivisíveis.
+Portanto, reparticionamentos contados nas fases não equivalem a níveis de profundidade. A ordem
+build/probe e a compatibilidade com a organização primária também precisam ser observadas;
+não se presume reaproveitamento das duas entradas.
+
+
+
+                                                27
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+5.5. Seleções
+
+Sejam B o tamanho do lote, s as linhas esperadas por consulta, n a cardinalidade da tabela e
+f = min(1, s/n). Para igualdade UNIQUE, o valor por chave é obtido dividindo o total esperado
+pelo lote; faixas são consultas individuais. A Tabela 5.1 resume o modelo.
+
+
+Tabela 5.1.: Expressões de transferências usadas nas seleções. O termo h conta níveis internos; c̄
+             é a cadeia média.
+Caminho                   Igualdade UNIQUE, lote B             Faixa, uma consulta
+Heap scan                 Bb/2                                 b
+B+ primária               B(h + 1)                             h + max(1, df be)
+Hash primário             Bc̄                                  Não aplicável
+Hash secundário           B(c̄ + 1)                            Não aplicável
+B+ secundária dispersa    Não usada neste perfil               h+1+s
+Clustering sobre B+       Não usada neste perfil               h + max(1, df be)
+Clustering sobre Hash     Não usada neste perfil               h + max(1, df V e)c̄
+
+  Na última linha, V é a quantidade de valores distintos indexados. A fórmula aproxima o custo
+de uma faixa por quantidade de valores vezes cadeia média global. Isso não mede a distribuição
+condicional das cadeias dos valores selecionados. A B+ secundária dispersa aproxima um acesso
+a dados por RID, sem modelar detalhadamente reutilização, posting lists ou todas as páginas de
+índice. O scan UNIQUE assume parada média na metade do arquivo. São hipóteses verificáveis,
+não garantias para cada predicado.
+  Para comparar previsão e observação, usamos
+
+                                                   Tb − Te
+                                         e = 100           ,                                 (5.7)
+                                                      Te
+
+em que Te é a mediana medida na mesma combinação. Valores negativos indicam subestimação.
+O cálculo mantém a fronteira e a unidade: lotes pontuais inteiros são comparados a estimativas
+de lotes; uma conversão por chave é aplicada a ambos os lados, quando utilizada. Os maiores
+desvios e suas limitações explicativas são discutidos na Seção 6.4.
+
+
+
+
+                                               28
+6. Resultados da referência e discussão
+
+   Este capítulo descreve a referência d95acc6. O Capítulo 7 apresenta os resultados da especiali-
+zação de hash; as recomendações finais incorporam essa atualização.
+   Usamos LRU como referência para detalhar organizações e algoritmos; MRU é comparada
+separadamente nas mesmas repetições. O apêndice preserva ambas as políticas em todas as 168
+combinações. Os gráficos de pontos usam escalas logarítmicas quando as ordens de grandeza
+diferem; suas posições representam custos, sem barras cujo comprimento sugerisse uma diferença
+linear.
+
+6.1. Junções: memória e organização mudam a escolha
+
+
+Tabela 6.1.: Transferências medianas nas junções selecionadas, com LRU e papéis padrão. A
+             tabela destaca mecanismos distintos; o quadro completo inclui os demais arranjos,
+             MRU e repetições.
+Cenário                                                     BNL     Sort-Merge    Partition-Hash
+Curso–Disciplina, Heap/Heap                                    19            57                19
+Curso–Aluno, Heap/Heap                                        653         1 979               653
+Aluno–Inscrição, Heap/Heap                                 70 141        11 723             7 075
+Aluno–Inscrição, B+/B+                                    147 292         3 395             8 125
+Aluno–Inscrição, Hash/Hash                                147 840        12 902             4 840
+
+   Quando a entrada de build ou o chunk externo cabe na reserva, BNL e Hash podem evitar
+particionamento externo e múltiplas passagens da interna. Nos dois Heaps pequenos, ambos
+transferem 19 blocos, enquanto Sort-Merge transfere 57: a ordenação introduz runs temporárias
+sem uma vantagem de acesso que compense esse trabalho. Curso–Aluno mantém o empate
+BNL/Hash em 653; o custo de Sort-Merge sobe para 1 979.
+   A situação muda em Aluno–Inscrição, quando nenhuma entrada cabe inteira na reserva. Em
+Heap, o custo de BNL coincide com as 41 passagens previstas na Equação 5.3. Partition-Hash
+utiliza 7 075 transferências, contra 11 723 de Sort-Merge. Nessa configuração, particionar é mais
+econômico em E/S que ordenar as duas entradas. A conclusão é sobre contagem de blocos; não
+convertemos esses fatores em aceleração de tempo de parede.
+   Com duas B+ primárias já ordenadas pelo campo de junção, Sort-Merge reduz seu custo
+para 3 395 leituras, sem escritas. O benefício vem da ordem utilizável, que evita a geração de
+arquivos ordenados. Em contrapartida, BNL transfere 147 292 blocos: repetir varreduras de uma
+organização mais esparsa não aproveita essa ordem. A organização que favorece um algoritmo
+pode aumentar o trabalho de outro.
+   Em Hash/Hash, o menor custo é o de Partition-Hash: 4 840 transferências. Seus indica-
+dores são pre_ext=nao e pre_int=sim: nesta execução, somente a interna reaproveita o pré-
+particionamento. A simples presença de dois arquivos Hash não autoriza dizer que ambos
+foram reutilizados. Esse resultado, e a vantagem da ordem no caso B+, sustentam uma escolha
+COS480 — Construção de Banco de Dados                                                            UFRJ · Grupo 2
+
+
+
+
+                      Heap/Heap
+
+
+
+                       B+/Heap
+
+
+
+                         B+/B+
+
+
+
+                      Hash/Hash
+
+
+
+                     B+/sec. B+
+
+
+
+                sec. Hash/sec. B+
+
+
+
+                                101                                                                        102
+
+                                              Transferências de blocos por junção (escala log)
+
+                                      BNL   Sort-Merge         Partition-Hash
+
+
+
+Figura 6.1.: Curso–Disciplina, pequeno–pequeno, M=32, LRU. Pontos: medianas; segmentos:
+             mínimo e máximo observados de 3–10 repetições. O segmento desaparece quando os
+             valores coincidem. As seis linhas correspondem à Tabela 4.2. Escala logarítmica.
+
+
+
+
+                                              30
+COS480 — Construção de Banco de Dados                                                                 UFRJ · Grupo 2
+
+
+
+
+                       Heap/Heap
+
+
+
+                        B+/Heap
+
+
+
+                          B+/B+
+
+
+
+                       Hash/Hash
+
+
+
+                      B+/sec. B+
+
+
+
+                 sec. Hash/sec. B+
+
+
+
+                                 500                      1.000                                   2.000
+
+                                               Transferências de blocos por junção (escala log)
+
+                                       BNL   Sort-Merge           Partition-Hash
+
+
+
+Figura 6.2.: Curso–Aluno, pequeno–grande, M=32, LRU; mesma agregação da Figura 6.1. Com-
+             paração de arranjos completos: B ordena Aluno.curso, enquanto D ordena Curso.co-
+             digo e usa Aluno em Heap. B/D não isolam o efeito do secundário. Escala logarítmica
+             com limites ajustados ao porte; valores em blocos por operação.
+
+
+
+
+                                               31
+COS480 — Construção de Banco de Dados                                                            UFRJ · Grupo 2
+
+
+
+
+                      Heap/Heap
+
+
+
+                       B+/Heap
+
+
+
+                         B+/B+
+
+
+
+                      Hash/Hash
+
+
+
+                     B+/sec. B+
+
+
+
+                sec. Hash/sec. B+
+
+
+
+                                103                          104                                    105
+
+                                              Transferências de blocos por junção (escala log)
+
+                                      BNL   Sort-Merge         Partition-Hash
+
+
+
+Figura 6.3.: Aluno–Inscrição, grande–grande, M=32, LRU. Medianas e amplitude observada de
+             3–10 repetições, em escala logarítmica. B+/B+ favorece Sort-Merge; Hash/Hash
+             favorece Partition-Hash. A conclusão depende do caminho efetivamente executado e
+             das estruturas disponíveis.
+
+
+
+
+                                              32
+COS480 — Construção de Banco de Dados                                              UFRJ · Grupo 2
+
+
+condicionada às propriedades físicas, coerente com a existência de casos favoráveis a cada família
+discutida por Graefe et al. [13]. Os percentuais obtidos em outro executor não são previsões para
+esta bancada.
+   Os secundários não clustering de D/E não são percorridos nessas junções: os executores varrem
+as respectivas organizações primárias, como registra caminhos.csv. Isso explica A=E e B=D em
+Aluno–Inscrição e Curso–Disciplina. A matriz cobre a presença desses arranjos, mas não mede
+um benefício de executar a junção por esses secundários. A API também aceita um caminho
+clustering ordenado em Sort-Merge; não se deve generalizar o não uso a todos os secundários. Em
+Curso–Aluno, B/D mudam ainda qual tabela tem organização B+, portanto sua diferença não
+identifica o efeito isolado de adicionar um índice. O resultado caracteriza os caminhos escolhidos,
+sem demonstrar inutilidade geral dos índices secundários.
+
+6.1.1. Papéis das entradas e equijoins opcionais
+Na junção grande em Heap, inverter o par solicitado altera Partition-Hash de 7 075 para 12 035
+transferências em LRU. Build e probe deixam de ter os mesmos tamanhos, e os temporári-
+os/reparticionamentos mudam. O rótulo “papéis trocados” identifica a variante solicitada: o
+monitor pode reorganizar Sort-Merge para manter a entrada UNIQUE como interna. Por isso,
+configuracoes.csv e os parâmetros efetivos acompanham cada algoritmo, em vez de inferir a
+orientação só pelo nome da variante.
+
+
+Tabela 6.2.: Equijoins opcionais: medianas de transferências com LRU. Não substituem a cober-
+             tura das junções obrigatórias.
+Consulta                                                     BNL     Sort-Merge     Partition-Hash
+Aluno–Detalhes por CPF, UNIQUE                              22 506         4 880             3 624
+Aluno–Turma por professor, NOT UNIQUE                        1 980         1 950             1 940
+
+  Aluno–Detalhes favorece Hash, enquanto os três custos de Aluno–Turma ficam próximos.
+Portanto, nem todos os pares grandes reproduzem a diferença de Aluno–Inscrição: blocagem,
+número de registros e distribuição de chaves mudam. O fato de o segundo equijoin conter
+duplicatas também exige preservar todos os pares de resultado, validando a semântica antes de
+comparar E/S.
+
+6.2. Seleções: o campo e a seletividade importam
+
+6.2.1. Igualdade em campos UNIQUE
+A Figura 6.4 utiliza os mesmos três lotes em todos os caminhos de cada operação e nas duas
+políticas. Em LRU, a varredura por DRE consome mediana de 326 680 leituras por lote, contra
+3 041 na B+ primária e 1 007 no Hash primário. Para CPF, o Heap consome 319 669 e o Hash
+secundário, 1 992. As escritas são zero nesses casos.
+   O Hash primário apresenta o menor custo observado para DRE nessa configuração. O Hash
+secundário em CPF inclui o acesso ao índice e a recuperação do registro no Heap. Não se trata
+de comparar todos os caminhos para o mesmo campo: DRE e CPF têm predicados e chaves
+diferentes. Também não é um experimento com mil bases independentes; é um lote de mil buscas
+
+
+
+                                                33
+COS480 — Construção de Banco de Dados                                                               UFRJ · Grupo 2
+
+
+
+
+                       DRE: Heap
+
+
+
+
+                 DRE: B+ primária
+
+
+
+
+               DRE: Hash primário
+
+
+
+
+                       CPF: Heap
+
+
+
+
+              CPF: Hash secundário
+
+
+
+                                     100                    101                               102
+
+                                                      Transferências por chave (escala log)
+
+                                           LRU    MRU
+
+
+
+Figura 6.4.: Igualdade UNIQUE: transferências por chave, obtidas dividindo o custo do lote
+             por 1 000. Mediana e amplitude de três lotes comuns por operação, separadamente
+             para DRE e CPF; as pequenas diferenças entre políticas podem não se distinguir
+             visualmente. Eixo logarítmico.
+
+
+
+
+                                                 34
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+sobre a mesma base. Os valores por chave não devem ser usados como se fossem custos de uma
+única consulta de faixa.
+
+6.2.2. Faixas em NOT UNIQUE
+
+
+Tabela 6.3.: Faixas em CR e curso com LRU: linhas efetivas e transferências medianas. Traços
+             indicam caminho não incluído para o campo, e não custo zero.
+Consulta                                    Linhas   Heap    B+ sec.   B+ prim.    Clust. Hash
+CR, alvo 1%                                    199     646       201          —              —
+CR, alvo 50%                                 9 976     646     9 700          —              —
+curso, alvo 1%                                 207     646        —           13             10
+curso, alvo 50%                              9 967     646        —          477            668
+
+  O índice secundário disperso por CR favorece a faixa pequena: 201 blocos, contra 646 da
+varredura. Na faixa grande, o mesmo caminho custa 9 700, cerca de 15,02 vezes o scan. Recuperar
+muitos RIDs dispersos passa a custar mais que ler o arquivo uma vez. O plano M=2 não ordena
+os RIDs para reduzir dispersão. Foram medidas duas seletividades; não há dados para localizar
+precisamente o cruzamento entre os custos.
+  Para curso, B+ primária e clustering sobre B+ custam 13 e 477 blocos nas faixas pequena e
+grande, respectivamente. O clustering sobre Hash passa de 10 a 668: a vantagem na faixa pequena
+não se mantém na grande, pois a organização Hash não fornece uma faixa física sequencial como
+a B+. No alvo 50%, seu custo fica inclusive acima dos 646 blocos do Heap.
+  As seletividades efetivas diferem ligeiramente dos alvos por empates e cardinalidade do campo.
+CR retorna 199/20000 = 0,995% na faixa pequena e 9976/20000 = 49,88% na grande; curso
+retorna 207/20000 = 1,035% e 9967/20000 = 49,835%. As frações calculadas pelas contagens
+são mais precisas que a exportação arredondada de constantes.csv. A faixa opcional em DRE
+consta do quadro completo, sem substituir essas comparações em NOT UNIQUE.
+
+6.3. LRU e MRU sobre repetições comuns
+
+Em 68 dos 84 casos pareados, todas as repetições comuns têm contagens de E/S idênticas entre
+políticas. Quatorze favorecem MRU em todas as repetições; um favorece LRU, e outro alterna
+empate com pequena vantagem de LRU. A Figura 6.6 apresenta seis casos representativos, com
+os deltas definidos na Equação 4.3.
+  A maior redução mediana relativa é 1,666 2% no BNL de Aluno–Detalhes. No BNL de Aluno–
+Inscrição em Heap, o delta é −493 blocos, −0,7029%; na variante invertida, −955, ou −1,3610%.
+São diferenças compatíveis com retenção de páginas entre passagens, que o modelo de Q leituras
+completas da interna não reproduz em detalhe. Não foi isolado o efeito de cada página ou da
+ordem de referências, portanto não se atribui toda diferença a uma única decisão de expulsão.
+  Nos scans pontuais, o delta mediano pareado é −455 por lote de DRE (−0,1393%) e −539
+por lote de CPF (−0,1677%). Esses valores usam os pares disponíveis em cada caminho, não
+necessariamente a mesma coorte da Figura 6.4. No Hash secundário CPF, a diferença mediana é
+positiva, 0,251 0%: há uma pequena vantagem de LRU. MRU reduz modestamente alguns custos
+
+
+
+                                              35
+COS480 — Construção de Banco de Dados                                                                    UFRJ · Grupo 2
+
+
+
+
+                    CR: alvo 1%
+
+
+
+
+                    CR: alvo 50%
+
+
+
+
+                   curso: alvo 1%
+
+
+
+
+                  curso: alvo 50%
+
+
+
+
+                                       101                     102                               103            104
+
+                                                              Transferências por consulta (escala log)
+
+
+
+
+                                            Heap       B+ primária           Clust. sobre Hash
+                                    B+ secundária   Clust. sobre B+
+
+
+
+
+Figura 6.5.: Faixas em campos NOT UNIQUE, M=2, LRU: mediana das transferências por
+             consulta. Clustering sobre B+ tem os mesmos custos da B+ primária nos casos
+             de curso; os símbolos estão deslocados verticalmente para distinguir coincidências.
+             Caminhos ausentes não foram tratados como zero. Os números de repetições e o
+             detalhamento de MRU estão no apêndice.
+
+
+
+
+                                                         36
+COS480 — Construção de Banco de Dados                                                  UFRJ · Grupo 2
+
+
+
+
+              BNL: Aluno–Detalhes
+
+
+
+
+              BNL: Inscrição–Aluno
+
+
+
+
+              BNL: Aluno–Inscrição
+
+
+
+
+                       DRE: Heap
+
+
+
+
+                       CPF: Heap
+
+
+
+
+              CPF: Hash secundário
+
+
+
+                                     -1,5         -1               -0,5            0         0,5
+
+                                                   Variação MRU frente a LRU (%)
+
+
+
+
+Figura 6.6.: Diferença MRU frente a LRU: mediana das diferenças pareadas dividida pela mediana
+             LRU dos mesmos lotes. Segmentos mostram o mínimo e o máximo dessas diferenças,
+             com o mesmo denominador; não são intervalos de confiança. Há 3–10 pares por caso.
+             À esquerda de zero, MRU transfere menos blocos.
+
+
+
+
+                                             37
+COS480 — Construção de Banco de Dados                                                                                    UFRJ · Grupo 2
+
+
+de BNL, mas não domina todos os acessos. Não se testaram FIFO ou Clock. Os deltas desta
+seção pertencem à configuração principal; a Seção 6.6 varia o chunk do BNL e a memória da
+igualdade por DRE.
+
+6.4. Estimativa e medição: aproximações e desvios
+
+
+
+
+                                            105
+
+
+
+
+                                            104
+            Estimado (blocos; escala log)
+
+
+
+
+                                            103
+
+
+
+
+                                            102
+
+
+
+
+                                            101
+
+                                                  101   102                     103                  104           105
+
+                                                                           Medido (blocos; escala log)
+
+
+
+
+                                                                    BNL            Partition-Hash          Faixa
+                                                              Sort-Merge            Pontual: lote
+
+
+
+
+Figura 6.7.: Paridade entre estimado e medido nas 168 combinações, com medianas por combina-
+             ção. A diagonal indica igualdade, e ambos os eixos são logarítmicos. Há sobreposição
+             de pontos e inclusão das duas políticas; não são 168 bases independentes. Custos
+             pontuais correspondem ao lote completo.
+
+  A proximidade em muitos casos não elimina desvios localizados importantes. A Tabela 6.4 é
+descritiva das configurações executadas; duplicar uma configuração sob duas políticas não cria
+duas evidências independentes sobre a generalização de uma fórmula. Três situações ajudam a
+interpretar os limites do modelo.
+
+
+
+                                                                                         38
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+
+Tabela 6.4.: Erro absoluto relativo das estimativas, agrupado por família. A mediana do erro
+             absoluto não é o erro da mediana global de custos.
+Família                                             Combinações     Mediana (%)      Máximo (%)
+BNL                                                            42             0,00           1,69
+Sort-Merge                                                     42             0,21           7,41
+Partition-Hash                                                 42             0,00          29,21
+Igualdade UNIQUE                                               10             1,11           9,82
+Faixas                                                         32             0,00          43,73
+
+
+Clustering sobre Hash na faixa grande de curso. O estimado exportado é 375,9, contra 668
+medidos, erro de −43,73%. O modelo usa um nível interno mais 100 · (791/211) ≃ 374,88, por
+quantidade de valores e cadeia média global. A execução registrou duas leituras de índice e 666
+de dados. O cursor percorre cadeias a partir do primeiro RID correspondente a cada valor, e a
+média global dos buckets não é uma medição do trabalho condicionado aos valores dessa faixa.
+A distribuição específica de colisões e de sufixos percorridos não foi exportada por chave; não a
+reconstruímos como causa quantitativa comprovada. O modelo subestima este caso sem que isso
+implique erro nas tuplas retornadas.
+
+Hash Join grande com papéis invertidos. A Equação 5.6 produz 2341+4·2341+4·312 = 15 549,
+frente a 12 035 em LRU, +29,20%. A árvore completa de fator 31 difere do particionamento
+adaptativo do executor. As fases registram 32 reparticionamentos e zero bailouts; 32 é uma
+contagem de eventos, não a profundidade da recursão. A diferença de premissa fundamenta
+a tendência de superestimação, mas não permite alocar exatamente todas as transferências a
+cabeçalhos e dados sem telemetria adicional por arquivo.
+
+B+ secundária dispersa na faixa grande de CR. A previsão 2 + 9976 = 9978 fica próxima
+de 9 700 medidos (+2,87%). Entretanto, a execução leu 130 blocos de índice e 9 570 de dados,
+enquanto a aproximação usa dois blocos de índice e uma leitura por RID. O total próximo resulta
+de compensação entre componentes. Há 406 acertos globais no buffer nessa execução; eles são
+compatíveis com reutilização, mas não substituem um detalhamento de acertos por arquivo. Uma
+boa previsão do total não valida automaticamente cada hipótese do modelo.
+   Desvios menores, como a faixa pequena de curso e os lotes Hash UNIQUE, também permanecem
+no apêndice. Não alteramos alturas, fill, cadeias ou coeficientes apenas para aproximar a previsão
+dos pontos observados. A distinção entre previsão, medição e hipótese explicativa permite discutir
+limitações sem confundi-las com falhas funcionais.
+
+6.5. Ocupação antes e depois da manutenção
+
+O tamanho lógico da B+ por curso permanece em 970, embora as páginas de dados usadas passem
+de 952 a 955. Páginas livres já reservadas absorvem crescimento; a estabilidade do comprimento
+não significa ausência de alterações. No índice B+ secundário de CR, o comprimento sobe de 161
+para 185 blocos (14,91%), e o overflow passa de 93 para 117.
+
+
+
+
+                                               39
+COS480 — Construção de Banco de Dados                                                                         UFRJ · Grupo 2
+
+
+  A comparação de espaço total de um arranjo precisa somar apenas os índices que ele mantém.
+aluno_heap possui vários secundários; o Heap sem índices não os possui. A Figura 6.8 isola as
+estruturas primárias para explicitar sua evolução, sem apresentar esse recorte como o espaço
+total de cada configuração. A ocupação não mede E/S de manutenção; não há base para concluir,
+somente por esse crescimento, qual organização atualiza com menor número de leituras e escritas.
+
+
+
+                            Heap
+
+
+
+
+                    B+ por DRE
+
+
+
+
+                    B+ por curso
+
+
+
+
+                   Hash por DRE
+
+
+
+
+                   Hash por curso
+
+
+
+                                    0   200                 400                600                  800           1000
+
+                                                           Blocos lógicos do conjunto de arquivos
+
+                                              Antes        Depois
+
+
+
+Figura 6.8.: Ocupação lógica de cinco estruturas primárias de Aluno antes e depois da manutenção.
+             Inclui usados, livres reservados e auxiliares intrínsecos; na B+, soma folhas e nós
+             internos. Índices secundários ficam separados. As 31 estruturas e a separação
+             usados/livres constam da Tabela B.3. LRU e MRU têm os mesmos valores de
+             ocupação e não foram somadas.
+
+
+
+       Tabela 6.5.: Crescimento lógico das estruturas primárias selecionadas, em blocos.
+Estrutura                                                                            Antes           Depois       Variação (%)
+Heap sem índices                                                                        649                 681           4,93
+B+ por DRE                                                                              970               1 026           5,77
+B+ por curso                                                                            970                 970           0,00
+Hash por DRE                                                                            897                 937           4,46
+Hash por curso                                                                          793                 833           5,04
+
+
+
+
+                                                      40
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+6.6. Sensibilidade após a revisão dos relatórios
+
+Os experimentos desta seção foram definidos depois da análise principal, em resposta à revisão
+de um integrante, e executados em 29/11. Não são hipóteses pré-registradas nem substituem
+a rodada oficial de 27/11. O motor permaneceu em d95acc6. Um driver auxiliar reutilizou a
+geração e a carga da bancada, construiu somente as quatro organizações necessárias e chamou as
+interfaces públicas de seleção e junção. Os seis CSVs gerados são idênticos aos dados oficiais; as
+buscas usam os mesmos lotes 1, 2 e 3.
+   Variou-se apenas o chunk na junção Heap Aluno–Inscrição, com M=32, ou M na igualdade por
+DRE, com mil chaves por lote. Cada condição foi executada três vezes, com LRU e MRU, buffer
+invalidado antes de cada operação, prefetch e toss-immediate desligados. A ordem dos valores
+foi invertida na segunda repetição. São repetições na mesma base, não bases independentes. O
+estudo tem número fixo de repetições e não avalia convergência de tempo.
+   As 48 execuções concordaram em contagem e checksum com os resultados oficiais já validados
+em SQLite. Os 18 controles com chunk 16 ou M=2 reproduziram também as leituras e escritas
+originais. Todas tiveram zero escritas e zero flush final. As tabelas mostram medianas de leituras;
+não se extrai inferência sobre tempo de parede. Driver, comandos, hashes e resultados estão em
+evidencias/REVISAO_RELATORIOS/2026-11-29-correcao/sensibilidade/.
+
+6.6.1. O chunk altera o custo e a diferença entre políticas
+
+
+Tabela 6.6.: BNL em Heap, M=32. Medianas de três repetições; os valores não variaram entre
+             elas. O diretório é cobrado na reserva.
+             Chunk     Diretório   Reserva ocupada     Cache livre    LRU      MRU
+                  16           3                  20            12   70 141   69 648
+                  26           5                  32             0   43 021   43 020
+
+  Em LRU, passar de 16 a 26 reduz leituras em 38,7%, pelas 25 passagens da interna em vez de
+41. A diferença LRU–MRU passa de 493 leituras a uma (0,0023%), um empate prático. Logo, o
+pequeno ganho de MRU da rodada principal depende da configuração com cache livre; não é
+uma vantagem independente da divisão de M. BNL ainda custa mais que Sort-Merge (11 723) e
+Partition-Hash (7 075) nesse par em Heap. O ensaio corrige a interpretação do seu custo, sem
+inverter esse ranking e sem demonstrar um chunk ótimo para todas as entradas ou distribuições.
+
+6.6.2. A vantagem pontual depende do orçamento e da política
+Em LRU, a razão B+/Hash diminui de cerca de 3,02 para 1,25. Com M=8, os lotes B+ variaram
+de 1 234 a 1 243 leituras e os lotes Hash de 991 a 1 001. O aumento de M favorece a retenção
+dos caminhos da árvore; não é correto explicar M=2 dizendo que uma página de raiz não cabe
+em duas molduras. A B+ tem altura três e quatro páginas internas no total. Em MRU, a B+
+melhora pouco: orçamento e política atuam em conjunto. Hash permanece mais barato nos
+valores testados, mas a magnitude da vantagem não deve ser extrapolada a qualquer memória ou
+política.
+
+
+
+
+                                                41
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+
+Tabela 6.7.: Igualdade por DRE: mediana de leituras por lote de mil chaves, nos mesmos três
+             lotes. Nenhuma escrita.
+                     M    B+ LRU     Hash LRU      B+ MRU     Hash MRU
+                      2      3 041        1 007       3 037         1 009
+                      4      1 715        1 005       3 025         1 007
+                      8      1 242          995       3 007         1 003
+
+
+6.6.3. Dispersão: alternativa melhor nos inteiros desta base
+Uma análise separada aplicou a função congelada, com seed zero, às chaves dos CSVs oficiais
+e comparou com módulo inteiro pelo mesmo número de buckets. Para os registros fixos sem
+remoções, contou-se o preenchimento das páginas até sua capacidade, incluindo uma página
+primária mesmo nos buckets vazios. A contagem reproduziu o overflow e a cadeia máxima das
+estatísticas atuais antes de calcular a alternativa.
+
+Tabela 6.8.: Distribuição calculada, função atual → módulo inteiro. Cadeia inclui a página
+             primária. Não são medições de consultas com um motor alterado.
+Organização                                              Overflow     Vazios   Cadeia máxima
+Aluno por DRE                                             87 → 0      0→0               2→1
+Inscrição por DRE                                        495 → 0      2→0               2→1
+Aluno por curso                                        580 → 549    80 → 11            14 → 5
+
+  Os DREs sequenciais e sua repetição em Inscrição favorecem o módulo nesta carga. Em curso,
+separar melhor as chaves reduz colisões entre grupos, mas não elimina o overflow causado pela
+repetição de cada chave. Contar somente páginas de overflow daria 13 e 4 para as cadeias de
+curso, em vez de 14 e 5; a convenção precisa acompanhar os números.
+  A comparação mostra uma fraqueza da escolha congelada, não um ganho medido de E/S de
+consultas ou superioridade universal do módulo. A rotina atual é compartilhada por arquivos,
+índices e particionamento com seeds; substituí-la exigiria revisar esses consumidores e repetir
+as operações afetadas. Nessa etapa analítica não se alterou a implementação. O candidato
+executado posteriormente é descrito no Capítulo 7. O script contagem_hash.py e seus resultados
+estão no diretório de evidências REVISAO_RELATORIOS/2026-11-29/.
+
+
+
+
+                                              42
+7. Escolha de hash após a revisão
+
+7.1. Decisão e identificação da versão
+
+Adotamos módulo euclidiano para inteiros nos arquivos e índices Hash estáticos, com base na
+dispersão da Seção 6.6.3 e na E/S medida neste capítulo. A alteração melhora a eficiência nos
+domínios avaliados; a versão anterior já retornava as mesmas tuplas.
+   O candidato é a base d95acc6 acrescida do patch identificado por hash-1fe318d6ce92. Esse
+sufixo é um identificador derivado do hash do patch, não um novo SHA de commit. A tag de
+27/11 foi preservada. O patch completo, os hashes das fontes/binário e o manifesto da execução
+estão em evidencias/HASH-INTEIROS/2026-11-29/. O código foi validado no worktree da
+branch fix/hash-inteiros-entrega e registrado no commit 3828e21c5660cb1f43c6e966d9
+3704a84f3b9508. A conferência dos hashes liga esse commit às mesmas fontes da execução
+preservada, sem atribuir nova execução ao ato de versionar. A consolidação reúne código, testes
+e evidências na branch entrega/consolidacao-final. Os capítulos anteriores e o Apêndice B
+preservam a referência congelada; este capítulo e o Apêndice C registram as diferenças e os
+resultados do candidato recomendado.
+
+7.2. Alteração restrita e validação
+
+O helper interno static_hash_bucket é usado por HashFile e HashIndex. Int32/Int64 usam
+resto não negativo em [0, buckets); o divisor é promovido a Int64, sem aplicar valor absoluto ao
+menor inteiro representável. Strings mantêm exatamente FNV/mistura anteriores, preservando
+CPF com zeros. Somente structures.cpp e structures.hpp mudam no motor. hash_key, as
+sementes dos temporários, M, layout e contadores não mudam. No pré-particionamento, o join
+usa o cálculo do próprio arquivo para rotear a outra entrada. As organizações são reconstruídas
+dos CSVs; não se promete migração de arquivos produzidos pela função anterior.
+   Cinco testes de integração exercitam dispersão, duplicatas, negativos, extremos e manutenção
+do secundário. Seus esperados vêm do domínio e da capacidade das páginas. A bateria final,
+ligada à biblioteca original, reprovou quatro casos e manteve um controle aprovado. No candidato,
+os cinco passaram, assim como os 108 casos do executável principal, 11 de memória auxiliar e 69
+Python, sem skips. Em 30/11, uma execução no terminal do usuário aprovou os mesmos 119
+casos C++ com ASan/UBSan/LSan, sem diagnósticos nas suítes. O controle limpo terminou
+normalmente e o controle positivo detectou o vazamento conhecido de 1337 bytes. Fontes, XMLs,
+logs e hashes estão em evidencias/REVISAO_RELATORIOS/2026-11-30-lsan-153652/.
+   A nova bancada integral executou 1 004 medições em 168 configurações, com os parâmetros
+oficiais de semente, escala, políticas, M=32/2 e chunk BNL padrão 16. Os seis arquivos de
+dados e 20 lotes são idênticos aos arquivados. SQLite integral encontrou zero divergências de
+contagem/checksum, a matriz foi aprovada e o perfil reduzido concordou também nas tuplas
+completas. Todas as medições tiveram flush final zero. E/S convergiu nos 168 grupos; 37 não
+convergiram no tempo. Por isso não se conclui aceleração temporal entre as rodadas. Não se
+combinam estes números com chunk 26 ou M=8, testados separadamente na versão de referência.
+COS480 — Construção de Banco de Dados                                                                       UFRJ · Grupo 2
+
+
+7.3. Efeitos e recomendações atualizadas
+
+Para comparar versões, fixamos as repetições 1, 2 e 3 comuns em cada configuração. As
+504 operações pareadas preservaram linhas/checksum; nenhuma aumentou leituras ou escritas.
+Dezesseis combinações reduziram E/S e 152 empataram. O total é calculado por operação antes
+da mediana, sem somar custos de cargas distintas como se suas frequências fossem conhecidas.
+
+Tabela 7.1.: As oito configurações LRU com redução; em MRU os mesmos oito casos também melhoram.
+             As demais 152 combinações não mudam.
+                          Op.            Arr.    Alg.            T0           T1 ∆ (%)
+                          PG        CH      BNL     802     771 −3,87
+                          PG        CH      PH      802     771 −3,87
+                          PG        CH      SM    2 128   2 097 −1,46
+                          GG        CH      BNL 147 840 109 388 −26,01
+                          GG        CH      PH    4 840   4 254 −12,11
+                          GG        CH      SM   12 902 12 320 −4,51
+                          DRE =     Hash    —     1 007     998 −0,89
+                          curso 50% Cl.Hash —       668     375 −43,86
+
+
+
+
+                   GG Hash/Hash, BNL
+
+
+
+                    GG Hash/Hash, PH
+
+
+
+                    GG Hash/Hash, SM
+
+
+
+                         DRE =, Hash
+
+
+
+                    curso 50%, Cl.Hash
+
+
+
+                                                 1000                              10000                        100000
+
+                                                        Transferências por operação (lote de 1000 em DRE)
+
+
+                                                Referência        Candidato
+
+
+
+Figura 7.1.: Efeito da especialização de hash em cinco casos LRU. Mesmas três repetições em
+             cada linha; eixo logarítmico. Igualdade em DRE é por lote de mil chaves; as demais
+             linhas são por operação. A figura compara versões dentro de cada caso, sem ordenar
+             cargas diferentes por qualidade.
+
+   A faixa alta de curso com clustering sobre Hash cai de 668 para 375 transferências, enquanto B+
+primária/clustering permanece em 477 e Heap em 646. A recomendação para essa distribuição e
+faixa passa a favorecer Hash com clustering. Os 200 valores de curso ocupam buckets distintos
+
+
+
+                                                        44
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+entre 211 disponíveis, evitando colisões entre grupos e leituras de registros de outros cursos. Não
+se atribui ao Hash uma garantia geral de ordem: outra distribuição pode voltar a favorecer B+.
+    A vantagem sobre a B+ também depende da densidade das páginas. A carga B+ usa fill
+solicitado de 0,7, com meta de 21 registros de Aluno por folha de capacidade 31; o Hash preenche
+páginas até a capacidade, com possíveis sobras no fim das cadeias. Assim, a comparação 375
+contra 477 inclui a folga deixada na B+ para inserções. Ela não isola apenas a organização. Uma
+B+ mais densa pode inverter essa recomendação; não se mediu aqui uma nova configuração de
+fill. Já a redução 668 para 375 compara as funções Hash com os demais parâmetros preservados.
+    Na junção grande Hash/Hash, Partition-Hash cai de 4 840 para 4 254, ainda acima das 3 395 da
+junção em duas B+ ordenadas. Na igualdade por DRE, o Hash passa de 1 007 para 998 leituras
+por lote em LRU; B+ permanece em 3 041 com M=2. Não se demonstrou uma opção que domine
+todas as cargas, e manutenção/materialização continuam fora dessa recomendação por consulta.
+A redução de overflow prevista foi confirmada nas estatísticas da execução: 87 e 495 páginas
+passam a zero; em curso, 580 passam a 549, com cadeia máxima de 14 para 5 páginas.
+    Módulo também pode ter má dispersão em domínios periódicos, por exemplo valores separados
+pelo número de buckets. A evidência cobre esta base, semente e tamanho de bloco; não prova ótimo
+global. O custo estimado do candidato foi reexpresso com as mesmas fórmulas e estatísticas novas,
+sem calibração para aproximar as medidas. Os resultados completos permanecem consultáveis
+no apêndice e nos CSVs.
+
+7.4. Sequencialidade das transferências
+
+
+Tabela 7.2.: Aluno–Inscrição em Heap, candidato, LRU/M=32: medianas de três repetições.
+             Seq./aleat. classificam transferências lógicas.
+                        Algoritmo           Rseq     Raleat   Wseq    Waleat
+                        BNL               70 059        82        0        0
+                        Sort-Merge         2 250     4 782    3 187    1 504
+                        Partition-Hash     2 938     1 770        3    2 364
+
+  O BNL transfere mais blocos, predominantemente em sequência; Sort-Merge e Partition-Hash
+reduzem o total, mas intercalam arquivos de runs e partições. A classificação considera o bloco
+sucessor da transferência global anterior, no mesmo arquivo. Hits no buffer não entram nesse
+traço, e alternar arquivos rompe a sequência. R e W são as somas das duas classes, conferidas
+em todas as 1 004 medições. Essa divisão não estima a latência de seeks físicos.
+
+
+
+
+                                                45
+8. Recomendações de configuração e limites
+
+  A configuração deve ser escolhida em função dos predicados, das propriedades físicas apro-
+veitadas e da memória disponível. Este capítulo incorpora os resultados do candidato com
+hash especializado (Capítulo 7). A sensibilidade de M/chunk, identificada separadamente, usa
+a referência d95acc6. Nos cenários medidos, uma organização favorável à busca pontual não é
+necessariamente favorável à faixa, e o algoritmo de junção preferível muda quando a entrada já
+está ordenada ou particionada. A Tabela 8.1 resume as recomendações sustentadas pela rodada,
+sem propor um ótimo universal.
+
+   Tabela 8.1.: Recomendações condicionadas às cargas, organizações e reservas avaliadas.
+Situação observada               Recomendação e fundamento
+Junção com entrada pequena ca- BNL ou Hash: nos Heaps, empatam em 19 e 653 blocos nos
+bendo na reserva               pares pequeno–pequeno e pequeno–grande. Evitar ordenação
+                               externa sem benefício demonstrado.
+Junção grande em Heaps         Partition-Hash com build/probe adequado: 7 075, contra
+                               11 723 de Sort-Merge e 70 141 de BNL com chunk 16. Na
+                               sensibilidade da referência, chunk 26 reduz BNL a 43 021.
+Junção grande em duas B+ or- Sort-Merge aproveita a ordem e lê 3 395 blocos sem escritas.
+denadas pelo campo             A recomendação pressupõe ordem efetivamente utilizável.
+Junção sobre Hash primário Partition-Hash reutiliza a interna: 4 254, contra 4 840 antes da
+compatível                     especialização, nas mesmas três repetições.
+Igualdade UNIQUE               Hash primário por DRE: 998 leituras por lote no candida-
+                               to/LRU/M=2, contra 3 041 na B+. Na referência, a razão
+                               B+/Hash cai de 3,02 a 1,25 ao elevar M de 2 a 8.
+Faixa pequena em CR sobre B+ secundária reduz a mediana de 646 para 201 blocos.
+Heap
+Faixa grande em CR sobre Heap Scan: 646 contra 9 700 do secundário disperso. Não é recomen-
+                               dação de remover todo índice do campo para uma carga mista.
+Faixa grande por curso         No candidato, Hash com clustering: 375 contra 477 da B+ e
+                               646 do Heap. Vale para B+ com fill 0,7 e valores 1–200 nos
+                               211 buckets; outra densidade pode inverter a escolha.
+Buffer em passagens repetidas MRU reduz um pouco a E/S com chunk 16. Na sensibilidade
+do BNL                         com 26, há empate prático entre as políticas. Priorizar a
+                               divisão de M sobre essa diferença residual.
+
+
+
+8.1. Síntese por perfil de carga
+
+Para buscas pontuais por DRE, o Hash primário foi a opção de menor E/S nos orçamentos
+avaliados. Um secundário permite preservar outra organização primária, mas essa flexibilidade
+custa espaço e manutenção. A comparação disponível entre Hash primário em DRE e secundário
+em CPF não isola esse custo, pois também muda o campo.
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+   Para faixas NOT UNIQUE pequenas sobre Heap, o secundário B+ é vantajoso no caso CR de
+1%; na faixa de 50%, o scan custa menos. Não se mediu o ponto exato de troca. B+ primária
+mantém interesse em cargas com faixas e junções que aproveitam ordem. O clustering sobre
+Hash vence a faixa alta por curso na distribuição candidata, após a redução das colisões entre
+grupos, com fill 0,7 na B+. Essa vantagem inclui a diferença de densidade; não se estende
+automaticamente a uma B+ carregada mais densamente.
+   Para junções grandes sem ordem útil, Partition-Hash evita as repetidas passagens do BNL.
+Com as duas entradas ordenadas pelo campo, Sort-Merge atinge menor custo. Quando a entrada
+pequena cabe no orçamento, BNL e Hash evitam o trabalho de ordenação externa e podem
+empatar.
+   No buffer, M e sua divisão são decisões anteriores à escolha da política: o chunk maior reduz
+passagens, e mais memória favorece a retenção de índices em LRU. Manter 32/16/4/32 é uma
+configuração reprodutível, não uma recomendação universal de partição. A eficiência das áreas
+de carga/manutenção não foi comparada; sua capacidade deve ser reavaliada se esse trabalho
+integrar a carga.
+   As recomendações não incluem frequências de uma carga combinada. Uma escolha entre
+manter índice e varrer arquivo exige ponderar consultas, atualizações e espaço; não somamos
+custos de operações distintas como se essa ponderação já tivesse sido fornecida. Os dados de
+ocupação tornam explícito parte desse compromisso, mas o perfil não mede comparativamente
+leituras/escritas de manutenção nem o custo de materializar todas as respostas em arquivo.
+   M=32 nas junções e M=2 nas seleções são os valores da rodada principal. O estudo na
+referência mantém M=32 e varia o chunk do BNL, ou testa M=2/4/8 na igualdade por DRE.
+Essa sensibilidade não cobre todos os tamanhos de memória, outros blocos, novas sementes ou
+políticas FIFO/Clock. Portanto, não há evidência de um M ótimo, de uma fronteira exata de
+seletividade para trocar índice por scan, ou de uma política que domine em todas as cargas. Para
+configurações próximas às medidas, as opções da tabela são pontos de partida fundamentados;
+fora delas, é necessário reavaliar as hipóteses e os custos.
+   O módulo inteiro produziu menos overflow e E/S no candidato, sem aumentar leituras ou
+escritas nas 504 operações pareadas. A evidência cobre uma semente e um domínio sintético;
+domínios periódicos podem colidir no módulo. Os 37 grupos sem convergência de tempo impedem
+concluir uma aceleração temporal geral. A cobertura de arranjos com secundários nas junções
+tampouco demonstra o efeito de usá-los: os secundários não clustering de D/E não participam
+dos caminhos medidos.
+   O modelo serve para tornar o mecanismo do algoritmo examinável, além de prever o total.
+Seus maiores desvios revelam a necessidade de considerar cadeias condicionadas à faixa, reparti-
+cionamento adaptativo e componentes que se compensam. Manter esses erros explícitos preserva
+a comparação: correção relacional é sustentada pelos oráculos e testes nas condições executadas,
+enquanto eficiência e qualidade preditiva exigem análise própria.
+
+
+
+
+                                              47
+A. Dicionário físico da base
+
+ Os tipos e comprimentos vêm de generate_base, conferidos com o CSV oficial e as estatísticas.
+Char indica tamanho fixo; VarChar, máximo. Bitmap e offsets são descritos em 2.3.
+
+Tabela A.1.: Dicionário físico dos 36 campos. U: UNIQUE; N: anulável; traço: nenhum desses indicadores.
+                    Tabela       Campo                  Tipo (bytes)   Indicadores
+                    curso        codigo                 Int32                   U
+                    curso        nome                   Char(40)                —
+                    curso        escola                 Char(30)                —
+                    curso        carga_horaria_total    Int32                   —
+                    curso        coordenador            Int32                   —
+                    curso        email                  Char(40)                —
+                    disciplina   codigo                 Int32                   U
+                    disciplina   curso                  Int32                   —
+                    disciplina   nome                   Char(40)                —
+                    disciplina   carga_horaria          Int32                   —
+                    turma        numero                 Int32                   U
+                    turma        disciplina             Int32                   —
+                    turma        semestre               Int32                   —
+                    turma        sala                   Char(8)                 —
+                    turma        professor              Int32                   —
+                    aluno        dre                    Int32                   U
+                    aluno        cpf                    Char(11)                U
+                    aluno        nome                   Char(40)                —
+                    aluno        nascimento             Int32                   —
+                    aluno        sexo                   Char(1)                 —
+                    aluno        curso                  Int32                   —
+                    aluno        cr                     Int32                   —
+                    aluno        professor_orientador   Int32                   N
+                    aluno        logradouro             Char(32)                —
+                    aluno        numero                 Int32                   —
+                    aluno        cep                    Char(8)                 —
+                    aluno        cidade                 Char(10)                —
+                    inscricao    dre                    Int32                   —
+                    inscricao    turma                  Int32                   —
+                    inscricao    frequencia             Int32                   —
+                    inscricao    media                  Int32                   —
+                    inscricao    semestre               Int32                   —
+                    inscricao    obs                    Char(44)                —
+                    detalhes     cpf                    Char(11)                 U
+                    detalhes     hobby                  VarChar(40)              N
+                    detalhes     observacao             VarChar(200)             N
+B. Quadros completos da avaliação experimental
+
+  Este apêndice permite consultar todas as combinações sem restringir a avaliação aos exemplos
+do corpo. Os dados vêm da rodada congelada e das mesmas agregações da Seção 4.4; cada
+repetição permanece nos CSVs originais. As tabelas seguintes não misturam estados antes/depois
+da manutenção nem somam políticas.
+
+B.1. Chaves de leitura
+
+PP, PG e GG indicam Curso–Disciplina, Curso–Aluno e Aluno–Inscrição. GGi é a variante
+solicitada com papéis invertidos; a orientação efetiva por algoritmo está em configuracoes.csv.
+JU é Aluno–Detalhes por CPF, e JN é Aluno–Turma por professor. A/B/CB /CH /D/E seguem a
+Tabela 4.2. Nos opcionais, HH indica dois Heaps e SS os Heaps com secundários B+ nos campos
+declarados. Disponibilidade de um índice não significa uso pelo executor.
+  Nas seleções, Heap, B+ e Hash são acessos primários. H+Hash e H+B+ são secundários sobre
+Heap; Cl.B+ e Cl.Hash são clustering sobre B+ e Hash. O símbolo de igualdade indica lote
+pontual de mil chaves; 1%/50% são alvos de faixa, com seletividades efetivas apresentadas no
+corpo. Algoritmos: SM é Sort-Merge; PH, Partition-Hash. Políticas: L é LRU e M é MRU.
+  n é o número de repetições da combinação; R/W são medianas de leituras e escritas, Te é a
+mediana do total por repetição, Tb o estimado exportado, e e o erro da Equação 5.7. Aqui cada
+caminho usa todas as suas repetições válidas. A coorte comum da comparação pontual entre
+caminhos é mais restrita; por isso seus números podem diferir da Figura 6.4, sem que uma das
+tabelas substitua a outra.
+
+ Tabela B.1.: Custos das 168 combinações: medianas por combinação, com estimativa e erro relativo.
+          Op.         Arr.     Alg. Pol. n         R     W         Te       Tb e (%)
+          PG         CB        BNL L       3       961     0       961      961,0    0,00
+          PG         CB        BNL M       3       961     0       961      961,0    0,00
+          PG         CB        PH L        9       961     0       961      961,0    0,00
+          PG         CB        PH M        6       961     0       961      961,0    0,00
+          PG         CB        SM L        3       964     0       964      961,0   −0,31
+          PG         CB        SM M        6       964     0       964      961,0   −0,31
+          PG         D         BNL L       3       655     0       655      655,0    0,00
+          PG         D         BNL M       3       655     0       655      655,0    0,00
+          PG         D         PH L        3       655     0       655      655,0    0,00
+          PG         D         PH M        3       655     0       655      655,0    0,00
+          PG         D         SM L        3     1 312   656     1 968    1 947,0   −1,07
+          PG         D         SM M        4     1 312   656     1 968    1 947,0   −1,07
+          PG         CH        BNL L       3       802     0       802      802,0    0,00
+          PG         CH        BNL M       3       802     0       802      802,0    0,00
+          PG         CH        PH L        4       802     0       802      802,0    0,00
+          PG         CH        PH M        3       802     0       802      802,0    0,00
+          PG         CH        SM L        4     1 465   663     2 128    2 108,0   −0,94
+          PG         CH        SM M        3     1 465   663     2 128    2 108,0   −0,94
+                                                            Continua na próxima página.
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+         Continuação da Tabela B.1.
+         Op.       Arr.     Alg. Pol. n          R    W           Te       Tb   e (%)
+         PG        E        BNL L       6       653     0       653     653,0    0,00
+         PG        E        BNL M       3       653     0       653     653,0    0,00
+         PG        E        PH L        3       653     0       653     653,0    0,00
+         PG        E        PH M        3       653     0       653     653,0    0,00
+         PG        E        SM L        3     1 316 663       1 979   1 959,0   −1,01
+         PG        E        SM M        3     1 316 663       1 979   1 959,0   −1,01
+         PG        B        BNL L       3       959     0       959     959,0    0,00
+         PG        B        BNL M       3       959     0       959     959,0    0,00
+         PG        B        PH L        6       959     0       959     959,0    0,00
+         PG        B        PH M        3       959     0       959     959,0    0,00
+         PG        B        SM L        3       968     7       975     973,0   −0,21
+         PG        B        SM M        3       968     7       975     973,0   −0,21
+         PG        A        BNL L       3       653     0       653     653,0    0,00
+         PG        A        BNL M       3       653     0       653     653,0    0,00
+         PG        A        PH L        3       653     0       653     653,0    0,00
+         PG        A        PH M        3       653     0       653     653,0    0,00
+         PG        A        SM L        3     1 316 663       1 979   1 959,0   −1,01
+         PG        A        SM M        3     1 316 663       1 979   1 959,0   −1,01
+         GG        CB       BNL L       3   147 292     0   147 292 147 292,0    0,00
+         GG        CB       BNL M       3   146 571     0   146 571 147 292,0    0,49
+         GG        CB       PH L        3     5 758 2 367     8 125   8 185,0    0,74
+         GG        CB       PH M        3     5 758 2 367     8 125   8 185,0    0,74
+         GG        CB       SM L        3     3 395     0     3 395   3 391,0   −0,12
+         GG        CB       SM M        3     3 395     0     3 395   3 391,0   −0,12
+         GG        D        BNL L       3   102 652     0   102 652 102 652,0    0,00
+         GG        D        BNL M       3   101 931     0   101 931 102 652,0    0,71
+         GG        D        PH L        3     5 014 2 367     7 381   7 441,0    0,81
+         GG        D        PH M        3     5 014 2 367     7 381   7 441,0    0,81
+         GG        D        SM L        3     6 048 3 399     9 447   9 427,0   −0,21
+         GG        D        SM M        4     6 048 3 399     9 447   9 427,0   −0,21
+         GG        B        BNL L       3   102 652     0   102 652 102 652,0    0,00
+         GG        B        BNL M       3   101 931     0   101 931 102 652,0    0,71
+         GG        B        PH L        3     5 014 2 367     7 381   7 441,0    0,81
+         GG        B        PH M        5     5 014 2 367     7 381   7 441,0    0,81
+         GG        B        SM L        3     6 048 3 399     9 447   9 427,0   −0,21
+         GG        B        SM M        4     6 048 3 399     9 447   9 427,0   −0,21
+         GG        CH       BNL L       3   147 840     0   147 840 147 840,0    0,00
+         GG        CH       BNL M       3   147 168     0   147 168 147 840,0    0,46
+         GG        CH       PH L        3     4 180 660       4 840   4 924,0    1,74
+         GG        CH       PH M        3     4 180 660       4 840   4 924,0    1,74
+         GG        CH       SM L        3     8 211 4 691    12 902 12 884,0    −0,14
+         GG        CH       SM M        6     8 211 4 691    12 902 12 884,0    −0,14
+         GG        E        BNL L       3    70 141     0    70 141 70 141,0     0,00
+         GG        E        BNL M       3    69 648     0    69 648 70 141,0     0,71
+         GG        E        PH L        3     4 708 2 367     7 075   7 135,0    0,85
+         GG        E        PH M        3     4 708 2 367     7 075   7 135,0    0,85
+         GG        E        SM L        5     7 032 4 691    11 723 11 705,0    −0,15
+                                                          Continua na próxima página.
+
+
+
+                                            50
+COS480 — Construção de Banco de Dados                                             UFRJ · Grupo 2
+
+
+         Continuação da Tabela B.1.
+         Op.       Arr.     Alg. Pol. n           R   W           Te         Tb   e (%)
+         GG        E        SM M         3    7 032 4 691     11 723   11 705,0   −0,15
+         GG        A        BNL L        3   70 141     0     70 141   70 141,0    0,00
+         GG        A        BNL M        3   69 648     0     69 648   70 141,0    0,71
+         GG        A        PH L         3    4 708 2 367      7 075    7 135,0    0,85
+         GG        A        PH M         3    4 708 2 367      7 075    7 135,0    0,85
+         GG        A        SM L         4    7 032 4 691     11 723   11 705,0   −0,15
+         GG        A        SM M         3    7 032 4 691     11 723   11 705,0   −0,15
+         GGi       A        BNL L        3   70 171     0     70 171   70 171,0    0,00
+         GGi       A        BNL M        8   69 216     0     69 216   70 171,0    1,38
+         GGi       A        PH L         3    7 202 4 833     12 035   15 549,0   29,20
+         GGi       A        PH M         4    7 201 4 833     12 034   15 549,0   29,21
+         GGi       A        SM L         3    7 032 4 691     11 723   11 705,0   −0,15
+         GGi       A        SM M         6    7 032 4 691     11 723   11 705,0   −0,15
+         JN        SS       BNL L        3    1 980     0      1 980    1 980,0    0,00
+         JN        SS       BNL M        3    1 976     0      1 976    1 980,0    0,20
+         JN        SS       PH L         3    1 314 626        1 940    2 076,0    7,01
+         JN        SS       PH M         6    1 314 626        1 940    2 076,0    7,01
+         JN        SS       SM L         3    1 319 631        1 950    2 064,0    5,85
+         JN        SS       SM M         3    1 319 631        1 950    2 064,0    5,85
+         PP        CB       BNL L        3       25     0         25       25,0    0,00
+         PP        CB       BNL M        4       25     0         25       25,0    0,00
+         PP        CB       PH L         3       25     0         25       25,0    0,00
+         PP        CB       PH M         5       25     0         25       25,0    0,00
+         PP        CB       SM L         4       27     0         27       25,0   −7,41
+         PP        CB       SM M         3       27     0         27       25,0   −7,41
+         PP        D        BNL L        3       21     0         21       21,0    0,00
+         PP        D        BNL M        3       21     0         21       21,0    0,00
+         PP        D        PH L         3       21     0         21       21,0    0,00
+         PP        D        PH M         3       21     0         21       21,0    0,00
+         PP        D        SM L         7       34    12         46       45,0   −2,17
+         PP        D        SM M        10       34    12         46       45,0   −2,17
+         PP        B        BNL L        3       21     0         21       21,0    0,00
+         PP        B        BNL M        7       21     0         21       21,0    0,00
+         PP        B        PH L        10       21     0         21       21,0    0,00
+         PP        B        PH M         5       21     0         21       21,0    0,00
+         PP        B        SM L         3       34    12         46       45,0   −2,17
+         PP        B        SM M         3       34    12         46       45,0   −2,17
+         PP        CH       BNL L        3       28     0         28       28,0    0,00
+         PP        CH       BNL M        4       28     0         28       28,0    0,00
+         PP        CH       PH L         3       28     0         28       28,0    0,00
+         PP        CH       PH M         3       28     0         28       28,0    0,00
+         PP        CH       SM L         4       47    19         66       66,0    0,00
+         PP        CH       SM M         3       47    19         66       66,0    0,00
+         PP        E        BNL L        3       19     0         19       19,0    0,00
+         PP        E        BNL M        3       19     0         19       19,0    0,00
+         PP        E        PH L         3       19     0         19       19,0    0,00
+         PP        E        PH M         3       19     0         19       19,0    0,00
+                                                          Continua na próxima página.
+
+
+
+                                             51
+COS480 — Construção de Banco de Dados                                            UFRJ · Grupo 2
+
+
+         Continuação da Tabela B.1.
+         Op.       Arr.     Alg. Pol. n           R    W           Te       Tb   e (%)
+         PP        E       SM L          3        38    19        57      57,0   0,00
+         PP        E       SM M          4        38    19        57      57,0   0,00
+         PP        A       BNL L         3        19     0        19      19,0   0,00
+         PP        A       BNL M         4        19     0        19      19,0   0,00
+         PP        A       PH L          3        19     0        19      19,0   0,00
+         PP        A       PH M          3        19     0        19      19,0   0,00
+         PP        A       SM L          3        38    19        57      57,0   0,00
+         PP        A       SM M         10        38    19        57      57,0   0,00
+         JU        HH      BNL L         3    22 506     0    22 506 22 506,0    0,00
+         JU        HH      BNL M         3    22 131     0    22 131 22 506,0    1,69
+         JU        HH      PH L          3     2 406 1 218     3 624   3 686,0   1,71
+         JU        HH      PH M          3     2 406 1 218     3 624   3 686,0   1,71
+         JU        HH      SM L          3     3 034 1 846     4 880   4 644,0 −4,84
+         JU        HH      SM M          3     3 034 1 846     4 880   4 644,0 −4,84
+         CPF =     H+Hash —    L         4   1 992,5     0   1 992,5   2 000,0   0,38
+         CPF =     H+Hash —    M         3     1 997     0     1 997   2 000,0   0,15
+         CPF =     Heap    —   L         4 321 360       0 321 360 323 000,0     0,51
+         CPF =     Heap    —   M         7 319 477       0 319 477 323 000,0     1,10
+         DRE =     B+      —   L        10     3 044     0     3 044   3 000,0 −1,45
+         DRE =     B+      —   M        10   3 039,5     0   3 039,5   3 000,0 −1,30
+         DRE =     Hash    —   L         6   1 008,5     0   1 008,5   1 107,5   9,82
+         DRE =     Hash    —   M         7     1 010     0     1 010   1 107,5   9,65
+         DRE =     Heap    —   L         3 326 680       0 326 680 323 000,0 −1,13
+         DRE =     Heap    —   M         6 323 072,5     0 323 072,5 323 000,0 −0,02
+         CR 50% H+B+ —         L         8     9 700     0     9 700   9 978,0   2,87
+         CR 50% H+B+ —         M         6     9 696     0     9 696   9 978,0   2,91
+         CR 50% Heap       —   L         4       646     0       646     646,0   0,00
+         CR 50% Heap       —   M         7       646     0       646     646,0   0,00
+         CR 1%     H+B+ —      L         5       201     0       201     201,0   0,00
+         CR 1%     H+B+ —      M         4       201     0       201     201,0   0,00
+         CR 1%     Heap    —   L         3       646     0       646     646,0   0,00
+         CR 1%     Heap    —   M         3       646     0       646     646,0   0,00
+         curso 50% Cl.B+   —   L         5       477     0       477     476,0 −0,21
+         curso 50% Cl.B+   —   M        10       477     0       477     476,0 −0,21
+         curso 50% B+      —   L         3       477     0       477     477,0   0,00
+         curso 50% B+      —   M         8       477     0       477     477,0   0,00
+         curso 50% Cl.Hash —   L         9       668     0       668     375,9 −43,73
+         curso 50% Cl.Hash —   M        10       668     0       668     375,9 −43,73
+         curso 50% Heap    —   L         4       646     0       646     646,0   0,00
+         curso 50% Heap    —   M         4       646     0       646     646,0   0,00
+         curso 1% Cl.B+    —   L         3        13     0        13      11,0 −15,38
+         curso 1% Cl.B+    —   M         3        13     0        13      11,0 −15,38
+         curso 1% B+       —   L         4        13     0        13      12,0 −7,69
+         curso 1% B+       —   M         4        13     0        13      12,0 −7,69
+         curso 1% Cl.Hash —    L         7        10     0        10      12,2 22,00
+         curso 1% Cl.Hash —    M         4        10     0        10      12,2 22,00
+         curso 1% Heap     —   L         7       646     0       646     646,0   0,00
+                                                           Continua na próxima página.
+
+
+
+                                             52
+COS480 — Construção de Banco de Dados                                                         UFRJ · Grupo 2
+
+
+            Continuação da Tabela B.1.
+            Op.          Arr.      Alg. Pol. n              R    W               Te      Tb   e (%)
+            curso 1%     Heap      —    M      7           646       0       646      646,0    0,00
+            DRE 50%      B+        —    L      4           479       0       479      478,0   −0,21
+            DRE 50%      B+        —    M      8           479       0       479      478,0   −0,21
+            DRE 50%      Heap      —    L      4           646       0       646      646,0    0,00
+            DRE 50%      Heap      —    M     10           646       0       646      646,0    0,00
+            DRE 1%       B+        —    L      4            12       0        12       12,0    0,00
+            DRE 1%       B+        —    M      4            12       0        12       12,0    0,00
+            DRE 1%       Heap      —    L      6           646       0       646      646,0    0,00
+            DRE 1%       Heap      —    M      5           646       0       646      646,0    0,00
+
+
+B.2. Indicadores de buffer
+
+Requisições, acertos e faltas são medianas por combinação. A taxa de acerto é a mediana das
+razões por repetição, não a razão entre medianas. Os custos pontuais continuam sendo por
+lote, e as demais operações, por consulta/junção. Sujas são as escritas na expulsão de páginas
+atualizadas; Forç. são gravações forçadas dentro da janela medida. O flush final de verificação é
+registrado à parte e foi zero. Cada um dos dois contadores de escrita apresentou valores não
+nulos em 201 das 697 execuções; não são custos adicionais a somar novamente a W.
+
+              Tabela B.2.: Indicadores de buffer nas mesmas combinações da Tabela B.1.
+      Op.         Arr.          Alg. Pol. n        Req. Acertos          Faltas Acerto (%) Sujas Forç.
+      PG          CB            BNL L     3          961         0         961         0,00     0      0
+      PG          CB            BNL M     3          961         0         961         0,00     0      0
+      PG          CB            PH L      9          961         0         961         0,00     0      0
+      PG          CB            PH M      6          961         0         961         0,00     0      0
+      PG          CB            SM L      3          964         0         964         0,00     0      0
+      PG          CB            SM M      6          964         0         964         0,00     0      0
+      PG          D             BNL L     3          655         0         655         0,00     0      0
+      PG          D             BNL M     3          655         0         655         0,00     0      0
+      PG          D             PH L      3          655         0         655         0,00     0      0
+      PG          D             PH M      3          655         0         655         0,00     0      0
+      PG          D             SM L      3        1 312         0       1 312         0,00   630     26
+      PG          D             SM M      4        1 312         0       1 312         0,00   631     25
+      PG          CH            BNL L     3          802         0         802         0,00     0      0
+      PG          CH            BNL M     3          802         0         802         0,00     0      0
+      PG          CH            PH L      4          802         0         802         0,00     0      0
+      PG          CH            PH M      3          802         0         802         0,00     0      0
+      PG          CH            SM L      4        1 465         0       1 465         0,00   635     28
+      PG          CH            SM M      3        1 465         0       1 465         0,00   637     26
+      PG          E             BNL L     6          653         0         653         0,00     0      0
+      PG          E             BNL M     3          653         0         653         0,00     0      0
+      PG          E             PH L      3          653         0         653         0,00     0      0
+      PG          E             PH M      3          653         0         653         0,00     0      0
+      PG          E             SM L      3        1 316         0       1 316         0,00   635     28
+                                                                           Continua na próxima página.
+
+
+
+                                                      53
+COS480 — Construção de Banco de Dados                                         UFRJ · Grupo 2
+
+
+     Continuação da Tabela B.2.
+     Op.       Arr.     Alg. Pol. n       Req. Acertos    Faltas Acerto (%) Sujas Forç.
+     PG        E        SM M      3       1 316     0      1 316       0,00     637    26
+     PG        B        BNL L     3         959     0        959       0,00       0     0
+     PG        B        BNL M     3         959     0        959       0,00       0     0
+     PG        B        PH L      6         959     0        959       0,00       0     0
+     PG        B        PH M      3         959     0        959       0,00       0     0
+     PG        B        SM L      3         968     0        968       0,00       5     2
+     PG        B        SM M      3         968     0        968       0,00       6     1
+     PG        A        BNL L     3         653     0        653       0,00       0     0
+     PG        A        BNL M     3         653     0        653       0,00       0     0
+     PG        A        PH L      3         653     0        653       0,00       0     0
+     PG        A        PH M      3         653     0        653       0,00       0     0
+     PG        A        SM L      3       1 316     0      1 316       0,00     635    28
+     PG        A        SM M      3       1 316     0      1 316       0,00     637    26
+     GG        CB       BNL L     3     147 292     0    147 292       0,00       0     0
+     GG        CB       BNL M     3     147 292   721    146 571       0,49       0     0
+     GG        CB       PH L      3       5 758     0      5 758       0,00   2 308    59
+     GG        CB       PH M      3       5 758     0      5 758       0,00   2 311    56
+     GG        CB       SM L      3       3 395     0      3 395       0,00       0     0
+     GG        CB       SM M      3       3 395     0      3 395       0,00       0     0
+     GG        D        BNL L     3     102 652     0    102 652       0,00       0     0
+     GG        D        BNL M     3     102 652   721    101 931       0,70       0     0
+     GG        D        PH L      3       5 014     0      5 014       0,00   2 308    59
+     GG        D        PH M      3       5 014     0      5 014       0,00   2 311    56
+     GG        D        SM L      3       6 048     0      6 048       0,00   3 312    87
+     GG        D        SM M      4       6 048     0      6 048       0,00   3 317    82
+     GG        B        BNL L     3     102 652     0    102 652       0,00       0     0
+     GG        B        BNL M     3     102 652   721    101 931       0,70       0     0
+     GG        B        PH L      3       5 014     0      5 014       0,00   2 308    59
+     GG        B        PH M      5       5 014     0      5 014       0,00   2 311    56
+     GG        B        SM L      3       6 048     0      6 048       0,00   3 312    87
+     GG        B        SM M      4       6 048     0      6 048       0,00   3 317    82
+     GG        CH       BNL L     3     147 840     0    147 840       0,00       0     0
+     GG        CH       BNL M     3     147 840   672    147 168       0,45       0     0
+     GG        CH       PH L      3       4 180     0      4 180       0,00     631    29
+     GG        CH       PH M      3       4 180     0      4 180       0,00     632    28
+     GG        CH       SM L      3       8 211     0      8 211       0,00   4 565   126
+     GG        CH       SM M      6       8 211     0      8 211       0,00   4 577   114
+     GG        E        BNL L     3      70 141     0     70 141       0,00       0     0
+     GG        E        BNL M     3      70 141   493     69 648       0,70       0     0
+     GG        E        PH L      3       4 708     0      4 708       0,00   2 308    59
+     GG        E        PH M      3       4 708     0      4 708       0,00   2 311    56
+     GG        E        SM L      5       7 032     0      7 032       0,00   4 569   122
+     GG        E        SM M      3       7 032     0      7 032       0,00   4 576   115
+     GG        A        BNL L     3      70 141     0     70 141       0,00       0     0
+     GG        A        BNL M     3      70 141   493     69 648       0,70       0     0
+     GG        A        PH L      3       4 708     0      4 708       0,00   2 308    59
+     GG        A        PH M      3       4 708     0      4 708       0,00   2 311    56
+                                                            Continua na próxima página.
+
+
+
+
+                                             54
+COS480 — Construção de Banco de Dados                                       UFRJ · Grupo 2
+
+
+     Continuação da Tabela B.2.
+     Op.       Arr.     Alg. Pol. n      Req. Acertos   Faltas Acerto (%) Sujas Forç.
+     GG        A        SM L       4     7 032     0     7 032       0,00   4 569 122
+     GG        A        SM M       3     7 032     0     7 032       0,00   4 576 115
+     GGi       A        BNL L      3    70 171     0    70 171       0,00       0     0
+     GGi       A        BNL M      8    70 171   955    69 216       1,36       0     0
+     GGi       A        PH L       3     7 202     0     7 202       0,00   3 692 1 141
+     GGi       A        PH M       4     7 202     1     7 201       0,01   3 961 872
+     GGi       A        SM L       3     7 032     0     7 032       0,00   4 569 122
+     GGi       A        SM M       6     7 032     0     7 032       0,00   4 576 115
+     JN        SS       BNL L      3     1 980     0     1 980       0,00       0     0
+     JN        SS       BNL M      3     1 980     4     1 976       0,20       0     0
+     JN        SS       PH L       3     1 314     0     1 314       0,00     591    35
+     JN        SS       PH M       6     1 314     0     1 314       0,00     601    25
+     JN        SS       SM L       3     1 319     0     1 319       0,00     605    26
+     JN        SS       SM M       3     1 319     0     1 319       0,00     607    24
+     PP        CB       BNL L      3        25     0        25       0,00       0     0
+     PP        CB       BNL M      4        25     0        25       0,00       0     0
+     PP        CB       PH L       3        25     0        25       0,00       0     0
+     PP        CB       PH M       5        25     0        25       0,00       0     0
+     PP        CB       SM L       4        27     0        27       0,00       0     0
+     PP        CB       SM M       3        27     0        27       0,00       0     0
+     PP        D        BNL L      3        21     0        21       0,00       0     0
+     PP        D        BNL M      3        21     0        21       0,00       0     0
+     PP        D        PH L       3        21     0        21       0,00       0     0
+     PP        D        PH M       3        21     0        21       0,00       0     0
+     PP        D        SM L       7        34     0        34       0,00      10     2
+     PP        D        SM M      10        34     0        34       0,00      11     1
+     PP        B        BNL L      3        21     0        21       0,00       0     0
+     PP        B        BNL M      7        21     0        21       0,00       0     0
+     PP        B        PH L      10        21     0        21       0,00       0     0
+     PP        B        PH M       5        21     0        21       0,00       0     0
+     PP        B        SM L       3        34     0        34       0,00      10     2
+     PP        B        SM M       3        34     0        34       0,00      11     1
+     PP        CH       BNL L      3        28     0        28       0,00       0     0
+     PP        CH       BNL M      4        28     0        28       0,00       0     0
+     PP        CH       PH L       3        28     0        28       0,00       0     0
+     PP        CH       PH M       3        28     0        28       0,00       0     0
+     PP        CH       SM L       4        47     0        47       0,00      15     4
+     PP        CH       SM M       3        47     0        47       0,00      17     2
+     PP        E        BNL L      3        19     0        19       0,00       0     0
+     PP        E        BNL M      3        19     0        19       0,00       0     0
+     PP        E        PH L       3        19     0        19       0,00       0     0
+     PP        E        PH M       3        19     0        19       0,00       0     0
+     PP        E        SM L       3        38     0        38       0,00      15     4
+     PP        E        SM M       4        38     0        38       0,00      17     2
+     PP        A        BNL L      3        19     0        19       0,00       0     0
+     PP        A        BNL M      4        19     0        19       0,00       0     0
+     PP        A        PH L       3        19     0        19       0,00       0     0
+                                                          Continua na próxima página.
+
+
+
+
+                                            55
+COS480 — Construção de Banco de Dados                                       UFRJ · Grupo 2
+
+
+     Continuação da Tabela B.2.
+     Op.       Arr.     Alg. Pol. n      Req. Acertos   Faltas Acerto (%) Sujas Forç.
+     PP        A       PH M        3        19     0        19       0,00       0    0
+     PP        A       SM L        3        38     0        38       0,00      15    4
+     PP        A       SM M       10        38     0        38       0,00      17    2
+     JU        HH      BNL L       3    22 506     0    22 506       0,00       0    0
+     JU        HH      BNL M       3    22 506   375    22 131       1,67       0    0
+     JU        HH      PH L        3     2 406     0     2 406       0,00   1 156   62
+     JU        HH      PH M        3     2 406     0     2 406       0,00   1 156   62
+     JU        HH      SM L        3     3 034     0     3 034       0,00   1 792   54
+     JU        HH      SM M        3     3 034     0     3 034       0,00   1 796   50
+     CPF =     H+Hash —    L       4     2 000   7,5   1 992,5       0,38       0    0
+     CPF =     H+Hash —    M       3     2 000     3     1 997       0,15       0    0
+     CPF =     Heap    —   L       4 321 363,5   6,5 321 360         0,00       0    0
+     CPF =     Heap    —   M       7 319 988     529 319 477         0,17       0    0
+     DRE =     B+      —   L      10     3 044     0     3 044       0,00       0    0
+     DRE =     B+      —   M      10     3 044     4   3 039,5       0,13       0    0
+     DRE =     Hash    —   L       6     1 011   3,5   1 008,5       0,35       0    0
+     DRE =     Hash    —   M       7     1 011     2     1 010       0,20       0    0
+     DRE =     Heap    —   L       3 326 685       5 326 680         0,00       0    0
+     DRE =     Heap    —   M       6 323 678     443 323 072,5       0,14       0    0
+     CR 50% H+B+ —         L       8    10 106   406     9 700       4,02       0    0
+     CR 50% H+B+ —         M       6    10 106   410     9 696       4,06       0    0
+     CR 50% Heap       —   L       4       646     0       646       0,00       0    0
+     CR 50% Heap       —   M       7       646     0       646       0,00       0    0
+     CR 1%     H+B+ —      L       5       201     0       201       0,00       0    0
+     CR 1%     H+B+ —      M       4       201     0       201       0,00       0    0
+     CR 1%     Heap    —   L       3       646     0       646       0,00       0    0
+     CR 1%     Heap    —   M       3       646     0       646       0,00       0    0
+     curso 50% Cl.B+   —   L       5       477     0       477       0,00       0    0
+     curso 50% Cl.B+   —   M      10       477     0       477       0,00       0    0
+     curso 50% B+      —   L       3       477     0       477       0,00       0    0
+     curso 50% B+      —   M       8       477     0       477       0,00       0    0
+     curso 50% Cl.Hash —   L       9       668     0       668       0,00       0    0
+     curso 50% Cl.Hash —   M      10       668     0       668       0,00       0    0
+     curso 50% Heap    —   L       4       646     0       646       0,00       0    0
+     curso 50% Heap    —   M       4       646     0       646       0,00       0    0
+     curso 1% Cl.B+    —   L       3        13     0        13       0,00       0    0
+     curso 1% Cl.B+    —   M       3        13     0        13       0,00       0    0
+     curso 1% B+       —   L       4        13     0        13       0,00       0    0
+     curso 1% B+       —   M       4        13     0        13       0,00       0    0
+     curso 1% Cl.Hash —    L       7        10     0        10       0,00       0    0
+     curso 1% Cl.Hash —    M       4        10     0        10       0,00       0    0
+     curso 1% Heap     —   L       7       646     0       646       0,00       0    0
+     curso 1% Heap     —   M       7       646     0       646       0,00       0    0
+     DRE 50% B+        —   L       4       479     0       479       0,00       0    0
+     DRE 50% B+        —   M       8       479     0       479       0,00       0    0
+     DRE 50% Heap      —   L       4       646     0       646       0,00       0    0
+     DRE 50% Heap      —   M      10       646     0       646       0,00       0    0
+                                                          Continua na próxima página.
+
+
+
+
+                                            56
+COS480 — Construção de Banco de Dados                                                UFRJ · Grupo 2
+
+
+      Continuação da Tabela B.2.
+      Op.        Arr.      Alg. Pol. n        Req. Acertos      Faltas Acerto (%) Sujas Forç.
+      DRE 1%     B+        —     L     4        12        0        12         0,00        0   0
+      DRE 1%     B+        —     M     4        12        0        12         0,00        0   0
+      DRE 1%     Heap      —     L     6       646        0       646         0,00        0   0
+      DRE 1%     Heap      —     M     5       646        0       646         0,00        0   0
+
+
+B.3. Ocupação de todas as estruturas
+
+U, L e T são usados, livres reservados e comprimento lógico total, com T = U + L. Os
+subscritos a/d indicam antes/depois da manutenção. Os nomes de estrutura são os identificadores
+exportados pelo programa. Os usados incluem os componentes registrados de dados, overflow,
+cabeçalhos, diretórios e níveis internos. LRU e MRU têm ocupação idêntica nas 31 estruturas e
+são apresentados uma só vez. Blocos de dados usados para o custo da consulta não devem ser
+substituídos por T.
+
+      Tabela B.3.: Ocupação das 31 estruturas; políticas idênticas, apresentadas uma única vez.
+             Estrutura                                   Ua La      Ta    Ud Ld      Td
+             aluno_bt_curso:btree                958 12 970 961 9 970
+             aluno_bt_curso:sec_btree_clusteri     4 5     9     4 5     9
+             ng(curso)
+             aluno_bt_dre:btree                  958 12 970 1 021 5 1 026
+             aluno_h_curso:hash                  792 1 793 828 5 833
+             aluno_h_curso:sec_btree_clusteri      4 5     9     4 5     9
+             ng(curso)
+             aluno_h_dre:hash                    897 0 897 935 2 937
+             aluno_heap:heap                     647 2 649 679 2 681
+             aluno_heap:sec_btree(cr)            156 5 161 181 4 185
+             aluno_heap:sec_btree(curso)         238 3 241 238 3 241
+             aluno_heap:sec_btree(professor_or    64 1    65    65 0    65
+             ientador)
+             aluno_heap:sec_hash(cpf)            150 3 153 150 3 153
+             aluno_heap:sec_hash(dre)            102 3 105 102 3 105
+             aluno_heap_sem_indices:heap         647 2 649 679 2 681
+             curso_bt_codigo:btree                12 14   26    12 14   26
+             curso_h_codigo:hash                  12 5    17    12 5    17
+             curso_heap:heap                       8 1     9     8 1     9
+             curso_heap:sec_hash(codigo)           3 6     9     3 6     9
+             curso_heap_sem_indices:heap           8 1     9     8 1     9
+             detalhes_heap:heap                  543 2 545 543 2 545
+             disciplina_bt_curso:btree            19 7    26    19 7    26
+             disciplina_h_curso:hash              18 7    25    18 7    25
+             disciplina_heap:heap                 13 4    17    13 4    17
+             disciplina_heap:sec_btree(curso)      6 3     9     6 3     9
+             disciplina_heap_sem_indices:heap     13 4    17    13 4    17
+             inscricao_bt_dre:btree            2 449 1 2 450 2 449 1 2 450
+                                                          Continua na próxima página.
+
+
+
+                                                 57
+COS480 — Construção de Banco de Dados                                          UFRJ · Grupo 2
+
+
+             Continuação da Tabela B.3.
+             Estrutura                               Ua La     Ta    Ud Ld     Td
+             inscricao_h_dre:hash                  2 625   0 2 625 2 625   0 2 625
+             inscricao_heap:heap                   1 696   1 1 697 1 696   1 1 697
+             inscricao_heap:sec_btree(dre)           442   7 449 442       7 449
+             inscricao_heap_sem_indices:heap       1 696   1 1 697 1 696   1 1 697
+             turma_heap:heap                          43   6    49    43   6    49
+             turma_heap:sec_btree(professor)          20   5    25    20   5    25
+
+
+B.4. Combinações sem convergência temporal
+
+Todos os grupos abaixo passaram no critério de E/S, mas não no de tempo na última janela de
+três ao atingir dez repetições. A dispersão é a Equação 4.2, em porcentagem. Esses tempos não
+fundamentam as recomendações de desempenho do relatório.
+
+
+                   Tabela B.4.: Sete combinações sem convergência temporal.
+Pol.   Operação      Caminho/algoritmo                                           Dispersão (%)
+LRU    DRE =         B+ primária                                                          8,49
+LRU    PP            B+/Heap, Partition-Hash                                             54,32
+MRU    DRE =         B+ primária                                                         13,49
+MRU    DRE 50%       Heap scan                                                           30,65
+MRU    curso 50%     Clustering sobre B+                                                 12,36
+MRU    curso 50%     Clustering sobre Hash                                               10,67
+MRU    PP            Heap/Heap, Sort-Merge                                               30,71
+
+
+
+
+                                             58
+C. Comparação completa do candidato Hash
+
+   Os rótulos seguem o Apêndice B. Cada linha usa exatamente três repetições pareadas. Subs-
+critos 0/1 significam referência congelada e candidato; R/W são medianas de leituras/escritas e
+T1 é a mediana do total por repetição. A estimativa usa os parâmetros da execução candidata;
+∆T = T1 − T0 . As 168 linhas incluem ambas as políticas e os 152 empates. Isso distingue esta
+coorte das agregações adaptativas da rodada principal. Os 1 004 registros brutos, as estatísticas
+de ocupação, parâmetros e 37 grupos sem convergência temporal estão nos CSVs do candidato,
+sem serem confundidos com os registros históricos de 27/11.
+
+
+Tabela C.1.: Candidato versus referência: mesmas repetições 1, 2 e 3. Valores em transferências de blocos;
+             subscritos 0/1 identificam referência/candidato.
+       Op.         Arr.      Alg. Pol.        R0 W0         R1 W1          T1         Tb1     ∆T
+       PG          CB        BNL L          961     0     961     0     961     961,0       0
+       PG          CB        PH L           961     0     961     0     961     961,0       0
+       PG          CB        SM L           964     0     964     0     964     961,0       0
+       PG          D         BNL L          655     0     655     0     655     655,0       0
+       PG          D         PH L           655     0     655     0     655     655,0       0
+       PG          D         SM L         1 312 656     1 312 656     1 968   1 947,0       0
+       PG          CH        BNL L          802     0     771     0     771     771,0    −31
+       PG          CH        PH L           802     0     771     0     771     771,0    −31
+       PG          CH        SM L         1 465 663     1 434 663     2 097   2 077,0    −31
+       PG          E         BNL L          653     0     653     0     653     653,0       0
+       PG          E         PH L           653     0     653     0     653     653,0       0
+       PG          E         SM L         1 316 663     1 316 663     1 979   1 959,0       0
+       PG          B         BNL L          959     0     959     0     959     959,0       0
+       PG          B         PH L           959     0     959     0     959     959,0       0
+       PG          B         SM L           968     7     968     7     975     973,0       0
+       PG          A         BNL L          653     0     653     0     653     653,0       0
+       PG          A         PH L           653     0     653     0     653     653,0       0
+       PG          A         SM L         1 316 663     1 316 663     1 979   1 959,0       0
+       GG          CB        BNL L      147 292     0 147 292     0 147 292 147 292,0       0
+       GG          CB        PH L         5 758 2 367   5 758 2 367   8 125   8 185,0       0
+       GG          CB        SM L         3 395     0   3 395     0   3 395   3 391,0       0
+       GG          D         BNL L      102 652     0 102 652     0 102 652 102 652,0       0
+       GG          D         PH L         5 014 2 367   5 014 2 367   7 381   7 441,0       0
+       GG          D         SM L         6 048 3 399   6 048 3 399   9 447   9 427,0       0
+       GG          B         BNL L      102 652     0 102 652     0 102 652 102 652,0       0
+       GG          B         PH L         5 014 2 367   5 014 2 367   7 381   7 441,0       0
+       GG          B         SM L         6 048 3 399   6 048 3 399   9 447   9 427,0       0
+       GG          CH        BNL L      147 840     0 109 388     0 109 388 109 388,0 −38 452
+       GG          CH        PH L         4 180 660     3 596 658     4 254   4 342,0   −586
+       GG          CH        SM L         8 211 4 691   7 629 4 691 12 320 12 302,0     −582
+       GG          E         BNL L       70 141     0 70 141      0 70 141 70 141,0         0
+       GG          E         PH L         4 708 2 367   4 708 2 367   7 075   7 135,0       0
+       GG          E         SM L         7 032 4 691   7 032 4 691 11 723 11 705,0         0
+                                                                    Continua na próxima página.
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+      Continuação da Tabela C.1.
+      Op.       Arr.     Alg. Pol.       R0   W0       R1   W1       T1        Tb1    ∆T
+      GG        A       BNL L         70 141     0 70 141      0 70 141 70 141,0        0
+      GG        A       PH L           4 708 2 367   4 708 2 367   7 075   7 135,0      0
+      GG        A       SM L           7 032 4 691   7 032 4 691 11 723 11 705,0        0
+      GGi       A       BNL L         70 171     0 70 171      0 70 171 70 171,0        0
+      GGi       A       PH L           7 202 4 833   7 202 4 833 12 035 15 549,0        0
+      GGi       A       SM L           7 032 4 691   7 032 4 691 11 723 11 705,0        0
+      JN        SS      BNL L          1 980     0   1 980     0   1 980   1 980,0      0
+      JN        SS      PH L           1 314 626     1 314 626     1 940   2 076,0      0
+      JN        SS      SM L           1 319 631     1 319 631     1 950   2 064,0      0
+      PP        CB      BNL L             25     0      25     0      25      25,0      0
+      PP        CB      PH L              25     0      25     0      25      25,0      0
+      PP        CB      SM L              27     0      27     0      27      25,0      0
+      PP        D       BNL L             21     0      21     0      21      21,0      0
+      PP        D       PH L              21     0      21     0      21      21,0      0
+      PP        D       SM L              34    12      34    12      46      45,0      0
+      PP        B       BNL L             21     0      21     0      21      21,0      0
+      PP        B       PH L              21     0      21     0      21      21,0      0
+      PP        B       SM L              34    12      34    12      46      45,0      0
+      PP        CH      BNL L             28     0      28     0      28      28,0      0
+      PP        CH      PH L              28     0      28     0      28      28,0      0
+      PP        CH      SM L              47    19      47    19      66      66,0      0
+      PP        E       BNL L             19     0      19     0      19      19,0      0
+      PP        E       PH L              19     0      19     0      19      19,0      0
+      PP        E       SM L              38    19      38    19      57      57,0      0
+      PP        A       BNL L             19     0      19     0      19      19,0      0
+      PP        A       PH L              19     0      19     0      19      19,0      0
+      PP        A       SM L              38    19      38    19      57      57,0      0
+      JU        HH      BNL L         22 506     0 22 506      0 22 506 22 506,0        0
+      JU        HH      PH L           2 406 1 218   2 406 1 218   3 624   3 686,0      0
+      JU        HH      SM L           3 034 1 846   3 034 1 846   4 880   4 644,0      0
+      CPF =     H+Hash —    L          1 992     0   1 992     0   1 992   2 000,0      0
+      CPF =     Heap    —   L        319 669     0 319 669     0 319 669 323 000,0      0
+      DRE =     B+      —   L          3 041     0   3 041     0   3 041   3 000,0      0
+      DRE =     Hash    —   L          1 007     0     998     0     998   1 000,0    −9
+      DRE =     Heap    —   L        326 680     0 326 680     0 326 680 323 000,0      0
+      CR 50% H+B+ —         L          9 700     0   9 700     0   9 700   9 978,0      0
+      CR 50% Heap       —   L            646     0     646     0     646     646,0      0
+      CR 1%     H+B+ —      L            201     0     201     0     201     201,0      0
+      CR 1%     Heap    —   L            646     0     646     0     646     646,0      0
+      curso 50% Cl.B+   —   L            477     0     477     0     477     476,0      0
+      curso 50% B+      —   L            477     0     477     0     477     477,0      0
+      curso 50% Cl.Hash —   L            668     0     375     0     375     361,2   −293
+      curso 50% Heap    —   L            646     0     646     0     646     646,0      0
+      curso 1% Cl.B+    —   L             13     0      13     0      13      11,0      0
+      curso 1% B+       —   L             13     0      13     0      13      12,0      0
+      curso 1% Cl.Hash —    L             10     0      10     0      10      11,8      0
+      curso 1% Heap     —   L            646     0     646     0     646     646,0      0
+                                                               Continua na próxima página.
+
+
+
+                                               60
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+      Continuação da Tabela C.1.
+      Op.       Arr.     Alg. Pol.       R0   W0       R1   W1       T1        Tb1    ∆T
+      DRE 50%   B+       —   L           479     0     479     0     479     478,0       0
+      DRE 50%   Heap     —   L           646     0     646     0     646     646,0       0
+      DRE 1%    B+       —   L            12     0      12     0      12      12,0       0
+      DRE 1%    Heap     —   L           646     0     646     0     646     646,0       0
+      PG        CB       BNL M           961     0     961     0     961     961,0       0
+      PG        CB       PH M            961     0     961     0     961     961,0       0
+      PG        CB       SM M            964     0     964     0     964     961,0       0
+      PG        D        BNL M           655     0     655     0     655     655,0       0
+      PG        D        PH M            655     0     655     0     655     655,0       0
+      PG        D        SM M          1 312 656     1 312 656     1 968   1 947,0       0
+      PG        CH       BNL M           802     0     771     0     771     771,0    −31
+      PG        CH       PH M            802     0     771     0     771     771,0    −31
+      PG        CH       SM M          1 465 663     1 434 663     2 097   2 077,0    −31
+      PG        E        BNL M           653     0     653     0     653     653,0       0
+      PG        E        PH M            653     0     653     0     653     653,0       0
+      PG        E        SM M          1 316 663     1 316 663     1 979   1 959,0       0
+      PG        B        BNL M           959     0     959     0     959     959,0       0
+      PG        B        PH M            959     0     959     0     959     959,0       0
+      PG        B        SM M            968     7     968     7     975     973,0       0
+      PG        A        BNL M           653     0     653     0     653     653,0       0
+      PG        A        PH M            653     0     653     0     653     653,0       0
+      PG        A        SM M          1 316 663     1 316 663     1 979   1 959,0       0
+      GG        CB       BNL M       146 571     0 146 571     0 146 571 147 292,0       0
+      GG        CB       PH M          5 758 2 367   5 758 2 367   8 125   8 185,0       0
+      GG        CB       SM M          3 395     0   3 395     0   3 395   3 391,0       0
+      GG        D        BNL M       101 931     0 101 931     0 101 931 102 652,0       0
+      GG        D        PH M          5 014 2 367   5 014 2 367   7 381   7 441,0       0
+      GG        D        SM M          6 048 3 399   6 048 3 399   9 447   9 427,0       0
+      GG        B        BNL M       101 931     0 101 931     0 101 931 102 652,0       0
+      GG        B        PH M          5 014 2 367   5 014 2 367   7 381   7 441,0       0
+      GG        B        SM M          6 048 3 399   6 048 3 399   9 447   9 427,0       0
+      GG        CH       BNL M       147 168     0 108 775     0 108 775 109 388,0 −38 393
+      GG        CH       PH M          4 180 660     3 596 658     4 254   4 342,0   −586
+      GG        CH       SM M          8 211 4 691   7 629 4 691 12 320 12 302,0     −582
+      GG        E        BNL M        69 648     0 69 648      0 69 648 70 141,0         0
+      GG        E        PH M          4 708 2 367   4 708 2 367   7 075   7 135,0       0
+      GG        E        SM M          7 032 4 691   7 032 4 691 11 723 11 705,0         0
+      GG        A        BNL M        69 648     0 69 648      0 69 648 70 141,0         0
+      GG        A        PH M          4 708 2 367   4 708 2 367   7 075   7 135,0       0
+      GG        A        SM M          7 032 4 691   7 032 4 691 11 723 11 705,0         0
+      GGi       A        BNL M        69 216     0 69 216      0 69 216 70 171,0         0
+      GGi       A        PH M          7 201 4 833   7 201 4 833 12 034 15 549,0         0
+      GGi       A        SM M          7 032 4 691   7 032 4 691 11 723 11 705,0         0
+      JN        SS       BNL M         1 976     0   1 976     0   1 976   1 980,0       0
+      JN        SS       PH M          1 314 626     1 314 626     1 940   2 076,0       0
+      JN        SS       SM M          1 319 631     1 319 631     1 950   2 064,0       0
+      PP        CB       BNL M            25     0      25     0      25      25,0       0
+                                                              Continua na próxima página.
+
+
+
+                                              61
+COS480 — Construção de Banco de Dados                                           UFRJ · Grupo 2
+
+
+      Continuação da Tabela C.1.
+      Op.       Arr.     Alg. Pol.       R0   W0       R1   W1       T1        Tb1    ∆T
+      PP        CB      PH M              25     0      25     0      25      25,0      0
+      PP        CB      SM M              27     0      27     0      27      25,0      0
+      PP        D       BNL M             21     0      21     0      21      21,0      0
+      PP        D       PH M              21     0      21     0      21      21,0      0
+      PP        D       SM M              34    12      34    12      46      45,0      0
+      PP        B       BNL M             21     0      21     0      21      21,0      0
+      PP        B       PH M              21     0      21     0      21      21,0      0
+      PP        B       SM M              34    12      34    12      46      45,0      0
+      PP        CH      BNL M             28     0      28     0      28      28,0      0
+      PP        CH      PH M              28     0      28     0      28      28,0      0
+      PP        CH      SM M              47    19      47    19      66      66,0      0
+      PP        E       BNL M             19     0      19     0      19      19,0      0
+      PP        E       PH M              19     0      19     0      19      19,0      0
+      PP        E       SM M              38    19      38    19      57      57,0      0
+      PP        A       BNL M             19     0      19     0      19      19,0      0
+      PP        A       PH M              19     0      19     0      19      19,0      0
+      PP        A       SM M              38    19      38    19      57      57,0      0
+      JU        HH      BNL M         22 131     0 22 131      0 22 131 22 506,0        0
+      JU        HH      PH M           2 406 1 218   2 406 1 218   3 624   3 686,0      0
+      JU        HH      SM M           3 034 1 846   3 034 1 846   4 880   4 644,0      0
+      CPF =     H+Hash —    M          1 997     0   1 997     0   1 997   2 000,0      0
+      CPF =     Heap    —   M        319 141     0 319 141     0 319 141 323 000,0      0
+      DRE =     B+      —   M          3 037     0   3 037     0   3 037   3 000,0      0
+      DRE =     Hash    —   M          1 009     0     998     0     998   1 000,0    −11
+      DRE =     Heap    —   M        325 976     0 325 976     0 325 976 323 000,0      0
+      CR 50% H+B+ —         M          9 696     0   9 696     0   9 696   9 978,0      0
+      CR 50% Heap       —   M            646     0     646     0     646     646,0      0
+      CR 1%     H+B+ —      M            201     0     201     0     201     201,0      0
+      CR 1%     Heap    —   M            646     0     646     0     646     646,0      0
+      curso 50% Cl.B+   —   M            477     0     477     0     477     476,0      0
+      curso 50% B+      —   M            477     0     477     0     477     477,0      0
+      curso 50% Cl.Hash —   M            668     0     375     0     375     361,2   −293
+      curso 50% Heap    —   M            646     0     646     0     646     646,0      0
+      curso 1% Cl.B+    —   M             13     0      13     0      13      11,0      0
+      curso 1% B+       —   M             13     0      13     0      13      12,0      0
+      curso 1% Cl.Hash —    M             10     0      10     0      10      11,8      0
+      curso 1% Heap     —   M            646     0     646     0     646     646,0      0
+      DRE 50% B+        —   M            479     0     479     0     479     478,0      0
+      DRE 50% Heap      —   M            646     0     646     0     646     646,0      0
+      DRE 1% B+         —   M             12     0      12     0      12      12,0      0
+      DRE 1% Heap       —   M            646     0     646     0     646     646,0      0
+
+
+
+
+                                               62
+Bibliografia
+
+ [1] COS480/UFRJ. Avaliação 2 — Indexação e Processamento de Consultas. Versão revisada;
+     a data de entrega impressa foi substituída pela confirmação do grupo. 4 de nov. de
+     2026. URL: https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/
+     blob/d95acc612b7885e6d35839f15c227c1cd527fca0/PrototipoIA/Avaliacao_2_v2_
+     Indexacao_e_Processamento_de_Consultas.pdf (acesso em 28/11/2026).
+ [2] Grupo 2 – COS480/UFRJ. Bancada de indexação e processamento de consultas: có-
+     digo congelado. Commit d95acc612b7885e6d35839f15c227c1cd527fca0. 27 de nov. de 2026.
+     URL: https://github.com/Feharia/Grupo-2---Avaliacao-2---SBD---UFRJ/tree/
+     entrega-programa-2026-11-27/PrototipoIA/Implementacao (acesso em 28/11/2026).
+ [3] Grupo 2 – COS480/UFRJ. Rodada oficial para entrega: resultados, configuração e aceitação.
+     27 de nov. de 2026. URL: https : / / github . com / Feharia / Grupo - 2 --- Avaliacao -
+     2 --- SBD --- UFRJ / tree / ef8a4e780f3982231a7a7b68d0cfdb74aedb5737 / evidencias /
+     CONGELAMENTO/2026-11-27-entrega (acesso em 28/11/2026).
+ [4] SQLite. Architecture of SQLite. URL: https://www.sqlite.org/arch.html (acesso em
+     28/11/2026).
+ [5] Paul C. Clements et al. Documenting Software Architectures: Views and Beyond. 2ª ed.
+     Addison-Wesley Professional, 2010. ISBN: 9780321552686. URL: https://www.sei.cmu.
+     edu / library / documenting - software - architectures - views - and - beyond - second -
+     edition/ (acesso em 28/11/2026).
+ [6] NASA. Software Engineering Handbook — Software Test Report. Modelo consultado
+     seletivamente para objetivos, resultados e evidências de teste. URL: https : / / swehb .
+     nasa.gov/spaces/SWEHBVD/pages/140640609/STR%2B-%2BSoftware%2BTest%2BReport
+     (acesso em 28/11/2026).
+ [7] Grupo 2 — COS480/UFRJ. Evidências do congelamento: versão de entrega e validação.
+     27 de nov. de 2026. URL: https : / / github . com / Feharia / Grupo - 2 --- Avaliacao -
+     2---SBD---UFRJ/blob/ef8a4e780f3982231a7a7b68d0cfdb74aedb5737/docs/ENTREGA_
+     PROGRAMA.md (acesso em 28/11/2026).
+ [8] Mark Raasveldt et al. “Fair Benchmarking Considered Difficult: Common Pitfalls in
+     Database Performance Testing”. Em: Proceedings of the Workshop on Testing Database
+     Systems (DBTest ’18). Association for Computing Machinery, 2018. DOI: 10 . 1145 /
+     3209950.3209955.
+ [9] Transaction Processing Performance Council. TPC Benchmark H: Standard Specification,
+     Revision 3.0.1. Especificação. Seção 8: Full Disclosure; referência metodológica, sem alegação
+     de conformidade. URL: https://www.tpc.org/TPC_Documents_Current_Versions/pdf/
+     TPC-H_v3.0.1.pdf (acesso em 28/11/2026).
+[10]   NIST/SEMATECH. e-Handbook of Statistical Methods: Measures of Location. Seção 1.3.5.1.
+       URL: https : / / www . itl . nist . gov / div898 / handbook / eda / section3 / eda351 . htm
+       (acesso em 28/11/2026).
+COS480 — Construção de Banco de Dados                                        UFRJ · Grupo 2
+
+
+[11]   ACM SIGMOD. Availability and Reproducibility Initiative: Call for Artifacts 2026. 2026.
+       URL: https://reproducibility.sigmod.org/2026/ (acesso em 28/11/2026).
+[12]   Leonard D. Shapiro. “Join Processing in Database Systems with Large Main Memories”.
+       Em: ACM Transactions on Database Systems 11.3 (1986), pp. 239–264. DOI: 10.1145/
+       6314.6315.
+[13]   Goetz Graefe, Ann Linville e Leonard D. Shapiro. “Sort vs. Hash Revisited”. Em: IEEE
+       Transactions on Knowledge and Data Engineering 6.6 (1994), pp. 934–944. DOI: 10.1109/
+       69.334883.
+
+
+
+
+                                              64
+

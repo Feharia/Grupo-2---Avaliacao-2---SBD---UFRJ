@@ -1,0 +1,62 @@
+{
+  "status": "conferência automática aprovada",
+  "versao": "preliminar completa 01/12/2026",
+  "slides_principais": 20,
+  "apoios": 5,
+  "duracao_prevista_segundos": 1680,
+  "margem_segundos": 120,
+  "documentos": {
+    "slides": {
+      "paginas": 25,
+      "sha256": "35c30fff55330884f223ddcfca5fc819b3a22c32257df66ea19e89dafb66aff7",
+      "fontes_embutidas": true,
+      "controles_no_texto_extraido_por_poppler": [
+        "U+0016",
+        "U+0017"
+      ],
+      "erros_log": [],
+      "texto_fora_da_pagina": [],
+      "copia_de_entrega_sincronizada": true
+    },
+    "slides-notas": {
+      "paginas": 25,
+      "sha256": "58dc1bfbd25ec68ec8fb40d0332783a9fd5b0837c7064fc4f9c07a29ec6b8b50",
+      "fontes_embutidas": true,
+      "controles_no_texto_extraido_por_poppler": [],
+      "erros_log": [],
+      "texto_fora_da_pagina": [],
+      "copia_de_entrega_sincronizada": true
+    }
+  },
+  "figuras_regeneradas_com_dados_e_pixels_iguais": 7,
+  "retorno_m1_integro": true,
+  "arquivos_no_retorno": 22,
+  "pdfs_relatorios_inalterados": {
+    "relatorios/tecnico/relatorio-tecnico.pdf": "22e89da71efe1cd981635e0fb9e442172c62f33bb25f5971cef6a3dc76dbddea",
+    "relatorios/ia/relatorio-ia.pdf": "911688616e1fec3af05b4350cc863facd48b5d96526215fa7461ca3fb3c9500e",
+    "relatorios/folha-de-rosto.pdf": "47aa303c5dce0d9ec8f779b1f6203bb05c8907e4bd0fad337b2291e01ad0854d"
+  },
+  "implementacao": {
+    "kind": "candidate",
+    "identifier": "d95acc612b7885e6d35839f15c227c1cd527fca0+hash-1fe318d6ce92",
+    "source_files": 30,
+    "tests_source_match": true,
+    "benchmark_tools_match": true
+  },
+  "referencia": "d95acc612b7885e6d35839f15c227c1cd527fca0",
+  "nova_execucao_motor": false,
+  "renderizacao_todas_paginas": false,
+  "fontes_sha256": {
+    "relatorios/slides/main.tex": "ce9433af39b4ca5d383ed712c155e660a5535a116fd80a240b7c0342c83d4a37",
+    "relatorios/slides/notas.tex": "fbe1ca80deaf0ed6f854a24ae7085226eae708b4dc670d885d52a7eccb3ae6da",
+    "relatorios/slides/estrutura.json": "4c0dc163526a6dddec6ae1b79288874e161b93081984bf694fd55aee99c06813",
+    "relatorios/Makefile": "dd115fe0e900ce97d390901e82dabd3373592dec9cb634ee8048ff394272724e",
+    "docs/revisao-final/ROTEIRO_SLIDES.md": "794c5d3f38ecd28bcaca4008748cede96b7f6fa8ebb68b86d0a2cebc11e539fe",
+    "scripts/verificar_apresentacao.py": "66acde9e29122ebfe3ade422b4a61e1b240c939c4ef299fedbdc293b047fda02",
+    "scripts/gerar_figuras_apresentacao.py": "84b4cc53cfb85fd33a7a299b2e9a3338bdfeca477497e93948b190ff22186c31",
+    "relatorios/slides/figuras-preliminar/proveniencia.json": "8e1ad1893bdaf16ef6763c760fca304630315728bd7d7c4f703fb0923e38c6e6"
+  },
+  "revisao_visual": "registrar separadamente após inspecionar imagens",
+  "ensaio_humano": "não realizado; tempo previsto, não medido",
+  "aprovacao_humana": "não presumida"
+}
